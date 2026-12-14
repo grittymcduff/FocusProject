@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v6.1
+# Multi-Vehicle Mechanical Explorer v7.0
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -55,3 +55,15 @@ The application retains its dependency-free standalone HTML architecture. The se
 - Workshop V3 > Compare datalogs > FORScan saved-file refresh: select an existing CSV via the browser's read-only file picker. Refresh manually or optionally every five seconds while the analysis page is visible. Matching headers preserve column mappings; changed headers require re-verification. This is a local saved-file workflow, not direct FORScan integration or a scanner connection. If FORScan only exports on demand, re-export to the selected file. File replacement or revoked permission may require selecting it again. Ordinary CSV import remains available.
 - References: [SAE J1979 CAN service and DTC data layout](https://icanhack.nl/knowledge-base/diagnostics/obd-ii/), [ELM327-compatible adapter behavior](https://www.scandoc.de/en/develop/elm327.html). No proprietary Ford code definitions or wiring data added.
 - Run `node tests/smoke.cjs` and `node tests/multi-vehicle.cjs`. Structural, geometry, import, DTC/ISO-TP, allowlist and correlation tests pass. Real browser runtime, offline behavior, adapter/vehicle communications and file-picker behavior still require device validation.
+
+
+## V7.0 provisional vehicle presentation
+
+Open **Vehicle presentation · provisional V7** above/below the Graphics & motion controls. This release builds an original curved procedural presentation layer for all eight profiles while retaining every original mechanical component ID and diagnostic feature.
+
+- Showroom, X-ray, cabin, engine-bay, underbody and technical presets; front/rear camera controls; selectable paint and separate schematic fallback.
+- Curved hood, roof, glazing, fenders, bumper surfaces, grilles, lamps, alloy wheel spokes and exterior trim. Hood, hatch and four doors rotate around shared illustrative hinges. Front/rear door skins, windows, cards and handles move together; mirrors follow the front doors. Opening is visual only and not collision-checked.
+- Cabin: representative seats, steering wheel, dash, instrumentation, selector/pedals, console, door cards and cargo floor. RX is an illustrative race cockpit, not an accurate competition vehicle. Escape variants share provisional body and cabin assets; model-specific trim options and measured dimensions are not implemented.
+- Engine-bay appearance: cover, airbox, ribbed housings, curved hose and loom meshes, connectors and packaging. Cosmetic routing is explicitly unverified and is not tied to live sensors or repair instructions. Use Technical / Original schematic for the earlier functional geometry.
+- Existing WebGL2 renderer extended for two-axis rigid panel articulation and material categories; Canvas fallback supports the presentation geometry and X-ray. No external libraries, models, textures or runtime downloads. PBR, GLB assets, collision handling, measured proportions, exact trim, true shadows, cockpit camera and detailed castings remain future work.
+- Original smoke tests and expanded V7 structural tests pass for all eight vehicle profiles (finite geometry, original IDs, six shared hinge pivots, distance-preserving rotations, showroom/X-ray/legacy visibility, paint override, turbo-specific visual pipe). No visual screenshot, browser GPU benchmark or hardware validation performed by the development environment. Report actual visual issues using screenshots. This is a provisional visual foundation, not a finished photorealistic vehicle or OEM CAD.
