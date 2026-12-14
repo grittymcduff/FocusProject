@@ -139,6 +139,17 @@ function buildEscape(p){
  if(p.hybrid){g='hybrid';let hv='HIGH VOLTAGE — educational only; never open, probe or service this system using this illustration. Placement and architecture details not verified.';B(g,'Traction battery envelope',[0,-.6,1.2],[2.5,.4,p.plugIn?2.4:1.15],'#c18b4d',[0,-1.1,0],hv,1,veh);B(g,'Power electronics / inverter',[1.1,.7,-1.75],[.65,.35,.65],'#c18b4d',[.8,.7,0],hv,1,veh);for(let i=0;i<2;i++)Y(g,'Motor-generator '+(i+1)+' (conceptual)',[1.8+i*.5,.1,-2],.31,.32,'copper',[1.3+i*.5,.4,0],hv,2,'x',20,0,veh);R(g,'Illustrative high-voltage power path',[0,-.6,1.2],[1.1,.7,-1.75],.045,'#ef8e35',[0,.2,0],hv,1,veh);if(p.plugIn)B(g,'Charge inlet / onboard charger concept',[-1.7,.7,-.7],[.4,.35,.35],'#ef8e35',[-1,.4,0],hv,1,veh)}
 }
 
+function escapeFlowPaths(p){
+ const chain=(color,names)=>({color,edges:names.slice(1).map((n,i)=>[names[i],n])});
+ return {
+ air:chain('#70c9ff',p.turbo?['Air filter housing','Turbo compressor housing','Charge-air cooler','Throttle body','Intake plenum','Intake runner 1']:['Air filter housing','Naturally aspirated intake duct','Throttle body','Intake plenum','Intake runner 1']),
+ exhaust:chain('#e99560',p.turbo?['Exhaust runner 1','Turbine housing']:['Exhaust runner 1','Upstream oxygen sensor']),
+ oil:chain('#dcb05e',['Oil pan','Oil pump housing','Oil filter','Main bearing 1']),
+ coolant:chain('#64c4d7',['Coolant pump','Block water-jacket wall rear','Cylinder head casting','Expansion tank']),
+ fuel:chain('#e4c76b',['Fuel tank','Fuel rail','Injector 1']),
+ pcv:chain('#75d5a2',['Block water-jacket wall rear','Crankcase oil separator','PCV ventilation path','Intake plenum'])
+ };
+}
 function classifyTurbo(){for(let p of parts)if(p.g==='air'&&/^(?:Turbo (?:compressor|center|shaft|turbine|conceptual)|Compressor (?:wheel|blade)|Turbine (?:wheel|housing|conceptual)|Wastegate)/.test(p.name))p.g='turbo'}
 function inScope(p){return scope==='vehicle'||scope==='engine'&&engineGroups.includes(p.g)&&!p.vehicle||p.g===scope}function visible(p){return inScope(p)&&!hidden.has(p.id)&&(!isolated||isolated.has(p.id))&&(!(scope==='vehicle'&&p.g==='shell'&&!body))&&(!cut||!p.cut||p.id===selected)}
 function pos(p){let q=add(p.p,mul(p.e,explode));if(scope==='vehicle'&&!p.vehicle)q=add(mul(q,.56),[-.48,.2,-2.25]);return q}function vertex(p,v){return add(pos(p),scope==='vehicle'&&!p.vehicle?mul(v,.56):v)}
@@ -162,11 +173,11 @@ function triangulateModel(model){
  return{out,bounds,total};
 }
 function enginePose(p,angle,enabled){
- let q={d:[0,0,0],a:0,sy:1};if(!enabled||escapeSelected())return q;
+ let q={d:[0,0,0],a:0,sy:1};if(!enabled)return q;let profile=vehicleProfile(),offsets=profile.cylinders===3?[0,240,480]:[0,540,180,360];
  const rad=Math.PI/180,rot=(v,a,sy=1)=>[v[0],Math.cos(a)*v[1]*sy-Math.sin(a)*v[2],Math.sin(a)*v[1]*sy+Math.cos(a)*v[2]];
  let n=p.name,match=n.match(/^(?:Piston |Connecting rod |Rod |Crankpin |Crank throw )(\d)/);
  if(match&&p.g==='bottom'){
- let i=+match[1]-1,t=(angle+[0,540,180,360][i])*rad,x=-1.35+i*.9,yy=-.56+(i%2)*.16;
+ let i=+match[1]-1,t=(angle+offsets[i])*rad,x=(i-(profile.cylinders-1)/2)*.9,yy=-.56+(i%2)*.16;
  let cy=-.75+.18*Math.cos(t),cz=.18*Math.sin(t),h=Math.sqrt(.76*.76-cz*cz),py=cy+h,a=Math.atan2(-cz,h);
  if(n.startsWith('Piston '))q.d=[0,py-.14,0];
  else if(n.startsWith('Crankpin '))q.d=[0,cy-yy,cz];
@@ -176,7 +187,7 @@ function enginePose(p,angle,enabled){
  }
  match=n.match(/^(Intake|Exhaust) valve (\d)[AB] • (.+)$/);
  if(match&&p.g==='top'){
- let i=+match[2]-1,a=(angle+[0,540,180,360][i])%720,stage=match[1]==='Intake'?2:1,lift=Math.floor(a/180)===stage?.10*Math.sin((a%180)*rad):0;
+ let i=+match[2]-1,a=(angle+offsets[i])%720,stage=match[1]==='Intake'?2:1,lift=Math.floor(a/180)===stage?.10*Math.sin((a%180)*rad):0;
  if(match[3]==='cam lobe')q.a=a*rad/2;
  else if(['stem','head','follower','retainer'].includes(match[3]))q.d=[0,-lift,0];
  else if(match[3]==='spring'){q.sy=1-lift/.26;q.d=[0,-lift/2,0]}
@@ -243,7 +254,7 @@ function gpuEngine(){
  function overlay(){
  ctx.clearRect(0,0,W,H);
  if(gfx.flow!=='off'){
- let chain=FLOW_PATHS[gfx.flow];ctx.lineWidth=1.7;ctx.setLineDash([5,5]);ctx.strokeStyle=chain.color;ctx.globalAlpha=.8;
+ let chain=escapeSelected()?escapeFlowPaths(vehicleProfile())[gfx.flow]:FLOW_PATHS[gfx.flow];ctx.lineWidth=1.7;ctx.setLineDash([5,5]);ctx.strokeStyle=chain.color;ctx.globalAlpha=.8;
  for(let [a,b] of chain.edges){
  let find=n=>parts.find(p=>p.name.toLowerCase().includes(n.toLowerCase())&&data[p.id*16+7]>.5);
  let P=find(a),Q=find(b);if(!P||!Q)continue;
@@ -301,7 +312,7 @@ function installGraphics(){
  $('gfxMetal').onchange=e=>{gfx.metal=e.target.checked;render()};
  $('gfxGhost').onchange=e=>{gfx.ghost=e.target.checked;render()};
  $('gfxRPM').oninput=e=>{gfx.rpm=+e.target.value;$('gfxRPMV').textContent=gfx.rpm};
- function prepareMotion(){if(escapeSelected()||!gfxActive())return false;if(!['engine','bottom','top','timing'].includes(scope))setScope('engine');isolated=null;explode=0;$('slider').value=0;cut=true;gfx.ghost=true;$('gfxGhost').checked=true;ui();return true}
+ function prepareMotion(){if(!gfxActive())return false;if(!['engine','bottom','top','timing'].includes(scope))setScope('engine');isolated=null;explode=0;$('slider').value=0;cut=true;gfx.ghost=true;$('gfxGhost').checked=true;ui();return true}
  $('gfxMotion').onclick=()=>{if(gfx.motion){gfx.motion=false;refreshGfx();render();return}if(!prepareMotion())return;gfx.motion=true;gfx.pose=true;gfx.last=0;refreshGfx();render()};
  $('gfxAngle').oninput=e=>{if(!prepareMotion())return;gfx.motion=false;gfx.angle=+e.target.value;$('gfxAngleV').textContent=gfx.angle+'°';gfx.pose=true;refreshGfx();render()};
  $('gfxFlow').onchange=e=>{gfx.flow=e.target.value;if(gfx.flow!=='off'){if(scope!=='engine'&&scope!=='vehicle')setScope('engine');isolated=null;explode=0;$('slider').value=0;ui();gfx.last=0}render()};
@@ -316,7 +327,7 @@ $('activeVehicle').textContent=vehicleLabel()+' • v6.0 development';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 build();ui();installGraphics();
-if(escapeSelected()){for(let id of ['gfxMotion','gfxAngle','gfxFlow']){$(id).disabled=true;$(id).title='Escape-specific motion and flow paths not yet implemented.'}document.querySelector('#gfxPanel .gfxnote').textContent='Escape geometry is educational; vehicle-specific animation and flow paths are not yet implemented.';}
+if(escapeSelected())document.querySelector('#gfxPanel .gfxnote').textContent='Escape: idealized four-stroke cycle with cylinder-count-specific phase offsets, not verified Ford firing order or valve timing. Flow paths are conceptual connections between modeled components, not OEM routing. GPU-only animation.';
 
 </script><script>if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline cache unavailable:', e)); }</script><script>
 function parseCSV(text){
