@@ -1,4 +1,4 @@
-# Focus Mechanical Explorer v4.0
+# Focus Mechanical Explorer v4.0.1
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -29,3 +29,5 @@ References: [RS crankcase catalog](https://www.fordpartsgiant.com/parts-list/201
 
 ## V4 graphics engine
 An independent noncommercial hobby project, not affiliated with or endorsed by Ford. Original procedural geometry, not OEM CAD. Native WebGL2 replaces per-face Canvas sorting on supported browsers; a single batched mesh and per-part transform texture retain selection, isolation, peel and exploded views. Canvas fallback remains. The Graphics & motion panel provides quality presets, adaptive resolution, 30/60 FPS animation caps, analytic metallic lighting, ghost cutaways, slow-motion engine animation/crank scrub and schematic flow overlays. Transparent surfaces are approximate and excluded from GPU picking (select them in the parts list). Motion is conceptual; timing chain movement, exact cam profiles and valve timing, turbo fluid dynamics and real shadows are not implemented. No external runtime libraries, textures or paid assets; standalone index.html remains offline-capable. Performance targets are not benchmark guarantees. The additional turbo teardown is schematic, not a Ford parts-count or fitment reference.
+
+V4.0.1: dedicated single-sample GPU picking framebuffer avoids multisample edge-ID mixing; explicit GLSL integer precision; first-frame error check and Canvas recovery. Run `node tests/smoke.cjs` for model geometry and JavaScript smoke tests. Browser/GPU compatibility and actual FPS require device testing.
