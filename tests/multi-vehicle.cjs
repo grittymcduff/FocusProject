@@ -13,6 +13,8 @@ assert(parts.every((x,i)=>x.id===i));assert(mesh.out.every(Number.isFinite));ass
 assert.equal(parts.filter(x=>/^Piston \\d+ • crown/.test(x.name)).length,p.cylinders);
 if(id==='rs')assert.equal(parts.length,774);if(id==='rx')assert.equal(parts.length,745);
 if(p.family==='escape'){assert.equal(parts.some(x=>x.g==='turbo'),p.turbo);assert.equal(parts.some(x=>x.g==='hybrid'),p.hybrid);assert.equal(parts.some(x=>x.name.startsWith('Propeller shaft')),p.drivetrain==='AWD');assert.equal(parts.some(x=>x.name.startsWith('Charge inlet')),p.plugIn);if(p.hybrid)assert(parts.filter(x=>x.g==='hybrid').every(x=>x.description.includes('HIGH VOLTAGE')));}
+for(let angle of [0,90,180,240,360,480,540,719])for(let part of parts){let pose=enginePose(part,angle,true);assert([...pose.d,pose.a,pose.sy].every(Number.isFinite));assert(pose.sy>0);}
+if(p.family==='escape')for(let route of Object.values(escapeFlowPaths(p)))for(let edge of route.edges)for(let name of edge)assert(parts.some(x=>x.name.includes(name)));
 summary[id]={parts:parts.length,triangles:mesh.total/3};
 }
 assertCaseProfile({},'rs');assertCaseProfile({profileId:'escape15-fwd'},'escape15-fwd');assert.throws(()=>assertCaseProfile({},'escape15-fwd'));assert.throws(()=>assertCaseProfile({profileId:'rs'},'escape15-fwd'));
