@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.1
+# Multi-Vehicle Mechanical Explorer v7.2
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -80,3 +80,21 @@ The vehicle selector now groups profiles alphabetically by manufacturer (Ford, N
 Sources: [Nissan US specifications](https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications), [US EPA XC60 configurations](https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024), [Volvo US model-year announcement](https://news.cision.com/volvo-car-usa/r/volvo-car-usa-announces-full-2024-model-year-pricing%2Cc4194307).
 
 All four profiles use a shared provisional SUV mechanical builder with profile-specific drivetrain differences, original exterior accents and cabin proportions, V7 viewing presets, and isolated case records. Actual engine layouts, trim packages, component locations, wiring, enhanced PIDs and scanner compatibility are unverified. The existing generic 7E0/7E8 diagnostic protocol is experimental for these vehicles; no manufacturer-specific diagnostics or high-voltage access is added. All twelve structural profiles and previous diagnostic regression tests pass; browser and hardware validation remain pending.
+
+
+## V7.2 engine architecture onboarding contract
+
+Every selectable vehicle must map through ENGINE_IDS to a source-linked ENGINE_ARCHITECTURES entry with matching cylinder count. Missing or inconsistent architecture now fails model construction and regression tests. Shared engine IDs are appropriate for genuinely shared powertrains, not merely the same cylinder count. Each engine entry records identity, bore/stroke where supported, injection, timing-drive status, cycle, provisional mesh parameters and a reference URL. Unknown data stays unknown; artistic pitch, runner and cover parameters are not measured OEM dimensions. Published Escape bore/stroke figures are rounded inch-to-mm conversions. Ford's legacy media PDF may redirect; archived text was accessible but the page screenshot was not. Verify against a retained manual before service use. Volvo engine codes require market/vehicle confirmation.
+
+The shared modeling platform now varies bore radius, relative piston travel, cylinder pitch, intake geometry and injection topology; adds distinct sculpted cover concepts and source-led architecture features (QR25DE chain/phasers, direct-injection pump on documented Ford profiles, hybrid power-split and Volvo propulsion interfaces). The original RS and RX meshes remain intact; RX internals are unverified. These are engine-specific schematic foundations, not independent OEM CAD or validated plumbing. Phase, lift, placement and castings remain conceptual unless explicitly documented. No new enhanced PIDs or vehicle commands are enabled.
+
+### Required onboarding checklist for future vehicles
+1. Identify market, model year, engine code, transmission and drivetrain variants.
+2. Gather manufacturer specifications and legitimately accessible service/catalog references; record source and applicability.
+3. Add an explicit engine architecture entry or justify reuse of a genuinely identical engine. Record unknowns, rather than borrowing another engine's specifications.
+4. Implement and test engine-specific rotating assembly, fuel delivery, valvetrain/timing, intake/exhaust, lubrication, cooling, PCV/EVAP, accessories and sensor inventory. Keep provisional geometry distinct from verified facts.
+5. Add transmission/drivetrain and hybrid variants; no high-voltage service or undocumented diagnostic commands.
+6. Validate finite mesh, cylinder count, relative motion, topology and source presence; run both existing regression suites. Verify browser rendering and actual hardware separately before making accuracy claims.
+7. Add model-specific references, local case isolation, and manufacturer navigation automatically via registry. Do not describe any vehicle as finished or service-accurate until reference-led geometry and routing have been validated.
+
+Tests enforce architecture mapping, cylinder count, reference presence, port/direct fuel topology on the shared platform, relative piston travel, and prior twelve-profile regression coverage.
