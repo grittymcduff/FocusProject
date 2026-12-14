@@ -73,3 +73,15 @@ for(let id of Object.keys(VEHICLES)){
 }
 return result;
 `);console.log('V7 presentation smoke passed:',vis(assert));
+
+const architectureTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
+assert.equal(Object.keys(ENGINE_ARCHITECTURES).length,8);
+assert.equal(Object.keys(ENGINE_IDS).length,Object.keys(VEHICLES).length);
+assert.throws(()=>engineArchitecture({id:'missing',cylinders:4}));
+let summary={};
+for(let id of Object.keys(VEHICLES)){variant=id;build();let p=vehicleProfile(),a=engineArchitecture(),d=engineDimensions();assert.equal(a.cyl,p.cylinders);assert(a.source.startsWith('https://'));assert(d.throwRadius>0);assert.equal(d.phase.length,p.cylinders);
+if(p.family!=='focus'){assert(parts.some(x=>x.name===a.name+' • sculpted cover concept'));assert.equal(parts.some(x=>x.name.startsWith('High-pressure fuel pump')),a.injection==='direct');assert.equal(parts.filter(x=>x.name.includes('• port')&&x.name.startsWith('Injector ')).length,a.injection==='port'?p.cylinders:0);
+let piston=parts.find(x=>x.name==='Piston 1 • crown & skirt');assert(Math.abs(enginePose(piston,0,true).d[1]-enginePose(piston,180,true).d[1]-2*d.throwRadius)<1e-8);}
+summary[id]=ENGINE_IDS[id];}
+assert.equal(summary['rogue-sl-fwd'],summary['rogue-sl-awd']);assert(summary['xc60-b5-awd']!==summary['xc60-t8-awd']);return summary;
+`);console.log('Engine onboarding smoke passed:',architectureTest(assert));
