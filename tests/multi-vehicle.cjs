@@ -51,3 +51,24 @@ assert(liveCorrelation(koeo).some(s=>s.includes('1.0 kPa')));
 assert.equal(liveCorrelation(koeo.map(r=>({...r,marker:'Unmarked'}))).length,0);
 `)(assert);
 console.log('DTC and live correlation smoke passed');
+
+const vis=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+String.raw`
+const result={};
+function check(ok,label){if(!ok)throw Error(variant+': '+label)}
+for(let id of Object.keys(VEHICLES)){
+ variant=id;build();const original=parts.length;buildPresentation();const p=vehicleProfile(),v=parts.filter(x=>x.presentation),m=triangulateModel(parts);
+ check(parts.every((x,i)=>x.id===i),'IDs');check(m.out.every(Number.isFinite),'finite mesh');check(m.out.length===m.total*7,'mesh stride');
+ check(v.some(x=>x.g==='cabin'),'cabin');check(v.some(x=>x.g==='bay'),'bay');check(v.some(x=>x.paintable),'paint');check(v.some(x=>x.name.includes('charge pipe'))===p.turbo,'turbo pipe');
+ for(let key of ['hood','hatch','left','right','rearLeft','rearRight']){
+ let panels=v.filter(x=>x.hinge===key);check(panels.length>=(key==='hood'?1:2),'hinge parts '+key);check(panels.every(x=>JSON.stringify(x.p)===JSON.stringify(panels[0].p)),'shared pivot '+key);
+ presentation[key]=true;
+ for(let panel of panels){let r=visualRotation(panel);check(r.a!==0||r.b!==0,'hinge angle');for(let x of panel.m.v){let y=visualRotate(x,r.a,r.b);check(y.every(Number.isFinite),'finite hinge');check(Math.abs(Math.hypot(...y)-Math.hypot(...x))<1e-7,'rigid hinge')}}
+ presentation[key]=false;
+ }
+ scope='vehicle';presentation.mode='showroom';check(v.filter(presentationEligible).every(x=>x.g==='shell'||x.g==='cabin'||x.g==='brake'),'showroom filter');presentation.hood=true;check(v.filter(presentationEligible).some(x=>x.g==='bay'),'open hood');presentation.hood=false;
+ presentation.mode='xray';check(v.some(presentationGhost),'xray');presentation.detail=false;check(v.every(x=>!presentationEligible(x)),'legacy detail hidden');check(parts.filter(x=>x.legacyShell).every(presentationEligible),'legacy shell');presentation.detail=true;presentation.mode='technical';
+ const paint=v.find(x=>x.paintable);presentation.paint='#a83a37';assert.equal(visualColor(paint),'#a83a37');presentation.paint=null;
+ result[id]={original,presentation:v.length,triangles:m.total/3};
+}
+return result;
+`);console.log('V7 presentation smoke passed:',vis(assert));
