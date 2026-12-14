@@ -1,4 +1,4 @@
-# Focus Mechanical Explorer v3.0
+# Focus Mechanical Explorer v4.0
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -25,3 +25,7 @@ Settings > Pages > Deploy from branch > main > /(root). Increment service worker
 Open **Workshop V3** in the header. Includes the reference-led RS crankcase assembly (catalog-listed separator, gasket, sensor-equipped tube, eight listed fasteners), additional schematic balance shafts, browser-local case records with JSON backup/import, generic J1962 CAN socket reference, KOEO absolute pressure comparator, two-log analysis with manual channel mapping and optional temperature/closed-loop filters, linked sample cursor, and conceptual feedback chain. Case records and log contents stay local; demo logs are fictional. No VIN-specific wiring assignments, OEM dimensions, service limits, or repair procedures have been invented. Browser storage can be cleared; export case JSON regularly. Comparison uses sample means and candidate operating groups, not confirmed operating states.
 
 References: [RS crankcase catalog](https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/emission_control_crankcase.html), [Ford RS technical training](https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html), [COBB monitor definitions](https://cobbtuning.atlassian.net/wiki/spaces/PRS/pages/96996998/Engine%20Transmission%20Monitor%20List%20for%20Ford%20Vehicles), [standard J1962 pin functions](https://circuitlens.app/pinouts/obd-ii-diagnostic-connector-sae-j1962-16-pin).
+
+
+## V4 graphics engine
+An independent noncommercial hobby project, not affiliated with or endorsed by Ford. Original procedural geometry, not OEM CAD. Native WebGL2 replaces per-face Canvas sorting on supported browsers; a single batched mesh and per-part transform texture retain selection, isolation, peel and exploded views. Canvas fallback remains. The Graphics & motion panel provides quality presets, adaptive resolution, 30/60 FPS animation caps, analytic metallic lighting, ghost cutaways, slow-motion engine animation/crank scrub and schematic flow overlays. Transparent surfaces are approximate and excluded from GPU picking (select them in the parts list). Motion is conceptual; timing chain movement, exact cam profiles and valve timing, turbo fluid dynamics and real shadows are not implemented. No external runtime libraries, textures or paid assets; standalone index.html remains offline-capable. Performance targets are not benchmark guarantees. The additional turbo teardown is schematic, not a Ford parts-count or fitment reference.
