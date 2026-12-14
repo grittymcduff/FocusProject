@@ -2,7 +2,7 @@
 // Run: node tests/smoke.cjs
 const fs=require('node:fs');const path=require('node:path');
 function run(html){
- const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);if(scripts.length!==4)throw Error('Expected 4 scripts');for(const s of scripts)new Function(s);
+ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);if(scripts.length!==5)throw Error('Expected 5 scripts');for(const s of scripts)new Function(s);
  const s=scripts[0],start=s.indexOf('const palette='),end=s.indexOf('function inScope('),a=s.indexOf('function triangulateModel('),b=s.indexOf('function gpuEngine(');if([start,end,a,b].some(x=>x<0))throw Error('Model functions missing');
  const result=new Function(s.slice(start,end)+'\n'+s.slice(a,b)+`
  variant='rs';build();let rs=triangulateModel(parts),count=parts.length,turbo=parts.filter(p=>p.g==='turbo').length;
