@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.0
+# Multi-Vehicle Mechanical Explorer v7.1
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -67,3 +67,16 @@ Open **Vehicle presentation · provisional V7** above/below the Graphics & motio
 - Engine-bay appearance: cover, airbox, ribbed housings, curved hose and loom meshes, connectors and packaging. Cosmetic routing is explicitly unverified and is not tied to live sensors or repair instructions. Use Technical / Original schematic for the earlier functional geometry.
 - Existing WebGL2 renderer extended for two-axis rigid panel articulation and material categories; Canvas fallback supports the presentation geometry and X-ray. No external libraries, models, textures or runtime downloads. PBR, GLB assets, collision handling, measured proportions, exact trim, true shadows, cockpit camera and detailed castings remain future work.
 - Original smoke tests and expanded V7 structural tests pass for all eight vehicle profiles (finite geometry, original IDs, six shared hinge pivots, distance-preserving rotations, showroom/X-ray/legacy visibility, paint override, turbo-specific visual pipe). No visual screenshot, browser GPU benchmark or hardware validation performed by the development environment. Report actual visual issues using screenshots. This is a provisional visual foundation, not a finished photorealistic vehicle or OEM CAD.
+
+
+## V7.1 manufacturer navigation and additional SUVs
+
+The vehicle selector now groups profiles alphabetically by manufacturer (Ford, Nissan, Volvo), retaining existing URL IDs and separate local case storage. New US-market configurations:
+
+- `rogue-sl-fwd`, `rogue-sl-awd`: 2015 Nissan Rogue SL, 2.5L naturally aspirated four-cylinder, Xtronic CVT; conceptual variable pulley and belt assembly, mechanical AWD shaft only on AWD.
+- `xc60-b5-awd`: 2024 Volvo XC60 B5 AWD, turbocharged 2.0L four-cylinder, eight-speed automatic, conceptual 48-V mild-hybrid system.
+- `xc60-t8-awd`: 2024 Volvo XC60 Recharge T8 AWD, turbocharged 2.0L four-cylinder, eight-speed automatic, plug-in hybrid with conceptual rear electric motor rather than a mechanical propeller shaft.
+
+Sources: [Nissan US specifications](https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications), [US EPA XC60 configurations](https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024), [Volvo US model-year announcement](https://news.cision.com/volvo-car-usa/r/volvo-car-usa-announces-full-2024-model-year-pricing%2Cc4194307).
+
+All four profiles use a shared provisional SUV mechanical builder with profile-specific drivetrain differences, original exterior accents and cabin proportions, V7 viewing presets, and isolated case records. Actual engine layouts, trim packages, component locations, wiring, enhanced PIDs and scanner compatibility are unverified. The existing generic 7E0/7E8 diagnostic protocol is experimental for these vehicles; no manufacturer-specific diagnostics or high-voltage access is added. All twelve structural profiles and previous diagnostic regression tests pass; browser and hardware validation remain pending.
