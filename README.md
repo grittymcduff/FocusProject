@@ -1,11 +1,22 @@
-# Focus Mechanical Explorer
+# Focus Mechanical Explorer v2.0
 
-Interactive schematic of the 2016 Ford Focus RS RX and road-going Focus RS. Includes component selection, exploded views, search, hiding and isolation. Geometry is illustrative, not manufacturer-verified CAD; do not use as a service manual or torque reference.
+Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
-## Offline use
-Open `index.html` directly in Chrome or Edge. The renderer and model are contained in that file; no network or server is needed. External reference links still require internet access. Select RS • 2.3L road for the production vehicle.
+## Diagnostic workbench
+- Six interactive animated circuits: vacuum/PCV/EVAP, intake, exhaust, oil, coolant and fuel. Click nodes to locate representative 3D components.
+- Four-stroke inline-four animation with angle scrubbing and slow motion, idealized valve timing.
+- Nine hypothetical fault profiles with adjustable load and severity; educational curves, not ECU predictions.
+- Local CSV import, editable monitor mapping, trim units, RPM summaries and plots of trim, AFR/lambda, pressure and RPM. Synthetic example included. No logs uploaded.
+- Symptom-based diagnostic checklist linked to the existing 3D model.
+
+## Offline and hosting
+Download the current index.html and open it directly in Chrome or Edge. All runtime code and styles are inline; no build step, remote dependencies or server. The original ZIP is a preserved v1 archive. Hosted Pages version caches after first visit, subject to browser storage availability. Reference links require internet.
+
+## Limits
+Road RS functional routing, placements and motion are schematic, not OEM verified. Do not use for torque, clearances, ordering or repair sequence. Fault curves are illustrative. RPM groups do not verify load, idle or closed-loop status. Confirm mapped units; compare lambda to lambda, AFR to AFR, and note equivalence ratio is inverse lambda. Combined trim is a multiplicative approximation. Avoid WOT with unresolved lean conditions.
+
+## References
+[COBB Focus RS tuning guide](https://cobbtuning.atlassian.net/wiki/spaces/PRS/pages/608632980/Focus%20RS%20Tuning%20Guide)
 
 ## GitHub Pages
-Upload the contents of this folder to the root of a repository. In Settings → Pages, select Deploy from a branch, then choose main and /(root). The site will be available at the Pages URL provided by GitHub. `sw.js` caches the app for subsequent offline visits after the initial online load and service worker installation. Browser storage eviction or private mode can prevent offline caching; the local HTML is the reliable offline fallback. For future releases, increment the cache name in `sw.js`.
-
-No build step or external runtime dependencies.
+Settings > Pages > Deploy from branch > main > /(root). Increment service worker cache version for releases.
