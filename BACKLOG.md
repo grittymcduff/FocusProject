@@ -7,7 +7,7 @@
 ## Open acceptance checks
 - Validate dimensions and routing per architecture against dated manufacturer drawings. Record market, engine code, source URL, page, units and usage rights before changing geometry status.
 - Compare body, cabin and bay landmarks for each trim with licensed references. Record texture licenses and attribution before distribution.
-- Exercise all profiles in Chromium, check phone controls and measure hardware frame times on representative devices.
+- Expand Chromium coverage to each view on each profile and measure hardware frame times on representative devices.
 - Require documented manufacturer support, read-only allowlist review, negative fixtures and hardware confirmation before enabling enhanced diagnostics.
 - For onboarding, add a unique profile, architecture mapping, presentation and detail records, storage isolation tests and browser coverage. Verify existing profiles and offline upgrades before release.
 
@@ -17,3 +17,6 @@
 
 ## V7.10 • completed
 - Added source-aware channel navigation and cached per-sample model targets. Kept existing storage keys and OBD command allowlist. All three Node suites and the Chromium phone-width synthetic demo, RPM selection and stale-state checks passed.
+
+## V7.11 • completed
+- Chromium WebGL2 checks passed on 12 profiles, alternating 1280 × 850 and 390 × 844, with one of showroom, cabin or bay per profile. Reoriented the cabin camera toward the instrument panel after visual inspection. Node regressions passed. Hardware and complete view-by-profile coverage remain open.
