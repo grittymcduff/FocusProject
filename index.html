@@ -50,7 +50,7 @@ main[hidden],main [hidden]{display:none!important}
 }
 @media(min-width:561px) and (max-width:900px){#stage{height:clamp(250px,50svh,480px)}}
 @media(max-height:500px) and (pointer:coarse){#stage{height:240px}}
-.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.3 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -58,6 +58,7 @@ const V=(x=0,y=0,z=0)=>[x,y,z],add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map(
 let parts=[],variant='rs',scope='engine',selected=null,hidden=new Set(),history=[],isolated=null,body=false,cut=true,labels=true,explode=.52,yaw=.66,pitch=.40,zoom=1,pan=[0,0],hits=[],raf=0;
 
 const escapeSource='https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf';
+const TRUCK_2020='https://www.auto-brochures.com/makes/Ford/F-150/Ford_US%20F-150_2020.pdf';
 const T_MANUAL='https://www.gutenberg.org/files/46206/46206-h/46206-h.htm';
 const F_MANUAL='https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306';
 const VEHICLES=Object.freeze(Object.fromEntries([
@@ -65,6 +66,7 @@ const VEHICLES=Object.freeze(Object.fromEntries([
  ['rx','Focus RS RX',2016,'2.0L turbo',4,true,'6-speed sequential','AWD','focus'],
  ['model-t','Model T Touring',1925,'2.9L side-valve I4',4,false,'2-speed planetary','RWD','touring'],
  ['f150','F-150 Regular Cab • 8 ft box',1996,'4.9L EFI inline-six',6,false,'5-speed manual','RWD','pickup'],
+ ['f150-2020','F-150 Regular Cab • 8 ft box',2020,'5.0L Ti-VCT V8',8,false,'10-speed automatic','RWD','pickup'],
  ['escape15-fwd','Escape',2021,'1.5L EcoBoost',3,true,'8-speed automatic','FWD','escape'],
  ['escape15-awd','Escape',2021,'1.5L EcoBoost',3,true,'8-speed automatic','AWD','escape'],
  ['escape20-awd','Escape',2021,'2.0L EcoBoost',4,true,'8-speed automatic','AWD','escape'],
@@ -75,10 +77,11 @@ const VEHICLES=Object.freeze(Object.fromEntries([
  ['rogue-sl-awd','Rogue SL',2015,'2.5L QR25DE',4,false,'Xtronic CVT','AWD','rogue'],
  ['xc60-b5-awd','XC60 B5',2024,'2.0L turbo mild hybrid',4,true,'8-speed automatic','AWD','xc60'],
  ['xc60-t8-awd','XC60 Recharge T8',2024,'2.0L turbo plug-in hybrid',4,true,'8-speed automatic','AWD','xc60']
-].map(([id,model,year,engine,cylinders,turbo,transmission,drivetrain,family])=>[id,Object.freeze({id,manufacturer:family==='rogue'?'Nissan':family==='xc60'?'Volvo':'Ford',model,year,engine,cylinders,turbo,transmission,drivetrain,family,hybrid:transmission==='eCVT'||family==='xc60',mildHybrid:id==='xc60-b5-awd',electricRear:id==='xc60-t8-awd',plugIn:id==='escape-phev-fwd'||id==='xc60-t8-awd',geometry:'educational schematic',diagnosticProtocol:id==='model-t'?'Mechanical inspection only':id==='f150'?'External reports only':'generic SAE Mode 01, experimental',reference:id==='model-t'?T_MANUAL:id==='f150'?F_MANUAL:family==='escape'?escapeSource:family==='rogue'?'https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications':family==='xc60'?'https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024':null})])));
+].map(([id,model,year,engine,cylinders,turbo,transmission,drivetrain,family])=>[id,Object.freeze({id,manufacturer:family==='rogue'?'Nissan':family==='xc60'?'Volvo':'Ford',model,year,engine,cylinders,turbo,transmission,drivetrain,family,hybrid:transmission==='eCVT'||family==='xc60',mildHybrid:id==='xc60-b5-awd',electricRear:id==='xc60-t8-awd',plugIn:id==='escape-phev-fwd'||id==='xc60-t8-awd',geometry:'educational schematic',diagnosticProtocol:id==='model-t'?'Mechanical inspection only':id==='f150'?'External reports only':'generic SAE Mode 01, experimental',reference:id==='f150-2020'?TRUCK_2020:id==='model-t'?T_MANUAL:id==='f150'?F_MANUAL:family==='escape'?escapeSource:family==='rogue'?'https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications':family==='xc60'?'https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024':null})])));
 
 const ENGINE_ARCHITECTURES=Object.freeze({
  modelT:{name:'Model T L-head four',cyl:4,bore:95.25,stroke:101.6,injection:'gravity-fed carburetor',timing:'gears',cycle:'Four-stroke',pitch:.93,phase:[0,540,180,360],source:'https://en.wikipedia.org/wiki/Ford_Model_T_engine'},
+ truckV8:{name:'Ford 5.0L Ti-VCT V8',cyl:8,bore:null,stroke:null,injection:'port and direct',timing:'DOHC • 32 valves',cycle:'Four-stroke',pitch:1.06,phase:[0,450,270,180,90,540,360,630],source:TRUCK_2020},
  truckSix:{name:'Ford 300 truck six',cyl:6,bore:101.6,stroke:101.1,injection:'port',timing:'gears',cycle:'Four-stroke',pitch:.98,phase:[0,240,480,120,600,360],source:'https://en.wikipedia.org/wiki/Ford_straight-six_engine'},
  'rs23':{name:'Focus RS 2.3 EcoBoost',cyl:4,bore:87.5,stroke:94,injection:'direct',timing:'chain',cycle:'Otto',pitch:.90,cover:[.30,.32,.24],runner:1.35,phase:[0,180,540,360],source:'https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1805643&Uid=G1805636&buildtype=web&countryCode=USA&div=f&languageCode=en&moidRef=G910632&userMarket=usa&vFilteringEnabled=False&variantid=4492'},
  'rx20':{name:'Focus RS RX competition 2.0',cyl:4,bore:null,stroke:null,injection:'unknown',timing:'unknown',cycle:'unverified competition engine',pitch:.90,cover:[.30,.32,.24],runner:1.35,source:'https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/'},
@@ -89,7 +92,7 @@ const ENGINE_ARCHITECTURES=Object.freeze({
  'b420t2':{name:'Volvo B5 B420T2 (confirm code)',cyl:4,bore:null,stroke:null,injection:'unknown',timing:'unknown',cycle:'unverified timing',pitch:.85,cover:[.38,.31,.18],runner:1.47,source:'https://www.volvocars.com/en-ca/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/'},
  'b4204t57':{name:'Volvo T8 B4204T57 (confirm code)',cyl:4,bore:null,stroke:null,injection:'unknown',timing:'unknown',cycle:'unverified timing',pitch:.85,cover:[.33,.40,.22],runner:1.54,source:'https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/article/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/'}
 });
-const ENGINE_IDS=Object.freeze({'model-t':'modelT',f150:'truckSix',rs:'rs23',rx:'rx20','escape15-fwd':'escape15','escape15-awd':'escape15','escape20-awd':'escape20','escape-hev-fwd':'hybrid25','escape-hev-awd':'hybrid25','escape-phev-fwd':'hybrid25','rogue-sl-fwd':'qr25de','rogue-sl-awd':'qr25de','xc60-b5-awd':'b420t2','xc60-t8-awd':'b4204t57'});
+const ENGINE_IDS=Object.freeze({'model-t':'modelT','f150-2020':'truckV8',f150:'truckSix',rs:'rs23',rx:'rx20','escape15-fwd':'escape15','escape15-awd':'escape15','escape20-awd':'escape20','escape-hev-fwd':'hybrid25','escape-hev-awd':'hybrid25','escape-phev-fwd':'hybrid25','rogue-sl-fwd':'qr25de','rogue-sl-awd':'qr25de','xc60-b5-awd':'b420t2','xc60-t8-awd':'b4204t57'});
 function engineArchitecture(p=vehicleProfile()){let a=ENGINE_ARCHITECTURES[ENGINE_IDS[p.id]];if(!a||a.cyl!==p.cylinders)throw Error('Engine onboarding incomplete: '+p.id);return a}
 // Inches, Nissan USA 2015 Rogue press kit, exterior dimensions.
 const ROGUE_BODY=Object.freeze({wheelbase:106.5,length:182.3,width:72.4,track:62.8});
@@ -103,6 +106,7 @@ function referenceDimensions(p){
 function referenceScope(id){
  switch(id){
   case 'modelT':return 'Historical reference dimensions. Three-door touring body • 100 in wheelbase. Mechanical diagnosis only.';
+  case 'truckV8':return '2020 Ford brochure • 141.1 in wheelbase. Bank motion and dimensions are illustrative.';
   case 'truckSix':return 'Published engine-family dimensions. Regular cab • 133 in wheelbase. External scan reports only.';
   case 'rs23': return 'Ford manual confirms bore, stroke and firing order.';
   case 'qr25de': return 'Nissan press kit confirms bore and stroke.';
@@ -124,6 +128,7 @@ function assertCaseProfile(record,id){if(record.profileId&&record.profileId!==id
 function assertLogProfile(log,id){let i=log.headers.findIndex(h=>h.trim().toLowerCase()==='selected vehicle profile');if(i<0)return false;if(log.data.some(r=>String(r[i]||'').trim()!==id))throw Error('CSV contains a missing or different selected vehicle profile. Select its original vehicle before importing.');return true;}
 function profileChecklist(p){
  if(p.id==='model-t')return ['Identify original and modified equipment','Record cold and hot symptoms','Note visible fuel, oil or coolant loss','Document ignition source and coil history','Record band and brake inspection history'];
+ if(p.id==='f150-2020')return ['Confirm 5.0L V8 and automatic transmission','Preserve codes and freeze frame','Compare bank-specific observations','Record shift symptoms and operating conditions'];
  if(p.id==='f150')return ['Confirm 4.9L EFI and gearbox','Save external scan report and freeze frame','Record symptom conditions','Compare ignition and fuel evidence','Record post-service observations'];
  if(p.id==='rs')return ['Document modifications / calibration','Warm closed-loop idle baseline','Stationary 1500–2500 RPM comparison','PCV manifold-side isolation / restore','EVAP purge isolation / restore','Manifold smoke test','Cold exhaust smoke test upstream of sensor','KOEO MAP / TIP / BARO comparison','Upstream O₂ response / harness inspection','Fuel rail actual versus desired','Review logs with tuner'];return ['Confirm selected engine, drivetrain and actual vehicle identity','Record DTCs and freeze-frame in a supported scan tool before repairs','Inspect accessible intake / EVAP / PCV connections visually','Record available generic PCM channels and verify units',...(p.hybrid?['Confirm combustion engine is operating before interpreting fuel trims','Refer high-voltage or hybrid-system faults to a qualified technician']:['Compare stable warm closed-loop idle and stationary raised-RPM data']),...(p.turbo?['Review documented MAP / BARO / boost channels without demanding WOT']:[]),'Compare pre- and post-repair logs under equivalent conditions'];}
 
@@ -142,19 +147,94 @@ function spring(g,n,p,r,h,c,e,l,description='Helical compression spring.',option
 // Axles are five units apart. Local crank axis +X points to the nose (-Z)
 // when assembled. Keep the original local axis for exploded engine inspection.
 function fordLayout(p=vehicleProfile()){
- return p.id==='model-t'||p.id==='f150';
+ return p.id==='model-t'||p.family==='pickup';
+}
+// The V8 shares the slider-crank calculation. Each bank is built in its own
+// cylinder coordinates and rotated around the crank axis for both renderers.
+function bankParts(start,bank){
+ for(const part of parts.slice(start)){
+  part.localPoint=part.p;
+  part.bank=bank;
+  part.p=add([0,-.75,0],visualRotate(add(part.p,[0,.75,0]),bank,0));
+  part.e=visualRotate(part.e,bank,0);
+ }
+}
+function buildTruckV8(xs,desc){
+ const start=parts.length,up=[0,1.6,0],out=[0,0,1.5],o={engineDetail:true};
+ const boxPart=(g,n,pt,size,c,cut=false)=>B(g,n,pt,size,c,up,desc,2,{...o,cut});
+ const disc=(g,n,pt,r,h,c='steel',axis='y')=>Y(g,n,pt,r,h,c,up,desc,3,axis,16,0,o);
+ const link=(g,n,a,b,r,c)=>R(g,n,a,b,r,c,out,desc,3,o);
+ boxPart('oil','Oil pan',[0,-1.34,0],[4.23,.5,1.54],'dark',true);
+ boxPart('bottom','Crankcase skirt',[0,-.829,0],[4.39,.55,1.59],'alum',true);
+ for(let i=0;i<5;i++)disc('bottom','Main bearing '+(i+1),[(i-2)*1.06,-.75,0],.161,.133,'steel','x');
+ disc('bottom','Flexplate',[-2.26,-.75,0],.82,.093,'steel','x');
+ disc('timing','Crank timing gear',[2.29,-.75,0],.239,.16,'gold','x');
+ for(const s of [-1,1]){
+  const bank=s*Math.PI/4,startBank=parts.length,side=s<0?'Left':'Right';
+  boxPart('bottom','Cylinder block • '+side,[0,.14,0],[4.19,1.29,.967],'#596975',true);
+  boxPart('top','Head gasket '+side,[0,.795,0],[4.23,.032,1.14],'#bc894a',true);
+  boxPart('top','Cylinder head casting '+side,[0,1.056,0],[4.26,.47,1.16],'alum',true);
+  boxPart('top','Cam cover '+side,[0,1.584,0],[4.29,.588,1.142],'#2e3942',true);
+  disc('air','Exhaust manifold '+side,[0,.592,s*.862],.143,3.66,'#9f7862','x');
+  disc('fuel','Direct injection rail '+side,[0,1.041,-s*.423],.042,3.77,'steel','x');
+  disc('fuel','Fuel rail '+side,[0,1.286,-s*.61],.071,3.77,'steel','x');
+  for(const sign of [-1,1]){
+   const kind=sign<0?'Intake':'Exhaust',z=sign*s*.274;
+   disc('top',side+' '+kind+' camshaft',[0,1.587,z],.081,4.47,'steel','x');
+   disc('timing',side+' '+kind+' cam phaser',[2.29,1.587,z],.245,.133,'gold','x');
+   link('timing',side+' '+kind+' timing chain span',[2.29,-.75,sign*.205],[2.29,1.587,z+sign*.235],.049,'dark');
+  }
+  bankParts(startBank,bank);
+  for(let k=0;k<4;k++){
+   const i=k+(s<0?4:0),j=i+1,x=xs[i],base=parts.length;
+   disc('bottom','Rod '+j+' • small end',[x,.14,0],.111,.163,'steel','x');
+   for(const sign of [-1,1])for(const letter of ['A','B']){
+    const z=s*sign*.274,vx=x+(letter==='A'?-.167:.167),label=(sign<0?'Intake':'Exhaust')+' valve '+j+letter+' • ';
+    disc('top',label+'head',[vx,.84,z],.122,.04);
+    disc('top',label+'stem',[vx,1.134,z],.026,.585);
+    disc('top',label+'follower',[vx,1.432,z],.074,.075);
+    spring('top',label+'spring',[vx,1.265,z],.073,.26,'steel',up,3,desc,o);
+   }
+   disc('electrical','Spark plug '+j,[x,1.2,0],.054,.668);
+   disc('electrical','Ignition coil '+j,[x,1.782,0],.128,.526,'dark');
+   disc('fuel','Injector '+j+' • port',[x,1.16,-s*.566],.055,.24,'gold');
+   disc('fuel','Direct injector '+j,[x,.96,-s*.423],.042,.25);
+   link('air','Exhaust runner '+j,[x,1.013,s*.51],[x,.592,s*.862],.105,'#976348');
+   bankParts(base,bank);
+   link('air','Curved intake runner envelope '+j,[x,.83,0],[x,.862,s*.922],.124,'dark');
+  }
+  link('air','Exhaust collector '+side,[0,-.426,s*1.558],[-1.96,-.964,s*1.07],.114,'#976348');
+ }
+ boxPart('air','Intake manifold',[0,.857,0],[3.844,.432,.96],'dark',true);
+ boxPart('air','Intake plenum',[0,1.183,0],[3.697,.329,1.053],'#404c54',true);
+ for(let i=0;i<8;i++)boxPart('air','Plenum rib '+i,[-1.55+i*.445,1.35,0],[.108,.082,.973],'#63717a');
+ disc('air','Throttle body',[1.97,1.088,0],.244,.372,'alum','x');
+ disc('fuel','High-pressure fuel pump',[-1.68,1.227,1.612],.155,.29);
+ disc('oil','Oil pump housing',[2.154,-.75,0],.339,.16,'alum','x');
+ disc('oil','Oil filter',[1.617,-1.116,-.95],.179,.46);
+ disc('cool','Coolant pump',[2.36,.035,0],.274,.252,'alum','x');
+ disc('cool','Cylinder head outlet',[2.225,.831,0],.124,.283,'alum','x');
+ disc('cool','Block water inlet',[1.69,-.266,.664],.116,.293,'steel','z');
+ disc('cool','Fan hub',[2.967,.231,0],.158,.31,'dark','x');
+ for(let i=0;i<7;i++)link('cool','Fan blade '+i,[2.967,.231,0],[2.967,.231+.983*Math.cos(i*2*Math.PI/7),.983*Math.sin(i*2*Math.PI/7)],.083,'dark');
+ disc('pcv','PCV valve',[-1.12,1.18,1.695],.066,.186);
+ link('pcv','PCV ventilation path',[-1.12,1.236,1.695],[-1.132,1.211,.48],.049,'dark');
+ disc('electrical','Coolant temperature sensor',[1.814,.689,.645],.062,.171);
+ disc('electrical','Upstream oxygen sensor',[-.87,-.547,1.33],.055,.26);
+ return parts.length-start;
 }
 function buildFordEngine(p,detail){
- const vintage=p.id==='model-t',a=engineArchitecture(p),dim=engineDimensions(p),w=p.cylinders*dim.pitch;
- const xs=Array.from({length:p.cylinders},(_,i)=>(i-(p.cylinders-1)/2)*dim.pitch);
+ const vintage=p.id==='model-t',a=engineArchitecture(p),dim=engineDimensions(p),v8=p.id==='f150-2020',w=v8?4.24:p.cylinders*dim.pitch;
+ const xs=Array.from({length:p.cylinders},(_,i)=>v8?(1.5-i%4)*dim.pitch+(i<4?.144:-.144):(i-(p.cylinders-1)/2)*dim.pitch);
  const desc=a.name+'. Illustrative assembly, not OEM CAD. Clearances and timing are approximate.';
  if(!detail){
   parts=[];
   const g='bottom';
   Y(g,'Crankshaft • main axis',[0,-.75,0],.114,w+.36,'steel',[0,-1.7,0],desc,4,'x');
- for(let [i,x] of xs.entries()){let j=i+1,yy=-.56+(i%2)*.16;Y(g,'Cylinder '+j+' • bore wall',[x,.1,0],dim.boreRadius+.08,1.35,'dark',[0,.1,0],desc,3,'y',24,dim.boreRadius);Y(g,'Piston '+j+' • crown & skirt',[x,.24,0],dim.boreRadius-.01,.45,'alum',[0,1.85,0],desc,4,'y',24);for(let k=0;k<3;k++)T(g,'Piston '+j+' • '+['compression ring 1','compression ring 2','oil control ring'][k],[x,.4-k*.09,0],dim.boreRadius-.005,.021,k===2?'gold':'steel',[0,2.3+k*.35,0],desc,4);Y(g,'Piston '+j+' • wrist pin',[x,.14,0],.083,.54,'steel',[1,1.9,0],desc,4,'x');R(g,'Connecting rod '+j,[x,yy,0],[x,.14,0],.11,'steel',[0,.6,-.6],desc,4);Y(g,'Rod '+j+' • bearing shell',[x,yy,0],.15,.2,'copper',[0,-.4,-1],desc,5,'x',20,.11);Y(g,'Crankpin '+j,[x,yy,0],.11,.28,'steel',[0,-1.7,0],desc,5,'x');Y(g,'Crank throw '+j+' • counterweight',[x-.22,-.71,0],.32,.14,'dark',[0,-1.7,0],desc,5,'x');for(let z of [-.14,.14])bolt(g,'Rod '+j+' cap bolt',[x,yy-.24,z],[0,-1,z],4)}
+ for(let [i,x] of xs.entries()){let first=parts.length,j=i+1,yy=-.56+(i%2)*.16;Y(g,'Cylinder '+j+' • bore wall',[x,.1,0],dim.boreRadius+.08,1.35,'dark',[0,.1,0],desc,3,'y',24,dim.boreRadius);Y(g,'Piston '+j+' • crown & skirt',[x,.24,0],dim.boreRadius-.01,.45,'alum',[0,1.85,0],desc,4,'y',24);for(let k=0;k<3;k++)T(g,'Piston '+j+' • '+['compression ring 1','compression ring 2','oil control ring'][k],[x,.4-k*.09,0],dim.boreRadius-.005,.021,k===2?'gold':'steel',[0,2.3+k*.35,0],desc,4);Y(g,'Piston '+j+' • wrist pin',[x,.14,0],.083,.54,'steel',[1,1.9,0],desc,4,'x');R(g,'Connecting rod '+j,[x,yy,0],[x,.14,0],.11,'steel',[0,.6,-.6],desc,4);Y(g,'Rod '+j+' • bearing shell',[x,yy,0],.15,.2,'copper',[0,-.4,-1],desc,5,'x',20,.11);Y(g,'Crankpin '+j,[x,yy,0],.11,.28,'steel',[0,-1.7,0],desc,5,'x');Y(g,'Crank throw '+j+' • counterweight',[x-.22,-.71,0],.32,.14,'dark',[0,-1.7,0],desc,5,'x');for(let z of [-.14,.14])bolt(g,'Rod '+j+' cap bolt',[x,yy-.24,z],[0,-1,z],4);if(v8)bankParts(first,(i<4?1:-1)*Math.PI/4)}
   return;
  }
+ if(v8)return buildTruckV8(xs,desc);
  const start=parts.length,o={engineDetail:true},up=[0,1.7,0],down=[0,-1.7,0],front=[1.4,0,0],side=[0,.3,1.3];
  const block=(g,n,at,size,c,e=up,cut=false)=>B(g,n,at,size,c,e,desc,2,{...o,cut});
  const disc=(g,n,at,r,h,c,e=up,axis='y',hole=0)=>Y(g,n,at,r,h,c,e,desc,3,axis,16,hole,o);
@@ -355,7 +435,7 @@ function buildArchitectureDetails(p,a,xs,w,desc){
 
 
 const ENGINE_DETAIL_PROFILES=Object.freeze({
- modelT:{layout:'side valve'},truckSix:{layout:'pushrod'},
+ truckV8:{layout:'V8 DOHC'},modelT:{layout:'side valve'},truckSix:{layout:'pushrod'},
  rs23:{rib:5,pan:.48,runnerCurve:.42,coverSlope:.19,frontAccessory:.70,turboScale:1.05,layout:'road RS'},
  rx20:{rib:6,pan:.38,runnerCurve:.34,coverSlope:.15,frontAccessory:.62,turboScale:1.17,layout:'race concept'},
  escape15:{rib:4,pan:.43,runnerCurve:.31,coverSlope:.24,frontAccessory:.64,turboScale:.82,layout:'compact three-cylinder'},
@@ -496,13 +576,15 @@ function buildEngineDetail(p=vehicleProfile()){
 function escapeFlowPaths(p){
  const chain=(color,names)=>({color,edges:names.slice(1).map((n,i)=>[names[i],n])});
  if(fordLayout(p)){
-  const t=p.id==='model-t';
+  const t=p.id==='model-t',modern=p.id==='f150-2020';
+  const fuel=chain('#e4c76b',t?['Fuel tank','Gravity fuel line','Float bowl','Carburetor']:['Fuel tank','Electric fuel pump','Fuel supply line',...(modern?['Fuel rail Right','Injector 1 • port']:['Fuel rail','Injector 1'])]);
+  if(modern)fuel.edges.push(['Fuel supply line','High-pressure fuel pump'],['High-pressure fuel pump','Direct injection rail Right'],['Direct injection rail Right','Direct injector 1']);
   return {
    air:chain('#70c9ff',t?['Carburetor','Carburetor outlet','Intake manifold','Curved intake runner envelope 1']:['Air filter housing','Intake duct','Throttle body','Intake plenum','Intake manifold']),
-   exhaust:chain('#e99560',['Exhaust runner 1','Exhaust manifold','Exhaust pipe','Muffler']),
+   exhaust:chain('#e99560',['Exhaust runner 1',...(modern?['Exhaust manifold Right','Exhaust collector Right']:['Exhaust manifold']),'Exhaust pipe','Muffler']),
    oil:chain('#dcb05e',t?['Oil pan','Splash trough 1','Crankpin 1']:['Oil pan','Oil pump housing','Oil filter','Main bearing 1']),
    coolant:chain('#64c4d7',['Radiator core','Lower radiator hose',...(t?[]:['Coolant pump']),'Block water inlet','Cylinder block','Cylinder head casting','Cylinder head outlet','Upper radiator hose','Radiator core']),
-   fuel:chain('#e4c76b',t?['Fuel tank','Gravity fuel line','Float bowl','Carburetor']:['Fuel tank','Electric fuel pump','Fuel supply line','Fuel rail','Injector 1']),
+   fuel,
    ...(t?{}:{pcv:chain('#75d5a2',['PCV valve','PCV ventilation path','Intake plenum'])})
   };
  }
@@ -519,7 +601,7 @@ function classifyTurbo(){for(let p of parts)if(p.g==='air'&&/^(?:Turbo (?:compre
 
 const presentation={detail:true,mode:'technical',paint:null,hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false};
 function visualProfile(p=vehicleProfile()){
- if(fordLayout(p)){const t=p.id==='model-t';return {width:t?1.5:1.39,nose:t?-3.17:-3.55,tail:t?3.06:4.215,paint:t?'#24292e':'#992f38',family:p.family,suv:false,race:false}}
+ if(fordLayout(p)){const t=p.id==='model-t';return {width:t?1.5:1.39,nose:t?-3.17:-3.55,tail:t?3.06:4.215,paint:t?'#24292e':p.id==='f150-2020'?'#387095':'#992f38',family:p.family,suv:false,race:false}}
 
  const suv=p.family!=='focus',race=p.id==='rx';
  if(p.id==='rs')return {suv,race,road:true,width:1.76,nose:-3.96,tail:3.84,belt:.89,roof:1.9,roofHalf:1.36,frontGlass:-2.02,frontRoof:-.62,rearRoof:2.56,rearGlass:3.43,paint:'#158dce',family:p.family};
@@ -532,15 +614,16 @@ function mountedEngine(p){
  return !p.vehicle&&(scope==='vehicle'||fordLayout()&&['cool','air','fuel'].includes(scope));
 }
 function visualRotation(p){
- if(mountedEngine(p)&&fordLayout())return {a:0,b:Math.PI/2};
- let a=0,b=0;if(p.hinge&&presentation[p.hinge]){if(p.hinge==='hood')a=1.02;if(p.hinge==='hatch')a=variant==='f150'?1.54:-1.04;if(p.hinge==='left'||p.hinge==='rearLeft')b=-.95;if(p.hinge==='right'||p.hinge==='rearRight')b=.95}
+ if(mountedEngine(p)&&fordLayout())return {a:p.bank||0,b:Math.PI/2};
+ if(p.bank)return {a:p.bank,b:0};
+ let a=0,b=0;if(p.hinge&&presentation[p.hinge]){if(p.hinge==='hood')a=1.02;if(p.hinge==='hatch')a=vehicleProfile().family==='pickup'?1.54:-1.04;if(p.hinge==='left'||p.hinge==='rearLeft')b=-.95;if(p.hinge==='right'||p.hinge==='rearRight')b=.95}
  return {a,b};
 }
 const diagnosticParts=new Set();
 function visualColor(p){return diagnosticParts.has(p.id)?'#ffb443':p.paintable?(presentation.paint||p.color):p.color}
 function visualRotate(v,a,b){let x=v[0],y=Math.cos(a)*v[1]-Math.sin(a)*v[2],z=Math.sin(a)*v[1]+Math.cos(a)*v[2];return [Math.cos(b)*x+Math.sin(b)*z,y,-Math.sin(b)*x+Math.cos(b)*z]}
 function buildLongitudinalFord(p){
- const t=p.id==='model-t',q=visualProfile(p),w=q.width,paint=q.paint,n=q.nose,z=q.tail;
+ const t=p.id==='model-t',modern=p.id==='f150-2020',q=visualProfile(p),w=q.width,paint=q.paint,n=q.nose,z=q.tail;
  const trim='#20262b',black='#141a20',metal='#9faeb8',bright='#c9d4d6',glass='#41647b',leather=t?'#51372c':'#697884',gold='#b08a53';
  const finish=c=>c===paint?'paint':c===glass?'glass':c===black?'rubber':c===metal||c===bright?'metal':c===leather?'fabric':'trim';
  const note=vehicleLabel(p)+'. Original schematic. Placement, dimensions and fitment are illustrative.';
@@ -572,7 +655,7 @@ function buildLongitudinalFord(p){
    const u=i/8-1;return [u*half,y+crown*(1-u**4),zz];
   })),c,h);
  }
- const track=t?1.4:1.205,ty=t?.752:.577,cy=-.295;
+ const track=t?1.4:1.205,ty=t?.752:modern?.564:.577,cy=-.295;
  for(const s of [-1,1]){
   const side=s<0?'left':'right';
   block('drive','Frame rail '+side,[s*.694,-.062,.21],[.107,.163,6.21],trim);
@@ -595,11 +678,17 @@ function buildLongitudinalFord(p){
      const a=i*Math.PI/4;
      round('brake',wheel+' dish recess '+(i+1),[outer,cy+.283*Math.cos(a),zz+.283*Math.sin(a)],.059,.036,trim);
     }
-    for(let i=0;i<5;i++)round('brake',wheel+' lug '+(i+1),[outer+s*.052,cy+.106*Math.cos(i*1.257),zz+.106*Math.sin(i*1.257)],.019,.057,bright);
-    round('brake',wheel+(front?' brake disc':' brake drum'),[x-s*.123,cy,zz],.299,.102,'#52616a');
+    for(let i=0;i<(modern?6:5);i++)round('brake',wheel+' lug '+(i+1),[outer+s*.052,cy+.106*Math.cos(i*(modern?Math.PI/3:1.257)),zz+.106*Math.sin(i*(modern?Math.PI/3:1.257))],.019,.057,bright);
+    round('brake',wheel+(front||modern?' brake disc':' brake drum'),[x-s*.123,cy,zz],.299,.102,'#52616a');
+    if(front||modern)block('brake',wheel+' caliper',[x-s*.169,cy+.136,zz+.177],[.123,.195,.124],trim);
     if(front){
-     block('brake',wheel+' caliper',[x-s*.169,cy+.136,zz+.177],[.123,.195,.124],trim);
-     bar('susp',wheel+' axle beam',[x,cy,zz],[s*-.57,-.14,zz+s*.16],.086,'#606971');
+     if(modern){
+      for(const level of ['upper','lower'])for(const end of [-1,1]){
+       const y=level==='upper'?-.026:-.455;
+       bar('susp',wheel+' '+level+' wishbone arm '+end,[s*.646,y,zz+end*.273],[s*1.063,y-.028,zz],.039,metal);
+      }
+      bar('susp',wheel+' steering knuckle',[s*1.063,-.054,zz],[s*1.063,-.483,zz],.043,trim);
+     }else bar('susp',wheel+' axle beam',[x,cy,zz],[s*-.57,-.14,zz+s*.16],.086,'#606971');
      const coil=[];for(let j=0;j<=46;j++)coil.push([s*.901+.108*Math.sin(j*.8),cy+j*.014,zz+.108*Math.cos(j*.8)]);
      route('susp',wheel+' coil spring',coil,.021,'#787c79');
     }else for(let k=0;k<3;k++)route('susp',wheel+' leaf '+k,[[s*.797,.01,zz-.91+k*.12],[s*.797,-.212+.032*k,zz],[s*.797,.01,zz+.91-k*.12]],.027,trim);
@@ -618,9 +707,12 @@ function buildLongitudinalFord(p){
  }
  round('drive','Rear differential',[0,cy,2.5],.237,.383,'#46505a');
  bar('drive',t?'Torque tube':'Propeller shaft',[0,.028,-.46],[0,cy,2.5],t?.112:.082,metal);
- round('drive',t?'Planetary transmission':'Manual gearbox',[0,.055,-.94],.339,1.062,'#66727a','z');
+ round('drive',t?'Planetary transmission':modern?'10-speed automatic transmission':'Manual gearbox',[0,.055,-.94],.339,1.062,'#66727a','z');
  if(t){
   for(let i=0;i<3;i++)round('drive',['Low speed band','Reverse band','Transmission brake band'][i],[0,.055,-1.19+i*.232],.36,.157,gold,'z',.324);
+ }else if(modern){
+  round('drive','Torque converter',[0,.095,-1.343],.406,.227,metal,'z');
+  block('drive','Transmission fluid pan',[0,-.225,-.84],[.612,.138,.64],trim);
  }else{
   round('drive','Clutch housing',[0,.083,-1.345],.427,.379,'#59666c','z');
   round('drive','Clutch disc',[0,.083,-1.344],.432,.036,'#a98654','z');
@@ -629,9 +721,10 @@ function buildLongitudinalFord(p){
  bar('susp','Steering column',[-.63,1.04,-.46],[-.72,.05,-1.53],.046,trim);
  block('fuel','Fuel tank',[0,t?.267:-.036,t?-.217:1.337],[1.398,.329,.583],'#646b68');
  block('cool','Radiator core',[0,.571,n+.194],[t?1.34:1.935,1.182,.14],'#374149');
- route('cool','Upper radiator hose',[[0,1.121,n+.194],[0,1.125,n+.467],[0,t?.751:.678,t?-2.824:-3.020]],.063,black);
- route('cool','Lower radiator hose',[[.276,.037,n+.201],[.389,.045,-2.78],[t?.254:.202,t?.303:.323,t?-2.523:-2.662]],.052,black);
- route('air','Exhaust pipe',[[t?.45:.356,t?.429:.423,-1.91],[.496,-.262,-1.307],[.497,-.33,1.178],[.629,-.16,2.578],[.667,-.25,z]],.051,'#78695e');
+ route('cool','Upper radiator hose',[[0,1.121,n+.194],[0,1.125,n+.467],[0,t?.751:modern?.685:.678,t?-2.824:modern?-2.914:-3.020]],.063,black);
+ route('cool','Lower radiator hose',[[.276,.037,n+.201],[.389,.045,-2.78],[t?.254:modern?.228:.202,t?.303:.323,t?-2.523:modern?-2.73:-2.662]],.052,black);
+ if(modern)route('air','Exhaust crossover',[[-.365,.07,-1.48],[-.395,-.374,-1.298],[.496,-.262,-1.307]],.049,metal);
+ route('air','Exhaust pipe',[modern?[.365,.07,-1.48]:[t?.45:.356,t?.429:.423,-1.91],[.496,-.262,-1.307],[.497,-.33,1.178],[.629,-.16,2.578],[.667,-.25,z]],.051,'#78695e');
  round('air','Muffler',[.498,-.323,.87],.128,.95,metal,'z');
  if(t)touring();else pickup();
  function cabin(){
@@ -645,6 +738,15 @@ function buildLongitudinalFord(p){
   block('cabin','Instrument panel',[0,.939,-.917],[2.069,.405,.28],t?'#533d2e':'#38434e');
   item('cabin','Steering wheel rim',[-.63,1.04,-.46],torus(.296,.029,'z'),t?'#603e27':black);
   for(let i=0;i<4;i++)bar('cabin','Steering spoke '+i,[-.63,1.04,-.46],[-.63+.298*Math.cos(i*Math.PI/2),1.04+.298*Math.sin(i*Math.PI/2),-.46],.018,trim);
+  if(modern){
+   block('cabin','Brake pedal',[-.587,.31,-.727],[.218,.091,.145],black);
+   block('cabin','Accelerator pedal',[-.336,.317,-.724],[.107,.141,.123],trim);
+   bar('cabin','Column selector',[-.613,.963,-.609],[-.297,1.087,-.511],.028,trim);
+   block('cabin','Center display',[0,.991,-.761],[.4,.234,.048],glass);
+   for(const x of [-.892,-.324,.324,.892])block('cabin','Dash vent '+x,[x,1.022,-.755],[.115,.234,.039],black);
+   for(const x of [-.683,.683])block('cabin','Head restraint '+x,[x,1.231,.249],[.384,.297,.192],leather);
+   return;
+  }
   for(let i=0;i<3;i++)block('cabin',(t?['Low and high','Reverse','Brake']:['Clutch','Brake','Accelerator'])[i]+' pedal',[-.834+.217*i,.301,-.733],[.121,.079,.143],metal);
   bar('cabin',t?'Hand lever':'Shift lever',[t?-.986:0,.164,-.54],[t?-.986:0,.872,-.415],.024,trim);
  }
@@ -706,7 +808,7 @@ function buildLongitudinalFord(p){
  }
  function pickup(){
   cabin();
-  const lower='#9ea8ac',rail='#35444a',lip=1.345;
+  const lower=modern?'#273440':'#9ea8ac',rail='#35444a',lip=1.345;
   panel('Stamped hood',[[n+.133,1.048,1.254,.084],[-3.174,1.108,1.32,.088],[-1.18,1.226,1.313,.053]],paint,'hood');
   panel('Windscreen',[[-1.18,1.226,1.313,.053],[-.664,2.106,1.173,.042]],glass);
   panel('Regular cab roof',[[-.664,2.106,1.173,.042],[-.531,2.183,1.204,.068],[.354,2.174,1.209,.055],[.526,2.117,1.202,.047]],paint);
@@ -714,15 +816,30 @@ function buildLongitudinalFord(p){
   block('shell','Cab rear glass',[0,1.667,.479],[2.367,.884,.047],glass);
   block('shell','Box floor',[0,.277,2.347],[2.691,.138,3.553],paint);
   block('shell','Box front panel',[0,.71,.64],[2.697,.974,.102],paint);
-  for(let i=-6;i<=6;i++)block('shell','Bed rib '+i,[i*.176,.358,2.358],[.078,.031,3.34],'#733038');
+  for(let i=-6;i<=6;i++)block('shell','Bed rib '+i,[i*.176,.358,2.358],[.078,.031,3.34],modern?rail:'#733038');
   block('shell','Tailgate',[0,.597,z-.113],[2.325,1.093,.094],paint,'hatch');
   block('shell','Tailgate bright panel',[0,.559,z-.059],[2.316,.29,.029],lower,'hatch');
   block('shell','Tailgate handle',[0,.966,z-.046],[.333,.097,.041],black,'hatch');
   block('shell','Rear step bumper',[0,-.154,z-.056],[2.938,.216,.322],bright);
+  if(modern){
+   block('shell','Grille frame',[0,.665,n+.044],[2.673,1.039,.175],paint);
+   block('shell','Honeycomb grille backing',[0,.683,n-.058],[1.768,.856,.098],trim);
+   for(let i=-15;i<=15;i++)block('shell','Grille fin '+i,[i*.054,.682,n-.122],[.018,.786,.025],rail);
+   for(const y of [.518,.867])block('shell','Twin grille bar '+y,[0,y,n-.151],[1.81,.101,.073],bright);
+   round('shell','Grille badge mount',[0,.697,n-.206],.159,.045,'#233c57','z');
+   for(const side of [-1,1]){
+    block('shell','Headlamp pocket '+side,[side*1.105,.675,n-.061],[.441,.817,.116],trim);
+    for(const y of [.488,.899])block('shell','Reflector '+side+y,[side*1.102,y,n-.13],[.346,.258,.049],'#dae4e8');
+    block('shell','Amber marker '+side,[side*1.298,.686,n-.138],[.054,.674,.059],'#e5a245');
+    block('shell','Signal bar '+side,[side*1.088,.692,n-.139],[.318,.071,.063],'#e6b46b');
+    bar('shell','Hood crease '+side,[side*.787,1.15,n+.187],[side*.933,1.286,-1.217],.041,paint,'hood');
+   }
+  }else{
   block('shell','Chrome grille surround',[0,.606,n+.063],[2.694,.91,.166],bright);
   block('shell','Grille opening',[0,.658,n-.032],[1.672,.632,.071],black);
   for(let i=0;i<5;i++)block('shell','Grille rail '+i,[0,.389+i*.133,n-.072],[1.631,.033,.052],metal);
   for(const x of [-.55,-.274,0,.274,.55])block('shell','Grille upright '+x,[x,.66,n-.097],[.028,.577,.031],lower);
+  }
   block('shell','Front bumper',[0,.054,n-.025],[2.859,.254,.25],bright);
   block('shell','Air dam',[0,-.158,n+.041],[2.676,.178,.16],black);
   for(const s of [-1,1]){
@@ -732,10 +849,10 @@ function buildLongitudinalFord(p){
    surface('shell','Side window '+side,[[[s*1.308,1.23,-1.086],[s*1.173,2.106,-.664]],[[s*1.308,1.196,.332],[s*1.193,2.123,.332]]],glass,side);
    bar('shell','A pillar '+side,[s*1.309,1.222,-1.133],[s*1.174,2.129,-.664],.069,paint);
    bar('shell','Rear cab pillar '+side,[s*1.31,1.172,.407],[s*1.181,2.143,.411],.119,paint);
-   bar('shell','Vent window divider '+side,[s*1.316,1.222,-.674],[s*1.177,2.101,-.59],.025,trim,side);
+   if(!modern)bar('shell','Vent window divider '+side,[s*1.316,1.222,-.674],[s*1.177,2.101,-.59],.025,trim,side);
    block('shell','Door handle '+side,[s*1.406,.878,.146],[.042,.054,.254],bright,side);
    block('shell','Mirror '+side,[s*1.669,1.351,-.812],[.287,.328,.102],metal,side);
-   for(const y of [.77,1.154])bar('shell','Mirror support '+side+y,[x,y,-.836],[s*1.671,1.219,-.815],.026,metal,side);
+   if(modern)block('shell','Mirror base '+side,[s*1.476,1.219,-.815],[.273,.133,.13],black,side);else for(const y of [.77,1.154])bar('shell','Mirror support '+side+y,[x,y,-.836],[s*1.671,1.219,-.815],.026,metal,side);
    for(const zz of [-2.5,2.5]){
     const front=zz<0,name=(front?'Front':'Rear')+' '+side;
     const low=front?n+.094:.586,high=front?-1.10:z-.103;
@@ -759,6 +876,7 @@ function buildLongitudinalFord(p){
    block('shell','Rear light post '+side,[s*1.238,.52,z-.18],[.244,1.352,.206],paint);
    block('shell','Tail lamp '+side,[s*1.264,.726,z-.066],[.218,.608,.056],'#b82039');
    block('shell','Reverse light '+side,[s*1.264,.676,z-.035],[.197,.089,.029],bright);
+   if(modern)continue;
    block('shell','Headlight '+side,[s*1.078,.781,n-.048],[.421,.327,.093],'#d9e7e3');
    block('shell','Signal lamp '+side,[s*1.078,.442,n-.045],[.421,.172,.09],'#da8331');
   }
@@ -777,9 +895,9 @@ function buildLongitudinalFord(p){
   block('bay','Radiator overflow bottle',[-.902,.624,-3.139],[.272,.511,.227],'#dfdacc');
   block('bay','Washer reservoir',[-1.154,.629,-3.125],[.17,.488,.209],'#b3cfe0');
   round('bay','Brake fluid reservoir',[-.771,.916,-1.427],.142,.278,'#e1dfc9','y');
-  route('bay','Intake duct',[[-.901,.872,-2.524],[-.756,.962,-2.703],[.323,.966,-2.686],[.354,.617,-2.715]],.092,black);
+  route('bay','Intake duct',[[-.901,.872,-2.524],[-.756,.962,-2.703],[.323,.966,-2.686],modern?[0,.773,-2.826]:[.354,.617,-2.715]],.092,black);
   block('fuel','Electric fuel pump',[0,.155,1.34],[.266,.141,.246],metal);
-  route('fuel','Fuel supply line',[[0,.155,1.34],[.572,.124,.71],[.543,.18,-1.533],[.258,.722,-2.128]],.021,metal);
+  route('fuel','Fuel supply line',[[0,.155,1.34],[.572,.124,.71],[.543,.18,-1.533],modern?[.55,.821,-1.575]:[.258,.722,-2.128]],.021,metal);
  }
 }
 
@@ -1267,7 +1385,7 @@ function presentationEligible(p){
 }
 function presentationGhost(p){return presentation.detail&&presentation.mode==='xray'&&scope==='vehicle'&&p.g==='shell'&&p.presentation&&p.id!==selected}
 function presentationBodyAllowed(p){
- if(variant==='f150'&&p.g==='bay'&&gfx.flow==='air'&&['Air filter housing','Intake duct'].includes(p.name))return true;
+ if(vehicleProfile().family==='pickup'&&p.g==='bay'&&gfx.flow==='air'&&['Air filter housing','Intake duct'].includes(p.name))return true;
  return !(scope==='vehicle'&&['shell','cabin','bay'].includes(p.g)&&!body)}
 
 function inScope(p){return presentationEligible(p)&&(scope==='vehicle'||scope==='engine'&&engineGroups.includes(p.g)&&!p.vehicle||p.g===scope)}function visible(p){return inScope(p)&&!hidden.has(p.id)&&(!isolated||isolated.has(p.id))&&presentationBodyAllowed(p)&&(!cut||!p.cut||p.id===selected)}
@@ -1281,7 +1399,7 @@ function frameRoadBay(){
   scale=Math.max(1,Math.min((W-20)/3.97,(H-20)/2.37))*zoom;
  }
 }
-function engineScale(){if(fordLayout())return variant==='f150'?.285:.36;return variant==='rs'?.39:.56}
+function engineScale(){if(fordLayout())return variant==='f150-2020'?.343:variant==='f150'?.285:.36;return variant==='rs'?.39:.56}
 function pos(p){let q=add(p.p,mul(p.e,explode));if(mountedEngine(p)&&fordLayout())return add(mul(visualRotate(q,0,Math.PI/2),engineScale()),[0,.4,variant==='f150'?-2.151:-2.115]);if(mountedEngine(p))q=add(mul(q,engineScale()),variant==='rs'?[.39,-.19,-2.58]:[-.48,.2,-2.25]);return q}function vertex(p,v){let a=visualRotation(p),q=visualRotate(v,a.a,a.b);return add(pos(p),mountedEngine(p)?mul(q,engineScale()):q)}
 function rotate(v){let [x,y,z]=v,c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);let xx=c*x-s*z,zz=s*x+c*z;return [xx,a*y-b*zz,b*y+a*zz]}let W=0,H=0,scale=1,origin=[0,0,0];function project(v){let t=rotate(sub(v,origin));return [W*.5+pan[0]+t[0]*scale,H*.5+pan[1]-t[1]*scale,t[2]]}function shade(hex,k){let v=parseInt(hex.slice(1),16);return `rgb(${[v>>16&255,v>>8&255,v&255].map(x=>Math.min(255,Math.round(x*k))).join(',')})`}
 function drawCanvas(){raf=0;let r=C.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(W<2||H<2)return;if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.width=Math.round(W*dpr);C.height=Math.round(H*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);let list=parts.filter(visible),frame=parts.filter(p=>inScope(p)&&presentationBodyAllowed(p));if(!frame.length)return;let range=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];for(let p of frame){for(let v of p.m.v){let q=vertex(p,v);for(let i=0;i<3;i++){range[0][i]=Math.min(range[0][i],q[i]);range[1][i]=Math.max(range[1][i],q[i])}}}origin=mul(add(range[0],range[1]),.5);let min=[Infinity,Infinity],max=[-Infinity,-Infinity];for(let p of frame){for(let v of p.m.v){let q=rotate(sub(vertex(p,v),origin));for(let i=0;i<2;i++){min[i]=Math.min(min[i],q[i]);max[i]=Math.max(max[i],q[i])}}}scale=Math.max(1,Math.min((W-50)/Math.max(.2,max[0]-min[0]),(H-45)/Math.max(.2,max[1]-min[1])))*zoom*.91;frameRoadBay();let faces=[];for(let p of list){let vs=p.m.v.map(v=>project(vertex(p,v)));for(let f of p.m.f){let vv=f.map(i=>vs[i]),a=sub(vv[1],vv[0]),b=sub(vv[2],vv[0]),n=unit(cross(a,b));let light=.68+.32*Math.abs(dot(n,unit([-.4,-.55,.72])));faces.push({p:p.id,v:vv,z:vv.reduce((s,v)=>s+v[2],0)/vv.length,col:shade(visualColor(p),light),selected:p.id===selected,ghost:presentationGhost(p)})}}faces.sort((a,b)=>a.z-b.z);hits=faces;for(let f of faces){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let v of f.v.slice(1))ctx.lineTo(v[0],v[1]);ctx.closePath();ctx.globalAlpha=f.ghost?.22:1;ctx.fillStyle=f.selected?'#75d3fb':f.col;ctx.fill();ctx.strokeStyle=f.selected?'#d2f5ff':'#111a2470';ctx.lineWidth=f.selected?.8:.32;ctx.stroke();ctx.globalAlpha=1}if(labels&&selected!==null){let p=parts[selected];if(p&&visible(p)){let q=project(pos(p)),x=Math.max(8,Math.min(W-185,q[0]+18)),y=Math.max(25,Math.min(H-22,q[1]-25));ctx.strokeStyle='#8ee1ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y);ctx.stroke();ctx.font='12px system-ui';let name=p.name,limit=Math.min(230,W-20);while(ctx.measureText(name).width>limit-16&&name.length>3)name=name.slice(0,-1);if(name!==p.name)name+='…';let w=ctx.measureText(name).width+14;x=Math.max(6,Math.min(W-w-6,x));ctx.fillStyle='#102330ee';ctx.fillRect(x,y-16,w,23);ctx.fillStyle='#a9e8ff';ctx.fillText(name,x+7,y)}}paintSensorOverlay(p=>project(pos(p)),visible);$('overlay').textContent=`${groups[scope]} · ${list.length} visible / ${frame.length} modeled`;}
@@ -1326,11 +1444,17 @@ function drawRanges(mesh,data){
  return lists;
 }
 function enginePose(p,angle,enabled){
+ if(!p.bank||!enabled)return localEnginePose(p,angle,enabled);
+ const pose=localEnginePose({...p,p:p.localPoint},angle,enabled);
+ pose.d=visualRotate(pose.d,p.bank,0);
+ return pose;
+}
+function localEnginePose(p,angle,enabled){
  let q={d:[0,0,0],a:0,sy:1};if(!enabled)return q;let profile=vehicleProfile(),dim=engineDimensions(profile),offsets=dim.phase;
  const rad=Math.PI/180,rot=(v,a,sy=1)=>[v[0],Math.cos(a)*v[1]*sy-Math.sin(a)*v[2],Math.sin(a)*v[1]*sy+Math.cos(a)*v[2]];
  let n=p.name,match=n.match(/^(?:Piston |Connecting rod |Rod |Crankpin |Crank throw )(\d)/);
  if(match&&p.g==='bottom'){
- let i=+match[1]-1,t=(angle+offsets[i])*rad,x=(i-(profile.cylinders-1)/2)*dim.pitch,yy=-.56+(i%2)*.16;
+ let i=+match[1]-1,t=(angle+offsets[i])*rad,x=profile.id==='f150-2020'?p.p[0]:(i-(profile.cylinders-1)/2)*dim.pitch,yy=-.56+(i%2)*.16;
  let cy=-.75+dim.throwRadius*Math.cos(t),cz=dim.throwRadius*Math.sin(t),h=Math.sqrt(.76*.76-cz*cz),py=cy+h,a=Math.atan2(-cz,h);
  if(n.startsWith('Piston '))q.d=[0,py-.14,0];
  else if(n.endsWith("• small end")){q.d=[0,py-.14,0];q.a=a}
@@ -1356,7 +1480,7 @@ function enginePose(p,angle,enabled){
  if(/camshaft|cam sprocket \/ phaser/.test(n.toLowerCase()))q.a=angle*rad/2;
  if(/crank pulley|crank timing gear|crank timing sprocket|crankshaft • main axis/i.test(n))q.a=angle*rad;
  if(fordLayout(profile)&&/camshaft|cam drive gear/i.test(n))q.a=-angle*rad/2;
- if(fordLayout(profile)&&/^(Flywheel|Starting crank coupling)/.test(n))q.a=angle*rad;
+ if(fordLayout(profile)&&/^(Flywheel|Flexplate|Starting crank coupling)/.test(n))q.a=angle*rad;
  return q;
 }
 function gpuEngine(){
@@ -1527,7 +1651,7 @@ function installGraphics(){
 }
 function render(){if(!raf)raf=requestAnimationFrame(gfxDraw)}function matches(p){let q=$('search').value.toLowerCase().trim();return inScope(p)&&(!q||p.name.toLowerCase().includes(q)||groups[p.g].toLowerCase().includes(q))}let partListKey='';function ui(){document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===scope);b.hidden=!['vehicle','engine'].includes(b.dataset.group)&&!parts.some(p=>p.g===b.dataset.group);if(genericSelected()&&!fordLayout()&&b.dataset.group==='pcv')b.textContent='Crankcase ventilation / EVAP'});let list=parts.filter(matches),key=variant+'|'+list.map(p=>p.id).join(',');$('count').textContent=`(${list.length})`;if(key!==partListKey){partListKey=key;let fragment=document.createDocumentFragment();for(let p of list){let row=document.createElement('div');row.className='item'+(p.id===selected?' sel':'');row.dataset.partId=p.id;let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(p.id);check.title='Show or hide part';check.setAttribute('aria-label','Visibility of '+p.name);check.onchange=e=>{if(e.target.checked)hidden.delete(p.id);else {hidden.add(p.id);history.push(p.id)}ui();render()};let sw=document.createElement('span');sw.className='swatch';sw.style.background=visualColor(p);let name=document.createElement('span');name.className='partname';name.textContent=p.name;name.tabIndex=0;name.setAttribute('role','button');
  name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id)}};
- row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?p.description:(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();render()}
+ row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?p.description:(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':p.id==='f150-2020'?'2020 Ford sales brochure.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();render()}
 function select(id){selected=id;ui()}function setScope(s){presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[.66,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=.52;$('slider').value=52;yaw=.66;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
 
 
@@ -1633,6 +1757,14 @@ function fordIssues(p){
   const [title,symptoms,check,repair,group]=ISSUE_LIBRARY[id];
   truck.push([id,group,anchor,title,symptoms,check,repair]);
  }
+ if(p.id==='f150-2020'){
+  for(const row of shared){
+   if(row[0]==='misfire'){row[2]='Spark plug|Ignition coil';row[3]='Misfire • P0300 through P0308'}
+   if(row[0]==='timing')row.splice(2,5,'cam phaser|timing chain span','Timing drive noise','Rattle near front cover','Record onset and oil service history. Stop if noise is severe.','Request inspection of chain drive and variable cam timing.');
+  }
+  truck.splice(truck.findIndex(row=>row[0]==='distributor'),1,['coil','electrical','Ignition coil','Coil ignition concern','Misfire under load','Record cylinder-specific evidence and recent plug work.','Confirm ignition performance before replacing coils.']);
+  truck.splice(truck.findIndex(row=>row[0]==='clutch'),1,['auto','drive','10-speed automatic transmission|Torque converter','Automatic shift concern','Delayed engagement or harsh shifts','Record gear, temperature and any warning messages.','Have the transmission evaluated before further use if drive is unreliable.']);
+ }
  return shared.concat(classic?period:truck).map(([id,group,anchors,title,symptoms,check,repair])=>({id,group,anchors:anchors.split('|'),title,symptoms,check,repair,classic,source:null}));
 }
 function vehicleIssues(p=vehicleProfile()){
@@ -1653,9 +1785,9 @@ function issueEvidence(p,codes=[],rows=[]){
  const available=new Map(vehicleIssues(p).map(i=>[i.id,i])),out=new Map();
  function add(id,reason){if(!available.has(id))return;if(!out.has(id))out.set(id,{id,title:available.get(id).title,reasons:[]});if(!out.get(id).reasons.includes(reason))out.get(id).reasons.push(reason)}
  const mapping={P0171:['lean','pcv','purge','oxygen','fuel'],P0335:['crankSignal'],P0340:['camSignal'],P0116:['tempSignal'],P0117:['tempSignal'],P0118:['tempSignal'],P0172:['rich','fuel','injector','purge','map'],P0299:['boost','turbo'],P0234:['boost','turbo'],P0106:['map'],P0105:['map'],P0087:['fuel','injector'],P0088:['fuel'],P0128:['thermostat','coolant'],P0016:['timing'],P0017:['timing'],P0441:['purge'],P0496:['purge'],P0442:['purge'],P0455:['purge'],P0456:['purge'],P17F0:['cvt'],P17F1:['cvt']};
- for(let code of new Set(codes.map(c=>String(c).trim().toUpperCase()))){let ids=mapping[code]||(/^P030[0-6]$/.test(code)&&Number(code.at(-1))<=p.cylinders?['misfire','injector','fuel']:[]);for(let id of ids){
+ for(let code of new Set(codes.map(c=>String(c).trim().toUpperCase()))){let ids=mapping[code]||(/^P030[0-8]$/.test(code)&&Number(code.at(-1))<=p.cylinders?['misfire','injector','fuel']:[]);for(let id of ids){
    add(id,code+' — relevant diagnostic topic, not a confirmed failed part');
-   if(p.id==='f150'&&/^P030[1-6]$/.test(code)&&['misfire','injector'].includes(id)){
+   if(p.family==='pickup'&&/^P030[1-8]$/.test(code)&&['misfire','injector'].includes(id)){
     const match=out.get(id);
     (match.cylinders??=[]).push(Number(code.at(-1)));
    }
@@ -1668,7 +1800,8 @@ function issueEvidence(p,codes=[],rows=[]){
 }
 function matchedComponents(issue,match,model=parts){
  if(match?.cylinders?.length&&['misfire','injector'].includes(issue.id)){
-  const anchors=match.cylinders.flatMap(n=>issue.id==='misfire'?['Spark plug '+n,'Ignition lead '+n]:['Injector '+n+' • port']);
+  const v8=issue.anchors.includes('Ignition coil')||model.some(p=>p.name==='Direct injector 8');
+  const anchors=match.cylinders.flatMap(n=>issue.id==='misfire'?['Spark plug '+n,(v8?'Ignition coil ':'Ignition lead ')+n]:['Injector '+n+' • port',...(v8?['Direct injector '+n]:[])]);
   return issueTargets({...issue,anchors},model);
  }
  return issueTargets(issue,model);
@@ -1915,7 +2048,7 @@ function installMobileNavigation(){
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v8.2';
+$('activeVehicle').textContent=vehicleLabel()+' • v8.3';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 if(fordLayout()){
@@ -1924,7 +2057,7 @@ if(fordLayout()){
  for(const b of document.querySelectorAll('[data-group]'))b.textContent=groups[b.dataset.group];
 }
 build();buildEngineDetail();buildPresentation();ui();installGraphics();installPresentation();installMobileNavigation();installSensorOverlay();
-if(fordLayout())$('sensorOverlayBar').style.display='none';
+if(fordLayout()&&variant!=='f150-2020')$('sensorOverlayBar').style.display='none';
 if(variant==='model-t')$('gfxFlow').querySelector('[value=pcv]')?.remove();
 if(genericSelected())document.querySelector('#gfxPanel .gfxnote').textContent='Selected vehicle: idealized four-stroke cycle with cylinder-count-specific phase offsets, not verified manufacturer firing order or valve timing. Flow paths are conceptual connections between modeled components, not OEM routing. GPU-only animation.';
 
@@ -2036,7 +2169,7 @@ function v3Model(load,vacuum,bias,restriction){
  panel.querySelector('.v3top small').textContent=vehicleLabel()+' • Workshop';if(variant!=='rs'){panel.querySelector('[data-v3tab="parts"]').textContent='Profile & references';for(let pane of panel.querySelectorAll('[data-v3pane]'))pane.hidden=pane.dataset.v3pane!=='case';for(let tab of panel.querySelectorAll('[data-v3tab]'))tab.classList.toggle('active',tab.dataset.v3tab==='case');q('v3Template').textContent='Add profile diagnostic checklist';panel.querySelector('.v3notice').textContent='Selected profile: '+vehicleLabel()+'. Shared CSV analysis and local case records. RS catalog and electrical references are not applicable. Generic simulation only; not a vehicle-specific diagnostic model.';let p=vehicleProfile(),partPane=panel.querySelector('[data-v3pane="parts"]'),electricPane=panel.querySelector('[data-v3pane="electric"]');partPane.querySelector('.v3grid').hidden=true;let summary=mk('div');summary.className='v3card';summary.append(mk('h3',vehicleLabel(p)),mk('p',p.transmission+' • '+p.cylinders+' cylinders • '+(p.turbo?'turbocharged':'naturally aspirated')+'. Representative geometry only; no model-specific service specifications.'));if(p.reference){let a=mk('a',p.manufacturer+' configuration reference');a.href=p.reference;a.target='_blank';a.rel='noopener';summary.append(a)}if(p.hybrid)summary.append(mk('p','HIGH VOLTAGE: educational only. Do not open or probe high-voltage systems. Refer faults to qualified personnel.'));let arch=engineArchitecture(p);summary.append(mk('p',architectureText(arch)));let link=mk('a','Engine architecture source');link.href=arch.source;link.target='_blank';link.rel='noopener';summary.append(link);partPane.append(summary);electricPane.querySelector('.v3grid .v3card').hidden=true;electricPane.querySelector(':scope > .v3card').hidden=true;electricPane.querySelector('.v3grid .v3card:nth-child(2) p').textContent='Vehicle socket viewed from the mating face, wider side up. Standard generic CAN-related pin functions only; no vehicle-specific assignments verified.';}
  if(fordLayout()){
   const classic=variant==='model-t';
-  panel.querySelector('.v3notice').textContent=classic?'Mechanical observations only. This Model T predates onboard diagnostics. Confirm any modifications before using the period reference.':'Direct scanning unavailable for this truck with the CAN interface. Use an external compatible scan report and enter codes in the issue guide.';
+  panel.querySelector('.v3notice').textContent=variant==='f150-2020'?'Generic read-only OBD only. Vehicle and adapter compatibility require confirmation.':classic?'Mechanical observations only. This Model T predates onboard diagnostics. Confirm any modifications before using the period reference.':'Direct scanning unavailable for this truck with the CAN interface. Use an external compatible scan report and enter codes in the issue guide.';
   for(const tab of panel.querySelectorAll('[data-v3tab]'))if(['electric','sim',...(classic?['analysis']:[])].includes(tab.dataset.v3tab))tab.style.display='none';
  }
  // V2 launch should hide V3 if used directly from the header.
@@ -2135,7 +2268,7 @@ function obdSummary(rows){
 }
 
 const DTC_MODES=Object.freeze({'03':'Stored / confirmed','07':'Pending','0A':'Permanent'});
-const DTC_HINTS=Object.freeze({P0171:'System too lean, bank 1',P0172:'System too rich, bank 1',P0300:'Random / multiple cylinder misfire detected',P0301:'Cylinder 1 misfire detected',P0302:'Cylinder 2 misfire detected',P0303:'Cylinder 3 misfire detected',P0304:'Cylinder 4 misfire detected',P0305:'Cylinder 5 misfire detected',P0306:'Cylinder 6 misfire detected',P0299:'Turbo / supercharger underboost',P0234:'Turbo / supercharger overboost',P0420:'Catalyst efficiency below threshold, bank 1',P0442:'EVAP small leak detected',P0455:'EVAP gross leak detected',P0456:'EVAP very small leak detected',P0106:'MAP / BARO circuit range or performance',P0087:'Fuel rail / system pressure too low',P0088:'Fuel rail / system pressure too high'});
+const DTC_HINTS=Object.freeze({P0171:'System too lean, bank 1',P0172:'System too rich, bank 1',P0300:'Random / multiple cylinder misfire detected',P0301:'Cylinder 1 misfire detected',P0302:'Cylinder 2 misfire detected',P0303:'Cylinder 3 misfire detected',P0304:'Cylinder 4 misfire detected',P0305:'Cylinder 5 misfire detected',P0306:'Cylinder 6 misfire detected',P0307:'Cylinder 7 misfire detected',P0308:'Cylinder 8 misfire detected',P0299:'Turbo / supercharger underboost',P0234:'Turbo / supercharger overboost',P0420:'Catalyst efficiency below threshold, bank 1',P0442:'EVAP small leak detected',P0455:'EVAP gross leak detected',P0456:'EVAP very small leak detected',P0106:'MAP / BARO circuit range or performance',P0087:'Fuel rail / system pressure too low',P0088:'Fuel rail / system pressure too high'});
 function dtcCode(a,b){return 'PCBU'[a>>6]+((a>>4)&3)+((a&15).toString(16)+b.toString(16).padStart(2,'0')).toUpperCase()}
 function parseDTC(text,mode){
  if(!Object.hasOwn(DTC_MODES,mode))throw Error('Unlisted DTC mode');
@@ -2251,7 +2384,7 @@ function liveWorkshop(){
  }
  controls();renderDash();
 }
- if(!fordLayout())liveWorkshop();
+ if(!fordLayout()||variant==='f150-2020')liveWorkshop();
 
 installIssueLibrary();
 installServiceHistory();

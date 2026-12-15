@@ -18,7 +18,10 @@ with sync_playwright() as runtime:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url)
     profiles = page.locator('#variant option').evaluate_all('opts=>opts.map(o=>o.value)')
-    assert len(set(profiles)) == 14
+    assert len(set(profiles)) == 15
+    assert profiles[profiles.index('f150')+1] == 'f150-2020'
+    if os.getenv('TRUCKS'):
+        profiles = ['f150-2020','f150-2020','f150']
     if os.getenv('FORD_PAIR'):
         profiles = ['model-t', 'f150', 'f150', 'model-t']
     for i, profile in enumerate(profiles):
@@ -26,7 +29,7 @@ with sync_playwright() as runtime:
         page.set_viewport_size({'width': 390 if mobile else 1280, 'height': 900})
         if page.input_value('#variant') != profile:
             page.select_option('#variant', profile)
-            page.wait_for_url('**/*vehicle='+profile+'*')
+            page.wait_for_url('**/*vehicle='+profile)
         else:
             page.goto(url+'?vehicle='+profile)
         assert page.input_value('#variant') == profile
@@ -46,9 +49,10 @@ with sync_playwright() as runtime:
             frames.add(pixels)
             image.save(out/f'{profile}-{w}-{mode}.png')
             assert not errors, errors
-        if profile in ('model-t', 'f150'):
+        if profile in ('model-t', 'f150', 'f150-2020'):
             classic = profile == 'model-t'
-            assert not page.locator('#liveOBD').count()
+            modern = profile == 'f150-2020'
+            assert page.locator('#liveOBD').count() == int(modern)
             assert page.locator('#visHatch').evaluate('b=>b.hidden') == classic
             assert page.locator('#visRearLeft').evaluate('b=>b.hidden') != classic
             assert page.locator('#visLeft').evaluate('b=>b.hidden') == classic
@@ -56,12 +60,12 @@ with sync_playwright() as runtime:
             page.locator('#issueLaunch').click()
             assert page.locator('#issueEvidencePanel').is_visible() != classic
             if not classic:
-                page.fill('#issueCodes', 'P0306')
+                page.fill('#issueCodes', 'P0308' if modern else 'P0306')
                 page.click('#issueApply')
                 assert 'Misfire' in page.inner_text('#issueMatches')
-                assert page.get_by_text('View Spark plug 6',exact=True).count() == 1
+                assert page.get_by_text('View Spark plug 8' if modern else 'View Spark plug 6',exact=True).count() == 1
                 assert not page.get_by_text('View Spark plug 1',exact=True).count()
-            page.fill('#issueSearch', 'magneto' if classic else 'distributor')
+            page.fill('#issueSearch', 'magneto' if classic else 'Automatic shift concern' if modern else 'distributor')
             topic = page.locator('#issueRows details').first
             if not topic.evaluate('d=>d.open'):
                 topic.locator('summary').click()

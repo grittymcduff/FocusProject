@@ -9,7 +9,7 @@ with sync_playwright() as runtime:
     page = browser.new_page()
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    for profile in ['model-t', 'f150']:
+    for profile in ['model-t', 'f150', 'f150-2020']:
         page.goto(url + '?vehicle=' + profile + '&view=showroom', timeout=90000)
         assert page.input_value('#variant') == profile
         result = page.evaluate("""() => {

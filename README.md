@@ -1,6 +1,16 @@
-# Multi-Vehicle Mechanical Explorer v8.2
+# Multi-Vehicle Mechanical Explorer v8.3
 
-Explore 14 configurations built from ten engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+Explore 15 configurations built from eleven engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V8.3 • 2020 F-150
+
+[2020 showroom](https://grittymcduff.github.io/FocusProject/?vehicle=f150-2020&view=showroom) · [V8 engine bay](https://grittymcduff.github.io/FocusProject/?vehicle=f150-2020&view=bay) · [1996 showroom](https://grittymcduff.github.io/FocusProject/?vehicle=f150&view=showroom)
+
+The 2020 profile represents a US Regular Cab 4×2 with an eight-foot box, 5.0L Ti-VCT V8 and ten-speed automatic. The [2020 Ford sales brochure](https://www.auto-brochures.com/makes/Ford/F-150/Ford_US%20F-150_2020.pdf) documents the 141.1-inch wheelbase, powertrain combinations, 32 valves, dual injection, independent double-wishbone front suspension and four-wheel disc brakes. See the powertrain, standard equipment and dimensions tables. The model shares a procedural cab and box with the earlier pickup. Body surfaces, dimensions, cylinder phases, routing and placement are illustrative. Bore and stroke remain unverified.
+
+Try P0308 in Common issues to locate the plug, coil and both injectors for cylinder eight. A code indicates an area to investigate. The 35 topics include automatic transmission symptoms. The 2020 profile supports the generic read-only interface, with no new manufacturer commands or physical adapter validation. Each model year stores its own cases and journal. The original 1996 URL and storage keys remain unchanged.
+
+Run `TRUCKS=1 python tests/matrix-browser.py` to exercise both trucks. Run `python tests/ford-flows.py` to check overlay endpoints for both pickups and the Model T.
 
 ## V8.2 • Two rear-drive Fords
 
@@ -11,7 +21,7 @@ The [period Ford manual](https://www.gutenberg.org/files/46206/46206-h/46206-h.h
 
 Both original procedural models normalize the wheelbase to five scene units. Body contours, clearances, hose paths, panel motion and cycle phases are illustrative. Confirm equipment and modifications on the actual vehicle. The Model T bonnet lifts as a unit for visibility.
 
-Run `sh tests/run.sh` for regressions. With the site running at localhost port 8123, run `FORD_PAIR=1 python tests/matrix-browser.py` for six presets on both profiles at desktop and phone widths. Run `python tests/ford-flows.py` to check that the body visibility controls preserve all 11 flow paths. Set `EXPLORER_URL` to override the server.
+Run `sh tests/run.sh` for regressions. With the site running at localhost port 8123, run `FORD_PAIR=1 python tests/matrix-browser.py` for six presets on both profiles at desktop and phone widths. Run `python tests/ford-flows.py` to check that the body visibility controls preserve the Ford flow paths. Set `EXPLORER_URL` to override the server.
 
 ## V8.1 • 2016 Focus RS road car
 

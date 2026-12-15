@@ -1,5 +1,9 @@
 # Workshop development
 
+## V8.3 • 2020 F-150
+- Added a separate regular cab V8 entry alongside the 1996 inline-six. Checked all six presets at desktop and phone widths, P0308 part links and the original truck selection in Chromium.
+- Follow up with dated bore and stroke data, dedicated sheet-metal and cab measurements, and physical read-only adapter tests. The vehicle search box remains queued.
+
 ## V8.2 • Ford profiles
 - Added the 1925 Touring and 1996 regular cab long bed. Node regression suites passed. Chromium rendered six distinct presets for each Ford at both 1280 and 390 px widths. Checked issue navigation and cylinder-six matching.
 - Refined the valve springs, cam drive and assembled flow overlays. Chromium verified all five Model T paths and six F-150 paths with the body hidden. P0305 and P0306 now link to the corresponding ignition and injection parts.
