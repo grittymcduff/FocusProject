@@ -7,7 +7,7 @@
 ## Open acceptance checks
 - Validate dimensions and routing per architecture against dated manufacturer drawings. Record market, engine code, source URL, page, units and usage rights before changing geometry status.
 - Compare body, cabin and bay landmarks for each trim with licensed references. Record texture licenses and attribution before distribution.
-- Expand Chromium coverage to each view on each profile and measure hardware frame times on representative devices.
+- Repeat each preset at the opposite viewport width and measure hardware frame times on representative devices.
 - Require documented manufacturer support, read-only allowlist review, negative fixtures and hardware confirmation before enabling enhanced diagnostics.
 - For onboarding, add a unique profile, architecture mapping, presentation and detail records, storage isolation tests and browser coverage. Verify existing profiles and offline upgrades before release.
 
@@ -52,3 +52,10 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.22** Expand investigation coverage and check Nissan bulletin prerequisites against TCM reports. Node regressions passed.
 
 - **V7.23** Batch visible WebGL ranges and add keyboard selection and six-view browser coverage. Node regressions passed.
+
+## V8.0 release validation
+- All 12 profiles rendered all six presets in Chromium WebGL2, alternating phone and desktop viewports. Reviewed the 72-frame contact sheet. Body seams, simplified interior shapes, and schematic drivetrain and routing remain visible.
+- The diagnostic browser test exposed a Boolean-to-platform-code mismatch. Corrected the T32 binding and verified the prerequisites, evidence navigation, baseline deltas and source isolation.
+- Upgraded a temporary V7.7 install with a populated synthetic journal to V8.0, disconnected the network and checked the stored record byte-for-byte and in the journal view.
+- Added four investigation topics and removed the 25-topic cap. All 397 profile-topic combinations have model anchors. Shared topics recur across vehicles.
+- Carry forward the open reference, hardware and performance checks above. Prioritize Escape reference recovery, panel fit, engine-specific dimensions and physical adapter testing. The Nissan bulletin review uses a separate report and does not establish direct TCM access.

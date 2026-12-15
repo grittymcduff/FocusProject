@@ -1,6 +1,23 @@
-# Multi-Vehicle Mechanical Explorer v7.23
+# Multi-Vehicle Mechanical Explorer v8.0
 
-Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
+Explore 12 configurations built from eight engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V8.0 release
+
+- **Vehicle presentation** offers showroom, bay, cabin, underbody, technical and X-ray views. On narrow screens, use Controls to choose a preset and Model to return. Find components in the assembly navigator. Enter and Space select a focused part name.
+- **Common issues** contains 397 profile-specific guide entries, including shared topics, across 12 configurations. Enter codes, choose Match codes, then Explore related parts. Amber identifies related components and blue marks the selection. Clear highlights removes the model annotations. These associations cannot confirm a failure.
+- **Live OBD-II** can display a simulated, recorded or supported live sample on the model. Pin baseline compares mapped readings within the same source and profile. Δ is the signed difference and pp means percentage points. Sequential samples are not simultaneous. Recheck operating conditions before interpreting a change.
+- **Rogue transmission review** checks manually supplied evidence against [Nissan NTB15-084c, page 1](https://static.nhtsa.gov/odi/tsbs/2017/MC-10109245-9999.pdf). It requires T32 confirmation, reported judder and a stored P17F0 or P17F1 from a separate TCM report. Rogue Select S35 is excluded. No new bus commands are sent. Confirm current VIN applicability with Nissan.
+- The [2015 Rogue press kit](https://usa.nissannews.com/en-US/releases/us-2015-nissan-rogue-press-kit) gives wheelbase 106.5 in, length 182.3 in, width 72.4 in and front/rear tread 62.8 in. These ratios inform the nominal body envelope and track. The display uses five units between axles. Trim, mirrors, overhang distribution, powertrain coordinates and hose routing remain illustrative.
+- V8 uses original procedural material shading, smooth body panels and an approximate ground shadow. No new licensed images or external runtime resources are required. The 3D geometry is not scan-derived.
+
+### Testing V8
+
+Run `sh tests/run.sh`. With the static server and Python dependencies described below, run `python tests/matrix-browser.py` for six presets per configuration, `python tests/diagnostic-browser.py` for guided evidence and baseline checks, and `python tests/upgrade-browser.py` for a disposable offline journal upgrade from commit c639e1c. The upgrade test requires Git history. The matrix alternates desktop and phone widths by configuration. Set REVERSE_VIEWPORT=1 to swap them. Chromium software rendering does not establish physical GPU speed.
+
+### Release history
+
+Earlier sections describe the feature set at the original milestone. Current coverage and limits are above.
 
 ## Diagnostic workbench
 - Six interactive animated circuits: vacuum/PCV/EVAP, intake, exhaust, oil, coolant and fuel. Click nodes to locate representative 3D components.
