@@ -110,6 +110,7 @@ for(let cylinder=1;cylinder<=p.cylinders;cylinder++){
  const half=Math.max(...rod.m.v.map(v=>v[1]));
  for(let angle=0;angle<=720;angle+=15){
   const pose=enginePose(rod,angle,true),center=add(rod.p,pose.d);
+  const eye=find("Rod "+cylinder+" • small end");assert.deepEqual(add(eye.p,enginePose(eye,angle,true).d),add(pin.p,enginePose(pin,angle,true).d));
   const axis=[0,Math.cos(pose.a),Math.sin(pose.a)];
   for(const [end,sign] of [[pin,1],[journal,-1]]){
    const actual=add(center,mul(axis,sign*half*pose.sy));

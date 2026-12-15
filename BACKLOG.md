@@ -34,3 +34,5 @@
 Track remaining work here through release. Reference validation, illustrative modeling, interaction tests and hardware verification have distinct scopes.
 
 - **V7.14** Show source-scoped swept volume and Nissan exterior dimensions. Node regressions passed.
+
+- **V7.15** Add articulated small ends, pin bosses, bearing webs and head flange details. Node regressions passed.
