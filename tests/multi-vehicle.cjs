@@ -98,3 +98,8 @@ for(let x of detail){assert(x.m.v.every(v=>v.every(Number.isFinite)));assert(x.m
 buildPresentation();let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}
 return summary;
 `);console.log('V7.3 detailed engine smoke passed:',detailTest(assert));
+
+// Mobile structural checks (real touch/browser validation separate).
+for(const key of ['model','parts','details','controls'])assert(html.includes('data-mobile-tab="'+key+'"'));
+for(const token of ['touch-action:pan-y','touch-action:none','46svh','pointercancel','onlostpointercapture','partListKey','installMobileNavigation()','aria-pressed','main[hidden]'])assert(html.includes(token));
+console.log('Mobile navigation structural smoke passed');
