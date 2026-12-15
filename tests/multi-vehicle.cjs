@@ -106,3 +106,19 @@ console.log('Mobile navigation structural smoke passed');
 
 const ia=s.indexOf('const ISSUE_LIBRARY='),ib=s.indexOf('function installIssueLibrary');
 new Function('assert',s.slice(a,b)+'\n'+s.slice(ia,ib)+`for(let id of Object.keys(VEHICLES)){variant=id;build();buildEngineDetail();buildPresentation();let issues=vehicleIssues();assert.equal(issues.length,25);assert.equal(new Set(issues.map(i=>i.id)).size,25);for(let i of issues){assert(i.check&&i.repair&&i.symptoms);assert(issueTargets(i).length);if(i.source)assert(i.source.applies(vehicleProfile()))}}`)(assert);console.log('300 issue entries and model anchors passed');
+
+const guideStart=s.indexOf('const ISSUE_LIBRARY='),guideEnd=s.indexOf('function installIssueLibrary');
+new Function('assert',s.slice(a,b)+'\n'+s.slice(guideStart,guideEnd)+'\n'+obd+String.raw`
+const good={loop:2,ect:90,speed:0};
+const rows=[...Array.from({length:3},()=>({...good,rpm:800,st:5,lt:15})),...Array.from({length:3},()=>({...good,rpm:2000,st:1,lt:3}))];
+assert(issueEvidence(VEHICLES.rs,[],rows).some(i=>i.id==='lean'));
+assert.equal(issueEvidence(VEHICLES.rs,[],rows.map(r=>({...r,loop:1}))).length,0);
+assert(issueEvidence(VEHICLES['rogue-sl-fwd'],['p17f0'],[]).some(i=>i.id==='cvt'));
+assert.equal(issueEvidence(VEHICLES.rs,['P17F0'],[]).length,0);
+assert.equal(issueEvidence(VEHICLES['rogue-sl-fwd'],['P0299'],[]).length,0);
+assert.equal(issueEvidence(VEHICLES.rs,['PZZZZ'],[]).length,0);
+assert(issueEvidence(VEHICLES.rs,['P0171','p0171'],[]).every(i=>i.reasons.length===1));
+let record={schema:1,profileId:'rs',source:'demo',samples:[{time:0,st:5,lt:15},{time:1,st:null,lt:3}]};
+let validated=validateRecording(record,'rs');assert(Math.abs(validated.samples[0].total-20.75)<1e-8);assert.equal(validated.samples[1].total,null);assert.equal(replaySnapshot(validated,99).index,1);assert.equal(replaySnapshot(validated,-9).index,0);
+assert.throws(()=>validateRecording(record,'rx'));assert.throws(()=>validateRecording({...record,source:'unknown'},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:1},{time:0}]},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:0,st:'5'}]},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:0,st:1e308,lt:1e308}]},'rs'));
+`)(assert);console.log('Evidence matching and replay validation passed');
