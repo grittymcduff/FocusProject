@@ -58,6 +58,7 @@ const result={};
 function check(ok,label){if(!ok)throw Error(variant+': '+label)}
 for(let id of Object.keys(VEHICLES)){
  variant=id;build();const original=parts.length;buildPresentation();const p=vehicleProfile(),v=parts.filter(x=>x.presentation),m=triangulateModel(parts);
+ check(parts.every(x=>x.name.trim()&&x.description.trim()&&groups[x.g]),"named parts with descriptions");
  check(parts.every((x,i)=>x.id===i),'IDs');check(m.out.every(Number.isFinite),'finite mesh');check(m.out.length===m.total*7,'mesh stride');
  check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
  check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");
@@ -91,6 +92,7 @@ assert.equal(summary['rogue-sl-fwd'],summary['rogue-sl-awd']);assert(summary['xc
 `);console.log('Engine onboarding smoke passed:',architectureTest(assert));
 
 const detailTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
+const flags=new Float32Array(80);[1,1,0,2,1].forEach((x,i)=>flags[i*16+7]=x);assert.deepEqual(drawRanges({bounds:[0,3,6,9,12].map(first=>({first})),total:15},flags),[[{start:0,end:6},{start:12,end:15}],[{start:9,end:12}]]);
 const sweep=sweptTube([[0,0,0],[0,1,0],[1,1,0]],.1);assert.equal(sweep.f.length,48);for(let j=0;j<5;j++){const ring=sweep.v.slice(j*12,j*12+12),center=mul(ring.reduce(add),1/12);for(const v of ring)assert(Math.abs(Math.hypot(...sub(v,center))-.1)<1e-8);if(j)assert(dot(sub(ring[0],ring[6]),sub(sweep.v[j*12-12],sweep.v[j*12-6]))>0)}
 let summary={};assert.equal(Object.keys(ENGINE_DETAIL_PROFILES).length,Object.keys(ENGINE_ARCHITECTURES).length);
 for(const id of Object.keys(ENGINE_ARCHITECTURES))assert.notEqual(referenceScope(id),"Source review pending.");

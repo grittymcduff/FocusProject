@@ -50,3 +50,5 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.21** Link findings to highlighted assemblies and compare readings to a pinned sample. Node regressions passed.
 
 - **V7.22** Expand investigation coverage and check Nissan bulletin prerequisites against TCM reports. Node regressions passed.
+
+- **V7.23** Batch visible WebGL ranges and add keyboard selection and six-view browser coverage. Node regressions passed.

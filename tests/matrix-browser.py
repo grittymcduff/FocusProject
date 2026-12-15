@@ -1,0 +1,44 @@
+"""Exercise six presets per profile. Alternate desktop and phone viewports."""
+from io import BytesIO
+from pathlib import Path
+import os
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+url = os.getenv('EXPLORER_URL', 'http://127.0.0.1:8123/')
+out = Path(os.getenv('SCREEN_DIR', '/tmp/workshop-matrix'))
+out.mkdir(exist_ok=True, parents=True)
+modes = ['Show', 'Bay', 'Cabin', 'Under', 'Tech', 'Xray']
+with sync_playwright() as runtime:
+    browser = runtime.chromium.launch(executable_path=os.getenv('CHROMIUM', '/usr/bin/chromium'),
+                                      args=['--enable-unsafe-swiftshader'])
+    page = browser.new_page()
+    page.set_default_timeout(90000)
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(url)
+    profiles = page.locator('#variant option').evaluate_all('opts=>opts.map(o=>o.value)')
+    assert len(set(profiles)) == 12
+    for i, profile in enumerate(profiles):
+        mobile = (i + int(os.getenv('REVERSE_VIEWPORT', '0'))) % 2
+        page.set_viewport_size({'width': 390 if mobile else 1280, 'height': 900})
+        page.goto(url+'?vehicle='+profile)
+        assert page.input_value('#variant') == profile
+        frames = set()
+        for mode in modes:
+            # Invoke the actual preset handler while leaving the mobile model tab open.
+            page.evaluate("mode => document.getElementById('vis'+mode).click()", mode)
+            page.wait_for_function("!raf && !!gfxActive()")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), profile
+            shot = page.locator('#stage').screenshot()
+            image = Image.open(BytesIO(shot)).convert('RGB')
+            w,h = image.size
+            crop = image.crop((w//4,h//4,3*w//4,3*h//4))
+            assert max(b-a for a,b in crop.getextrema()) > 45, (profile,mode)
+            pixels = crop.tobytes()
+            assert pixels not in frames, (profile,mode)
+            frames.add(pixels)
+            image.save(out/f'{profile}-{w}-{mode}.png')
+            assert not errors, errors
+        print(profile, w, len(frames), flush=True)
+    browser.close()
