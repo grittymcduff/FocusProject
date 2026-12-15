@@ -29,3 +29,8 @@
 - Reference scope appears beside the source link. Cached WebGL finishes and base colors and skipped hidden pose calculations. No measured hardware speedup claimed.
 - Final regression run passed all three Node suites, the 12-profile Chromium matrix, mobile synthetic telemetry and expiration, paint restoration and offline Canvas reload. See ONBOARDING.md for release and evidence review.
 - Outstanding validation includes service worker upgrades with populated records, physical devices and vehicle hardware. Extend guided workflows only with evidence scoped to each drivetrain. No manufacturer commands added.
+
+## V8 development
+Track remaining work here through release. Reference validation, illustrative modeling, interaction tests and hardware verification have distinct scopes.
+
+- **V7.14** Show source-scoped swept volume and Nissan exterior dimensions. Node regressions passed.
