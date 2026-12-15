@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.2
+# Multi-Vehicle Mechanical Explorer v7.3
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -98,3 +98,11 @@ The shared modeling platform now varies bore radius, relative piston travel, cyl
 7. Add model-specific references, local case isolation, and manufacturer navigation automatically via registry. Do not describe any vehicle as finished or service-accurate until reference-led geometry and routing have been validated.
 
 Tests enforce architecture mapping, cylinder count, reference presence, port/direct fuel topology on the shared platform, relative piston travel, and prior twelve-profile regression coverage.
+
+
+## V7.3 — engine detail parity pass
+All eight engine families have explicit ENGINE_DETAIL_PROFILES and a second geometry layer covering crankcase, sump, head, cam cover, fastener bosses, sealing rims, cam supports, curved intake/exhaust branches, timing guides, accessories, lubrication, cooling, ventilation and wiring. Turbocharged profiles receive additional illustrative turbo parts; naturally aspirated profiles do not. Fuel-specific seals and electrified thermal interfaces are conditional. Original component IDs and diagnostic anchors are preserved; no new diagnostic commands. Each of the twelve profiles receives 106–126 new part instances. The existing shader/Canvas mesh format remains unchanged.
+
+This is a consistent subsystem coverage pass, not equal total part counts or independently verified CAD. Detail parameters are artistic, and generic modeling helpers are still shared. Some meshes overlap earlier schematic surfaces; cutaway removes added casting envelopes but exact collision and packaging are unverified. No verified service locations or routing are implied. Race, Volvo and other unknown engine specifications remain unverified. Browser/GPU and adapter testing remain necessary.
+
+Future onboarding must define ENGINE_DETAIL_PROFILES as well as ENGINE_ARCHITECTURES and ENGINE_IDS, with source-backed mechanical distinctions and unknowns explicitly noted. Regression tests require all twelve profiles to have the covered groups, correct conditional turbo topology, preserved original identities, valid meshes, and a provisional 150k triangle budget. This is a structural budget, not an FPS measurement.
