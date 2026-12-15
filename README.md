@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.5
+# Multi-Vehicle Mechanical Explorer v7.6
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -112,3 +112,12 @@ Phones and smaller touch screens use sticky Model / Parts / Details / Controls t
 
 ## V7.5 vehicle issue guide
 Common issues in the header opens 25 prioritized diagnostic topics per profile, with symptoms, confirmation checks, conditional repairs, searchable text and component links. Topics share applicable general diagnostic entries; ordering is editorial, not measured prevalence. Selected campaigns/bulletins have direct NHTSA document links and VIN applicability cautions. Links resolve to illustrative components or related assemblies, not exact service locations. No automatic diagnosis or parts replacement. RX topics are conceptual competition troubleshooting, not reliability statistics. New profiles must pass 25 unique issue and model-anchor checks. Browser navigation and deployment remain unverified.
+
+
+## V7.6 — evidence-linked diagnostics, adapter report, replay
+
+- Common issues accepts manually entered diagnostic trouble codes; matching topics are restricted to the selected profile's issue guide. Live OBD matches successfully decoded DTCs and recorded warm closed-loop stationary fuel-trim contrasts against the same library. Open related issue guide after disconnecting or stopping the demo, then use the existing component links. These are investigation prompts, not diagnoses, failure probabilities or repair mandates. No new scanner commands or enhanced PIDs are enabled.
+- Adapter and supported channels reports the identity from the existing ATZ handshake, configured serial baud and CAN protocol, and monitored PIDs advertised in the existing capability discovery. Export JSON locally. Identity is not authenticated; absent PIDs may indicate incomplete discovery, not confirmed lack of support.
+- Export replay JSON after stopping a recording. Import the JSON in the selected vehicle profile with no live adapter or demo active; scrub samples or play at 1×, 4× or 10×, using recorded time gaps clamped to 30 ms–10 s. Replay uses the existing metrics, plots, findings and issue matching, with explicit file-declared vehicle or synthetic source labels. It does not overwrite live recordings or query an adapter. Historical DTC reports are separate; replay does not infer codes. Playback pauses when the panel or document is hidden. No background work or upload. JSON limit 20 MB and 18,000 samples.
+- New recordings cannot append to prior connection epochs. Cross-session or different-source DTC and recorded-sample evidence is not combined. Invalid/mismatched replay files and nonfinite/nonmonotonic samples are rejected. The manual guide accepts generic and selected manufacturer code hints, but unsupported codes remain unmatched.
+- Structural regression tests cover evidence applicability, closed-loop screening, duplicate codes, replay validation, wrong vehicle/source, malformed times and values, and prior functionality. Browser interaction, real scanner hardware, and public deployment still require validation.
