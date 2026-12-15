@@ -18,11 +18,17 @@ with sync_playwright() as runtime:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url)
     profiles = page.locator('#variant option').evaluate_all('opts=>opts.map(o=>o.value)')
-    assert len(set(profiles)) == 12
+    assert len(set(profiles)) == 14
+    if os.getenv('FORD_PAIR'):
+        profiles = ['model-t', 'f150', 'f150', 'model-t']
     for i, profile in enumerate(profiles):
         mobile = (i + int(os.getenv('REVERSE_VIEWPORT', '0'))) % 2
         page.set_viewport_size({'width': 390 if mobile else 1280, 'height': 900})
-        page.goto(url+'?vehicle='+profile)
+        if page.input_value('#variant') != profile:
+            page.select_option('#variant', profile)
+            page.wait_for_url('**/*vehicle='+profile+'*')
+        else:
+            page.goto(url+'?vehicle='+profile)
         assert page.input_value('#variant') == profile
         frames = set()
         for mode in modes:
@@ -39,6 +45,26 @@ with sync_playwright() as runtime:
             assert pixels not in frames, (profile,mode)
             frames.add(pixels)
             image.save(out/f'{profile}-{w}-{mode}.png')
+            assert not errors, errors
+        if profile in ('model-t', 'f150'):
+            classic = profile == 'model-t'
+            assert not page.locator('#liveOBD').count()
+            assert page.locator('#visHatch').evaluate('b=>b.hidden') == classic
+            assert page.locator('#visRearLeft').evaluate('b=>b.hidden') != classic
+            assert page.locator('#visLeft').evaluate('b=>b.hidden') == classic
+            assert page.locator('#gfxFlow option[value=pcv]').count() == int(not classic)
+            page.locator('#issueLaunch').click()
+            assert page.locator('#issueEvidencePanel').is_visible() != classic
+            if not classic:
+                page.fill('#issueCodes', 'P0306')
+                page.click('#issueApply')
+                assert 'Misfire' in page.inner_text('#issueMatches')
+            page.fill('#issueSearch', 'magneto' if classic else 'distributor')
+            topic = page.locator('#issueRows details').first
+            if not topic.evaluate('d=>d.open'):
+                topic.locator('summary').click()
+            topic.locator('button',has_text='View ').first.click()
+            assert page.evaluate('selected !== null && inScope(parts[selected])')
             assert not errors, errors
         print(profile, w, len(frames), flush=True)
     browser.close()

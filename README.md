@@ -1,6 +1,17 @@
-# Multi-Vehicle Mechanical Explorer v8.1
+# Multi-Vehicle Mechanical Explorer v8.2
 
-Explore 12 configurations built from eight engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+Explore 14 configurations built from ten engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V8.2 • Two rear-drive Fords
+
+- [1925 Ford Model T Touring](https://grittymcduff.github.io/FocusProject/?vehicle=model-t&view=showroom) has a side-valve four, three opening doors, transverse springs, wood-spoke wheels, a planetary transmission and a torque tube. Its 31 investigations use mechanical observations. There is no OBD interface.
+- [1996 Ford F-150](https://grittymcduff.github.io/FocusProject/?vehicle=f150&view=showroom) represents the regular cab with an eight-foot box, 4.9 L EFI six, manual five-speed and rear drive. Try the tailgate and the engine bay. Its 35 investigations include manual code matching for cylinders 1–6. Use a compatible external scanner. The workshop's CAN adapter does not cover this truck.
+
+The [period Ford manual](https://www.gutenberg.org/files/46206/46206-h/46206-h.htm) describes earlier Model T systems, including thermosyphon cooling and splash lubrication. The [1996 Ford guide](https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306) covers the powertrain and shows 4.9 L service points on printed page 307. Secondary references cover the [Touring body and track](https://en.wikipedia.org/wiki/Ford_Model_T), [L-head engine](https://en.wikipedia.org/wiki/Ford_Model_T_engine), [pickup wheelbase](https://en.wikipedia.org/wiki/Ford_F-Series_(ninth_generation)) and [300 six](https://en.wikipedia.org/wiki/Ford_straight-six_engine).
+
+Both original procedural models normalize the wheelbase to five scene units. Body contours, clearances, hose paths, panel motion and cycle phases are illustrative. Confirm equipment and modifications on the actual vehicle. The Model T bonnet lifts as a unit for visibility.
+
+Run `sh tests/run.sh` for regressions. With the site running at localhost port 8123, run `FORD_PAIR=1 python tests/matrix-browser.py` for six presets on both profiles at desktop and phone widths. Set `EXPLORER_URL` to override the server.
 
 ## V8.1 • 2016 Focus RS road car
 

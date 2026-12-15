@@ -18,7 +18,7 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
     profiles = page.locator("#variant option").evaluate_all("opts=>opts.map(o=>o.value)")
-    assert len(set(profiles)) == 12
+    assert len(set(profiles)) == 14
     for i, profile in enumerate(profiles):
         mobile = i % 2
         if mobile:

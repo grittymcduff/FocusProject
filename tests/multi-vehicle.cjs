@@ -6,7 +6,7 @@ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(scripts.length,5);scripts.forEach(s=>new Function(s));
 const s=scripts[0],a=s.indexOf('const palette='),b=s.indexOf('function inScope('),c=s.indexOf('function triangulateModel('),d=s.indexOf('function gpuEngine(');
 const test=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
-const ids=Object.keys(VEHICLES);assert.equal(ids.length,12);assert.equal(new Set(ids.map(caseStorageKey)).size,12);assert.deepEqual(manufacturerGroups().map(g=>[g.name,g.profiles.length]),[['Ford',8],['Nissan',2],['Volvo',2]]);assert.equal(caseStorageKey('rs'),'focus-workshop-cases-v3');
+const ids=Object.keys(VEHICLES);assert.equal(ids.length,14);assert.equal(new Set(ids.map(caseStorageKey)).size,14);assert.deepEqual(manufacturerGroups().map(g=>[g.name,g.profiles.length]),[['Ford',10],['Nissan',2],['Volvo',2]]);assert.equal(caseStorageKey('rs'),'focus-workshop-cases-v3');
 const summary={};
 for(let id of ids){variant=id;build();let p=vehicleProfile(),mesh=triangulateModel(parts);
 assert(parts.every((x,i)=>x.id===i));assert(mesh.out.every(Number.isFinite));assert.equal(mesh.out.length,mesh.total*7);
@@ -15,7 +15,7 @@ if(id==='rs')assert.equal(parts.length,774);if(id==='rx')assert.equal(parts.leng
 if(p.family==='escape'){assert.equal(parts.some(x=>x.g==='turbo'),p.turbo);assert.equal(parts.some(x=>x.g==='hybrid'),p.hybrid);assert.equal(parts.some(x=>x.name.startsWith('Propeller shaft')),p.drivetrain==='AWD');assert.equal(parts.some(x=>x.name.startsWith('Charge inlet')),p.plugIn);if(p.hybrid)assert(parts.filter(x=>x.g==='hybrid').every(x=>x.description.includes('HIGH VOLTAGE')));}
 if(p.family==='rogue'){assert(parts.some(x=>x.name.startsWith('CVT variable pulley')));assert(!parts.some(x=>x.g==='turbo'||x.g==='hybrid'));assert.equal(parts.some(x=>x.name.startsWith('Propeller shaft')),p.drivetrain==='AWD')}if(p.family==='xc60'){assert(parts.some(x=>x.g==='turbo'));assert.equal(parts.some(x=>x.name.startsWith('48-V battery')),p.mildHybrid);assert.equal(parts.some(x=>x.name.startsWith('Rear electric drive motor')),p.electricRear);assert.equal(parts.some(x=>x.name.startsWith('Propeller shaft')),!p.electricRear)}
 for(let angle of [0,90,180,240,360,480,540,719])for(let part of parts){let pose=enginePose(part,angle,true);assert([...pose.d,pose.a,pose.sy].every(Number.isFinite));assert(pose.sy>0);}
-if(p.family!=='focus')for(let route of Object.values(escapeFlowPaths(p)))for(let edge of route.edges)for(let name of edge)assert(parts.some(x=>x.name.includes(name)));
+if(p.family!=='focus'&&!fordLayout(p))for(let route of Object.values(escapeFlowPaths(p)))for(let edge of route.edges)for(let name of edge)assert(parts.some(x=>x.name.includes(name)));
 summary[id]={parts:parts.length,triangles:mesh.total/3};
 }
 assertCaseProfile({},'rs');assertCaseProfile({profileId:'escape15-fwd'},'escape15-fwd');assert.throws(()=>assertCaseProfile({},'escape15-fwd'));assert.throws(()=>assertCaseProfile({profileId:'rs'},'escape15-fwd'));
@@ -60,8 +60,14 @@ for(let id of Object.keys(VEHICLES)){
  variant=id;build();const original=parts.length;buildPresentation();const p=vehicleProfile(),v=parts.filter(x=>x.presentation),m=triangulateModel(parts);
  check(parts.every(x=>x.name.trim()&&x.description.trim()&&groups[x.g]),"named parts with descriptions");
  check(parts.every((x,i)=>x.id===i),'IDs');check(m.out.every(Number.isFinite),'finite mesh');check(m.out.length===m.total*7,'mesh stride');
- check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
- check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");
+ if(!fordLayout(p)){check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
+ check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");}else{
+ check(parts.some(x=>x.name==='Rear axle housing'),'rear axle');
+ if(id==='model-t'){
+ check(parts.filter(x=>x.name.includes('wooden spoke')).length===48,'wood wheels');
+ check(!parts.some(x=>/caliper|brake disc|Injector|Coolant pump|PCV/.test(x.name)),'period systems');
+ }else check(v.filter(x=>x.name.startsWith('Bed rib')).length>6,'pickup box');
+ }
  const track=parts.find(x=>x.name==="Front right wheel / tire").p[0]*2;check(track<2*visualProfile().width,"track inside fenders");if(p.family==="rogue")check(Math.abs(track/5-62.8/106.5)<1e-8,"Rogue track ratio");
  check(v.filter(part=>part.name.includes("paired spoke")).length===(id==="rs"?20:0),"RS split wheels");
  if(id==="rs"){
@@ -69,10 +75,11 @@ for(let id of Object.keys(VEHICLES)){
   check(v.filter(part=>part.name.startsWith("Exhaust tip")).length===2,"dual outlets");
   const tire=parts.find(part=>part.name==="Front left wheel / tire");check(Math.abs(Math.max(...tire.m.v.map(v=>v[1]))-.6723)<.001,"RS tire silhouette");
  }
- check(v.filter(x=>x.name.includes('bumper corner')).length===4,'corner closures');check(v.filter(x=>x.name.startsWith('Vent vane')).length===12,'dash vents');
+ if(!fordLayout(p)){check(v.filter(x=>x.name.includes('bumper corner')).length===4,'corner closures');check(v.filter(x=>x.name.startsWith('Vent vane')).length===12,'dash vents');}
  check(v.some(x=>x.g==='cabin'),'cabin');check(v.some(x=>x.g==='bay'),'bay');check(v.some(x=>x.paintable),'paint');check(v.some(x=>x.name.includes('charge pipe'))===p.turbo,'turbo pipe');
  for(let key of ['hood','hatch','left','right','rearLeft','rearRight']){
- let panels=v.filter(x=>x.hinge===key);check(panels.length>=(key==='hood'?1:2),'hinge parts '+key);check(panels.every(x=>JSON.stringify(x.p)===JSON.stringify(panels[0].p)),'shared pivot '+key);
+ let panels=v.filter(x=>x.hinge===key);if(fordLayout(p)&&!(id==='model-t'?['hood','right','rearLeft','rearRight']:['hood','left','right','hatch']).includes(key)){check(!panels.length,'absent hinge');continue}
+ check(panels.length>=(key==='hood'?1:2),'hinge parts '+key);check(panels.every(x=>JSON.stringify(x.p)===JSON.stringify(panels[0].p)),'shared pivot '+key);
  presentation[key]=true;
  for(let panel of panels){let r=visualRotation(panel);check(r.a!==0||r.b!==0,'hinge angle');for(let x of panel.m.v){let y=visualRotate(x,r.a,r.b);check(y.every(Number.isFinite),'finite hinge');check(Math.abs(Math.hypot(...y)-Math.hypot(...x))<1e-7,'rigid hinge')}}
  presentation[key]=false;
@@ -86,12 +93,12 @@ return result;
 `);console.log('V7 presentation smoke passed:',vis(assert));
 
 const architectureTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
-assert.equal(Object.keys(ENGINE_ARCHITECTURES).length,8);
+assert.equal(Object.keys(ENGINE_ARCHITECTURES).length,10);
 assert.equal(Object.keys(ENGINE_IDS).length,Object.keys(VEHICLES).length);
 assert.throws(()=>engineArchitecture({id:'missing',cylinders:4}));
 let summary={};
 for(let id of Object.keys(VEHICLES)){variant=id;build();let p=vehicleProfile(),a=engineArchitecture(),d=engineDimensions();assert.equal(a.cyl,p.cylinders);assert(a.source.startsWith('https://'));assert(d.throwRadius>0);assert.equal(d.phase.length,p.cylinders);
-if(p.family!=='focus'){assert(parts.some(x=>x.name===a.name+' • sculpted cover concept'));assert.equal(parts.some(x=>x.name.startsWith('High-pressure fuel pump')),a.injection==='direct');assert.equal(parts.filter(x=>x.name.includes('• port')&&x.name.startsWith('Injector ')).length,a.injection==='port'?p.cylinders:0);
+if(p.family!=='focus'){if(fordLayout(p))buildEngineDetail();else assert(parts.some(x=>x.name===a.name+' • sculpted cover concept'));assert.equal(parts.some(x=>x.name.startsWith('High-pressure fuel pump')),a.injection==='direct');assert.equal(parts.filter(x=>x.name.includes('• port')&&x.name.startsWith('Injector ')).length,a.injection==='port'?p.cylinders:0);
 let piston=parts.find(x=>x.name==='Piston 1 • crown & skirt');assert(Math.abs(enginePose(piston,0,true).d[1]-enginePose(piston,180,true).d[1]-2*d.throwRadius)<1e-8);}
 summary[id]=ENGINE_IDS[id];}
 assert.equal(summary['rogue-sl-fwd'],summary['rogue-sl-awd']);assert(summary['xc60-b5-awd']!==summary['xc60-t8-awd']);return summary;
@@ -105,7 +112,7 @@ for(const id of Object.keys(ENGINE_ARCHITECTURES))assert.notEqual(referenceScope
 assert.match(referenceDimensions(VEHICLES.rs),/2261/);assert.match(referenceDimensions(VEHICLES["rogue-sl-fwd"]),/2488/);assert.match(referenceDimensions(VEHICLES.rx),/pending/);
 for(let id of Object.keys(VEHICLES)){variant=id;build();let original=parts.slice();let n=buildEngineDetail();let p=vehicleProfile(),detail=parts.filter(x=>x.engineDetail);
 assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[i]===x));assert(parts.every((x,i)=>x.id===i));
-for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert(detail.some(x=>x.g===g));
+for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert.equal(detail.some(x=>x.g===g),!(id==='model-t'&&g==='pcv'),id+' '+g);
 assert.equal(detail.some(x=>x.g==='turbo'),p.turbo);
 assert.equal(detail.filter(x=>x.name.endsWith("tapered scroll")).length,p.turbo?2:0);
 assert.equal(detail.filter(x=>x.name.startsWith('Curved intake runner envelope')).length,p.cylinders);
@@ -133,7 +140,9 @@ for(let cylinder=1;cylinder<=p.cylinders;cylinder++){
 }
 assert(detail.every(x=>x.description.includes('not OEM CAD')));
 for(let x of detail){assert(x.m.v.every(v=>v.every(Number.isFinite)));assert(x.m.f.every(f=>f.length>=3&&f.every(i=>Number.isInteger(i)&&i>=0&&i<x.m.v.length)));let q=enginePose(x,360,true);assert([...q.d,q.a,q.sy].every(Number.isFinite));}
-buildPresentation();let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}
+buildPresentation();
+if(fordLayout(p))for(let route of Object.values(escapeFlowPaths(p)))for(let edge of route.edges)for(let name of edge)assert(parts.some(x=>x.name.includes(name)),name);
+let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}
 return summary;
 `);console.log('V7.3 detailed engine smoke passed:',detailTest(assert));
 
@@ -168,7 +177,7 @@ const keys=new Set();
 for(let p of Object.values(VEHICLES)){variant=p.id;build();buildEngineDetail();buildPresentation();keys.add(serviceStorageKey(p.id));
  let snap={profileId:p.id,values:{rpm:800,map:34,ect:92,st:5,lt:15,purge:0,rail:null,throttle:4,o2Eq:1}};
  const scan={...snap,live:true,at:10};assert(telemetryAvailable(scan,p.id,12010,false));assert(!telemetryAvailable(scan,p.id,12011,false));assert(!telemetryAvailable(scan,p.id,11,true));assert(!telemetryAvailable(scan,"other",11,false));assert(telemetryAvailable(snap,p.id,20000,false));
- let sensors=sensorOverlayRows(p.id,snap);assert(sensors.some(x=>x.key==='rpm'));assert(sensors.some(x=>x.key==='map'));assert(!sensors.some(x=>x.key==='rail'));assert(sensors.every(x=>parts[x.target.id]===x.target));assert.equal(sensorOverlayRows('other',snap).length,0);
+ let sensors=sensorOverlayRows(p.id,snap);if(p.id==='model-t')assert.deepEqual(sensors,[]);else{assert(sensors.some(x=>x.key==='rpm'));if(p.id!=='f150')assert(sensors.some(x=>x.key==='map'));}assert(!sensors.some(x=>x.key==='rail'));assert(sensors.every(x=>parts[x.target.id]===x.target));assert.equal(sensorOverlayRows('other',snap).length,0);
  const row={key:"rpm",value:950};assert.equal(channelDelta(row,snap,snap),150);assert.equal(channelDelta(row,snap,{...snap,source:"other"}),null);const ctx={profileId:p.id,matches:[{id:"misfire"},{id:"misfire"}]};const related=evidenceTargets(p,ctx);assert(related.length);assert.equal(new Set(related).size,related.length);assert.deepEqual(evidenceTargets(p,{...ctx,profileId:"other"}),[]);
  for(let issue of vehicleIssues(p)){let steps=guidedSteps(issue);assert.equal(steps.length,5);assert(steps.every(s=>s.text&&s.title))}
 }

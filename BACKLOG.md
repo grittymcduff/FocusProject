@@ -1,5 +1,10 @@
 # Workshop development
 
+## V8.2 • Ford profiles
+- Added the 1925 Touring and 1996 regular cab long bed. Node regression suites passed. Chromium rendered six distinct presets for each Ford at both 1280 and 390 px widths. Checked issue navigation and cylinder-six matching.
+- Pending reference work includes confirming individual routing and clearances against year-specific drawings, modeling separate bonnet leaves and verifying the truck with physical scan reports.
+- Next iteration requested by the user is vehicle entry from a search box. Keep user-created profiles separate from curated vehicles and label unknown fitment explicitly.
+
 ## V7.8 • completed
 - Shared swept geometry for engine and bay lines across eight architectures. Rounded corners retain endpoints and transported frames prevent abrupt seam changes. Existing routes remain illustrative. No new vehicle measurements.
 - Run `sh tests/run.sh` for geometry, profile, diagnostic and protocol regressions. Passed all three suites.
