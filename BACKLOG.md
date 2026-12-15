@@ -40,3 +40,5 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.16** Model tapered turbo scrolls, flanges, runner collars and accessory vents. Node regressions passed.
 
 - **V7.17** Align bay hose clamps and connect loom branches with selectable terminals. Node regressions passed.
+
+- **V7.18** Fit running gear to arches and refine glass, trim and Rogue dimensional ratios. Node regressions passed.
