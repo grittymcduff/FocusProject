@@ -122,3 +122,22 @@ let record={schema:1,profileId:'rs',source:'demo',samples:[{time:0,st:5,lt:15},{
 let validated=validateRecording(record,'rs');assert(Math.abs(validated.samples[0].total-20.75)<1e-8);assert.equal(validated.samples[1].total,null);assert.equal(replaySnapshot(validated,99).index,1);assert.equal(replaySnapshot(validated,-9).index,0);
 assert.throws(()=>validateRecording(record,'rx'));assert.throws(()=>validateRecording({...record,source:'unknown'},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:1},{time:0}]},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:0,st:'5'}]},'rs'));assert.throws(()=>validateRecording({...record,samples:[{time:0,st:1e308,lt:1e308}]},'rs'));
 `)(assert);console.log('Evidence matching and replay validation passed');
+
+const serviceStart=s.indexOf('const SERVICE_TYPES='),serviceEnd=s.indexOf('function installServiceHistory');
+new Function('assert',s.slice(a,b)+'\n'+s.slice(guideStart,guideEnd)+'\n'+s.slice(serviceStart,serviceEnd)+String.raw`
+const keys=new Set();
+for(let p of Object.values(VEHICLES)){variant=p.id;build();buildEngineDetail();buildPresentation();keys.add(serviceStorageKey(p.id));
+ let snap={profileId:p.id,values:{rpm:800,map:34,ect:92,st:5,lt:15,purge:0,rail:null,throttle:4,o2Eq:1}};
+ let sensors=sensorOverlayRows(p.id,snap);assert(sensors.some(x=>x.key==='rpm'));assert(sensors.some(x=>x.key==='map'));assert(!sensors.some(x=>x.key==='rail'));assert(sensors.every(x=>parts[x.target.id]===x.target));assert.equal(sensorOverlayRows('other',snap).length,0);
+ for(let issue of vehicleIssues(p)){let steps=guidedSteps(issue);assert.equal(steps.length,5);assert(steps.every(s=>s.text&&s.title))}
+}
+assert.equal(keys.size,Object.keys(VEHICLES).length);
+let entry={id:'one',date:'2026-12-14',mileage:60000,type:'Maintenance',title:'Oil change',notes:'Local note',due:65000,issueId:null};
+let book=validateServiceBook({schema:1,profileId:'rs',entries:[entry]},'rs');
+assert.equal(mergeServiceBooks(book,book).entries.length,1);
+assert.equal(mergeServiceBooks(book,validateServiceBook({...book,entries:[{...entry,id:'two'}]},'rs')).entries.length,2);
+assert.throws(()=>mergeServiceBooks(book,validateServiceBook({...book,entries:[{...entry,title:'changed'}]},'rs')));
+assert.throws(()=>validateServiceBook(book,'rx'));
+for(let bad of [{...entry,date:'2026-02-30'},{...entry,mileage:-1},{...entry,due:50000},{...entry,title:''}])assert.throws(()=>validateServiceBook({...book,entries:[bad]},'rs'));
+assert.throws(()=>validateServiceBook({...book,entries:[entry,entry]},'rs'));
+`)(assert);console.log('V7.7 sensor overlays, service history and 300 guided investigations passed');
