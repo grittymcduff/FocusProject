@@ -60,6 +60,7 @@ for(let id of Object.keys(VEHICLES)){
  variant=id;build();const original=parts.length;buildPresentation();const p=vehicleProfile(),v=parts.filter(x=>x.presentation),m=triangulateModel(parts);
  check(parts.every((x,i)=>x.id===i),'IDs');check(m.out.every(Number.isFinite),'finite mesh');check(m.out.length===m.total*7,'mesh stride');
  check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
+ check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");
  const track=parts.find(x=>x.name==="Front right wheel / tire").p[0]*2;check(track<2*visualProfile().width,"track inside fenders");if(p.family==="rogue")check(Math.abs(track/5-62.8/106.5)<1e-8,"Rogue track ratio");
  check(v.filter(x=>x.name.includes('bumper corner')).length===4,'corner closures');check(v.filter(x=>x.name.startsWith('Vent vane')).length===12,'dash vents');
  check(v.some(x=>x.g==='cabin'),'cabin');check(v.some(x=>x.g==='bay'),'bay');check(v.some(x=>x.paintable),'paint');check(v.some(x=>x.name.includes('charge pipe'))===p.turbo,'turbo pipe');
