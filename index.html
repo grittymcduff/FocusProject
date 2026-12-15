@@ -714,6 +714,16 @@ function buildPresentation(){
  rounded('cabin','Cabin floor trim',[0,-.64,.70],[3.43,.12,4.18],'#30383e',cabin);
  if(q.road){
   // Gauge artwork is static. No value is implied or sent to telemetry.
+  // Close the footwells and luggage compartment behind the articulated panels.
+  const liner=trim;
+  B('cabin','Luggage floor',[0,-.227,2.97],[3.12,.115,1.246],'#273039',[0,.38,0],d,2,{...opts,...cabin});
+  B('cabin','Rear scuff plate',[0,.018,3.59],[3.21,.171,.158],'#353e46',[0,.4,0],d,2,{...opts,...trim});
+  B('cabin','Lower dash bulkhead',[0,.22,-1.429],[3.47,1.39,.132],'#1d262e',[0,.4,0],d,2,{...opts,...liner});
+  for(const s of [-1,1]){
+   rounded('cabin','Cargo liner '+s,[s*1.613,.279,2.814],[.342,1.037,1.427],'#252f37',liner);
+   B('cabin','Footwell end trim '+s,[s*1.654,-.014,-1.438],[.197,1.15,.38],'#232c35',[0,.48,0],d,2,{...opts,...trim});
+   R('cabin','Front sill trim '+s,[s*1.691,-.507,-1.65],[s*1.691,-.507,.254],.059,'#64707b',[0,.4,0],d,2,{...opts,...metal});
+  }
   const dial=(name,x,y,z,radius)=>{
    const detail={...opts,...trim},e=[0,.45,.4];
    Y('cabin',name+' face',[x,y,z],radius,.025,'#101c29',e,d,2,'z',24,0,detail);
@@ -1079,6 +1089,8 @@ function installPresentation(){
  $('visMesh').onchange=e=>{presentation.detail=e.target.value==='detail';presentation.mode='technical';if(!presentation.detail&&['cabin','bay'].includes(scope))scope='vehicle';selected=null;isolated=null;ui()};
  $('visPaint').onchange=e=>{presentation.paint=e.target.value||null;ui()};
  for(let [id,key] of [['visHood','hood'],['visHatch','hatch'],['visLeft','left'],['visRight','right'],['visRearLeft','rearLeft'],['visRearRight','rearRight']])$(id).onclick=()=>{if(!presentation.detail)return;if(scope!=='vehicle'&&scope!=='shell'){mode('showroom')}body=true;presentation[key]=!presentation[key];ui()};
+ const initialView=new URL(location.href).searchParams.get("view");
+ if(["showroom","technical","xray","cabin","bay","under"].includes(initialView))mode(initialView);
  syncPresentation();
 }
 function syncPresentation(){if(!$('visualPanel'))return;$('visMesh').value=presentation.detail?'detail':'legacy';$('visPaint').value=presentation.paint||'';for(let [id,key,label] of [['visHood','hood','Hood'],['visHatch','hatch','Hatch'],['visLeft','left','Left front door'],['visRight','right','Right front door'],['visRearLeft','rearLeft','Left rear door'],['visRearRight','rearRight','Right rear door']]){let b=$(id);b.disabled=!presentation.detail;b.textContent=label+': '+(presentation[key]?'open':'closed')}}

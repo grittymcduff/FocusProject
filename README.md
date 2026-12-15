@@ -2,6 +2,18 @@
 
 Explore 12 configurations built from eight engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
 
+## V8.1 • 2016 Focus RS road car
+
+[Showroom](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=showroom) · [Engine bay](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=bay) · [Cabin](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=cabin) · [Underbody](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=under)
+
+The road RS uses its own procedural bodywork. A private set of 48 photographs informed the profile, hood, swept lights, intake openings, wheel spokes, spoiler, tail lamps, diffuser, interior, engine compartment and underfloor. The archive and original images are excluded from the repository and the application. No photographs or traced image textures are required at runtime.
+
+The side silhouette uses the visible axle separation as a five-unit reference. The tire diameter is roughly 27% of that separation. The other proportions, panel seams, lighting, paint, covers, plumbing and mountings remain visual approximations. Perspective and wheel variants limit dimensional comparisons. The gauges are static, and the diagnostic overlays remain separate from their artwork. No manufacturer dimensions, diagnostic commands or service procedures were inferred from photos.
+
+Use the presentation controls to open the hood, doors and hatch. The bay camera is centered closer to the intake and cover. Switch to Technical for the engine assemblies. The optional `view` query accepts `showroom`, `bay`, `cabin`, `under`, `xray` or `technical`. Omitting it retains the original startup view.
+
+With the local server running, `python tests/focus-browser.py` verifies the showroom link, renders nine RS frames, opens the hatch and a door, and checks the battery guide link at phone width. Captures are local and contain only generated model views.
+
 ## V8.0 release
 
 - **Vehicle presentation** offers showroom, bay, cabin, underbody, technical and X-ray views. On narrow screens, use Controls to choose a preset and Model to return. Find components in the assembly navigator. Enter and Space select a focused part name.
@@ -13,7 +25,7 @@ Explore 12 configurations built from eight engine architectures. Select a vehicl
 
 ### Testing V8
 
-Run `sh tests/run.sh`. With the static server and Python dependencies described below, run `python tests/matrix-browser.py` for six presets per configuration, `python tests/diagnostic-browser.py` for guided evidence and baseline checks, and `python tests/upgrade-browser.py` for a disposable offline journal upgrade from commit c639e1c. The upgrade test requires Git history. The matrix alternates desktop and phone widths by configuration. Set REVERSE_VIEWPORT=1 to swap them. Chromium software rendering does not establish physical GPU speed.
+Run `sh tests/run.sh`. With the static server and Python dependencies described below, run `python tests/matrix-browser.py` for six presets per configuration, `python tests/diagnostic-browser.py` for guided evidence and baseline checks, and `python tests/upgrade-browser.py` for a disposable offline journal upgrade from V8.0 (set UPGRADE_FROM=v7.7 to check commit c639e1c). The upgrade test requires Git history. The matrix alternates desktop and phone widths by configuration. Set REVERSE_VIEWPORT=1 to swap them. Chromium software rendering does not establish physical GPU speed.
 
 ### Release history
 

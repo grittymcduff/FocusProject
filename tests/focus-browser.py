@@ -12,7 +12,8 @@ with sync_playwright() as runtime:
     page.set_default_timeout(90000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(os.getenv("EXPLORER_URL","http://127.0.0.1:8123/")+"?vehicle=rs")
+    page.goto(os.getenv("EXPLORER_URL","http://127.0.0.1:8123/")+"?vehicle=rs&view=showroom")
+    assert page.evaluate("presentation.mode === 'showroom'")
     stage = page.locator("#stage")
     frames = set()
 
