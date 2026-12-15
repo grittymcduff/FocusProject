@@ -50,7 +50,7 @@ main[hidden],main [hidden]{display:none!important}
 }
 @media(min-width:561px) and (max-width:900px){#stage{height:clamp(250px,50svh,480px)}}
 @media(max-height:500px) and (pointer:coarse){#stage{height:240px}}
-.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.1 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -494,6 +494,10 @@ function buildPresentation(){
      const zz=z+end*.764;
      strip('shell',name+'arch heel '+side+end,[[s*1.78,-.35,zz],[s*1.78,-.35,zz-end*.05]],[[s*1.68,-.65,zz],[s*1.68,-.65,zz-end*.05]],q.paint,paint);
     }
+    for(const sign of [-1,1]){
+     const first=sign<0?rows[0]:rows.at(-1);
+     strip('shell',name+'arch closure '+side+sign,first,section(z+sign*.764),q.paint,paint);
+    }
     const last=nose?N+.32:Z-.29,near=z+(nose?-.764:.764);
     skin(name+'quarter return',[near,last],paint);
     strip('shell',name+'bumper corner '+side,edge(nose?front:back,s),[...section(last)].reverse().filter((_,i)=>nose?[0,2,4,6,7].includes(i):[3,4,6,7].includes(i)),q.paint,paint);
@@ -521,6 +525,7 @@ function buildPresentation(){
    const shape=points=>points.map(([x,y])=>[s*x,y]);
    insert('Fog lamp recess '+side,shape([[1.25,.015],[1.57,.05],[1.67,-.48],[1.12,-.48],[1.02,-.27]]),N-.006,-.066,dark);
    rounded('shell','Vertical running light '+side,[s*1.475,-.219,N-.085],[.098,.352,.052],'#fff6da',glass);
+   strip('shell','Lamp backing '+side,[[1.567,.557,Z+.019],[1.815,.627,Z-.35],[1.81,.839,2.83]].map(point),[[1.50,.57,Z-.067],[1.58,.62,Z-.354],[1.68,.836,2.83]].map(point),'#831e30',trim);
    strip('shell','Tail return '+side,[[1.568,belt(Z-.29),Z-.29],[1.67,.48,Z-.29],[1.684,.13,Z-.29]].map(point),edge([[Z-.10,.8,1.55],[Z-.04,.52,1.56],back[0]],s),q.paint,paint);
    const light=[[[.93,.45,.047],[1.22,.598,.064],[1.53,.655,.16],[1.70,.766,.63]],[[1.077,.33,.038],[1.25,.359,.051],[1.56,.412,.114],[1.73,.593,.5]]];
    const lampEdge=light[0].map(([x,y,z])=>[s*x,y,N+z-.058]);
@@ -707,16 +712,56 @@ function buildPresentation(){
  if(!q.race){rounded('cabin','Rear bench cushion',[0,-.07,1.94],[2.77,.36,1.03],'#303a43',cabin);rounded('cabin','Rear bench backrest',[0,.56,2.35],[2.76,1.10,.32],'#303a43',cabin);rounded('cabin','Cargo load floor',[0,-.30,3.12],[3.12,.12,1.14],'#37444c',cabin)}
  else {R('cabin','Race cockpit harness concept',[-.83,1.29,.56],[-.83,.12,.16],.055,'red',[0,.4,0],d,1,{...opts,...rubber});}
  rounded('cabin','Cabin floor trim',[0,-.64,.70],[3.43,.12,4.18],'#30383e',cabin);
+ if(q.road){
+  // Gauge artwork is static. No value is implied or sent to telemetry.
+  const dial=(name,x,y,z,radius)=>{
+   const detail={...opts,...trim},e=[0,.45,.4];
+   Y('cabin',name+' face',[x,y,z],radius,.025,'#101c29',e,d,2,'z',24,0,detail);
+   Y('cabin',name+' bezel',[x,y,z+.016],radius,.022,'#739ed2',e,d,2,'z',24,radius*.88,detail);
+   for(let i=0;i<9;i++){
+    const t=(.80+i*.175)*Math.PI;
+    B('cabin',name+' tick '+i,[x+radius*.72*Math.cos(t),y-radius*.72*Math.sin(t),z+.02],[.008,.01,.008],'#c6e6fb',e,d,3,detail);
+   }
+   R('cabin',name+' pointer',[x,y,z+.03],[x-radius*.54,y-radius*.34,z+.03],.007,'#e53a49',e,d,3,detail);
+  };
+  rounded('cabin','Auxiliary gauge pod',[0,1.181,-1.053],[.854,.266,.447],'#1b2531',trim);
+  for(const i of [-1,0,1])dial('Auxiliary gauge '+(i+2),i*.226,1.208,-.814,.094);
+  for(const i of [-1,1]){
+   dial(i<0?'Tachometer':'Speedometer',-.87+i*.217,1.163,-.644,.139);
+   Y('cabin','Climate control '+i,[i*.191,.616,-.641],.064,.053,'#8898a3',[0,.32,.23],d,2,'z',20,.045,{...opts,...metal});
+   R('cabin','Steering lower spoke '+i,[-.86+i*.093,.905,-.56],[-.86+i*.123,.605,-.56],.03,'#7a858e',[0,.6,.4],d,2,{...opts,...metal});
+   for(const k of [-1,1]){
+    const x=i*.83+k*.341;
+    R('cabin','Seat piping '+i+' / '+k,[x,.229,.493],[x,1.22,.493],.012,'#308cc6',[0,.5,0],d,2,{...opts,...cabin});
+   }
+  }
+  B('cabin','Center screen map panel',[0,1.10,-.619],[.44,.237,.014],'#668ea4',[0,.4,0],d,2,{...opts,...glass});
+  B('cabin','Audio control panel',[0,.771,-.648],[.499,.227,.035],'#121b25',[0,.4,0],d,2,{...opts,...trim});
+  Y('cabin','Audio dial',[0,.774,-.611],.077,.032,'#95a4af',[0,.4,0],d,2,'z',24,.055,{...opts,...metal});
+  Y('cabin','Shifter surround',[0,.27,-.35],.212,.036,'#7e8993',[0,.38,0],d,1,'y',22,.18,{...opts,...metal});
+  part('cabin','Shift boot',[0,.38,-.35],cyl(.18,.213,14,'y',.063),'#1d242c',[0,.43,0],d,2,{...opts,...trim});
+  // Underfloor shields and rear box follow the visible layout, not a service route.
+  const under={...opts,...metal,underfloor:true},drop=[0,-.65,0];
+  B('drive','Rear transverse silencer',[0,-.46,3.162],[2.414,.36,.586],'#908784',drop,d,1,under);
+  for(const i of [-1,1]){
+   R('drive','Outlet bend '+i,[i*1.05,-.46,3.162],[i*1.515,-.481,3.48],.118,'#948c83',drop,d,2,under);
+   Y('drive','Tail extension '+i,[i*1.515,-.481,3.639],.128,.35,'#908880',drop,d,2,'z',20,.103,under);
+   B('drive','Rear heat shield '+i,[i*.998,-.395,1.334],[1.28,.072,1.34],'#a2a6a6',drop,d,2,under);
+   for(const k of [-1,1])B('drive','Shield emboss '+i+' / '+k,[i*.998+k*.351,-.441,1.334],[.049,.035,1.225],'#7f8789',drop,d,2,under);
+   B('drive','Underfloor inset '+i,[i*.945,-.337,-.406],[1.31,.084,2.28],'#38424c',drop,d,2,{...under,finish:'trim'});
+   B('drive','Floor rail '+i,[i*1.64,-.44,-.515],[.13,.12,2.12],'#677179',drop,d,2,under);
+   R('drive','Rear box inlet '+i,[i*.446,-.50,2.93],[i*.51,-.51,2.347],.083,'#8c8176',drop,d,2,under);
+   R('drive','Rear exhaust split '+i,[i*.51,-.51,2.347],[.335,-.45,1.587],.083,'#8c8176',drop,d,2,under);
+  }
+  R('drive','Central exhaust run',[.335,-.45,1.587],[.335,-.47,-1.53],.103,'#988b7d',drop,d,2,under);
+  B('drive','Engine undertray',[0,-.788,-2.538],[3.62,.063,1.877],'#28343e',drop,d,1,{...under,cut:true,finish:'trim'});
+  for(let i=-3;i<=3;i++)B('drive','Undertray fin '+i,[i*.46,-.834,-3.106],[.052,.05,.684],'#3b4852',drop,d,2,{...under,cut:true,finish:'trim'});
+ }
  // Visual-only engine bay packaging, no claimed exact location or routing.
  rounded('bay','Engine bay cowl',[0,1.20,fg-.10],[3.55,.18,.33],'#26323b',trim);
  for(let s of [-1,1]){rounded('bay','Inner fender liner '+s,[s*1.79,.62,-2.46],[.23,1.16,1.70],'#33404b',trim);Y('bay','Strut tower top '+s,[s*1.58,1.17,-2.47],.30,.14,'#74828e',[s*.5,.5,0],d,1,'y',28,.09,{...opts,...metal})}
  rounded('bay','Radiator upper support',[0,1.00,N+.55],[3.44,.15,.32],'#3d4952',trim);
  rounded('bay','Representative fuse-box cover',[1.37,.91,-1.95],[.48,.20,.58],'#212e37',trim);
- rounded('bay','Representative battery enclosure',[-1.47,.65,-1.93],[.61,.55,.70],'#2a343b',trim);
- let coverW=q.suv&&vehicleProfile().cylinders===3?1.45:1.76;
- rounded('bay','Engine appearance cover (illustrative)',[-.47,1.41,-2.25],[coverW,.12,.93],'#27343e',{...trim,cut:true});
- for(let i=0;i<6;i++)rounded('bay','Engine cover raised rib '+(i+1),[-.47-coverW*.36+i*coverW*.144,1.49,-2.25],[.065,.035,.63],'#43515c',{...trim,cut:true});
- Y('bay','Oil filler cap appearance',[-.88,1.53,-2.01],.16,.09,'#1d262d',[0,.4,0],d,1,'y',28,0,{...opts,...trim,cut:true});
  function curvedTube(n,points,radius,color,finish){
  // Build each sleeve normal to the terminal tangent, including sloping hoses.
  if(!n.startsWith("Loom spur"))for(const [i,terminal] of [0,points.length-1].entries()){
@@ -731,10 +776,54 @@ function buildPresentation(){
  const {v,f}=sweptTube(points,radius);
  let center=points[Math.floor(points.length/2)];return part('bay',n,center,mesh(v.map(p=>sub(p,center)),f),color,[0,.5,0],d,1,{...opts,finish,cut:true});
  }
+ // Road car appearance pieces use the photographed front-facing layout.
+ if(q.road){
+  const deck={...trim,cut:true};
+  const outline=[[-1.37,-2.38],[-1.14,-2.12],[.05,-2.12],[.39,-2.36],[.43,-2.87],[.16,-3.19],[-.96,-3.19],[-1.31,-2.99]];
+  const rim=(scale,h)=>[...outline,outline[0]].map(([x,z])=>[-.48+(x+.48)*scale,h,-2.64+(z+2.64)*scale]);
+  surf('bay','Engine appearance cover (illustrative)',[rim(1,1.24),rim(1,1.34),rim(.91,1.416),rim(.72,1.425),rim(.01,1.425),rim(0,1.425)],'#262d34',deck);
+  for(const side of [-1,1])for(let i=0;i<3;i++){
+   const z=-2.53-i*.162;
+   R('bay','Cover crease '+side+' / '+i,[-.48+side*.43,1.438,z],[-.48+side*(.726-i*.035),1.428,z+.124],.016,'#434e57',[0,.5,0],d,2,{...opts,...deck});
+  }
+  const cap=(label,x,y,z,r,c)=>Y('bay',label,[x,y,z],r,.05,c,[0,.55,0],d,1,'y',22,0,{...opts,...deck});
+  cap('Oil filler recess',-.25,1.444,-2.49,.15,'#11161d');
+  cap('Oil filler cap appearance',-.25,1.49,-2.49,.102,'#39424b');
+  cap('Dipstick recess',-.8,1.444,-2.49,.13,'#101720');
+  T('bay','Dipstick pull loop',[-.8,1.514,-2.5],.067,.017,'#ffd13e',[0,.5,0],d,2,'z',{...opts,...deck});
+  B('bay','Cover inset plaque',[-.49,1.44,-2.89],[.58,.023,.16],'#9ba9ac',[0,.45,0],d,2,{...opts,...deck});
+  B('bay','Plaque accent',[-.49,1.459,-2.878],[.42,.01,.022],'#c94436',[0,.45,0],d,2,{...opts,...deck});
+  rounded('bay','Coolant reservoir shell',[-1.51,.92,-2.7],[.4,.59,.69],'#e4dac5',deck);
+  rounded('bay','Reservoir lower chamber',[-1.51,.719,-2.7],[.401,.214,.69],'#c88360',deck);
+  cap('Reservoir cap',-1.52,1.225,-2.59,.117,'#2c3138');
+  cap('Washer filler cap',-1.396,1.156,-3.154,.132,'#269acc');
+  rounded('bay','Representative battery enclosure',[1.02,.838,-2.111],[.76,.59,.53],'#2a3036',deck);
+  rounded('bay','Airbox outer casing (illustrative)',[1.133,.905,-2.87],[.84,.48,.83],'#26313a',deck);
+  for(let i=0;i<12;i++)B('bay','Filter pleat '+(i+1),[1.12,1.168,-3.219+i*.042],[.327,.04,.025],'#c49655',[0,.42,0],d,2,{...opts,...deck});
+  B('bay','Radiator shroud',[0,1.176,-3.535],[3.04,.072,.403],'#2d3742',[0,.6,0],d,2,{...opts,...deck});
+  B('bay','Hood latch aperture',[0,1.217,-3.555],[.475,.021,.205],'#121820',[0,.6,0],d,2,{...opts,...deck});
+  B('bay','Latch tab',[-.172,1.24,-3.567],[.094,.04,.134],'#d2aa29',[0,.6,0],d,2,{...opts,...deck});
+  cap('Intake grille recess',1.12,1.202,-2.822,.285,'#0f171e');
+  Y('bay','Intake grille rim',[1.12,1.23,-2.822],.298,.082,'#46545d',[0,.5,0],d,1,'y',24,.264,{...opts,...deck});
+  for(let i=-3;i<=3;i++)for(let axis=0;axis<2;axis++){
+   const t=i*.065,len=2*Math.sqrt(.27**2-t*t);
+   B('bay','Intake grid '+axis+' / '+i,[1.12+(axis?t:0),1.245,-2.822+(axis?0:t)],axis?[.014,.024,len]:[len,.024,.014],'#53606a',[0,.45,0],d,2,{...opts,...deck});
+  }
+  curvedTube('Illustrative intake hose',[[.75,1.01,-2.87],[.57,1.22,-2.72],[.57,1.31,-2.292],[.30,1.323,-2.087],[-.59,1.303,-2.066]],.108,'#27313b','rubber');
+  for(let i=0;i<6;i++)T('bay','Intake corrugation '+i,[.57,1.244+i*.007,-2.603+i*.047],.105,.016,'#46535c',[0,.5,0],d,2,'z',{...opts,...deck});
+  curvedTube('Illustrative coolant hose',[[-1.515,.96,-2.99],[-1.487,.84,-3.32],[-.93,.86,-3.452]],.057,'#343e47','rubber');
+  for(let i=-3;i<=3;i++)cap('Support clip '+i,i*.46,1.226,-3.426,.043,'#161d24');
+ }else{
+ rounded('bay','Representative battery enclosure',[-1.47,.65,-1.93],[.61,.55,.70],'#2a343b',trim);
+ let coverW=q.suv&&vehicleProfile().cylinders===3?1.45:1.76;
+ rounded('bay','Engine appearance cover (illustrative)',[-.47,1.41,-2.25],[coverW,.12,.93],'#27343e',{...trim,cut:true});
+ for(let i=0;i<6;i++)rounded('bay','Engine cover raised rib '+(i+1),[-.47-coverW*.36+i*coverW*.144,1.49,-2.25],[.065,.035,.63],'#43515c',{...trim,cut:true});
+ Y('bay','Oil filler cap appearance',[-.88,1.53,-2.01],.16,.09,'#1d262d',[0,.4,0],d,1,'y',28,0,{...opts,...trim,cut:true});
  rounded('bay','Airbox outer casing (illustrative)',[1.24,.69,-2.85],[.76,.51,.72],'#26323a',trim);
  for(let i=0;i<5;i++)rounded('bay','Airbox reinforcement rib '+(i+1),[.98+i*.13,.96,-2.85],[.055,.04,.56],'#43515b',trim);
  curvedTube('Illustrative intake hose',[[1.25,.78,-2.62],[1.19,.91,-2.51],[.97,1.0,-2.40],[.69,1.02,-2.38],[.42,1.04,-2.31]],.13,'#29363e','rubber');
  curvedTube('Illustrative coolant hose',[[1.37,.56,-3.35],[1.18,.55,-3.12],[.94,.66,-2.97],[.88,.94,-2.82],[.78,.98,-2.60]],.073,'#34444e','rubber');
+ }
  // Branch each connector into the corresponding segment of the loom trunk.
  const trunk=[[1.52,.82,-1.71],[1.17,.98,-1.77],[.84,1,-1.83],[.35,1.02,-1.85],[-.25,1.04,-1.83],[-.76,1,-1.75]];
  curvedTube('Illustrative wiring loom',trunk,.032,'#273139','loom');
@@ -773,7 +862,7 @@ function buildPresentation(){
     if(piece.name.includes('rocker'))piece.m.v=piece.m.v.map(([x,y,z])=>[x,y,z*.57]);
    }
    if(piece.g==='cabin'||piece.g==='bay'){
-    const sx=piece.hinge?1:.86,sy=piece.g==='bay'?.68:.9;
+    const sx=piece.hinge?1:piece.g==='bay'?-.86:.86,sy=piece.g==='bay'?.68:.9;
     if(!piece.hinge)piece.p=[sx*piece.p[0],sy*piece.p[1]-(piece.g==='bay'?.20:0),piece.p[2]];
     piece.m={v:piece.m.v.map(([x,y,z])=>[sx*x,sy*y,z]),f:piece.m.f};
    }
@@ -787,7 +876,7 @@ function buildPresentation(){
 }
 function presentationEligible(p){
  if(p.presentation&&!presentation.detail)return false;if(p.legacyShell&&presentation.detail)return false;
- if(scope==='vehicle'&&presentation.mode==='showroom')return p.g==='shell'||p.g==='cabin'||p.g==='brake'||(presentation.hood&&(p.g==='bay'||!p.vehicle));
+ if(scope==='vehicle'&&presentation.mode==='showroom')return p.underfloor===true|| p.g==='shell'||p.g==='cabin'||p.g==='brake'||(presentation.hood&&(p.g==='bay'||!p.vehicle));
  if(scope==='vehicle'&&presentation.mode==='bay')return p.g==='shell'||p.g==='bay'||!p.vehicle||p.g==='cool';
  return true;
 }
@@ -795,10 +884,16 @@ function presentationGhost(p){return presentation.detail&&presentation.mode==='x
 function presentationBodyAllowed(p){return !(scope==='vehicle'&&['shell','cabin','bay'].includes(p.g)&&!body)}
 
 function inScope(p){return presentationEligible(p)&&(scope==='vehicle'||scope==='engine'&&engineGroups.includes(p.g)&&!p.vehicle||p.g===scope)}function visible(p){return inScope(p)&&!hidden.has(p.id)&&(!isolated||isolated.has(p.id))&&presentationBodyAllowed(p)&&(!cut||!p.cut||p.id===selected)}
+function frameRoadBay(){
+ if(variant==='rs'&&scope==='vehicle'&&presentation.mode==='bay'){
+  origin=[0,.55,-2.892];
+  scale=Math.max(1,Math.min((W-20)/3.97,(H-20)/2.37))*zoom;
+ }
+}
 function engineScale(){return variant==='rs'?.39:.56}
-function pos(p){let q=add(p.p,mul(p.e,explode));if(scope==='vehicle'&&!p.vehicle)q=add(mul(q,engineScale()),variant==='rs'?[-.39,-.19,-2.58]:[-.48,.2,-2.25]);return q}function vertex(p,v){let a=visualRotation(p),q=visualRotate(v,a.a,a.b);return add(pos(p),scope==='vehicle'&&!p.vehicle?mul(q,engineScale()):q)}
+function pos(p){let q=add(p.p,mul(p.e,explode));if(scope==='vehicle'&&!p.vehicle)q=add(mul(q,engineScale()),variant==='rs'?[.39,-.19,-2.58]:[-.48,.2,-2.25]);return q}function vertex(p,v){let a=visualRotation(p),q=visualRotate(v,a.a,a.b);return add(pos(p),scope==='vehicle'&&!p.vehicle?mul(q,engineScale()):q)}
 function rotate(v){let [x,y,z]=v,c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);let xx=c*x-s*z,zz=s*x+c*z;return [xx,a*y-b*zz,b*y+a*zz]}let W=0,H=0,scale=1,origin=[0,0,0];function project(v){let t=rotate(sub(v,origin));return [W*.5+pan[0]+t[0]*scale,H*.5+pan[1]-t[1]*scale,t[2]]}function shade(hex,k){let v=parseInt(hex.slice(1),16);return `rgb(${[v>>16&255,v>>8&255,v&255].map(x=>Math.min(255,Math.round(x*k))).join(',')})`}
-function drawCanvas(){raf=0;let r=C.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(W<2||H<2)return;if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.width=Math.round(W*dpr);C.height=Math.round(H*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);let list=parts.filter(visible),frame=parts.filter(p=>inScope(p)&&presentationBodyAllowed(p));if(!frame.length)return;let range=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];for(let p of frame){for(let v of p.m.v){let q=vertex(p,v);for(let i=0;i<3;i++){range[0][i]=Math.min(range[0][i],q[i]);range[1][i]=Math.max(range[1][i],q[i])}}}origin=mul(add(range[0],range[1]),.5);let min=[Infinity,Infinity],max=[-Infinity,-Infinity];for(let p of frame){for(let v of p.m.v){let q=rotate(sub(vertex(p,v),origin));for(let i=0;i<2;i++){min[i]=Math.min(min[i],q[i]);max[i]=Math.max(max[i],q[i])}}}scale=Math.max(1,Math.min((W-50)/Math.max(.2,max[0]-min[0]),(H-45)/Math.max(.2,max[1]-min[1])))*zoom*.91;let faces=[];for(let p of list){let vs=p.m.v.map(v=>project(vertex(p,v)));for(let f of p.m.f){let vv=f.map(i=>vs[i]),a=sub(vv[1],vv[0]),b=sub(vv[2],vv[0]),n=unit(cross(a,b));let light=.68+.32*Math.abs(dot(n,unit([-.4,-.55,.72])));faces.push({p:p.id,v:vv,z:vv.reduce((s,v)=>s+v[2],0)/vv.length,col:shade(visualColor(p),light),selected:p.id===selected,ghost:presentationGhost(p)})}}faces.sort((a,b)=>a.z-b.z);hits=faces;for(let f of faces){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let v of f.v.slice(1))ctx.lineTo(v[0],v[1]);ctx.closePath();ctx.globalAlpha=f.ghost?.22:1;ctx.fillStyle=f.selected?'#75d3fb':f.col;ctx.fill();ctx.strokeStyle=f.selected?'#d2f5ff':'#111a2470';ctx.lineWidth=f.selected?.8:.32;ctx.stroke();ctx.globalAlpha=1}if(labels&&selected!==null){let p=parts[selected];if(p&&visible(p)){let q=project(pos(p)),x=Math.max(8,Math.min(W-185,q[0]+18)),y=Math.max(25,Math.min(H-22,q[1]-25));ctx.strokeStyle='#8ee1ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y);ctx.stroke();ctx.font='12px system-ui';let name=p.name,limit=Math.min(230,W-20);while(ctx.measureText(name).width>limit-16&&name.length>3)name=name.slice(0,-1);if(name!==p.name)name+='…';let w=ctx.measureText(name).width+14;x=Math.max(6,Math.min(W-w-6,x));ctx.fillStyle='#102330ee';ctx.fillRect(x,y-16,w,23);ctx.fillStyle='#a9e8ff';ctx.fillText(name,x+7,y)}}paintSensorOverlay(p=>project(pos(p)),visible);$('overlay').textContent=`${groups[scope]} · ${list.length} visible / ${frame.length} modeled`;}
+function drawCanvas(){raf=0;let r=C.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(W<2||H<2)return;if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.width=Math.round(W*dpr);C.height=Math.round(H*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);let list=parts.filter(visible),frame=parts.filter(p=>inScope(p)&&presentationBodyAllowed(p));if(!frame.length)return;let range=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];for(let p of frame){for(let v of p.m.v){let q=vertex(p,v);for(let i=0;i<3;i++){range[0][i]=Math.min(range[0][i],q[i]);range[1][i]=Math.max(range[1][i],q[i])}}}origin=mul(add(range[0],range[1]),.5);let min=[Infinity,Infinity],max=[-Infinity,-Infinity];for(let p of frame){for(let v of p.m.v){let q=rotate(sub(vertex(p,v),origin));for(let i=0;i<2;i++){min[i]=Math.min(min[i],q[i]);max[i]=Math.max(max[i],q[i])}}}scale=Math.max(1,Math.min((W-50)/Math.max(.2,max[0]-min[0]),(H-45)/Math.max(.2,max[1]-min[1])))*zoom*.91;frameRoadBay();let faces=[];for(let p of list){let vs=p.m.v.map(v=>project(vertex(p,v)));for(let f of p.m.f){let vv=f.map(i=>vs[i]),a=sub(vv[1],vv[0]),b=sub(vv[2],vv[0]),n=unit(cross(a,b));let light=.68+.32*Math.abs(dot(n,unit([-.4,-.55,.72])));faces.push({p:p.id,v:vv,z:vv.reduce((s,v)=>s+v[2],0)/vv.length,col:shade(visualColor(p),light),selected:p.id===selected,ghost:presentationGhost(p)})}}faces.sort((a,b)=>a.z-b.z);hits=faces;for(let f of faces){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let v of f.v.slice(1))ctx.lineTo(v[0],v[1]);ctx.closePath();ctx.globalAlpha=f.ghost?.22:1;ctx.fillStyle=f.selected?'#75d3fb':f.col;ctx.fill();ctx.strokeStyle=f.selected?'#d2f5ff':'#111a2470';ctx.lineWidth=f.selected?.8:.32;ctx.stroke();ctx.globalAlpha=1}if(labels&&selected!==null){let p=parts[selected];if(p&&visible(p)){let q=project(pos(p)),x=Math.max(8,Math.min(W-185,q[0]+18)),y=Math.max(25,Math.min(H-22,q[1]-25));ctx.strokeStyle='#8ee1ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y);ctx.stroke();ctx.font='12px system-ui';let name=p.name,limit=Math.min(230,W-20);while(ctx.measureText(name).width>limit-16&&name.length>3)name=name.slice(0,-1);if(name!==p.name)name+='…';let w=ctx.measureText(name).width+14;x=Math.max(6,Math.min(W-w-6,x));ctx.fillStyle='#102330ee';ctx.fillRect(x,y-16,w,23);ctx.fillStyle='#a9e8ff';ctx.fillText(name,x+7,y)}}paintSensorOverlay(p=>project(pos(p)),visible);$('overlay').textContent=`${groups[scope]} · ${list.length} visible / ${frame.length} modeled`;}
 
 let gpu=null;const gfx={renderer:'auto',quality:'high',fps:60,adaptive:true,metal:true,ghost:false,motion:false,pose:false,angle:0,rpm:40,last:0,flow:'off',flowTime:0};
 const GPU_VS="#version 300 es\nprecision highp float;\nprecision highp int;\nlayout(location=0) in vec3 aPosition;\nlayout(location=1) in vec3 aNormal;\nlayout(location=2) in float aPart;\nuniform highp sampler2D uParts;\nuniform vec3 uOrigin;\nuniform vec2 uYawPitch;\nuniform vec2 uSize;\nuniform vec2 uPan;\nuniform float uScale;\nuniform float uDepth;\nuniform int uPass;\nout vec3 vNormal;\nout vec3 vLocal;\nout vec3 vColor;\nflat out float vId;\nflat out float vMetal;\nflat out float vRough;\nflat out float vFlag;\nflat out float vSelected;\nvec3 camera(vec3 p){\n float c=cos(uYawPitch.x),s=sin(uYawPitch.x),a=cos(uYawPitch.y),b=sin(uYawPitch.y);\n vec3 q=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z);\n return vec3(q.x,a*q.y-b*q.z,b*q.y+a*q.z);\n}\nvoid main(){\n int id=int(aPart+.5);\n vec4 p=texelFetch(uParts,ivec2(0,id),0),r=texelFetch(uParts,ivec2(1,id),0),col=texelFetch(uParts,ivec2(2,id),0),mat=texelFetch(uParts,ivec2(3,id),0);\n vLocal=aPosition;vFlag=r.w;vId=aPart+1.;vColor=col.rgb;vSelected=col.a;vMetal=mat.x;vRough=mat.y;\n if(r.w<.5 || (uPass==0&&r.w>1.5) || (uPass==1&&r.w<1.5) || (uPass==2&&r.w>1.5)){gl_Position=vec4(2.,2.,2.,1.);vNormal=vec3(0,0,1);return;}\n vec3 v=aPosition;v.y*=r.z;v=vec3(v.x,r.x*v.y-r.y*v.z,r.y*v.y+r.x*v.z);\n vec3 n=aNormal;n.y/=max(.05,r.z);n=vec3(n.x,r.x*n.y-r.y*n.z,r.y*n.y+r.x*n.z);\n v=vec3(mat.z*v.x+mat.w*v.z,v.y,-mat.w*v.x+mat.z*v.z);n=vec3(mat.z*n.x+mat.w*n.z,n.y,-mat.w*n.x+mat.z*n.z);\n vec3 t=camera(p.xyz+v*p.w-uOrigin);\n vNormal=camera(n);\n gl_Position=vec4(2.*(t.x*uScale+uPan.x)/uSize.x,2.*(t.y*uScale-uPan.y)/uSize.y,-t.z/uDepth,1.);\n}",GPU_FS="#version 300 es\nprecision highp float;\nprecision highp int;\nin vec3 vNormal;\nin vec3 vLocal;\nin vec3 vColor;\nflat in float vId;\nflat in float vMetal;\nflat in float vRough;\nflat in float vFlag;\nflat in float vSelected;\nuniform int uPass;\nuniform int uMaterial;\nout vec4 frag;\nvoid main(){\n if(vFlag<.5 || (uPass==0&&vFlag>1.5) || (uPass==1&&vFlag<1.5) || (uPass==2&&vFlag>1.5))discard;\n if(uPass==2){float id=floor(vId+.5);frag=vec4(mod(id,256.)/255.,mod(floor(id/256.),256.)/255.,floor(id/65536.)/255.,1.);return;}\n vec3 N=normalize(vNormal);if(N.z<0.)N=-N;\n vec3 V=vec3(0,0,1),L=normalize(vec3(-.45,.70,.85)),R=normalize(vec3(.72,-.38,.55));\n float key=max(dot(N,L),0.),fill=max(dot(N,R),0.),rim=pow(1.-max(N.z,0.),2.);\n vec3 base=vColor;\n float metal=uMaterial==1?vMetal:0.,rough=vRough;\n vec3 H=normalize(L+V),H2=normalize(R+V);\n float spec=pow(max(dot(N,H),0.),mix(90.,9.,rough)),spec2=pow(max(dot(N,H2),0.),mix(65.,8.,rough));\n float env=.5+.5*N.y;vec3 envColor=mix(vec3(.22,.30,.42),vec3(.85,.91,1.),env);\n vec3 c=base*(.36+.53*key+.22*fill)*(1.-metal*.22)+envColor*base*metal*.30;\n c+=mix(vec3(.72,.81,.96),base,metal*.65)*(spec*.38+spec2*.20)*(uMaterial==1?1.:.30);\n c+=rim*vec3(.18,.31,.45)*(.25+.55*metal);\n if(uMaterial==1){\n  // Object-space weave and satin grain fade below pixel resolution.\n  float freq=rough>.8?155.:72.;\n  vec2 uv=vec2(vLocal.x+.65*vLocal.z,vLocal.y-.45*vLocal.z)*freq;\n  float detail=1.-smoothstep(1.,3.,max(fwidth(uv.x),fwidth(uv.y)));\n  float grain=sin(uv.x)*sin(uv.y);\n  if(rough>.65)c*=1.+.095*detail*grain;\n  else if(metal>.6)c*=1.+.045*detail*sin(uv.y*1.7);\n  // GGX distribution with Schlick masking and Fresnel for the overhead softbox.\n  float nv=clamp(N.z,.001,1.),nl=max(key,.001),nh=clamp(dot(N,H),0.,1.);\n  float alpha=max(.09,rough*rough),a2=alpha*alpha;\n  float den=nh*nh*(a2-1.)+1.;\n  float D=a2/(3.14159*den*den);\n  float k=(rough+1.)*(rough+1.)*.125;\n  float G=nv*nl/((nv*(1.-k)+k)*(nl*(1.-k)+k));\n  vec3 f0=mix(vec3(.04),base*base,metal);\n  vec3 F=f0+(1.-f0)*pow(1.-clamp(dot(H,V),0.,1.),5.);\n  vec3 highlight=D*G*F*key/(4.*nv*nl);\n  c+=.32*highlight/(1.+highlight);\n  vec3 ray=reflect(-V,N);\n  float gloss=(1.-rough)*(1.-rough);\n  float panel=1.-smoothstep(.045,.09+rough*.19,abs(ray.y-.63));\n  float fresnel=.06+.94*pow(max(0.,1.-N.z),5.);\n  c+=gloss*(panel*.24+fresnel*.34)*mix(vec3(.68,.8,1.),vec3(1.),metal);\n }\n if(vSelected>.5)c=mix(c,vec3(.20,.80,1.),.62)+rim*.12;\n if(uPass==1){frag=vec4(mix(c,vec3(.36,.64,.77),.35),.19);return;}\n frag=vec4(clamp(c,0.,1.),1.);\n}",FLOW_PATHS={"air":{"color":"#68d7ff","edges":[["Air filter housing","Turbo compressor housing"],["Turbo compressor housing","Hot-side charge pipe"],["Hot-side charge pipe","Charge-air cooler"],["Charge-air cooler","Cold-side charge pipe"],["Cold-side charge pipe","Throttle body"],["Throttle body","Intake plenum"],["Intake plenum","Intake runner 1"]]},"oil":{"color":"#f4bd69","edges":[["Oil pan","Oil pickup"],["Oil pickup","Oil pump housing"],["Oil pump housing","Oil filter"],["Oil filter","Main bearing 1"],["Oil filter","Turbo oil feed"],["Turbo oil feed","Turbo center bearing housing"],["Turbo center bearing housing","Turbo oil drain"],["Turbo oil drain","Oil pan"]]},"coolant":{"color":"#65e7c2","edges":[["Water pump housing","Cylinder head casting"],["Cylinder head casting","Coolant outlet"],["Coolant outlet","Coolant return hose"],["Coolant return hose","Water pump housing"]]},"fuel":{"color":"#d4a5ff","edges":[["Low-pressure fuel pump","High-pressure fuel pump"],["High-pressure fuel pump","Fuel rail"],["Fuel rail","Injector 1"],["Fuel rail","Injector 2"],["Fuel rail","Injector 3"],["Fuel rail","Injector 4"]]},"exhaust":{"color":"#ff9a77","edges":[["Exhaust runner 1","Turbine housing"],["Exhaust runner 2","Turbine housing"],["Turbine housing","Downpipe"],["Downpipe","Upstream wideband"]]},"pcv":{"color":"#ffd583","edges":[["Cam / valve cover","Crankcase fresh air hose"],["Crankcase fresh air hose","Turbo inlet duct"],["PCV oil separator housing","PCV valve"],["PCV valve","PCV manifold hose"],["PCV manifold hose","Intake plenum"]]}};
@@ -910,7 +1005,7 @@ function gpuEngine(){
  origin=bounds[0].map((v,i)=>(v+bounds[1][i])*.5);
  let extent=bounds[1].map((v,i)=>(v-bounds[0][i])*.5),min=[Infinity,Infinity],max=[-Infinity,-Infinity];
  for(let x of [-1,1])for(let y of [-1,1])for(let z of [-1,1]){let a=rotate([x*extent[0],y*extent[1],z*extent[2]]);for(let j=0;j<2;j++){min[j]=Math.min(min[j],a[j]);max[j]=Math.max(max[j],a[j])}}
- scale=Math.max(1,Math.min((W-40)/Math.max(.2,max[0]-min[0]),(H-40)/Math.max(.2,max[1]-min[1])))*zoom*.92;
+ scale=Math.max(1,Math.min((W-40)/Math.max(.2,max[0]-min[0]),(H-40)/Math.max(.2,max[1]-min[1])))*zoom*.92;frameRoadBay();
  depth=Math.max(10,Math.hypot(...extent)*2+5);return{count,shown,ranges:drawRanges(mesh,data)};
  }
  function quality(){return {low:.55,medium:.8,high:1,ultra:1.25}[gfx.quality]||1}
@@ -979,7 +1074,7 @@ function installPresentation(){
  const root=document.createElement('details');root.id='visualPanel';root.open=true;root.innerHTML='<summary>Vehicle presentation · illustrative V8</summary><div class="gfxbar"><button id="visShow">Showroom</button><button id="visTech">Technical</button><button id="visXray">X-ray</button><button id="visCabin">Cabin</button><button id="visBay">Engine bay</button><button id="visUnder">Underbody</button><label>Mesh <select id="visMesh"><option value="detail">Sculpted preview</option><option value="legacy">Original schematic</option></select></label><label>Paint <select id="visPaint"><option value="">Profile default</option><option value="#237eb9">Blue</option><option value="#d6d9dc">White</option><option value="#2e3439">Charcoal</option><option value="#a83a37">Red</option><option value="#84919d">Silver</option></select></label></div><div class="gfxbar"><button id="visHood">Hood</button><button id="visHatch">Hatch</button><button id="visLeft">Left front door</button><button id="visRight">Right front door</button><button id="visRearLeft">Left rear door</button><button id="visRearRight">Right rear door</button></div><p class="gfxnote">Original curved surfaces and material approximations; photos and measurements needed for exact shape. Door/hood/hatch articulation is schematic. Cabin is an orbit view, not a driving simulation. No real vehicle controls are actuated.</p>';
  $('gfxPanel').after(root);let spec=document.createElement('p');spec.className='gfxnote';spec.textContent=architectureText(engineArchitecture())+' '+referenceScope(ENGINE_IDS[variant])+' '+referenceDimensions(vehicleProfile());let source=document.createElement('a');source.textContent=' Engine reference';source.href=engineArchitecture().source;source.target='_blank';source.rel='noopener';spec.append(source);root.append(spec);
  function assembled(){hidden.clear();history=[];isolated=null;selected=null;explode=0;$('slider').value=0;cut=false;labels=false;body=true;zoom=1;pan=[0,0]}
- function mode(m){assembled();presentation.detail=true;presentation.mode=m;presentation.hood=m==='bay';presentation.hatch=false;presentation.left=false;presentation.right=false;presentation.rearLeft=false;presentation.rearRight=false;scope=m==='cabin'?'cabin':m==='under'?'vehicle':'vehicle';if(m==='under'){body=false;presentation.mode='technical';pitch=-1.10;yaw=.68}else{pitch=m==='bay'?.95:m==='showroom'&&variant==='rs'?.16:.30;yaw=2.48}if(m==='cabin'){presentation.mode='technical';yaw=.36;pitch=.84;zoom=1.12}if(m==='technical'){body=false;cut=true;labels=true;presentation.mode='technical';scope='engine';explode=.52;$('slider').value=52}ui()}
+ function mode(m){assembled();presentation.detail=true;presentation.mode=m;presentation.hood=m==='bay';presentation.hatch=false;presentation.left=false;presentation.right=false;presentation.rearLeft=false;presentation.rearRight=false;scope=m==='cabin'?'cabin':m==='under'?'vehicle':'vehicle';if(m==='under'){body=false;presentation.mode='technical';pitch=variant==='rs'?-1.36:-1.10;yaw=variant==='rs'?.135:.68}else{pitch=m==='bay'?.95:m==='showroom'&&variant==='rs'?.16:.30;yaw=2.48}if(m==='bay'&&variant==='rs'){yaw=Math.PI;pitch=.86}if(m==='cabin'){presentation.mode='technical';yaw=.36;pitch=.84;zoom=1.12}if(m==='technical'){body=false;cut=true;labels=true;presentation.mode='technical';scope='engine';explode=.52;$('slider').value=52}ui()}
  $('visShow').onclick=()=>mode('showroom');$('visTech').onclick=()=>mode('technical');$('visXray').onclick=()=>mode('xray');$('visCabin').onclick=()=>mode('cabin');$('visBay').onclick=()=>mode('bay');$('visUnder').onclick=()=>mode('under');
  $('visMesh').onchange=e=>{presentation.detail=e.target.value==='detail';presentation.mode='technical';if(!presentation.detail&&['cabin','bay'].includes(scope))scope='vehicle';selected=null;isolated=null;ui()};
  $('visPaint').onchange=e=>{presentation.paint=e.target.value||null;ui()};
@@ -1340,7 +1435,7 @@ function installMobileNavigation(){
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v8.0';
+$('activeVehicle').textContent=vehicleLabel()+' • v8.1';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 build();buildEngineDetail();buildPresentation();ui();installGraphics();installPresentation();installMobileNavigation();installSensorOverlay();

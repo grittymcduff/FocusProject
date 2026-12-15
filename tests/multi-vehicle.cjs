@@ -65,7 +65,7 @@ for(let id of Object.keys(VEHICLES)){
  const track=parts.find(x=>x.name==="Front right wheel / tire").p[0]*2;check(track<2*visualProfile().width,"track inside fenders");if(p.family==="rogue")check(Math.abs(track/5-62.8/106.5)<1e-8,"Rogue track ratio");
  check(v.filter(part=>part.name.includes("paired spoke")).length===(id==="rs"?20:0),"RS split wheels");
  if(id==="rs"){
-  for(const feature of ["Hexagonal intake surround","Upper grille","Rear diffuser","Rear aerodynamic spoiler"])check(v.some(part=>part.name===feature),feature);
+  for(const feature of ["Hexagonal intake surround","Upper grille","Rear diffuser","Rear aerodynamic spoiler","Engine undertray","Rear transverse silencer","Representative battery enclosure","Intake grille rim","Auxiliary gauge pod","Shift boot"])check(v.some(part=>part.name===feature),feature);
   check(v.filter(part=>part.name.startsWith("Exhaust tip")).length===2,"dual outlets");
   const tire=parts.find(part=>part.name==="Front left wheel / tire");check(Math.abs(Math.max(...tire.m.v.map(v=>v[1]))-.6723)<.001,"RS tire silhouette");
  }
@@ -77,7 +77,7 @@ for(let id of Object.keys(VEHICLES)){
  for(let panel of panels){let r=visualRotation(panel);check(r.a!==0||r.b!==0,'hinge angle');for(let x of panel.m.v){let y=visualRotate(x,r.a,r.b);check(y.every(Number.isFinite),'finite hinge');check(Math.abs(Math.hypot(...y)-Math.hypot(...x))<1e-7,'rigid hinge')}}
  presentation[key]=false;
  }
- scope='vehicle';presentation.mode='showroom';check(v.filter(presentationEligible).every(x=>x.g==='shell'||x.g==='cabin'||x.g==='brake'),'showroom filter');presentation.hood=true;check(v.filter(presentationEligible).some(x=>x.g==='bay'),'open hood');presentation.hood=false;
+ scope='vehicle';presentation.mode='showroom';check(v.filter(presentationEligible).every(x=>x.g==='shell'||x.g==='cabin'||x.g==='brake'||(id==='rs'&&x.underfloor)),'showroom filter');presentation.hood=true;check(v.filter(presentationEligible).some(x=>x.g==='bay'),'open hood');presentation.hood=false;
  presentation.mode='xray';check(v.some(presentationGhost),'xray');presentation.detail=false;check(v.every(x=>!presentationEligible(x)),'legacy detail hidden');check(parts.filter(x=>x.legacyShell).every(presentationEligible),'legacy shell');presentation.detail=true;presentation.mode='technical';
  const paint=v.find(x=>x.paintable);presentation.paint='#a83a37';assert.equal(visualColor(paint),'#a83a37');presentation.paint=null;
  result[id]={original,presentation:v.length,triangles:m.total/3};

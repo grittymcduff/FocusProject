@@ -47,11 +47,11 @@ with TemporaryDirectory() as folder, sync_playwright() as runtime:
     context.set_offline(True)
     response = page.reload()
     assert response.from_service_worker
-    assert 'v8.0' in page.inner_text('#activeVehicle')
+    assert (repo/'README.md').read_text().splitlines()[0].split()[-1] in page.inner_text('#activeVehicle')
     assert page.evaluate(storage)==original
     page.click('#serviceLaunch')
     assert 'Synthetic upgrade check' in page.inner_text('#serviceRows')
     assert not errors, errors
-    print('V7.7 to V8.0 offline upgrade and populated journal passed')
+    print('V7.7 to current release offline upgrade and populated journal passed')
     browser.close()
     server.shutdown()
