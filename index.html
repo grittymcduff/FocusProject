@@ -50,7 +50,7 @@ main[hidden],main [hidden]{display:none!important}
 }
 @media(min-width:561px) and (max-width:900px){#stage{height:clamp(250px,50svh,480px)}}
 @media(max-height:500px) and (pointer:coarse){#stage{height:240px}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v7.16 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v7.17 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -530,6 +530,16 @@ function buildPresentation(){
  for(let i=0;i<6;i++)rounded('bay','Engine cover raised rib '+(i+1),[-.47-coverW*.36+i*coverW*.144,1.49,-2.25],[.065,.035,.63],'#43515c',{...trim,cut:true});
  Y('bay','Oil filler cap appearance',[-.88,1.53,-2.01],.16,.09,'#1d262d',[0,.4,0],d,1,'y',28,0,{...opts,...trim,cut:true});
  function curvedTube(n,points,radius,color,finish){
+ // Build each sleeve normal to the terminal tangent, including sloping hoses.
+ if(!n.startsWith("Loom spur"))for(const [i,terminal] of [0,points.length-1].entries()){
+  const origin=points[terminal],axis=unit(sub(points[i?terminal-1:1],origin));
+  const u=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),w=cross(axis,u);
+  const loom=finish==='loom',len=loom?.12:.075;
+  const collar=cyl(radius*(loom?1.6:1.12),len,16,'y',radius*1.08,radius*.95);
+  collar.v=collar.v.map(([x,y,z])=>add(add(mul(u,x),mul(axis,y)),mul(w,z)));
+  part('bay',n+(loom?' • strain relief ':' • clamp band ')+(i+1),add(origin,mul(axis,len/2)),collar,loom?'#455261':'#b3bec5',[0,.5,0],d,1,{...opts,finish:loom?'rubber':'metal',cut:true});
+ }
+ if(finish==='loom')finish='rubber';
  const {v,f}=sweptTube(points,radius);
  let center=points[Math.floor(points.length/2)];return part('bay',n,center,mesh(v.map(p=>sub(p,center)),f),color,[0,.5,0],d,1,{...opts,finish,cut:true});
  }
@@ -537,8 +547,17 @@ function buildPresentation(){
  for(let i=0;i<5;i++)rounded('bay','Airbox reinforcement rib '+(i+1),[.98+i*.13,.96,-2.85],[.055,.04,.56],'#43515b',trim);
  curvedTube('Illustrative intake hose',[[1.25,.78,-2.62],[1.19,.91,-2.51],[.97,1.0,-2.40],[.69,1.02,-2.38],[.42,1.04,-2.31]],.13,'#29363e','rubber');
  curvedTube('Illustrative coolant hose',[[1.37,.56,-3.35],[1.18,.55,-3.12],[.94,.66,-2.97],[.88,.94,-2.82],[.78,.98,-2.60]],.073,'#34444e','rubber');
- curvedTube('Illustrative wiring loom',[[1.52,.82,-1.71],[1.17,.98,-1.77],[.84,1.0,-1.83],[.35,1.02,-1.85],[-.25,1.04,-1.83],[-.76,1.0,-1.75]],.032,'#273139','rubber');
- for(let k=0;k<4;k++)rounded('bay','Illustrative loom connector '+(k+1),[.58-k*.35,1.04,-1.88],[.14,.11,.18],'#3c4952',trim);
+ // Branch each connector into the corresponding segment of the loom trunk.
+ const trunk=[[1.52,.82,-1.71],[1.17,.98,-1.77],[.84,1,-1.83],[.35,1.02,-1.85],[-.25,1.04,-1.83],[-.76,1,-1.75]];
+ curvedTube('Illustrative wiring loom',trunk,.032,'#273139','loom');
+ for(let k=0;k<4;k++){
+  const x=.58-k*.35,idx=trunk.findIndex(pt=>pt[0]<=x),a=trunk[idx-1],b=trunk[idx];
+  const joint=add(a,mul(sub(b,a),(x-a[0])/(b[0]-a[0])));
+  const plug=[x,1.07,-2.15];
+  curvedTube('Loom spur '+(k+1),[joint,[x,1.11,-1.96],plug],.018,'#29343b','rubber');
+  rounded('bay','Illustrative loom connector '+(k+1),plug,[.14,.11,.18],'#3c4952',trim);
+  B('bay','Connector latch '+(k+1),[x,1.132,-2.15],[.063,.023,.10],'#ba783c',[0,.5,0],d,1,{...opts,...trim,cut:true});
+ }
  if(vehicleProfile().turbo)curvedTube('Illustrative charge pipe',[[.90,.22,-3.40],[1.23,.24,-3.09],[1.35,.38,-2.82],[1.24,.57,-2.58],[.95,.72,-2.45]],.106,'#8a9da9','metal');
  // These cosmetic routes are deliberately not sensor-linked or usable as service routing.
  // All hinge-linked pieces, including handles, mirrors, and interior cards, share the same world pivot.
@@ -987,7 +1006,7 @@ function installMobileNavigation(){
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v7.16';
+$('activeVehicle').textContent=vehicleLabel()+' • v7.17';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 build();buildEngineDetail();buildPresentation();ui();installGraphics();installPresentation();installMobileNavigation();installSensorOverlay();
