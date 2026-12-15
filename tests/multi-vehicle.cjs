@@ -130,6 +130,7 @@ new Function('assert',s.slice(a,b)+'\n'+s.slice(guideStart,guideEnd)+'\n'+s.slic
 const keys=new Set();
 for(let p of Object.values(VEHICLES)){variant=p.id;build();buildEngineDetail();buildPresentation();keys.add(serviceStorageKey(p.id));
  let snap={profileId:p.id,values:{rpm:800,map:34,ect:92,st:5,lt:15,purge:0,rail:null,throttle:4,o2Eq:1}};
+ const scan={...snap,live:true,at:10};assert(telemetryAvailable(scan,p.id,12010,false));assert(!telemetryAvailable(scan,p.id,12011,false));assert(!telemetryAvailable(scan,p.id,11,true));assert(!telemetryAvailable(scan,"other",11,false));assert(telemetryAvailable(snap,p.id,20000,false));
  let sensors=sensorOverlayRows(p.id,snap);assert(sensors.some(x=>x.key==='rpm'));assert(sensors.some(x=>x.key==='map'));assert(!sensors.some(x=>x.key==='rail'));assert(sensors.every(x=>parts[x.target.id]===x.target));assert.equal(sensorOverlayRows('other',snap).length,0);
  for(let issue of vehicleIssues(p)){let steps=guidedSteps(issue);assert.equal(steps.length,5);assert(steps.every(s=>s.text&&s.title))}
 }

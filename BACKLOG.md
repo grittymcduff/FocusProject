@@ -8,10 +8,12 @@
 - Validate dimensions and routing per architecture against dated manufacturer drawings. Record market, engine code, source URL, page, units and usage rights before changing geometry status.
 - Compare body, cabin and bay landmarks for each trim with licensed references. Record texture licenses and attribution before distribution.
 - Exercise all profiles in Chromium, check phone controls and measure hardware frame times on representative devices.
-- Link snapshot channels to selectable model components. Keep stale readings distinct.
 - Require documented manufacturer support, read-only allowlist review, negative fixtures and hardware confirmation before enabling enhanced diagnostics.
 - For onboarding, add a unique profile, architecture mapping, presentation and detail records, storage isolation tests and browser coverage. Verify existing profiles and offline upgrades before release.
 
 ## V7.9 • completed
 - Matched hood and fascia stations, added corner returns, shoulder panels, vent assemblies and procedural studio reflections. No external assets. All Node suites passed.
 - Chromium Focus RS showroom review confirmed central gap closure. Remaining seams at the windshield and fenders, faceted bodywork and opaque glazing need further refinement.
+
+## V7.10 • completed
+- Added source-aware channel navigation and cached per-sample model targets. Kept existing storage keys and OBD command allowlist. All three Node suites and the Chromium phone-width synthetic demo, RPM selection and stale-state checks passed.

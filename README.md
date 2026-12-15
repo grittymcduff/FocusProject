@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.9
+# Multi-Vehicle Mechanical Explorer v7.10
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -129,3 +129,15 @@ Common issues in the header opens 25 prioritized diagnostic topics per profile, 
 - Service history is a separate local journal for each selected profile, including maintenance, repairs, modifications and diagnostic results, odometer, optional user-entered next-due mileage and notes. Add/edit/delete records, search, check mileage-based reminders and export JSON. Backup imports merge without overwriting conflicts; wrong profiles, invalid dates and malformed data are rejected. Cross-tab changes are checked before writes. There is no cloud sync, VIN separation, automatic service interval database, or scheduled notification; export backups before clearing browser storage.
 - Each of the 300 issue-guide entries has a five-step guided investigation: safety/applicability, baseline, confirmation, conditional repair and verification. Enter observations and outcomes, copy into a journal draft and explicitly save. These guides are not factory repair procedures, automatically diagnosed faults or guaranteed repairs.
 - Structural checks cover all profiles' sensor anchors, missing-value and profile isolation, 300 guided investigations, service record validation, deduplication and conflict rejection. Existing regression checks pass. UI/browser interaction, actual scanner hardware and GitHub Pages deployment have not been independently verified. No external imagery, manufacturer CAD or texture files were incorporated in this release.
+
+## V7.8–7.10 • rendering and sensor navigation
+
+Engine and bay lines now use continuous tube frames and rounded bends. The body preview has revised bumper corners, a joined hood edge, cabin vent assemblies and procedural WebGL reflections. All added surfaces and routes are illustrative. No external textures or new manufacturer data are included.
+
+In Live OBD-II, start the simulated demo or open a supported recording. Send a sample to the model and choose **Locate reading…**. The model selects a representative component in its assembly and enables sensor labels. Use Isolate to see an obscured selection. A measured value can describe a system rather than the selected part itself. This association does not identify a failed part. Live readings expire after 12 seconds or pause when the page is hidden. Frozen samples retain their source label. The picker reuses the same mapped sample across frames.
+
+### Regression checks
+
+Run `sh tests/run.sh` with Node. For browser checks install Python Playwright and Pillow, start `python -m http.server 8123 --bind 127.0.0.1` at the repository root and run `python tests/browser.py` and `python tests/sensor-browser.py` in a second terminal. Set CHROMIUM to the browser executable if outside /usr/bin/chromium. Use a trusted local instance. Screenshots default to /tmp/explorer-views and can be redirected with SCREEN_DIR. Review the images for seams, framing and obscured parts. Pixel range checks only detect blank views. Software WebGL and narrow viewports cannot establish mobile hardware performance.
+
+See [BACKLOG.md](BACKLOG.md) for acceptance checks and open reference needs.
