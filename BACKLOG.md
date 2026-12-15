@@ -11,3 +11,7 @@
 - Link snapshot channels to selectable model components. Keep stale readings distinct.
 - Require documented manufacturer support, read-only allowlist review, negative fixtures and hardware confirmation before enabling enhanced diagnostics.
 - For onboarding, add a unique profile, architecture mapping, presentation and detail records, storage isolation tests and browser coverage. Verify existing profiles and offline upgrades before release.
+
+## V7.9 • completed
+- Matched hood and fascia stations, added corner returns, shoulder panels, vent assemblies and procedural studio reflections. No external assets. All Node suites passed.
+- Chromium Focus RS showroom review confirmed central gap closure. Remaining seams at the windshield and fenders, faceted bodywork and opaque glazing need further refinement.
