@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.12
+# Multi-Vehicle Mechanical Explorer v7.13
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -159,3 +159,9 @@ The source URLs are stored in `ENGINE_ARCHITECTURES` and linked from Vehicle pre
 | rx20 | Secondary article only. No verified bore, stroke or service dimensions. |
 
 None of these references establishes exact hose paths, component coordinates or material appearance.
+
+## V7.13 • evidence and rendering
+
+Vehicle presentation now identifies the scope of each reference. The WebGL renderer caches finish parameters and base colors when building the mesh and skips pose calculations for hidden parts. Paint and articulation remain dynamic. Run `python tests/material-browser.py` against the same local server to check paint changes and showroom restoration. See [ONBOARDING.md](ONBOARDING.md) for evidence, modeling and release checks.
+
+Run `python tests/offline-browser.py` on localhost to test service worker control, an offline query-string reload, an isolated storage sentinel and the Canvas fallback with WebGL disabled. This test uses a fresh context. An upgrade from an earlier release with a populated service journal remains a separate check.

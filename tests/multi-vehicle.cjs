@@ -90,6 +90,7 @@ assert.equal(summary['rogue-sl-fwd'],summary['rogue-sl-awd']);assert(summary['xc
 const detailTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
 const sweep=sweptTube([[0,0,0],[0,1,0],[1,1,0]],.1);assert.equal(sweep.f.length,48);for(let j=0;j<5;j++){const ring=sweep.v.slice(j*12,j*12+12),center=mul(ring.reduce(add),1/12);for(const v of ring)assert(Math.abs(Math.hypot(...sub(v,center))-.1)<1e-8);if(j)assert(dot(sub(ring[0],ring[6]),sub(sweep.v[j*12-12],sweep.v[j*12-6]))>0)}
 let summary={};assert.equal(Object.keys(ENGINE_DETAIL_PROFILES).length,Object.keys(ENGINE_ARCHITECTURES).length);
+for(const id of Object.keys(ENGINE_ARCHITECTURES))assert.notEqual(referenceScope(id),"Source review pending.");
 for(let id of Object.keys(VEHICLES)){variant=id;build();let original=parts.slice();let n=buildEngineDetail();let p=vehicleProfile(),detail=parts.filter(x=>x.engineDetail);
 assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[i]===x));assert(parts.every((x,i)=>x.id===i));
 for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert(detail.some(x=>x.g===g));

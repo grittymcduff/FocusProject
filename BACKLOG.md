@@ -24,3 +24,8 @@
 ## V7.12 • completed
 - Corrected pin axes, Focus clips and rod alignment. All Node suites passed including 49 crank angles per cylinder across 12 profiles.
 - Audited engine references in README. Replace the redirected Ford Escape PDF and revalidate the three Escape architecture entries before relying on their dimensions.
+
+## V7.13 • completed
+- Reference scope appears beside the source link. Cached WebGL finishes and base colors and skipped hidden pose calculations. No measured hardware speedup claimed.
+- Final regression run passed all three Node suites, the 12-profile Chromium matrix, mobile synthetic telemetry and expiration, paint restoration and offline Canvas reload. See ONBOARDING.md for release and evidence review.
+- Outstanding validation includes service worker upgrades with populated records, physical devices and vehicle hardware. Extend guided workflows only with evidence scoped to each drivetrain. No manufacturer commands added.
