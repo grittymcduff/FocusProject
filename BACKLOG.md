@@ -59,3 +59,7 @@ Track remaining work here through release. Reference validation, illustrative mo
 - Upgraded a temporary V7.7 install with a populated synthetic journal to V8.0, disconnected the network and checked the stored record byte-for-byte and in the journal view.
 - Added four investigation topics and removed the 25-topic cap. All 397 profile-topic combinations have model anchors. Shared topics recur across vehicles.
 - Carry forward the open reference, hardware and performance checks above. Prioritize Escape reference recovery, panel fit, engine-specific dimensions and physical adapter testing. The Nissan bulletin review uses a separate report and does not establish direct TCM access.
+
+## V8.1 • Focus RS photo review
+- Exterior milestone. Studied side, front, rear and wheel views in a private 48-image reference set. Rebuilt the road RS shell with independent closures, tapered glass, a hexagonal intake, projector lamps, ten split-pair spoke arms per wheel, spoiler and rear diffuser. Reference-derived visual ratios are approximate. The shared RX shell is unchanged.
+- Corrected lamp backing, wheel arch edges and radiator height after Chromium review. Remaining work includes panel seams, door jambs, measured lamp contours and accurate tire tread.

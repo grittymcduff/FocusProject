@@ -63,6 +63,12 @@ for(let id of Object.keys(VEHICLES)){
  check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
  check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");
  const track=parts.find(x=>x.name==="Front right wheel / tire").p[0]*2;check(track<2*visualProfile().width,"track inside fenders");if(p.family==="rogue")check(Math.abs(track/5-62.8/106.5)<1e-8,"Rogue track ratio");
+ check(v.filter(part=>part.name.includes("paired spoke")).length===(id==="rs"?20:0),"RS split wheels");
+ if(id==="rs"){
+  for(const feature of ["Hexagonal intake surround","Upper grille","Rear diffuser","Rear aerodynamic spoiler"])check(v.some(part=>part.name===feature),feature);
+  check(v.filter(part=>part.name.startsWith("Exhaust tip")).length===2,"dual outlets");
+  const tire=parts.find(part=>part.name==="Front left wheel / tire");check(Math.abs(Math.max(...tire.m.v.map(v=>v[1]))-.6723)<.001,"RS tire silhouette");
+ }
  check(v.filter(x=>x.name.includes('bumper corner')).length===4,'corner closures');check(v.filter(x=>x.name.startsWith('Vent vane')).length===12,'dash vents');
  check(v.some(x=>x.g==='cabin'),'cabin');check(v.some(x=>x.g==='bay'),'bay');check(v.some(x=>x.paintable),'paint');check(v.some(x=>x.name.includes('charge pipe'))===p.turbo,'turbo pipe');
  for(let key of ['hood','hatch','left','right','rearLeft','rearRight']){
