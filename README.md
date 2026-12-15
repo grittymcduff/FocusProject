@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.3
+# Multi-Vehicle Mechanical Explorer v7.4
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -106,3 +106,6 @@ All eight engine families have explicit ENGINE_DETAIL_PROFILES and a second geom
 This is a consistent subsystem coverage pass, not equal total part counts or independently verified CAD. Detail parameters are artistic, and generic modeling helpers are still shared. Some meshes overlap earlier schematic surfaces; cutaway removes added casting envelopes but exact collision and packaging are unverified. No verified service locations or routing are implied. Race, Volvo and other unknown engine specifications remain unverified. Browser/GPU and adapter testing remain necessary.
 
 Future onboarding must define ENGINE_DETAIL_PROFILES as well as ENGINE_ARCHITECTURES and ENGINE_IDS, with source-backed mechanical distinctions and unknowns explicitly noted. Regression tests require all twelve profiles to have the covered groups, correct conditional turbo topology, preserved original identities, valid meshes, and a provisional 150k triangle budget. This is a structural budget, not an FPS measurement.
+
+## V7.4 mobile navigation
+Phones and smaller touch screens use sticky Model / Parts / Details / Controls tabs, one document scroll, a stable small-viewport canvas, larger tap targets, and full-width vehicle selector. The Controls tab retains the model preview. Touch starts in scroll mode: tap to select, use Enable orbit to rotate, and lock orbit to resume scrolling. Desktop layout and mouse controls remain. Part rows persist across selection and visibility changes. Structural checks pass; actual iOS Safari/Android touch and viewport behavior require device validation.
