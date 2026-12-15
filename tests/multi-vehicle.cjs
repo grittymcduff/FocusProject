@@ -103,3 +103,6 @@ return summary;
 for(const key of ['model','parts','details','controls'])assert(html.includes('data-mobile-tab="'+key+'"'));
 for(const token of ['touch-action:pan-y','touch-action:none','46svh','pointercancel','onlostpointercapture','partListKey','installMobileNavigation()','aria-pressed','main[hidden]'])assert(html.includes(token));
 console.log('Mobile navigation structural smoke passed');
+
+const ia=s.indexOf('const ISSUE_LIBRARY='),ib=s.indexOf('function installIssueLibrary');
+new Function('assert',s.slice(a,b)+'\n'+s.slice(ia,ib)+`for(let id of Object.keys(VEHICLES)){variant=id;build();buildEngineDetail();buildPresentation();let issues=vehicleIssues();assert.equal(issues.length,25);assert.equal(new Set(issues.map(i=>i.id)).size,25);for(let i of issues){assert(i.check&&i.repair&&i.symptoms);assert(issueTargets(i).length);if(i.source)assert(i.source.applies(vehicleProfile()))}}`)(assert);console.log('300 issue entries and model anchors passed');
