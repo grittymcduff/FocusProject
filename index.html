@@ -138,7 +138,7 @@ function torus(R,r,axis='y',n=26,k=8){let v=[],f=[];for(let i=0;i<n;i++){let a=i
 function part(g,name,p,m,color='steel',e=[0,0,0],description='',layer=2,opt={}){let id=parts.length;parts.push({id,g,name,p,m,color:palette[color]||color,e,description,layer,...opt});return id}
 function B(g,n,p,s,c,e,d,l,o){return part(g,n,p,box(...s),c,e,d,l,o)}function Y(g,n,p,r,h,c,e,d,l,axis='y',sides=18,inner=0,o){return part(g,n,p,cyl(r,h,sides,axis,r,inner),c,e,d,l,o)}function R(g,n,a,b,r,c,e,d,l,o){let {m,p}=rod(a,b,r);return part(g,n,p,m,c,e,d,l,o)}function T(g,n,p,r,t,c,e,d,l,axis='y',o){return part(g,n,p,torus(r,t,axis),c,e,d,l,o)}
 function bolt(g,n,p,e,l=1,axis='y'){Y(g,n,p,.075,.26,'steel',e,'Representative threaded fastener; exact length and grade not verified.',l,axis,10);let q=p.slice();q[{x:0,y:1,z:2}[axis]]+=.15;Y(g,n+' • hex head',q,.117,.075,'dark',e,'Hex drive head of representative fastener.',l,axis,6)}
-function spring(g,n,p,r,h,c,e,l){let pts=[];for(let i=0;i<=60;i++){let t=i/60,a=t*Math.PI*12;pts.push(add(p,[r*Math.cos(a),(t-.5)*h,r*Math.sin(a)]))}let vs=[],fs=[];for(let i=0;i<pts.length-1;i++){let {m,p:q}=rod(pts[i],pts[i+1],r*.19,5),off=vs.length;vs.push(...m.v.map(v=>sub(add(v,q),p)));fs.push(...m.f.map(f=>f.map(j=>j+off)))}part(g,n,p,mesh(vs,fs),c,e,'Helical compression spring.',l)}
+function spring(g,n,p,r,h,c,e,l,description='Helical compression spring.',options){let pts=[];for(let i=0;i<=60;i++){let t=i/60,a=t*Math.PI*12;pts.push(add(p,[r*Math.cos(a),(t-.5)*h,r*Math.sin(a)]))}let vs=[],fs=[];for(let i=0;i<pts.length-1;i++){let {m,p:q}=rod(pts[i],pts[i+1],r*.19,5),off=vs.length;vs.push(...m.v.map(v=>sub(add(v,q),p)));fs.push(...m.f.map(f=>f.map(j=>j+off)))}part(g,n,p,mesh(vs,fs),c,e,description,l,options)}
 // Axles are five units apart. Local crank axis +X points to the nose (-Z)
 // when assembled. Keep the original local axis for exploded engine inspection.
 function fordLayout(p=vehicleProfile()){
@@ -170,8 +170,9 @@ function buildFordEngine(p,detail){
  block('oil','Oil pan',[0,-1.23,0],[w,.53,1.39],'#3f484d',down,true);
  block('oil','Sump flange',[0,-.986,0],[w+.09,.051,1.56],'steel',down,true);
  disc('top','In-block camshaft',[0,-.075,camZ],.077,w+.22,'steel',[0,.17,camZ*2],'x');
- disc('timing','Cam drive gear',[w/2+.14,-.075,camZ],.47,.14,'steel',front,'x',.08);
- disc('timing','Crank timing gear',[w/2+.14,-.75,0],.235,.14,'gold',front,'x',.12);
+ const gearRadius=Math.hypot(.675,camZ)/3;
+ disc('timing','Cam drive gear',[w/2+.14,-.075,camZ],gearRadius*2,.14,'steel',front,'x',.08);
+ disc('timing','Crank timing gear',[w/2+.14,-.75,0],gearRadius,.14,'gold',front,'x',.12);
  disc('timing','Crank pulley',[w/2+.3,-.75,0],.287,.15,'dark',front,'x',.095);
  disc('bottom','Flywheel',[-w/2-.22,-.75,0],.84,.19,'steel',[-1.4,0,0],'x',.15);
  const mains=vintage?3:7;
@@ -191,6 +192,7 @@ function buildFordEngine(p,detail){
    disc('top',label+'head',[vx,.84,z],.128,.048,'steel',up);
    disc('top',label+'stem',[vx,vintage?.53:1.265,z],.027,vintage?.615:.845,'steel',up);
    disc('top',label+'retainer',[vx,vintage?.353:1.651,z],.083,.052,'alum',up);
+   spring('top',label+'spring',[vx,vintage?.483:1.521,z],.074,.26,'steel',up,3,desc,o);
    disc('top',label+'cam lobe',[vx,-.075,camZ],.12,.106,'steel',side,'x');
    disc('top',label+'follower',[vx,.139,camZ],.055,.163,'steel',side);
    if(!vintage){
@@ -627,9 +629,9 @@ function buildLongitudinalFord(p){
  bar('susp','Steering column',[-.63,1.04,-.46],[-.72,.05,-1.53],.046,trim);
  block('fuel','Fuel tank',[0,t?.267:-.036,t?-.217:1.337],[1.398,.329,.583],'#646b68');
  block('cool','Radiator core',[0,.571,n+.194],[t?1.34:1.935,1.182,.14],'#374149');
- route('cool','Upper radiator hose',[[0,1.121,n+.194],[0,1.125,n+.467],[0,.766,t?-2.83:-3.035]],.063,black);
- route('cool','Lower radiator hose',[[.276,.037,n+.201],[.389,.045,-2.78],[.282,.304,-2.491]],.052,black);
- route('air','Exhaust pipe',[[.47,.46,-1.91],[.496,-.262,-1.307],[.497,-.33,1.178],[.629,-.16,2.578],[.667,-.25,z]],.051,'#78695e');
+ route('cool','Upper radiator hose',[[0,1.121,n+.194],[0,1.125,n+.467],[0,t?.751:.678,t?-2.824:-3.020]],.063,black);
+ route('cool','Lower radiator hose',[[.276,.037,n+.201],[.389,.045,-2.78],[t?.254:.202,t?.303:.323,t?-2.523:-2.662]],.052,black);
+ route('air','Exhaust pipe',[[t?.45:.356,t?.429:.423,-1.91],[.496,-.262,-1.307],[.497,-.33,1.178],[.629,-.16,2.578],[.667,-.25,z]],.051,'#78695e');
  round('air','Muffler',[.498,-.323,.87],.128,.95,metal,'z');
  if(t)touring();else pickup();
  function cabin(){
@@ -1264,7 +1266,9 @@ function presentationEligible(p){
  return true;
 }
 function presentationGhost(p){return presentation.detail&&presentation.mode==='xray'&&scope==='vehicle'&&p.g==='shell'&&p.presentation&&p.id!==selected}
-function presentationBodyAllowed(p){return !(scope==='vehicle'&&['shell','cabin','bay'].includes(p.g)&&!body)}
+function presentationBodyAllowed(p){
+ if(variant==='f150'&&p.g==='bay'&&gfx.flow==='air'&&['Air filter housing','Intake duct'].includes(p.name))return true;
+ return !(scope==='vehicle'&&['shell','cabin','bay'].includes(p.g)&&!body)}
 
 function inScope(p){return presentationEligible(p)&&(scope==='vehicle'||scope==='engine'&&engineGroups.includes(p.g)&&!p.vehicle||p.g===scope)}function visible(p){return inScope(p)&&!hidden.has(p.id)&&(!isolated||isolated.has(p.id))&&presentationBodyAllowed(p)&&(!cut||!p.cut||p.id===selected)}
 function frameRoadBay(){
@@ -1338,9 +1342,9 @@ function enginePose(p,angle,enabled){
  match=n.match(/^(Intake|Exhaust) valve (\d)[AB] • (.+)$/);
  if(match&&p.g==='top'){
  let i=+match[2]-1,a=(angle+offsets[i])%720,stage=match[1]==='Intake'?2:1,lift=Math.floor(a/180)===stage?.10*Math.sin((a%180)*rad):0;
- if(match[3]==='cam lobe')q.a=a*rad/2;
+ if(match[3]==='cam lobe')q.a=fordLayout(profile)?-angle*rad/2:a*rad/2;
  else if(['stem','head','follower','retainer'].includes(match[3]))q.d=[0,variant==='model-t'||(variant==='f150'&&match[3]==='follower')?lift:-lift,0];
- else if(match[3]==='spring'){q.sy=1-lift/.26;q.d=[0,-lift/2,0]}
+ else if(match[3]==='spring'){q.sy=1-lift/.26;q.d=[0,(variant==='model-t'?1:-1)*lift/2,0]}
  return q;
  }
  if(variant==='f150'&&/^(Pushrod|Rocker arm)/.test(n)){
@@ -1431,9 +1435,9 @@ function gpuEngine(){
  function overlay(){
  ctx.clearRect(0,0,W,H);
  if(gfx.flow!=='off'){
- let chain=genericSelected()?escapeFlowPaths(vehicleProfile())[gfx.flow]:FLOW_PATHS[gfx.flow];ctx.lineWidth=1.7;ctx.setLineDash([5,5]);ctx.strokeStyle=chain.color;ctx.globalAlpha=.8;
+ let chain=genericSelected()?escapeFlowPaths(vehicleProfile())[gfx.flow]:FLOW_PATHS[gfx.flow];if(!chain)return;ctx.lineWidth=1.7;ctx.setLineDash([5,5]);ctx.strokeStyle=chain.color;ctx.globalAlpha=.8;
  for(let [a,b] of chain.edges){
- let find=n=>parts.find(p=>p.name.toLowerCase().includes(n.toLowerCase())&&data[p.id*16+7]>.5);
+ let find=n=>parts.find(p=>p.name===n&&data[p.id*16+7]>.5)||parts.find(p=>p.name.toLowerCase().includes(n.toLowerCase())&&data[p.id*16+7]>.5);
  let P=find(a),Q=find(b);if(!P||!Q)continue;
  let A=project(Array.from(data.slice(P.id*16,P.id*16+3))),B=project(Array.from(data.slice(Q.id*16,Q.id*16+3)));
  ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke();
@@ -1516,10 +1520,12 @@ function installGraphics(){
  function prepareMotion(){if(!gfxActive())return false;if(!['engine','bottom','top','timing'].includes(scope))setScope('engine');isolated=null;explode=0;$('slider').value=0;cut=true;gfx.ghost=true;$('gfxGhost').checked=true;ui();return true}
  $('gfxMotion').onclick=()=>{if(gfx.motion){gfx.motion=false;refreshGfx();render();return}if(!prepareMotion())return;gfx.motion=true;gfx.pose=true;gfx.last=0;refreshGfx();render()};
  $('gfxAngle').oninput=e=>{if(!prepareMotion())return;gfx.motion=false;gfx.angle=+e.target.value;$('gfxAngleV').textContent=gfx.angle+'°';gfx.pose=true;refreshGfx();render()};
- $('gfxFlow').onchange=e=>{gfx.flow=e.target.value;if(gfx.flow!=='off'){if(scope!=='engine'&&scope!=='vehicle')setScope('engine');isolated=null;explode=0;$('slider').value=0;ui();gfx.last=0}render()};
+ $('gfxFlow').onchange=e=>{gfx.flow=e.target.value;if(gfx.flow!=='off'){if(fordLayout()){
+  scope='vehicle';presentation.mode='technical';cut=false;body=false;zoom=1;pan=[0,0];selected=null;
+ }else if(scope!=='engine'&&scope!=='vehicle')setScope('engine');isolated=null;explode=0;$('slider').value=0;ui();gfx.last=0}render()};
  refreshGfx();render();
 }
-function render(){if(!raf)raf=requestAnimationFrame(gfxDraw)}function matches(p){let q=$('search').value.toLowerCase().trim();return inScope(p)&&(!q||p.name.toLowerCase().includes(q)||groups[p.g].toLowerCase().includes(q))}let partListKey='';function ui(){document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===scope);b.hidden=!['vehicle','engine'].includes(b.dataset.group)&&!parts.some(p=>p.g===b.dataset.group);if(genericSelected()&&b.dataset.group==='pcv')b.textContent='Crankcase ventilation / EVAP'});let list=parts.filter(matches),key=variant+'|'+list.map(p=>p.id).join(',');$('count').textContent=`(${list.length})`;if(key!==partListKey){partListKey=key;let fragment=document.createDocumentFragment();for(let p of list){let row=document.createElement('div');row.className='item'+(p.id===selected?' sel':'');row.dataset.partId=p.id;let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(p.id);check.title='Show or hide part';check.setAttribute('aria-label','Visibility of '+p.name);check.onchange=e=>{if(e.target.checked)hidden.delete(p.id);else {hidden.add(p.id);history.push(p.id)}ui();render()};let sw=document.createElement('span');sw.className='swatch';sw.style.background=visualColor(p);let name=document.createElement('span');name.className='partname';name.textContent=p.name;name.tabIndex=0;name.setAttribute('role','button');
+function render(){if(!raf)raf=requestAnimationFrame(gfxDraw)}function matches(p){let q=$('search').value.toLowerCase().trim();return inScope(p)&&(!q||p.name.toLowerCase().includes(q)||groups[p.g].toLowerCase().includes(q))}let partListKey='';function ui(){document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===scope);b.hidden=!['vehicle','engine'].includes(b.dataset.group)&&!parts.some(p=>p.g===b.dataset.group);if(genericSelected()&&!fordLayout()&&b.dataset.group==='pcv')b.textContent='Crankcase ventilation / EVAP'});let list=parts.filter(matches),key=variant+'|'+list.map(p=>p.id).join(',');$('count').textContent=`(${list.length})`;if(key!==partListKey){partListKey=key;let fragment=document.createDocumentFragment();for(let p of list){let row=document.createElement('div');row.className='item'+(p.id===selected?' sel':'');row.dataset.partId=p.id;let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(p.id);check.title='Show or hide part';check.setAttribute('aria-label','Visibility of '+p.name);check.onchange=e=>{if(e.target.checked)hidden.delete(p.id);else {hidden.add(p.id);history.push(p.id)}ui();render()};let sw=document.createElement('span');sw.className='swatch';sw.style.background=visualColor(p);let name=document.createElement('span');name.className='partname';name.textContent=p.name;name.tabIndex=0;name.setAttribute('role','button');
  name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id)}};
  row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?p.description:(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();render()}
 function select(id){selected=id;ui()}function setScope(s){presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[.66,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=.52;$('slider').value=52;yaw=.66;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
@@ -1647,11 +1653,25 @@ function issueEvidence(p,codes=[],rows=[]){
  const available=new Map(vehicleIssues(p).map(i=>[i.id,i])),out=new Map();
  function add(id,reason){if(!available.has(id))return;if(!out.has(id))out.set(id,{id,title:available.get(id).title,reasons:[]});if(!out.get(id).reasons.includes(reason))out.get(id).reasons.push(reason)}
  const mapping={P0171:['lean','pcv','purge','oxygen','fuel'],P0335:['crankSignal'],P0340:['camSignal'],P0116:['tempSignal'],P0117:['tempSignal'],P0118:['tempSignal'],P0172:['rich','fuel','injector','purge','map'],P0299:['boost','turbo'],P0234:['boost','turbo'],P0106:['map'],P0105:['map'],P0087:['fuel','injector'],P0088:['fuel'],P0128:['thermostat','coolant'],P0016:['timing'],P0017:['timing'],P0441:['purge'],P0496:['purge'],P0442:['purge'],P0455:['purge'],P0456:['purge'],P17F0:['cvt'],P17F1:['cvt']};
- for(let code of new Set(codes.map(c=>String(c).trim().toUpperCase()))){let ids=mapping[code]||(/^P030[0-6]$/.test(code)&&Number(code.at(-1))<=p.cylinders?['misfire','injector','fuel']:[]);for(let id of ids)add(id,code+' — relevant diagnostic topic, not a confirmed failed part')}
+ for(let code of new Set(codes.map(c=>String(c).trim().toUpperCase()))){let ids=mapping[code]||(/^P030[0-6]$/.test(code)&&Number(code.at(-1))<=p.cylinders?['misfire','injector','fuel']:[]);for(let id of ids){
+   add(id,code+' — relevant diagnostic topic, not a confirmed failed part');
+   if(p.id==='f150'&&/^P030[1-6]$/.test(code)&&['misfire','injector'].includes(id)){
+    const match=out.get(id);
+    (match.cylinders??=[]).push(Number(code.at(-1)));
+   }
+  }
+ }
  let [a,b]=obdSummary(rows);
  if(a.n>=3&&b.n>=3&&a.total>=10&&a.total-b.total>=8)for(let id of ['lean','pcv','purge','oxygen','map'])add(id,'Warm closed-loop idle correction exceeds raised-RPM correction by '+(a.total-b.total).toFixed(1)+' percentage points');
  else if(a.n>=3&&b.n>=3&&b.total>=10&&b.total-a.total>=8)for(let id of ['fuel','injector'])add(id,'Positive correction rises at stationary raised RPM; not a load test');
  return [...out.values()];
+}
+function matchedComponents(issue,match,model=parts){
+ if(match?.cylinders?.length&&['misfire','injector'].includes(issue.id)){
+  const anchors=match.cylinders.flatMap(n=>issue.id==='misfire'?['Spark plug '+n,'Ignition lead '+n]:['Injector '+n+' • port']);
+  return issueTargets({...issue,anchors},model);
+ }
+ return issueTargets(issue,model);
 }
 function evidenceTargets(profile,context,model=parts){
  if(!context||context.profileId!==profile.id)return [];
@@ -1659,7 +1679,7 @@ function evidenceTargets(profile,context,model=parts){
  const targets=new Set();
  for(const match of context.matches){
   const issue=byId.get(match.id);
-  if(issue)for(const part of issueTargets(issue,model))targets.add(part);
+  if(issue)for(const part of matchedComponents(issue,match,model))targets.add(part);
  }
  return [...targets];
 }
@@ -1811,7 +1831,7 @@ function installIssueLibrary(){
   button.onclick=()=>highlight(targets,source);parent.append(button);
  }
  function jump(p){if(diagnosticParts.has(p.id))picker.value=String(p.id);else clearDiagnosticFocus();showModel();presentation.detail=true;presentation.mode='technical';hidden.delete(p.id);isolated=null;cut=false;explode=0;$('slider').value=0;setScope(p.g);select(p.id);if(mobileQuery.matches)document.querySelector('#mobileNav [data-mobile-tab="model"]').click();window.scrollTo(0,0)}
- function draw(){let q=$('issueSearch').value.toLowerCase().trim(),rows=$('issueRows');rows.replaceChildren();let evidence=issueEvidenceContext?.matches||[];for(let [i,item] of vehicleIssues().entries()){if(q&&!JSON.stringify(item).toLowerCase().includes(q))continue;let card=document.createElement('details'),title=document.createElement('summary');title.textContent=(i+1)+'. '+item.title;card.append(title);let match=evidence.find(m=>m.id===item.id);if(match){card.open=true;let why=document.createElement('p');why.textContent='Evidence: '+match.reasons.join(' · ');card.append(why)}for(let [label,value] of [['Symptoms',item.symptoms],['Confirm first',item.check],['Repair if confirmed',item.repair]]){let p=document.createElement('p'),b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));card.append(p)}let badge=document.createElement('p');badge.className='muted';badge.textContent=item.source?'Documented campaign / bulletin — VIN and symptom applicability must be confirmed.':'General diagnostic possibility; frequency not established.';card.append(badge);if(item.source){let a=document.createElement('a');a.href=item.source.url;a.target='_blank';a.rel='noopener';a.textContent=item.source.label;card.append(a)}let guide=document.createElement('button');guide.textContent='Start guided investigation';guide.onclick=()=>openServiceGuide?.(item);card.append(guide);let targets=issueTargets(item);highlightButton(card,targets,item.title);for(let p of targets){let button=document.createElement('button');button.textContent='View '+p.name;button.onclick=()=>jump(p);card.append(button)}if(!targets.length){let note=document.createElement('p');note.textContent='Relevant component not individually modeled yet.';card.append(note)}rows.append(card)}}
+ function draw(){let q=$('issueSearch').value.toLowerCase().trim(),rows=$('issueRows');rows.replaceChildren();let evidence=issueEvidenceContext?.matches||[];for(let [i,item] of vehicleIssues().entries()){if(q&&!JSON.stringify(item).toLowerCase().includes(q))continue;let card=document.createElement('details'),title=document.createElement('summary');title.textContent=(i+1)+'. '+item.title;card.append(title);let match=evidence.find(m=>m.id===item.id);if(match){card.open=true;let why=document.createElement('p');why.textContent='Evidence: '+match.reasons.join(' · ');card.append(why)}for(let [label,value] of [['Symptoms',item.symptoms],['Confirm first',item.check],['Repair if confirmed',item.repair]]){let p=document.createElement('p'),b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(value));card.append(p)}let badge=document.createElement('p');badge.className='muted';badge.textContent=item.source?'Documented campaign / bulletin — VIN and symptom applicability must be confirmed.':'General diagnostic possibility; frequency not established.';card.append(badge);if(item.source){let a=document.createElement('a');a.href=item.source.url;a.target='_blank';a.rel='noopener';a.textContent=item.source.label;card.append(a)}let guide=document.createElement('button');guide.textContent='Start guided investigation';guide.onclick=()=>openServiceGuide?.(item);card.append(guide);let targets=matchedComponents(item,match);highlightButton(card,targets,item.title);for(let p of targets){let button=document.createElement('button');button.textContent='View '+p.name;button.onclick=()=>jump(p);card.append(button)}if(!targets.length){let note=document.createElement('p');note.textContent='Relevant component not individually modeled yet.';card.append(note)}rows.append(card)}}
  launch.onclick=()=>{if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before opening the issue guide.');return}for(let id of ['wb','v3','liveOBD','serviceHistory']){let p=$(id);if(p)p.hidden=true}main.hidden=true;root.hidden=false;let p=vehicleProfile();$('issueProfile').textContent=vehicleLabel(p);$('issueRecall').href='https://www.nhtsa.gov/recalls';$('issueReference').href=p.reference||engineArchitecture(p).source;drawEvidence();draw();window.scrollTo(0,0)};
  if(vehicleProfile().family==='rogue'){
   const gate=document.createElement('fieldset');
@@ -2115,7 +2135,7 @@ function obdSummary(rows){
 }
 
 const DTC_MODES=Object.freeze({'03':'Stored / confirmed','07':'Pending','0A':'Permanent'});
-const DTC_HINTS=Object.freeze({P0171:'System too lean, bank 1',P0172:'System too rich, bank 1',P0300:'Random / multiple cylinder misfire detected',P0301:'Cylinder 1 misfire detected',P0302:'Cylinder 2 misfire detected',P0303:'Cylinder 3 misfire detected',P0304:'Cylinder 4 misfire detected',P0299:'Turbo / supercharger underboost',P0234:'Turbo / supercharger overboost',P0420:'Catalyst efficiency below threshold, bank 1',P0442:'EVAP small leak detected',P0455:'EVAP gross leak detected',P0456:'EVAP very small leak detected',P0106:'MAP / BARO circuit range or performance',P0087:'Fuel rail / system pressure too low',P0088:'Fuel rail / system pressure too high'});
+const DTC_HINTS=Object.freeze({P0171:'System too lean, bank 1',P0172:'System too rich, bank 1',P0300:'Random / multiple cylinder misfire detected',P0301:'Cylinder 1 misfire detected',P0302:'Cylinder 2 misfire detected',P0303:'Cylinder 3 misfire detected',P0304:'Cylinder 4 misfire detected',P0305:'Cylinder 5 misfire detected',P0306:'Cylinder 6 misfire detected',P0299:'Turbo / supercharger underboost',P0234:'Turbo / supercharger overboost',P0420:'Catalyst efficiency below threshold, bank 1',P0442:'EVAP small leak detected',P0455:'EVAP gross leak detected',P0456:'EVAP very small leak detected',P0106:'MAP / BARO circuit range or performance',P0087:'Fuel rail / system pressure too low',P0088:'Fuel rail / system pressure too high'});
 function dtcCode(a,b){return 'PCBU'[a>>6]+((a>>4)&3)+((a&15).toString(16)+b.toString(16).padStart(2,'0')).toUpperCase()}
 function parseDTC(text,mode){
  if(!Object.hasOwn(DTC_MODES,mode))throw Error('Unlisted DTC mode');

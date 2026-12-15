@@ -141,6 +141,14 @@ for(let cylinder=1;cylinder<=p.cylinders;cylinder++){
 assert(detail.every(x=>x.description.includes('not OEM CAD')));
 for(let x of detail){assert(x.m.v.every(v=>v.every(Number.isFinite)));assert(x.m.f.every(f=>f.length>=3&&f.every(i=>Number.isInteger(i)&&i>=0&&i<x.m.v.length)));let q=enginePose(x,360,true);assert([...q.d,q.a,q.sy].every(Number.isFinite));}
 buildPresentation();
+if(fordLayout(p)){
+ const delta=part=>enginePose(parts.find(x=>x.name===part),450,true).d[1];
+ const lift=delta('Intake valve 1A • head');
+ assert.equal(lift,id==='model-t'?.1:-.1);
+ assert.equal(delta('Intake valve 1A • spring'),lift/2);
+ assert.equal(delta('Intake valve 1A • follower'),.1);
+ assert.equal(detail.filter(x=>x.name.endsWith('• spring')).length,p.cylinders*2);
+}
 if(fordLayout(p))for(let route of Object.values(escapeFlowPaths(p)))for(let edge of route.edges)for(let name of edge)assert(parts.some(x=>x.name.includes(name)),name);
 let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}
 return summary;
@@ -157,6 +165,13 @@ new Function('assert',s.slice(a,b)+'\n'+s.slice(ia,ib)+`for(let id of Object.key
 const guideStart=s.indexOf('const ISSUE_LIBRARY='),guideEnd=s.indexOf('function installIssueLibrary');
 new Function('assert',s.slice(a,b)+'\n'+s.slice(guideStart,guideEnd)+'\n'+obd+String.raw`
 assert(rogueBulletin(VEHICLES["rogue-sl-awd"],"P17F1","T32",true,true));for(const args of [["P17F0","S35",true,true],["P17F1","T32",true,false],["P17F0","T32",false,true]])assert(!rogueBulletin(VEHICLES["rogue-sl-fwd"],...args));assert.equal(issueEvidence(VEHICLES["escape15-fwd"],["P0304"],[]).length,0);assert(issueEvidence(VEHICLES.rs,["P0335"],[]).some(i=>i.id==="crankSignal"));
+assert.deepEqual(issueEvidence(VEHICLES['model-t'],['P0301']),[]);
+assert.deepEqual(issueEvidence(VEHICLES.f150,['P0307']),[]);
+variant='f150';build();buildEngineDetail();buildPresentation();
+const matches=issueEvidence(VEHICLES.f150,['P0306','P0305','P0306']);
+const related=evidenceTargets(VEHICLES.f150,{profileId:variant,matches}).map(x=>x.name);
+for(const n of [5,6])for(const name of ['Spark plug '+n,'Ignition lead '+n,'Injector '+n+' • port'])assert(related.includes(name),name);
+assert(!related.includes('Spark plug 1'));
 const good={loop:2,ect:90,speed:0};
 const rows=[...Array.from({length:3},()=>({...good,rpm:800,st:5,lt:15})),...Array.from({length:3},()=>({...good,rpm:2000,st:1,lt:3}))];
 assert(issueEvidence(VEHICLES.rs,[],rows).some(i=>i.id==='lean'));

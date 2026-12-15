@@ -59,6 +59,8 @@ with sync_playwright() as runtime:
                 page.fill('#issueCodes', 'P0306')
                 page.click('#issueApply')
                 assert 'Misfire' in page.inner_text('#issueMatches')
+                assert page.get_by_text('View Spark plug 6',exact=True).count() == 1
+                assert not page.get_by_text('View Spark plug 1',exact=True).count()
             page.fill('#issueSearch', 'magneto' if classic else 'distributor')
             topic = page.locator('#issueRows details').first
             if not topic.evaluate('d=>d.open'):

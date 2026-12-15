@@ -11,7 +11,7 @@ The [period Ford manual](https://www.gutenberg.org/files/46206/46206-h/46206-h.h
 
 Both original procedural models normalize the wheelbase to five scene units. Body contours, clearances, hose paths, panel motion and cycle phases are illustrative. Confirm equipment and modifications on the actual vehicle. The Model T bonnet lifts as a unit for visibility.
 
-Run `sh tests/run.sh` for regressions. With the site running at localhost port 8123, run `FORD_PAIR=1 python tests/matrix-browser.py` for six presets on both profiles at desktop and phone widths. Set `EXPLORER_URL` to override the server.
+Run `sh tests/run.sh` for regressions. With the site running at localhost port 8123, run `FORD_PAIR=1 python tests/matrix-browser.py` for six presets on both profiles at desktop and phone widths. Run `python tests/ford-flows.py` to check that the body visibility controls preserve all 11 flow paths. Set `EXPLORER_URL` to override the server.
 
 ## V8.1 • 2016 Focus RS road car
 

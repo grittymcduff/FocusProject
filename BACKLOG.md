@@ -2,6 +2,7 @@
 
 ## V8.2 • Ford profiles
 - Added the 1925 Touring and 1996 regular cab long bed. Node regression suites passed. Chromium rendered six distinct presets for each Ford at both 1280 and 390 px widths. Checked issue navigation and cylinder-six matching.
+- Refined the valve springs, cam drive and assembled flow overlays. Chromium verified all five Model T paths and six F-150 paths with the body hidden. P0305 and P0306 now link to the corresponding ignition and injection parts.
 - Pending reference work includes confirming individual routing and clearances against year-specific drawings, modeling separate bonnet leaves and verifying the truck with physical scan reports.
 - Next iteration requested by the user is vehicle entry from a search box. Keep user-created profiles separate from curated vehicles and label unknown fitment explicitly.
 
