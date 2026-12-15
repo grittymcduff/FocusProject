@@ -36,3 +36,5 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.14** Show source-scoped swept volume and Nissan exterior dimensions. Node regressions passed.
 
 - **V7.15** Add articulated small ends, pin bosses, bearing webs and head flange details. Node regressions passed.
+
+- **V7.16** Model tapered turbo scrolls, flanges, runner collars and accessory vents. Node regressions passed.

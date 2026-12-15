@@ -96,6 +96,7 @@ for(let id of Object.keys(VEHICLES)){variant=id;build();let original=parts.slice
 assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[i]===x));assert(parts.every((x,i)=>x.id===i));
 for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert(detail.some(x=>x.g===g));
 assert.equal(detail.some(x=>x.g==='turbo'),p.turbo);
+assert.equal(detail.filter(x=>x.name.endsWith("tapered scroll")).length,p.turbo?2:0);
 assert.equal(detail.filter(x=>x.name.startsWith('Curved intake runner envelope')).length,p.cylinders);
 // The transverse pin and crank journal must stay coaxial with their respective rod ends.
 for(let cylinder=1;cylinder<=p.cylinders;cylinder++){
