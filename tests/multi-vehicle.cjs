@@ -85,3 +85,16 @@ let piston=parts.find(x=>x.name==='Piston 1 • crown & skirt');assert(Math.abs(
 summary[id]=ENGINE_IDS[id];}
 assert.equal(summary['rogue-sl-fwd'],summary['rogue-sl-awd']);assert(summary['xc60-b5-awd']!==summary['xc60-t8-awd']);return summary;
 `);console.log('Engine onboarding smoke passed:',architectureTest(assert));
+
+const detailTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
+let summary={};assert.equal(Object.keys(ENGINE_DETAIL_PROFILES).length,Object.keys(ENGINE_ARCHITECTURES).length);
+for(let id of Object.keys(VEHICLES)){variant=id;build();let original=parts.slice();let n=buildEngineDetail();let p=vehicleProfile(),detail=parts.filter(x=>x.engineDetail);
+assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[i]===x));assert(parts.every((x,i)=>x.id===i));
+for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert(detail.some(x=>x.g===g));
+assert.equal(detail.some(x=>x.g==='turbo'),p.turbo);
+assert.equal(detail.filter(x=>x.name.startsWith('Curved intake runner envelope')).length,p.cylinders);
+assert(detail.every(x=>x.description.includes('not OEM CAD')));
+for(let x of detail){assert(x.m.v.every(v=>v.every(Number.isFinite)));assert(x.m.f.every(f=>f.length>=3&&f.every(i=>Number.isInteger(i)&&i>=0&&i<x.m.v.length)));let q=enginePose(x,360,true);assert([...q.d,q.a,q.sy].every(Number.isFinite));}
+buildPresentation();let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}
+return summary;
+`);console.log('V7.3 detailed engine smoke passed:',detailTest(assert));
