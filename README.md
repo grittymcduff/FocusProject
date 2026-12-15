@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.4
+# Multi-Vehicle Mechanical Explorer v7.5
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -109,3 +109,6 @@ Future onboarding must define ENGINE_DETAIL_PROFILES as well as ENGINE_ARCHITECT
 
 ## V7.4 mobile navigation
 Phones and smaller touch screens use sticky Model / Parts / Details / Controls tabs, one document scroll, a stable small-viewport canvas, larger tap targets, and full-width vehicle selector. The Controls tab retains the model preview. Touch starts in scroll mode: tap to select, use Enable orbit to rotate, and lock orbit to resume scrolling. Desktop layout and mouse controls remain. Part rows persist across selection and visibility changes. Structural checks pass; actual iOS Safari/Android touch and viewport behavior require device validation.
+
+## V7.5 vehicle issue guide
+Common issues in the header opens 25 prioritized diagnostic topics per profile, with symptoms, confirmation checks, conditional repairs, searchable text and component links. Topics share applicable general diagnostic entries; ordering is editorial, not measured prevalence. Selected campaigns/bulletins have direct NHTSA document links and VIN applicability cautions. Links resolve to illustrative components or related assemblies, not exact service locations. No automatic diagnosis or parts replacement. RX topics are conceptual competition troubleshooting, not reliability statistics. New profiles must pass 25 unique issue and model-anchor checks. Browser navigation and deployment remain unverified.
