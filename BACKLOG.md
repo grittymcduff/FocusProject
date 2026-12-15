@@ -20,3 +20,7 @@
 
 ## V7.11 • completed
 - Chromium WebGL2 checks passed on 12 profiles, alternating 1280 × 850 and 390 × 844, with one of showroom, cabin or bay per profile. Reoriented the cabin camera toward the instrument panel after visual inspection. Node regressions passed. Hardware and complete view-by-profile coverage remain open.
+
+## V7.12 • completed
+- Corrected pin axes, Focus clips and rod alignment. All Node suites passed including 49 crank angles per cylinder across 12 profiles.
+- Audited engine references in README. Replace the redirected Ford Escape PDF and revalidate the three Escape architecture entries before relying on their dimensions.

@@ -95,6 +95,27 @@ assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[
 for(let g of ['bottom','top','timing','air','oil','cool','pcv','electrical'])assert(detail.some(x=>x.g===g));
 assert.equal(detail.some(x=>x.g==='turbo'),p.turbo);
 assert.equal(detail.filter(x=>x.name.startsWith('Curved intake runner envelope')).length,p.cylinders);
+// The transverse pin and crank journal must stay coaxial with their respective rod ends.
+for(let cylinder=1;cylinder<=p.cylinders;cylinder++){
+ const find=name=>parts.find(part=>part.name===name);
+ const pin=find('Piston '+cylinder+' • wrist pin'),journal=find('Crankpin '+cylinder),rod=find('Connecting rod '+cylinder);
+ const extent=k=>Math.max(...pin.m.v.map(v=>Math.abs(v[k])));
+ assert(extent(0)>3*extent(2),'wrist pin axis');
+ for(const clip of parts.filter(part=>part.name.startsWith('Piston '+cylinder+' • pin retaining clip'))){
+  assert(Math.abs(Math.abs(clip.p[0]-pin.p[0])-.26)<1e-8);
+  assert.equal(clip.p[2],pin.p[2]);
+ }
+ const half=Math.max(...rod.m.v.map(v=>v[1]));
+ for(let angle=0;angle<=720;angle+=15){
+  const pose=enginePose(rod,angle,true),center=add(rod.p,pose.d);
+  const axis=[0,Math.cos(pose.a),Math.sin(pose.a)];
+  for(const [end,sign] of [[pin,1],[journal,-1]]){
+   const actual=add(center,mul(axis,sign*half*pose.sy));
+   const expected=add(end.p,enginePose(end,angle,true).d);
+   assert(Math.hypot(...sub(actual,expected))<1e-7,id+' rod alignment '+angle);
+  }
+ }
+}
 assert(detail.every(x=>x.description.includes('not OEM CAD')));
 for(let x of detail){assert(x.m.v.every(v=>v.every(Number.isFinite)));assert(x.m.f.every(f=>f.length>=3&&f.every(i=>Number.isInteger(i)&&i>=0&&i<x.m.v.length)));let q=enginePose(x,360,true);assert([...q.d,q.a,q.sy].every(Number.isFinite));}
 buildPresentation();let m=triangulateModel(parts);assert(m.out.every(Number.isFinite));assert(m.total/3<150000);summary[id]={added:n,total:parts.length,triangles:m.total/3};}

@@ -1,4 +1,4 @@
-# Multi-Vehicle Mechanical Explorer v7.11
+# Multi-Vehicle Mechanical Explorer v7.12
 
 Interactive schematic of the 2016 Focus RS (default) and RS RX. Geometry is illustrative, not OEM CAD or a repair manual.
 
@@ -141,3 +141,21 @@ In Live OBD-II, start the simulated demo or open a supported recording. Send a s
 Run `sh tests/run.sh` with Node. For browser checks install Python Playwright and Pillow, start `python -m http.server 8123 --bind 127.0.0.1` at the repository root and run `python tests/browser.py` and `python tests/sensor-browser.py` in a second terminal. Set CHROMIUM to the browser executable if outside /usr/bin/chromium. Use a trusted local instance. Screenshots default to /tmp/explorer-views and can be redirected with SCREEN_DIR. Review the images for seams, framing and obscured parts. Pixel range checks only detect blank views. Software WebGL and narrow viewports cannot establish mobile hardware performance.
 
 See [BACKLOG.md](BACKLOG.md) for acceptance checks and open reference needs.
+
+## V7.12 • rotating assembly
+
+Wrist pins now run parallel to the crankshaft on every profile. The Focus retaining clips follow the pin axis. The static rod endpoints and the pose calculation share the wrist pin center. Regression tests compare transformed rod ends with journal and pin centers every 15° through two crank revolutions. The model uses normalized units, illustrative connecting rod lengths and idealized valve events.
+
+### Reference review
+
+The source URLs are stored in `ENGINE_ARCHITECTURES` and linked from Vehicle presentation. The following checks apply only to the named fields.
+
+| Engine key | Evidence and scope |
+| --- | --- |
+| rs23 | Ford owner manual table lists 87.5 × 94 mm and firing order 1-3-4-2. |
+| qr25de | Nissan 2015 Rogue press kit lists 89 × 100 mm. |
+| b420t2, b4204t57 | Volvo support tables list four cylinders for each code. Confirm market and vehicle code separately. Bore and stroke remain unknown. |
+| escape15, escape20, hybrid25 | The legacy Ford specification link returned a general HTML page during review. Treat existing dimension entries as pending revalidation. |
+| rx20 | Secondary article only. No verified bore, stroke or service dimensions. |
+
+None of these references establishes exact hose paths, component coordinates or material appearance.
