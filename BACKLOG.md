@@ -48,3 +48,5 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.20** Added smooth panel normals, procedural material grain, GGX highlights and a projected showroom footprint. Fixed the X-ray pass when cutaway ghosting is off. Node suites passed and the Focus RS showroom rendered in Chromium WebGL2.
 
 - **V7.21** Link findings to highlighted assemblies and compare readings to a pinned sample. Node regressions passed.
+
+- **V7.22** Expand investigation coverage and check Nissan bulletin prerequisites against TCM reports. Node regressions passed.
