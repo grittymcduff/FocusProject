@@ -44,3 +44,5 @@ Track remaining work here through release. Reference validation, illustrative mo
 - **V7.18** Fit running gear to arches and refine glass, trim and Rogue dimensional ratios. Node regressions passed.
 
 - **V7.19** Add driven-axle bellows, suspension mounts and seat hardware. Node regressions passed.
+
+- **V7.20** Added smooth panel normals, procedural material grain, GGX highlights and a projected showroom footprint. Fixed the X-ray pass when cutaway ghosting is off. Node suites passed and the Focus RS showroom rendered in Chromium WebGL2.
