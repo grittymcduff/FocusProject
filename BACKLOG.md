@@ -1,0 +1,13 @@
+# Workshop development
+
+## V7.8 • completed
+- Shared swept geometry for engine and bay lines across eight architectures. Rounded corners retain endpoints and transported frames prevent abrupt seam changes. Existing routes remain illustrative. No new vehicle measurements.
+- Run `sh tests/run.sh` for geometry, profile, diagnostic and protocol regressions. Passed all three suites.
+
+## Open acceptance checks
+- Validate dimensions and routing per architecture against dated manufacturer drawings. Record market, engine code, source URL, page, units and usage rights before changing geometry status.
+- Compare body, cabin and bay landmarks for each trim with licensed references. Record texture licenses and attribution before distribution.
+- Exercise all profiles in Chromium, check phone controls and measure hardware frame times on representative devices.
+- Link snapshot channels to selectable model components. Keep stale readings distinct.
+- Require documented manufacturer support, read-only allowlist review, negative fixtures and hardware confirmation before enabling enhanced diagnostics.
+- For onboarding, add a unique profile, architecture mapping, presentation and detail records, storage isolation tests and browser coverage. Verify existing profiles and offline upgrades before release.
