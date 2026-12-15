@@ -1,6 +1,16 @@
-# Multi-Vehicle Mechanical Explorer v8.3
+# Multi-Vehicle Mechanical Explorer v8.4
 
-Explore 15 configurations built from eleven engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V8.4 • 2017 Chevrolet Trax LT AWD
+
+[Showroom](https://grittymcduff.github.io/FocusProject/?vehicle=trax-lt-awd&view=showroom) · [Engine bay](https://grittymcduff.github.io/FocusProject/?vehicle=trax-lt-awd&view=bay)
+
+This US configuration pairs a 1.4L ECOTEC turbocharged four with a six-speed automatic and all-wheel drive. The [2017 Chevrolet brochure](https://www.auto-brochures.com/makes/Chevrolet/Trax/Chevrolet_US%20Trax_2017.pdf) lists four-wheel discs on AWD models and rear drums on FWD models. Its dimensions table supplies wheelbase (100.6 in), length (167.2 in), width (69.9 in) and track (60.6 in). The model uses five scene units between axles. The [GM Family 0 engine summary](https://en.wikipedia.org/wiki/GM_Family_0_engine) is a secondary reference for bore and stroke. Verify the engine and market before applying specifications.
+
+The shared crossover model has Trax-specific grille geometry, body proportions, roof rails and AWD components. Trim, internal dimensions, plumbing, motion and component placement are illustrative. Common issues connects P0299 to boost topics and links AWD concerns to the rear coupling. These are investigation prompts. Generic read-only engine data requires a compatible adapter. GM enhanced diagnostics and AWD controller access are unavailable.
+
+Run `sh tests/run.sh` and, with a server at localhost port 8123, `TRAX=1 python tests/matrix-browser.py`. Set `EXPLORER_URL` for other server addresses.
 
 ## V8.3 • 2020 F-150
 

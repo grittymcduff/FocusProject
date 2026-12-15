@@ -18,8 +18,10 @@ with sync_playwright() as runtime:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url)
     profiles = page.locator('#variant option').evaluate_all('opts=>opts.map(o=>o.value)')
-    assert len(set(profiles)) == 15
+    assert len(set(profiles)) == 16
     assert profiles[profiles.index('f150')+1] == 'f150-2020'
+    if os.getenv('TRAX'):
+        profiles = ['trax-lt-awd', 'trax-lt-awd']
     if os.getenv('TRUCKS'):
         profiles = ['f150-2020','f150-2020','f150']
     if os.getenv('FORD_PAIR'):
@@ -48,6 +50,23 @@ with sync_playwright() as runtime:
             assert pixels not in frames, (profile,mode)
             frames.add(pixels)
             image.save(out/f'{profile}-{w}-{mode}.png')
+            assert not errors, errors
+        if profile == 'trax-lt-awd':
+            assert 'Chevrolet' in page.inner_text('#activeVehicle')
+            assert 'FORScan' not in page.locator('#liveOBD').text_content()
+            assert page.locator('#liveForScan').count() == 1
+            assert page.locator('#variant option:checked').evaluate('o=>o.parentElement.label') == 'Chevrolet'
+            page.click('#issueLaunch')
+            page.fill('#issueCodes', 'P0299')
+            page.click('#issueApply')
+            assert 'boost' in page.inner_text('#issueMatches').lower()
+            page.fill('#issueSearch', 'Automatic transmission shift')
+            assert page.get_by_text('View 6-speed automatic transaxle housing', exact=True).count() == 1
+            page.fill('#issueSearch', 'AWD noise')
+            topic = page.locator('#issueRows details').first
+            topic.locator('summary').click()
+            topic.get_by_text('View Rear differential housing', exact=True).click()
+            assert page.evaluate("parts[selected].name==='Rear differential housing' && inScope(parts[selected])")
             assert not errors, errors
         if profile in ('model-t', 'f150', 'f150-2020'):
             classic = profile == 'model-t'

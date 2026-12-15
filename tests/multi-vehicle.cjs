@@ -6,7 +6,7 @@ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(scripts.length,5);scripts.forEach(s=>new Function(s));
 const s=scripts[0],a=s.indexOf('const palette='),b=s.indexOf('function inScope('),c=s.indexOf('function triangulateModel('),d=s.indexOf('function gpuEngine(');
 const test=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
-const ids=Object.keys(VEHICLES);assert.equal(ids.length,15);assert.equal(new Set(ids.map(caseStorageKey)).size,15);assert.deepEqual(manufacturerGroups().map(g=>[g.name,g.profiles.length]),[['Ford',11],['Nissan',2],['Volvo',2]]);assert.equal(caseStorageKey('rs'),'focus-workshop-cases-v3');
+const ids=Object.keys(VEHICLES);assert.equal(ids.length,16);assert.equal(new Set(ids.map(caseStorageKey)).size,16);assert.deepEqual(manufacturerGroups().map(g=>[g.name,g.profiles.length]),[['Chevrolet',1],['Ford',11],['Nissan',2],['Volvo',2]]);assert.equal(caseStorageKey('rs'),'focus-workshop-cases-v3');
 const summary={};
 for(let id of ids){variant=id;build();let p=vehicleProfile(),mesh=triangulateModel(parts);
 assert(parts.every((x,i)=>x.id===i));assert(mesh.out.every(Number.isFinite));assert.equal(mesh.out.length,mesh.total*7);
@@ -70,6 +70,12 @@ for(let id of Object.keys(VEHICLES)){
  }
  const track=parts.find(x=>x.name==="Front right wheel / tire").p[0]*2;check(track<2*visualProfile().width,"track inside fenders");if(p.family==="rogue")check(Math.abs(track/5-62.8/106.5)<1e-8,"Rogue track ratio");
  check(v.filter(part=>part.name.includes("paired spoke")).length===(id==="rs"?20:0),"RS split wheels");
+ if(id==='trax-lt-awd'){
+  check(Math.abs(track/5-60.6/100.6)<1e-8,'Trax track');
+  check(Math.abs((visualProfile().tail-visualProfile().nose)/5-167.2/100.6)<1e-8,'Trax length');
+  check(parts.filter(x=>x.name.endsWith(' rotor')).length===4,'AWD disc brakes');
+  for(const n of ['Propeller shaft','Rear drive coupling','6-speed automatic','Trax lower grille'])check(parts.some(x=>x.name.startsWith(n)),n);
+ }
  if(id==="rs"){
   for(const feature of ["Hexagonal intake surround","Upper grille","Rear diffuser","Rear aerodynamic spoiler","Engine undertray","Rear transverse silencer","Representative battery enclosure","Intake grille rim","Auxiliary gauge pod","Shift boot"])check(v.some(part=>part.name===feature),feature);
   check(v.filter(part=>part.name.startsWith("Exhaust tip")).length===2,"dual outlets");
@@ -93,7 +99,7 @@ return result;
 `);console.log('V7 presentation smoke passed:',vis(assert));
 
 const architectureTest=new Function('assert',s.slice(a,b)+'\n'+s.slice(c,d)+`
-assert.equal(Object.keys(ENGINE_ARCHITECTURES).length,11);
+assert.equal(Object.keys(ENGINE_ARCHITECTURES).length,12);
 assert.equal(Object.keys(ENGINE_IDS).length,Object.keys(VEHICLES).length);
 assert.throws(()=>engineArchitecture({id:'missing',cylinders:4}));
 let summary={};
@@ -109,6 +115,7 @@ const flags=new Float32Array(80);[1,1,0,2,1].forEach((x,i)=>flags[i*16+7]=x);ass
 const sweep=sweptTube([[0,0,0],[0,1,0],[1,1,0]],.1);assert.equal(sweep.f.length,48);for(let j=0;j<5;j++){const ring=sweep.v.slice(j*12,j*12+12),center=mul(ring.reduce(add),1/12);for(const v of ring)assert(Math.abs(Math.hypot(...sub(v,center))-.1)<1e-8);if(j)assert(dot(sub(ring[0],ring[6]),sub(sweep.v[j*12-12],sweep.v[j*12-6]))>0)}
 let summary={};assert.equal(Object.keys(ENGINE_DETAIL_PROFILES).length,Object.keys(ENGINE_ARCHITECTURES).length);
 for(const id of Object.keys(ENGINE_ARCHITECTURES))assert.notEqual(referenceScope(id),"Source review pending.");
+assert.match(referenceDimensions(VEHICLES['trax-lt-awd']),/1364/);
 assert.match(referenceDimensions(VEHICLES.rs),/2261/);assert.match(referenceDimensions(VEHICLES["rogue-sl-fwd"]),/2488/);assert.match(referenceDimensions(VEHICLES.rx),/pending/);
 for(let id of Object.keys(VEHICLES)){variant=id;build();let original=parts.slice();let n=buildEngineDetail();let p=vehicleProfile(),detail=parts.filter(x=>x.engineDetail);
 assert(n>=100);assert.equal(n,detail.length);assert(original.every((x,i)=>parts[i]===x));assert(parts.every((x,i)=>x.id===i));

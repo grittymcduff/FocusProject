@@ -1,5 +1,9 @@
 # Workshop development
 
+## V8.4 • Chevrolet Trax
+- Added the US 2017 LT AWD with its own case and journal keys. Covered proportions, four disc brakes, driven axles, turbo evidence and transmission links.
+- Follow up with year-specific engine drawings, physical adapter checks and a separate rear-drum model if FWD is added. Vehicle search remains queued.
+
 ## V8.3 • 2020 F-150
 - Added a separate regular cab V8 entry alongside the 1996 inline-six. Checked all six presets at desktop and phone widths, P0308 part links and the original truck selection in Chromium.
 - Follow up with dated bore and stroke data, dedicated sheet-metal and cab measurements, and physical read-only adapter tests. The vehicle search box remains queued.

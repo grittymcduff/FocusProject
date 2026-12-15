@@ -50,7 +50,7 @@ main[hidden],main [hidden]{display:none!important}
 }
 @media(min-width:561px) and (max-width:900px){#stage{height:clamp(250px,50svh,480px)}}
 @media(max-height:500px) and (pointer:coarse){#stage{height:240px}}
-.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.3 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.4 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -58,6 +58,8 @@ const V=(x=0,y=0,z=0)=>[x,y,z],add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map(
 let parts=[],variant='rs',scope='engine',selected=null,hidden=new Set(),history=[],isolated=null,body=false,cut=true,labels=true,explode=.52,yaw=.66,pitch=.40,zoom=1,pan=[0,0],hits=[],raf=0;
 
 const escapeSource='https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf';
+const TRAX_GUIDE='https://www.auto-brochures.com/makes/Chevrolet/Trax/Chevrolet_US%20Trax_2017.pdf';
+const TRAX_BODY=Object.freeze({wheelbase:100.6,length:167.2,width:69.9,track:60.6,height:65.9});
 const TRUCK_2020='https://www.auto-brochures.com/makes/Ford/F-150/Ford_US%20F-150_2020.pdf';
 const T_MANUAL='https://www.gutenberg.org/files/46206/46206-h/46206-h.htm';
 const F_MANUAL='https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306';
@@ -73,11 +75,12 @@ const VEHICLES=Object.freeze(Object.fromEntries([
  ['escape-hev-fwd','Escape Hybrid',2021,'2.5L Atkinson-cycle HEV',4,false,'eCVT','FWD','escape'],
  ['escape-hev-awd','Escape Hybrid',2021,'2.5L Atkinson-cycle HEV',4,false,'eCVT','AWD','escape'],
  ['escape-phev-fwd','Escape Plug-in Hybrid',2021,'2.5L Atkinson-cycle PHEV',4,false,'eCVT','FWD','escape'],
+ ['trax-lt-awd','Trax LT',2017,'1.4L ECOTEC Turbo',4,true,'6-speed automatic','AWD','trax'],
  ['rogue-sl-fwd','Rogue SL',2015,'2.5L QR25DE',4,false,'Xtronic CVT','FWD','rogue'],
  ['rogue-sl-awd','Rogue SL',2015,'2.5L QR25DE',4,false,'Xtronic CVT','AWD','rogue'],
  ['xc60-b5-awd','XC60 B5',2024,'2.0L turbo mild hybrid',4,true,'8-speed automatic','AWD','xc60'],
  ['xc60-t8-awd','XC60 Recharge T8',2024,'2.0L turbo plug-in hybrid',4,true,'8-speed automatic','AWD','xc60']
-].map(([id,model,year,engine,cylinders,turbo,transmission,drivetrain,family])=>[id,Object.freeze({id,manufacturer:family==='rogue'?'Nissan':family==='xc60'?'Volvo':'Ford',model,year,engine,cylinders,turbo,transmission,drivetrain,family,hybrid:transmission==='eCVT'||family==='xc60',mildHybrid:id==='xc60-b5-awd',electricRear:id==='xc60-t8-awd',plugIn:id==='escape-phev-fwd'||id==='xc60-t8-awd',geometry:'educational schematic',diagnosticProtocol:id==='model-t'?'Mechanical inspection only':id==='f150'?'External reports only':'generic SAE Mode 01, experimental',reference:id==='f150-2020'?TRUCK_2020:id==='model-t'?T_MANUAL:id==='f150'?F_MANUAL:family==='escape'?escapeSource:family==='rogue'?'https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications':family==='xc60'?'https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024':null})])));
+].map(([id,model,year,engine,cylinders,turbo,transmission,drivetrain,family])=>[id,Object.freeze({id,manufacturer:family==='trax'?'Chevrolet':family==='rogue'?'Nissan':family==='xc60'?'Volvo':'Ford',model,year,engine,cylinders,turbo,transmission,drivetrain,family,hybrid:transmission==='eCVT'||family==='xc60',mildHybrid:id==='xc60-b5-awd',electricRear:id==='xc60-t8-awd',plugIn:id==='escape-phev-fwd'||id==='xc60-t8-awd',geometry:'educational schematic',diagnosticProtocol:id==='model-t'?'Mechanical inspection only':id==='f150'?'External reports only':'generic SAE Mode 01, experimental',reference:family==='trax'?TRAX_GUIDE:id==='f150-2020'?TRUCK_2020:id==='model-t'?T_MANUAL:id==='f150'?F_MANUAL:family==='escape'?escapeSource:family==='rogue'?'https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications':family==='xc60'?'https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024':null})])));
 
 const ENGINE_ARCHITECTURES=Object.freeze({
  modelT:{name:'Model T L-head four',cyl:4,bore:95.25,stroke:101.6,injection:'gravity-fed carburetor',timing:'gears',cycle:'Four-stroke',pitch:.93,phase:[0,540,180,360],source:'https://en.wikipedia.org/wiki/Ford_Model_T_engine'},
@@ -88,19 +91,20 @@ const ENGINE_ARCHITECTURES=Object.freeze({
  'escape15':{name:'Escape 1.5 EcoBoost',cyl:3,bore:84.1,stroke:89.9,injection:'direct',timing:'unknown',cycle:'Otto',pitch:.88,cover:[.30,.33,.27],runner:1.38,source:'https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/21Escape_Tech_Specs.pdf#page=1'},
  'escape20':{name:'Escape 2.0 EcoBoost',cyl:4,bore:87.4,stroke:83.1,injection:'direct',timing:'unknown',cycle:'Otto',pitch:.94,cover:[.24,.29,.24],runner:1.44,source:'https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/21Escape_Tech_Specs.pdf#page=1'},
  'hybrid25':{name:'Escape 2.5 Atkinson-cycle',cyl:4,bore:88.9,stroke:100.1,injection:'port',timing:'unknown',cycle:'Atkinson',pitch:.95,cover:[.24,.25,.19],runner:1.66,source:'https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/21Escape_Tech_Specs.pdf#page=1'},
+ gm14:{name:'GM ECOTEC 1.4 Turbo',cyl:4,bore:72.5,stroke:82.6,injection:'port',timing:'chain',cycle:'Otto',pitch:.84,cover:[.21,.26,.19],runner:1.55,phase:[0,180,540,360],source:'https://en.wikipedia.org/wiki/GM_Family_0_engine'},
  'qr25de':{name:'Nissan QR25DE',cyl:4,bore:89,stroke:100,injection:'port',timing:'chain',cycle:'Otto',pitch:.96,cover:[.23,.37,.20],runner:1.79,phase:[0,180,540,360],source:'https://usa.nissannews.com/en-US/releases/us-2015-nissan-rogue-press-kit'},
  'b420t2':{name:'Volvo B5 B420T2 (confirm code)',cyl:4,bore:null,stroke:null,injection:'unknown',timing:'unknown',cycle:'unverified timing',pitch:.85,cover:[.38,.31,.18],runner:1.47,source:'https://www.volvocars.com/en-ca/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/'},
  'b4204t57':{name:'Volvo T8 B4204T57 (confirm code)',cyl:4,bore:null,stroke:null,injection:'unknown',timing:'unknown',cycle:'unverified timing',pitch:.85,cover:[.33,.40,.22],runner:1.54,source:'https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/article/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/'}
 });
-const ENGINE_IDS=Object.freeze({'model-t':'modelT','f150-2020':'truckV8',f150:'truckSix',rs:'rs23',rx:'rx20','escape15-fwd':'escape15','escape15-awd':'escape15','escape20-awd':'escape20','escape-hev-fwd':'hybrid25','escape-hev-awd':'hybrid25','escape-phev-fwd':'hybrid25','rogue-sl-fwd':'qr25de','rogue-sl-awd':'qr25de','xc60-b5-awd':'b420t2','xc60-t8-awd':'b4204t57'});
+const ENGINE_IDS=Object.freeze({'trax-lt-awd':'gm14','model-t':'modelT','f150-2020':'truckV8',f150:'truckSix',rs:'rs23',rx:'rx20','escape15-fwd':'escape15','escape15-awd':'escape15','escape20-awd':'escape20','escape-hev-fwd':'hybrid25','escape-hev-awd':'hybrid25','escape-phev-fwd':'hybrid25','rogue-sl-fwd':'qr25de','rogue-sl-awd':'qr25de','xc60-b5-awd':'b420t2','xc60-t8-awd':'b4204t57'});
 function engineArchitecture(p=vehicleProfile()){let a=ENGINE_ARCHITECTURES[ENGINE_IDS[p.id]];if(!a||a.cyl!==p.cylinders)throw Error('Engine onboarding incomplete: '+p.id);return a}
 // Inches, Nissan USA 2015 Rogue press kit, exterior dimensions.
 const ROGUE_BODY=Object.freeze({wheelbase:106.5,length:182.3,width:72.4,track:62.8});
 function referenceDimensions(p){
  const a=engineArchitecture(p);
  const cc=a.bore&&a.stroke?Math.PI*a.bore**2*a.stroke*a.cyl/4000:null;
- const verified=['rs23','qr25de','truckSix','modelT'].includes(ENGINE_IDS[p.id]);
- const body=p.family==='rogue'?' • Wheelbase '+ROGUE_BODY.wheelbase+' in • Length '+ROGUE_BODY.length+' in • Width '+ROGUE_BODY.width+' in':'';
+ const verified=['gm14','rs23','qr25de','truckSix','modelT'].includes(ENGINE_IDS[p.id]);
+ const body=p.family==='trax'?' • Wheelbase '+TRAX_BODY.wheelbase+' in • Length '+TRAX_BODY.length+' in • Width '+TRAX_BODY.width+' in':p.family==='rogue'?' • Wheelbase '+ROGUE_BODY.wheelbase+' in • Length '+ROGUE_BODY.length+' in • Width '+ROGUE_BODY.width+' in':'';
  return (cc&&verified?'Calculated swept volume ≈ '+Math.round(cc)+' cm³':'Swept volume pending reference confirmation')+body;
 }
 function referenceScope(id){
@@ -109,6 +113,7 @@ function referenceScope(id){
   case 'truckV8':return '2020 Ford brochure • 141.1 in wheelbase. Bank motion and dimensions are illustrative.';
   case 'truckSix':return 'Published engine-family dimensions. Regular cab • 133 in wheelbase. External scan reports only.';
   case 'rs23': return 'Ford manual confirms bore, stroke and firing order.';
+  case 'gm14': return 'Chevrolet brochure for US LT AWD configuration. Secondary engine-family dimensions. Illustrative packaging.';
   case 'qr25de': return 'Nissan press kit confirms bore and stroke.';
   case 'b420t2': case 'b4204t57': return 'Volvo lists four cylinders for this code. Confirm vehicle fitment.';
   case 'rx20': return 'Secondary reporting only. Competition dimensions unverified.';
@@ -127,6 +132,7 @@ function caseStorageKey(id){return id==='rs'?'focus-workshop-cases-v3':'vehicle-
 function assertCaseProfile(record,id){if(record.profileId&&record.profileId!==id)throw Error('Case belongs to a different vehicle profile. Select that vehicle before importing.');if(!record.profileId&&id!=='rs')throw Error('Legacy untagged case: import in the original road RS profile first.');}
 function assertLogProfile(log,id){let i=log.headers.findIndex(h=>h.trim().toLowerCase()==='selected vehicle profile');if(i<0)return false;if(log.data.some(r=>String(r[i]||'').trim()!==id))throw Error('CSV contains a missing or different selected vehicle profile. Select its original vehicle before importing.');return true;}
 function profileChecklist(p){
+ if(p.family==='trax')return ['Confirm 1.4L turbo and AWD configuration','Save codes, freeze frame and warning messages','Record idle quality and fuel corrections','Note boost symptoms and visible charge hose damage','Record coolant loss with engine cold','Record shift and AWD symptoms separately'];
  if(p.id==='model-t')return ['Identify original and modified equipment','Record cold and hot symptoms','Note visible fuel, oil or coolant loss','Document ignition source and coil history','Record band and brake inspection history'];
  if(p.id==='f150-2020')return ['Confirm 5.0L V8 and automatic transmission','Preserve codes and freeze frame','Compare bank-specific observations','Record shift symptoms and operating conditions'];
  if(p.id==='f150')return ['Confirm 4.9L EFI and gearbox','Save external scan report and freeze frame','Record symptom conditions','Compare ignition and fuel evidence','Record post-service observations'];
@@ -427,6 +433,12 @@ function buildArchitectureDetails(p,a,xs,w,desc){
  for(let j=0;j<4;j++)for(let i=0;i<cols-1;i++){let k=j*cols+i;f.push([k,k+1,k+1+cols,k+cols])}part('top',a.name+' • sculpted cover concept',[0,0,0],mesh(v,f),'#37434b',[0,3.5,0],note,1,{cut:true,finish:'trim'});
  for(let [i,x] of xs.entries()){B('top','Casting rib '+(i+1),[x,1.88,-.65],[.11,.14,.36],'alum',[0,2,0],note,2,{cut:true});Y('top','Spark plug well '+(i+1),[x,1.79,0],.13,.25,'alum',[0,2.8,0],note,2,'y',20,.08)}
  if(a.injection==='port')for(let [i,x] of xs.entries())R('fuel','Port injector feed branch '+(i+1),[x,.98,a.runner-.12],[x,1.05,.98],.032,'gold',[0,.4,1],note,2);
+ if(p.family==='trax'){
+  B('pcv','Cam cover ventilation diaphragm envelope',[-.98,2.043,.385],[.528,.11,.462],'dark',[0,2.3,0],note,2);
+  R('pcv','Intake ventilation return',[-.98,2.081,.385],[-.98,.89,a.runner],.046,'rubber',[0,.4,1],note,2);
+  Y('drive','Rear drive coupling envelope',[0,-.389,2.068],.232,.394,'alum',[0,-.62,.21],note,2,'z',24,0,{vehicle:true});
+  B('drive','Power transfer unit envelope',[.483,-.29,-2.178],[.697,.51,.611],'alum',[0,-.68,-.22],note,2,{vehicle:true});
+ }
  if(ENGINE_IDS[p.id]==='qr25de'){for(let z of [-.43,.43])Y('timing','CVTCS cam phaser concept',[w/2+.2,1.75,z],.35,.22,'steel',[1,.7,0],note,2,'x',24);B('timing','Chain tensioner concept',[w/2+.22,.58,.39],[.15,.45,.16],'dark',[1,.5,0],note,2)}
  if(ENGINE_IDS[p.id]==='hybrid25')B('drive','eCVT power-split gearset concept',[1.93,.1,-2],[.55,.55,.48],'gold',[1,.4,0],note,3,{vehicle:true});
  if(p.mildHybrid)Y('timing','Accessory starter-generator pulley concept',[w/2+.38,.10,.38],.21,.10,'steel',[1,.4,0],note,2,'x',24);
@@ -441,6 +453,7 @@ const ENGINE_DETAIL_PROFILES=Object.freeze({
  escape15:{rib:4,pan:.43,runnerCurve:.31,coverSlope:.24,frontAccessory:.64,turboScale:.82,layout:'compact three-cylinder'},
  escape20:{rib:5,pan:.45,runnerCurve:.39,coverSlope:.18,frontAccessory:.67,turboScale:.96,layout:'turbo four-cylinder'},
  hybrid25:{rib:6,pan:.48,runnerCurve:.58,coverSlope:.15,frontAccessory:.62,turboScale:0,layout:'Atkinson concept'},
+ gm14:{rib:4,pan:.41,runnerCurve:.36,coverSlope:.17,frontAccessory:.58,turboScale:.79,layout:'transverse turbocharged port-injected four'},
  qr25de:{rib:5,pan:.52,runnerCurve:.67,coverSlope:.28,frontAccessory:.72,turboScale:0,layout:'port-injected four-cylinder'},
  b420t2:{rib:6,pan:.40,runnerCurve:.38,coverSlope:.12,frontAccessory:.58,turboScale:.94,layout:'48 V concept'},
  b4204t57:{rib:6,pan:.42,runnerCurve:.44,coverSlope:.13,frontAccessory:.60,turboScale:1.02,layout:'PHEV concept'}
@@ -605,6 +618,7 @@ function visualProfile(p=vehicleProfile()){
 
  const suv=p.family!=='focus',race=p.id==='rx';
  if(p.id==='rs')return {suv,race,road:true,width:1.76,nose:-3.96,tail:3.84,belt:.89,roof:1.9,roofHalf:1.36,frontGlass:-2.02,frontRoof:-.62,rearRoof:2.56,rearGlass:3.43,paint:'#158dce',family:p.family};
+ if(p.family==='trax')return {suv,race,width:2.12,nose:-4.21,tail:5*TRAX_BODY.length/TRAX_BODY.wheelbase-4.21,belt:1.24,roof:2.18,roofHalf:1.67,frontGlass:-1.62,frontRoof:-.54,rearRoof:2.66,rearGlass:3.51,paint:'#c44e25',family:p.family};
  if(p.family==='rogue')return {suv,race,width:2.12,nose:-4.18,tail:5*ROGUE_BODY.length/ROGUE_BODY.wheelbase-4.18,belt:1.38,roof:3.03,roofHalf:1.66,frontGlass:-1.49,frontRoof:-.68,rearRoof:2.72,rearGlass:3.50,paint:'#87939b',family:p.family};
  if(p.family==='xc60')return {suv,race,width:2.20,nose:-4.00,tail:4.04,belt:1.40,roof:2.89,roofHalf:1.73,frontGlass:-1.42,frontRoof:-.59,rearRoof:2.63,rearGlass:3.54,paint:'#d6d9dc',family:p.family};
  return {suv,race,width:suv?2.15:race?2.28:2.12,nose:suv?-3.92:-3.85,tail:suv?3.99:3.82,belt:suv?1.34:1.20,roof:suv?2.96:2.55,roofHalf:suv?1.72:1.53,frontGlass:suv?-1.44:-1.48,frontRoof:suv?-.62:-.57,rearRoof:suv?2.64:2.06,rearGlass:suv?3.48:3.38,paint:suv?'#577489':race?'#d6d9dc':'#237eb9'};
@@ -903,7 +917,7 @@ function buildLongitudinalFord(p){
 
 function buildPresentation(){
  if(fordLayout())return buildLongitudinalFord(vehicleProfile());
- const q=visualProfile(),d='Original provisional presentation mesh; proportions, exact mounting and fitment are not verified. Not OEM CAD.',w=q.width,b=q.belt,r=q.roof,rw=q.roofHalf,fg=q.frontGlass,fr=q.frontRoof,rr=q.rearRoof,rg=q.rearGlass,N=q.nose,Z=q.tail;
+ const q=visualProfile(),trax=q.family==='trax',d='Original provisional presentation mesh; proportions, exact mounting and fitment are not verified. Not OEM CAD.',w=q.width,b=q.belt,r=q.roof,rw=q.roofHalf,fg=q.frontGlass,fr=q.frontRoof,rr=q.rearRoof,rg=q.rearGlass,N=q.nose,Z=q.tail;
  for(let p of parts)if(p.g==='shell'&&!/floor|underbody|sill|rocker|roll cage/i.test(p.name))p.legacyShell=true;
  const opts={vehicle:true,presentation:true};
  function surf(g,n,rows,c,o={}){
@@ -1055,20 +1069,20 @@ function buildPresentation(){
  }
  for(let s of [-1,1]){
  let side=s<0?'left':'right',x=s*w,hinge=side,pivot=[x*.96,b*.45,fg+.07];
- let frontEnd=q.road?.28:.56,rearEnd=1.48,rearHinge=s<0?'rearLeft':'rearRight',rearPivot=[x*.96,b*.45,frontEnd+.025];
+ let frontEnd=q.road?.28:.56,rearEnd=trax?1.685:1.48,rearHinge=s<0?'rearLeft':'rearRight',rearPivot=[x*.96,b*.45,frontEnd+.025];
  if(q.road){pivot=[s*1.66,.44,-1.715];rearPivot=[s*1.66,.44,.29]}
  if(!q.road){
  // Door surfaces use separate columns along the length; wheel arches retain open tire clearance.
  let sideRow=(z,lower,upper,xx=x)=>[[xx*.93,lower,z],[xx,lower+(upper-lower)*.28,z],[xx*1.012,lower+(upper-lower)*.70,z],[xx*.94,upper,z]];
 
- surf('shell','Sculpted front door '+side,[sideRow(fg+.08,-.62,b),sideRow(-.63,-.62,b),sideRow(frontEnd,-.62,b)],q.paint,{...paint,hinge,pivot});
+ surf('shell','Sculpted front door '+side,[sideRow(trax?-1.7:fg+.08,-.62,b),sideRow(-.63,-.62,b),sideRow(frontEnd,-.62,b)],q.paint,{...paint,hinge,pivot});
  surf('shell','Sculpted rear door '+side,[sideRow(frontEnd+.025,-.62,b),sideRow(1.08,-.62,b),sideRow(rearEnd,-.62,b)],q.paint,{...paint,hinge:rearHinge,pivot:rearPivot});
  let roofX=s*rw,sideGlass=(zlo,zhi,toplo,tophi)=>[[[x*.94,b+.025,zlo],[roofX,r-.13,toplo]],[[x*.94,b+.025,zhi],[roofX,r-.13,tophi]]];
  for(const z of [-2.5,2.5]){
   const arch=[];
   for(let j=0;j<=28;j++){
    const a=Math.PI*j/28;
-   arch.push([.967,1.012,1.048].map((radius,k)=>[x*(k===2?1.041:1.046),-.308+radius*Math.sin(a),z+radius*Math.cos(a)]));
+   arch.push((trax?[.757,.812,.864]:[.967,1.012,1.048]).map((radius,k)=>[x*(k===2?1.041:1.046),-.308+radius*Math.sin(a),z+radius*Math.cos(a)]));
   }
   surf('shell',(z<0?'Front':'Rear')+' arch reveal '+side,arch,q.suv?'#252f38':q.paint,q.suv?trim:paint);
  }
@@ -1088,9 +1102,9 @@ function buildPresentation(){
  surf('shell','Rear door window '+side,sideGlass(frontEnd+.04,rg-.43,frontEnd+.04,rr-.09),'#426173',{...glass,hinge:rearHinge,pivot:rearPivot});
  for(let [n,a,c] of [['A',[x*.94,b,fg],[roofX,r-.12,fr]],['B',[x*.94,b,frontEnd],[roofX,r-.10,frontEnd]],['C',[x*.94,b,rg-.40],[roofX,r-.13,rr]]])R('shell',n+' pillar '+side,a,c,.075,q.paint,[s*.6,.5,0],d,1,{...opts,...paint});
  for(let [z,front] of [[-2.5,true],[2.5,false]]){
- let rows=[];for(let i=0;i<=20;i++){let a=Math.PI*i/20,zz=z+1.0*Math.cos(a),yy=-.35+1.0*Math.sin(a);rows.push([[x*.93,yy,zz],[x*1.04,yy+.045,zz],[x*.99,Math.max(yy+.07,b-.08),zz],[x*.92,b,zz]])}
+ let rows=[];for(let i=0;i<=20;i++){let a=Math.PI*i/20,zz=z+(trax?.8:1)*Math.cos(a),yy=-.35+(trax?.8:1)*Math.sin(a);rows.push([[x*.93,yy,zz],[x*1.04,yy+.045,zz],[x*.99,Math.max(yy+.07,b-.08),zz],[x*.92,b,zz]])}
  surf('shell',(front?'Front':'Rear')+' curved fender '+side,rows,q.paint,paint);
- let end=front?N+.36:Z-.18,edge=z+(front?-1:1);
+ let end=front?N+.36:Z-.18,edge=z+(front?-1:1)*(trax?.8:1);
  surf('shell',(front?'Front':'Rear')+' quarter return '+side,[sideRow(end,-.57,b*.73,x*.87),sideRow(edge,-.57,b,x)],q.paint,paint);
  }
  rounded('shell','Mirror housing '+side,[x*1.105,b+.22,fg+.22],[.46,.22,.34],q.paint,{...paint,hinge,pivot});
@@ -1173,11 +1187,35 @@ function buildPresentation(){
  if(!q.race){rounded('cabin','Rear seat head restraint '+side,[sx,1.34,2.15],[.51,.31,.28],'#38434b',cabin);rounded('cabin','Rear seat belt '+side,[s*1.40,.85,2.13],[.07,1.04,.06],'#202730',rubber)}
  }
  if(!q.road){
+ if(q.family==='trax'){
+  const bar=(name,a,b,r,c)=>R('shell',name,a,b,r,c,[0,0,-.6],d,1,{...opts,...metal});
+  rounded('shell','Trax upper grille',[0,.707,N-.052],[1.76,.261,.123],'#182025',trim);
+  rounded('shell','Body color grille bridge',[0,.482,N-.081],[2.26,.198,.115],q.paint,paint);
+  rounded('shell','Center badge backing',[0,.507,N-.165],[.502,.137,.048],'#c4a55b',metal);
+  surf('shell','Trax lower grille',[[[-1.198,.368,N-.073],[1.198,.368,N-.073]],[[-.895,-.445,N-.073],[.895,-.445,N-.073]]],'#161c20',trim);
+  for(let i=0;i<6;i++){
+   const half=.924+i*.049,y=-.354+i*.123;
+   bar('Lower grille bar '+i,[-half,y,N-.099],[half,y,N-.099],.023,'#444e53');
+  }
+  for(const k of [-1,1]){
+   bar('Grille edge '+k,[k*1.198,.368,N-.114],[k*.895,-.445,N-.114],.032,'#bcc6c9');
+   bar('Upper bright strip '+k,[0,.597,N-.135],[k*.92,.619,N-.135],.026,'#c2cbcd');
+   bar('Lamp light guide '+k,[k*.904,.681,N-.018],[k*1.719,.907,N+.215],.035,'#e1f3fa');
+   rounded('shell','Lower lamp bezel '+k,[k*1.537,.054,N-.058],[.47,.542,.093],'#222e33',trim);
+   bar('Lamp bezel accent '+k,[k*1.341,-.164,N-.119],[k*1.384,.267,N-.119],.035,'#c3cbd1');
+  }
+  for(const k of [-1,1]){
+   rounded('shell','Front rocker end '+k,[k*1.998,-.481,-1.633],[.127,.247,.172],'#253038',trim);
+   rounded('shell','Rear rocker end '+k,[k*1.998,-.481,1.633],[.127,.247,.172],'#253038',trim);
+  }
+  bar('Lower grille sill',[-.895,-.445,N-.114],[.895,-.445,N-.114],.03,'#bcc6c9');
+ }else{
  rounded('shell','Upper grille',[0,.52,N-.025],[q.family==='xc60'?1.93:1.77,q.family==='xc60'?.66:.39,.12],'#202a32',trim);
  if(q.family==='xc60'){for(let i=0;i<9;i++)R('shell','Vertical grille slat '+i,[-.76+i*.19,.25,N-.10],[-.76+i*.19,.79,N-.10],.026,'#85929c',[0,0,-.6],d,1,{...opts,...metal});R('shell','Diagonal grille accent',[-.85,.24,N-.13],[.85,.81,N-.13],.036,'#9daab4',[0,0,-.6],d,1,{...opts,...metal});for(let s of [-1,1]){R('shell','Vertical rear lamp accent '+s,[s*1.58,b+.06,Z-.29],[s*1.57,r-.30,rr+.22],.065,'#b92738',[0,.5,.4],d,1,{...opts,...glass});R('shell','Horizontal headlamp accent '+s,[s*.78,.86,N-.09],[s*1.60,.95,N+.10],.035,'#e4eaf0',[0,0,-.5],d,1,{...opts,...glass})}}
  if(q.family==='rogue'){for(let s of [-1,1])R('shell','V-shaped grille accent '+s,[0,.32,N-.13],[s*.79,.76,N-.13],.055,'#9daab4',[0,0,-.6],d,1,{...opts,...metal})}
  rounded('shell','Lower grille',[0,-.17,N-.025],[q.suv?2.41:2.65,.56,.12],'#19222a',trim);
  for(let j=0;j<5;j++)R('shell','Grille horizontal slat '+(j+1),[-1.16,-.35+j*.095,N-.102],[1.16,-.35+j*.095,N-.102],.022,'#596573',[0,0,-.6],d,1,{...opts,...trim});
+ }
  rounded('shell','Front lower splitter',[0,-.59,N+.16],[w*1.82,.12,.65],'#1b252c',trim);
  rounded('shell','Rear lower valance',[0,-.55,Z-.20],[w*1.75,.19,.53],'#1b252c',trim);
  if(!q.suv){rounded('shell','Rear aerodynamic spoiler',[0,r-.24,rr+.48],[w*1.65,.12,.55],q.paint,ha)}
@@ -1344,11 +1382,22 @@ function buildPresentation(){
  for(let p of parts)if(p.presentation&&p.hinge&&p.pivot){let shift=sub(p.p,p.pivot);p.m={v:p.m.v.map(v=>add(v,shift)),f:p.m.f};p.p=[...p.pivot]}
  // Scale chassis and shell independently from their original schematic widths.
  // Axle centers stay at Z ±2.5. Mirror, spoiler and trim extents are excluded.
- const rogue=q.family==='rogue',inch=5/ROGUE_BODY.wheelbase;
- const shellScale=rogue?ROGUE_BODY.width*inch/(2*w):1;
- const trackScale=(rogue?ROGUE_BODY.track*inch/2:w-.21)/2.4;
+ const dimensions=q.family==='rogue'?ROGUE_BODY:q.family==='trax'?TRAX_BODY:null;
+ const inch=dimensions?5/dimensions.wheelbase:0;
+ const shellScale=dimensions?dimensions.width*inch/(2*w):1;
+ const trackScale=(dimensions?dimensions.track*inch/2:w-.21)/2.4;
  for(const piece of parts){
   if(!piece.vehicle)continue;
+  if(q.family==='trax'&&piece.name==='SUV floor structure'){
+   piece.p[1]=-.48;
+   piece.m.v=piece.m.v.map(([x,y,z])=>[x*.89,y,z*.48]);
+  }
+  if(q.family==='trax'&&piece.g==='brake'){
+   const z=piece.p[2]<0?-2.5:2.5;
+   piece.p=[piece.p[0],-.35+(piece.p[1]+.35)*.8,z+(piece.p[2]-z)*.8];
+   piece.m={v:piece.m.v.map(([x,y,z])=>[x,y*.8,z*.8]),f:piece.m.f};
+   if(piece.name.endsWith('caliper'))piece.color='#737b80';
+  }
   if(q.road){
    if(piece.g==='brake'){
     const z=piece.p[2]<0?-2.5:2.5;
@@ -1691,7 +1740,7 @@ const ISSUE_LIBRARY=Object.freeze({
  head:['Coolant loss with misfire / head sealing','Cold-start misfire, unexplained coolant loss','Cold pressure test, borescope and appropriate combustion leak testing; do not assume head gasket.','Repair confirmed head/block sealing fault; check applicable campaigns and OEM procedure.','top','Head gasket|Cylinder head casting'],
  clutch:['Manual clutch slip / engagement','RPM rises without acceleration; difficult engagement','Inspect hydraulic operation and clutch behavior; avoid repeated slip tests.','Repair hydraulic fault or replace confirmed worn clutch assembly.','drive','Clutch housing|Clutch friction plate'],
  racegear:['Sequential gearbox shift fault','Missed shifts or abnormal gearbox noise','Review race-team service records and gearbox supplier diagnostic procedure.','Refer to qualified competition gearbox specialist; no road RS parts interchange assumed.','drive','Sadev sequential gearbox'],
- auto:['Automatic transmission shift concern','Harsh shift, delayed engagement','Read transmission codes; check applicable software bulletins and fluid condition by OEM procedure.','Apply documented calibration or repair confirmed hydraulic/mechanical fault; no universal fluid flush.','drive','8-speed automatic transaxle housing'],
+ auto:['Automatic transmission shift concern','Harsh shift, delayed engagement','Read transmission codes; check applicable software bulletins and fluid condition by OEM procedure.','Apply documented calibration or repair confirmed hydraulic/mechanical fault; no universal fluid flush.','drive','automatic transaxle housing'],
  cvt:['CVT judder / hesitation','Shudder, delayed acceleration, transmission warning','Scan TCM with Nissan-compatible tool; check applicable bulletin, fluid level/condition and temperature.','Follow applicable Nissan diagnostic procedure; repair confirmed valve-body or internal CVT fault.','drive','Xtronic CVT transaxle housing|CVT variable pulley'],
  hybrid:['Hybrid propulsion warning','Reduced propulsion or hybrid warning','Read manufacturer hybrid-module codes; do not open or probe high-voltage assemblies.','Qualified hybrid technician to diagnose and repair confirmed fault.','hybrid','Power electronics / inverter|Traction battery envelope'],
  ecvt:['Hybrid transaxle noise / warning','Drive noise or propulsion warning','Use hybrid-capable scan tool; distinguish wheel bearing and electric drive faults.','Qualified hybrid technician to repair confirmed transaxle or motor-generator fault.','drive','eCVT transaxle housing'],
@@ -1769,8 +1818,8 @@ function fordIssues(p){
 }
 function vehicleIssues(p=vehicleProfile()){
  if(fordLayout(p))return fordIssues(p);
- let top=p.id==='rx'?['racegear','boost','turbo','pressure','coolant','misfire','fuel']:p.id==='rs'?['head','lean','purge','pcv','boost','turbo','clutch','awd']:p.family==='rogue'?['cvt','pcv','purge',...(p.drivetrain==='AWD'?['awd']:[])]:p.family==='xc60'?['camera','infotain',p.mildHybrid?'mild':'hybrid',...(p.plugIn?['charge','rearEV']:[]),'boost','turbo','auto',...(p.mildHybrid?['awd']:[])]:p.hybrid?['pressure','hybrid','ecvt',...(p.plugIn?['charge']:[]),'purge','pcv',...(p.drivetrain==='AWD'?['awd']:[])]:['auto','boost','turbo','purge','pcv',...(p.drivetrain==='AWD'?['awd']:[])];
- return [...new Set([...top,...ISSUE_CORE,...(p.id==='rx'?['boost','turbo','racegear','head']:[])])].filter(id=>p.id!=='rx'||id!=='oxygen').map(id=>({id,title:ISSUE_LIBRARY[id][0],source:ISSUE_SOURCES[id]?.applies(p)?ISSUE_SOURCES[id]:null,symptoms:ISSUE_LIBRARY[id][1],check:ISSUE_LIBRARY[id][2],repair:id==='injector'&&p.family==='escape'&&p.cylinders===3?'If fuel odor or visible leakage, stop safely, switch off and arrange towing. Check current VIN campaign and dealer remedy; do not work on pressurized fuel.':id==='pressure'&&p.family==='escape'&&p.hybrid?'If loud engine noise, power loss or smoke occurs, stop safely, switch off and exit if fire suspected. Arrange towing and current VIN recall remedy.':ISSUE_LIBRARY[id][3],group:ISSUE_LIBRARY[id][4],anchors:ISSUE_LIBRARY[id][5].split('|')}));
+ let top=p.family==='trax'?['pcv','lean','purge','boost','turbo','coolant','thermostat','auto','awd']:p.id==='rx'?['racegear','boost','turbo','pressure','coolant','misfire','fuel']:p.id==='rs'?['head','lean','purge','pcv','boost','turbo','clutch','awd']:p.family==='rogue'?['cvt','pcv','purge',...(p.drivetrain==='AWD'?['awd']:[])]:p.family==='xc60'?['camera','infotain',p.mildHybrid?'mild':'hybrid',...(p.plugIn?['charge','rearEV']:[]),'boost','turbo','auto',...(p.mildHybrid?['awd']:[])]:p.hybrid?['pressure','hybrid','ecvt',...(p.plugIn?['charge']:[]),'purge','pcv',...(p.drivetrain==='AWD'?['awd']:[])]:['auto','boost','turbo','purge','pcv',...(p.drivetrain==='AWD'?['awd']:[])];
+ return [...new Set([...top,...ISSUE_CORE,...(p.id==='rx'?['boost','turbo','racegear','head']:[])])].filter(id=>p.id!=='rx'||id!=='oxygen').map(id=>({id,title:ISSUE_LIBRARY[id][0],source:ISSUE_SOURCES[id]?.applies(p)?ISSUE_SOURCES[id]:null,symptoms:ISSUE_LIBRARY[id][1],check:ISSUE_LIBRARY[id][2],repair:id==='injector'&&p.family==='escape'&&p.cylinders===3?'If fuel odor or visible leakage, stop safely, switch off and arrange towing. Check current VIN campaign and dealer remedy; do not work on pressurized fuel.':id==='pressure'&&p.family==='escape'&&p.hybrid?'If loud engine noise, power loss or smoke occurs, stop safely, switch off and exit if fire suspected. Arrange towing and current VIN recall remedy.':ISSUE_LIBRARY[id][3],group:ISSUE_LIBRARY[id][4],anchors:[...ISSUE_LIBRARY[id][5].split('|'),...(p.family==='trax'?({pcv:['Cam cover ventilation diaphragm','Intake ventilation return'],awd:['Rear drive coupling','Power transfer unit']}[id]||[]):[])]}));
 }
 function issueTargets(issue,model=parts){
  let out=[];for(let name of issue.anchors){let candidates=model.filter(p=>p.name.toLowerCase().includes(name.toLowerCase()));let p=candidates.find(p=>p.g===issue.group&&!p.presentation&&!p.engineDetail)||candidates.find(p=>p.g===issue.group)||candidates[0];if(p&&!out.includes(p))out.push(p)}return out;
@@ -2048,7 +2097,7 @@ function installMobileNavigation(){
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v8.3';
+$('activeVehicle').textContent=vehicleLabel()+' • v8.4';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 if(fordLayout()){
@@ -2167,6 +2216,10 @@ function v3Model(load,vacuum,bias,restriction){
  function open(){panel.hidden=false;wb.hidden=true;$main.hidden=true;drawCase();if(logs.A||logs.B)analyze()}
  launch.onclick=open;q('v3Back').onclick=leave;
  panel.querySelector('.v3top small').textContent=vehicleLabel()+' • Workshop';if(variant!=='rs'){panel.querySelector('[data-v3tab="parts"]').textContent='Profile & references';for(let pane of panel.querySelectorAll('[data-v3pane]'))pane.hidden=pane.dataset.v3pane!=='case';for(let tab of panel.querySelectorAll('[data-v3tab]'))tab.classList.toggle('active',tab.dataset.v3tab==='case');q('v3Template').textContent='Add profile diagnostic checklist';panel.querySelector('.v3notice').textContent='Selected profile: '+vehicleLabel()+'. Shared CSV analysis and local case records. RS catalog and electrical references are not applicable. Generic simulation only; not a vehicle-specific diagnostic model.';let p=vehicleProfile(),partPane=panel.querySelector('[data-v3pane="parts"]'),electricPane=panel.querySelector('[data-v3pane="electric"]');partPane.querySelector('.v3grid').hidden=true;let summary=mk('div');summary.className='v3card';summary.append(mk('h3',vehicleLabel(p)),mk('p',p.transmission+' • '+p.cylinders+' cylinders • '+(p.turbo?'turbocharged':'naturally aspirated')+'. Representative geometry only; no model-specific service specifications.'));if(p.reference){let a=mk('a',p.manufacturer+' configuration reference');a.href=p.reference;a.target='_blank';a.rel='noopener';summary.append(a)}if(p.hybrid)summary.append(mk('p','HIGH VOLTAGE: educational only. Do not open or probe high-voltage systems. Refer faults to qualified personnel.'));let arch=engineArchitecture(p);summary.append(mk('p',architectureText(arch)));let link=mk('a','Engine architecture source');link.href=arch.source;link.target='_blank';link.rel='noopener';summary.append(link);partPane.append(summary);electricPane.querySelector('.v3grid .v3card').hidden=true;electricPane.querySelector(':scope > .v3card').hidden=true;electricPane.querySelector('.v3grid .v3card:nth-child(2) p').textContent='Vehicle socket viewed from the mating face, wider side up. Standard generic CAN-related pin functions only; no vehicle-specific assignments verified.';}
+ if(vehicleProfile().family==='trax'){
+  const analysis=panel.querySelector('[data-v3pane="analysis"]');
+  for(const section of analysis.querySelectorAll('details'))if(section.querySelector('summary')?.textContent.includes('FORScan'))section.hidden=true;
+ }
  if(fordLayout()){
   const classic=variant==='model-t';
   panel.querySelector('.v3notice').textContent=variant==='f150-2020'?'Generic read-only OBD only. Vehicle and adapter compatibility require confirmation.':classic?'Mechanical observations only. This Model T predates onboard diagnostics. Confirm any modifications before using the period reference.':'Direct scanning unavailable for this truck with the CAN interface. Use an external compatible scan report and enter codes in the issue guide.';
@@ -2314,7 +2367,7 @@ function liveWorkshop(){
  const panel=el('section');panel.id='liveOBD';panel.hidden=true;
  panel.innerHTML=`<div class="liveHead"><div><small>VEHICLE WORKSHOP • LIVE OBD-II • EXPERIMENTAL</small><h2>Live fuel-trim diagnostics</h2></div><button id="liveBack">Mechanical explorer</button><button id="liveModelSample" disabled>Show sample on 3D model</button></div>
  <div class="liveNotice">Read-only powertrain data for a stationary vehicle. No module programming, actuator commands, code clearing or custom CAN commands. Real adapter compatibility is not yet hardware-tested. Never use the controls while driving; use ventilation, parking brake and Park/Neutral as appropriate. Avoid boost/WOT with an unresolved fueling issue.</div>
- <div class="liveCard"><h3>Connect your scanner</h3><p id="liveSupport"></p><div class="liveBar"><label>Serial baud <select id="liveBaud"><option value="115200">115200</option><option value="38400">38400</option><option value="9600">9600</option><option value="230400">230400</option><option value="500000">500000</option></select></label><button id="liveConnect">Select USB / serial OBD adapter</button><button id="liveDisconnect" disabled>Disconnect</button><button id="liveDemo">Simulated demo</button></div><p id="liveState" role="status">Disconnected</p><details><summary>Adapter and supported channels</summary><p id="liveAdapterIdentity">No adapter connected.</p><p id="liveCapabilities">No capability discovery performed.</p><button id="liveCapabilityExport" disabled>Export capability report</button></details><p class="muted">Desktop Chrome/Edge, HTTPS or a supported local secure context. Use an ELM327/STN compatible adapter exposing a serial/COM port. Close FORScan and other scanner apps first. Baud is adapter-dependent. This uses 11-bit CAN 500 kbps PCM addressing (7E0/7E8), not Ford enhanced PIDs or a FORScan bridge.</p><details><summary>Adapter setup and troubleshooting</summary><p>Plug the adapter into the vehicle and PC, switch ignition on, install the adapter's official driver if needed, then select the actual adapter port. Try its documented serial baud if initialization fails. Unsupported PIDs remain blank. J2534-only devices, Wi-Fi sockets, BLE-only adapters, mobile browsers and other protocols are not supported by this release. Disconnect if the vehicle behaves unexpectedly.</p><p><a href="https://www.obdlink.com/products/obdlink-ex/" target="_blank" rel="noopener">OBDLink EX information</a> · <a href="https://developer.chrome.com/docs/capabilities/serial/" target="_blank" rel="noopener">Browser serial requirements</a></p></details></div>
+ <div class="liveCard"><h3>Connect your scanner</h3><p id="liveSupport"></p><div class="liveBar"><label>Serial baud <select id="liveBaud"><option value="115200">115200</option><option value="38400">38400</option><option value="9600">9600</option><option value="230400">230400</option><option value="500000">500000</option></select></label><button id="liveConnect">Select USB / serial OBD adapter</button><button id="liveDisconnect" disabled>Disconnect</button><button id="liveDemo">Simulated demo</button></div><p id="liveState" role="status">Disconnected</p><details><summary>Adapter and supported channels</summary><p id="liveAdapterIdentity">No adapter connected.</p><p id="liveCapabilities">No capability discovery performed.</p><button id="liveCapabilityExport" disabled>Export capability report</button></details><p class="muted">Desktop Chrome/Edge, HTTPS or a supported local secure context. Use an ELM327/STN compatible adapter exposing a serial/COM port. Close other scanner apps first. Baud is adapter-dependent. This uses 11-bit CAN 500 kbps PCM addressing (7E0/7E8). Manufacturer-specific PIDs are unavailable.</p><details><summary>Adapter setup and troubleshooting</summary><p>Plug the adapter into the vehicle and PC, switch ignition on, install the adapter's official driver if needed, then select the actual adapter port. Try its documented serial baud if initialization fails. Unsupported PIDs remain blank. J2534-only devices, Wi-Fi sockets, BLE-only adapters, mobile browsers and other protocols are not supported by this release. Disconnect if the vehicle behaves unexpectedly.</p><p><a href="https://www.obdlink.com/products/obdlink-ex/" target="_blank" rel="noopener">OBDLink EX information</a> · <a href="https://developer.chrome.com/docs/capabilities/serial/" target="_blank" rel="noopener">Browser serial requirements</a></p></details></div>
  <div class="liveCard"><div class="liveBar"><button id="liveStart" disabled>Start recording</button><button id="liveStop" disabled>Stop recording</button><button id="liveExport" disabled>Export CSV</button><button id="liveClear" disabled>Clear recording</button><button id="liveJSON" disabled>Export replay JSON</button><label>Test marker <select id="liveMarker"><option>Unmarked</option><option>KOEO</option><option>Warm idle baseline</option><option>Stationary 1500 RPM</option><option>Stationary 2000 RPM</option><option>Stationary 2500 RPM</option><option>PCV isolation</option><option>EVAP isolation</option><option>After repair</option></select></label></div><p id="liveCount">0 recorded samples. Each scan cycle polls channels sequentially, not simultaneously.</p><p class="muted">Choose a marker before each condition. Start recording after connection. Export before closing the page; samples are held in memory, not uploaded. Keep this tab visible during recording. Recording pauses on a hidden tab and does not auto-resume.</p></div>
  <div class="liveCard"><h3>PCM trouble codes — experimental, read-only</h3><div class="liveBar"><button id="liveDTC" disabled>Read stored, pending &amp; permanent codes</button><button id="liveDTCExport" disabled>Export code report</button></div><p id="liveDTCStatus" role="status">Connect a compatible serial adapter first, or try the synthetic demo.</p><div id="liveDTCRows"></div><p class="muted">Emission-related PCM codes only (7E8); no full-module scan, freeze-frame or code clearing. No response / incomplete frames do not mean no codes.</p></div><div class="liveCard"><div class="liveBar"><label>Dashboard <select id="liveView"><option value="all">All standard channels</option><option value="fuel">Fuel &amp; mixture</option><option value="air">Air &amp; boost</option><option value="hybrid">Engine operation / hybrid context</option></select></label><label>Polling focus <select id="livePoll"><option value="all">All supported PIDs</option><option value="fuel">Fuel-trim baseline (fewer channels)</option></select></label></div><p id="liveProfileNote" class="muted"></p></div><div class="liveMetrics" id="liveMetrics"></div>
  <div class="liveGrid"><div class="liveCard"><h3>Fuel correction history</h3><svg id="livePlot" viewBox="0 0 800 270" aria-label="Recent short term and long term fuel trims"></svg><p class="muted">Latest 150 recorded or preview samples, horizontal axis = sample order; null readings break a line. Combined trim is a multiplicative approximation, not a Ford-specific monitor.</p></div><div class="liveCard"><h3>Current test findings</h3><div id="liveSummary">Record warm closed-loop stationary data to compare idle and raised RPM.</div><p class="muted">Screening only: require repeated valid samples, not a diagnosis. Generic OBD does not guarantee access to TIP, desired fuel rail pressure, cylinder-specific misfire data, Ford enhanced parameters or correct AFR/lambda scaling.</p></div></div>
@@ -2325,8 +2378,12 @@ function liveWorkshop(){
  const hide=()=>{stopReplay();panel.hidden=true;};new MutationObserver(()=>{if(panel.hidden)stopReplay()}).observe(panel,{attributes:true,attributeFilter:['hidden']});function show(){main.hidden=true;wb.hidden=true;v3.hidden=true;panel.hidden=false;renderDash()}
  launch.onclick=show;q('liveModelSample').onclick=()=>{let sample=replay?replaySnapshot(replay,replayIndex).sample:Object.keys(latest).length?latest:rows[rows.length-1];if(!sample||busy)return;let active=!!session||demo,source=replay?'REPLAY • '+(replay.source==='demo'?'SYNTHETIC DEMO':'file declares vehicle PCM'):active?(demo?'SYNTHETIC DEMO':'Vehicle PCM'):'Recording • '+(mode==='demo'?'SYNTHETIC DEMO':'vehicle PCM');setModelTelemetry(source,sample,active&&!replay);if(!modelTelemetryOn)$('sensorOverlayToggle').click();hide();main.hidden=false;wb.hidden=true;v3.hidden=true;if(mobileQuery.matches)document.querySelector('#mobileNav [data-mobile-tab="model"]').click();window.scrollTo(0,0);render()};q('liveBack').onclick=()=>{hide();main.hidden=false;wb.hidden=true;v3.hidden=true;render()};
  for(let b of document.querySelectorAll('.topright button'))if(['Workshop V3','Diagnostic workbench'].includes(b.textContent))b.addEventListener('click',hide);
- q('liveForScan').onclick=()=>{if(busy||session||demo){status('Disconnect live OBD or stop the demo before using FORScan.');return}hide();[...document.querySelectorAll('.topright button')].find(b=>b.textContent==='Workshop V3')?.click();document.querySelector('[data-v3tab="analysis"]')?.click()};
- const supported=!!(navigator.serial&&window.isSecureContext);q('liveSupport').textContent=supported?'Browser serial API available. A user-granted adapter connection is required.':'Web Serial unavailable here. Use desktop Chrome/Edge over HTTPS, or use FORScan CSV import. Demo mode still works.';q('liveConnect').disabled=!supported;
+ if(vehicleProfile().family==='trax'){
+  const comparison=q('liveForScan').closest('.liveCard');
+  comparison.replaceChildren(el('h3','Trax scan reports'),el('p','Compare compatible CSV logs from an external scanner. Confirm channel names and units. This profile supports generic engine data only. GM enhanced and AWD module access have not been validated.'),q('liveForScan'));
+ }
+ q('liveForScan').onclick=()=>{if(busy||session||demo){status('Disconnect live OBD or stop the demo before opening log comparison.');return}hide();[...document.querySelectorAll('.topright button')].find(b=>b.textContent==='Workshop V3')?.click();document.querySelector('[data-v3tab="analysis"]')?.click()};
+ const supported=!!(navigator.serial&&window.isSecureContext);q('liveSupport').textContent=supported?'Browser serial API available. A user-granted adapter connection is required.':'Web Serial unavailable here. Use desktop Chrome/Edge over HTTPS, or use compatible CSV import. Demo mode still works.';q('liveConnect').disabled=!supported;
  const labels={0:'Not available',1:'Open loop (temperature)',2:'Closed loop',4:'Open loop (load / deceleration)',8:'Open loop (fault)',16:'Closed loop (feedback fault)'};
  let session=null,demo=false,busy=false,running=false,recording=false,rows=[],preview=[],latest={},epoch=0,mode='none',lastStatus='Disconnected',available=new Set(),generation=0,loopTask=null;
  const maxRows=18000;
