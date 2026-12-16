@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.3 • Popular vehicles
+- Added offline year choices for the top 50 Q3 2026 U.S. sales groups, global search, coverage labeling and a journal-only Tesla path. See POPULAR_US.md.
+- Next prioritize fuel and propulsion confirmation for all custom profiles, then evaluate verified diagnostics for the most popular configurations before graphics. Keep the scheduled evaluation cadence unchanged.
+
 ## V10.2 • Repair comparisons
 - Kept demo and imported sources separate, added per-condition fuel correction changes, invalidated confirmations on changes and guarded late file reads.
 - Next review custom vehicle onboarding, especially how to distinguish a partial catalog match from verified coverage.

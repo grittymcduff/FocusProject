@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.2
+# Multi-Vehicle Mechanical Explorer v10.3
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.3 • U.S. quick picks
+
+In My garage, filter by make or model or choose a popular vehicle. Tap a year, review the description and save. Global search also offers Quick add. The [ranking and model-year notes](POPULAR_US.md) cover 50 sales groups and 363 model-year choices. These are offline shortcuts for personal records. The 16 modeled configurations remain separate.
 
 ## V10.2 • Before and after
 

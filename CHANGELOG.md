@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.3 • Quick vehicle onboarding
+
+Search 50 U.S. sales groups and choose from 363 model-year entries in My garage. Quick entries retain separate journals. Engine, model and scanner coverage require a matching configuration.
+
 ## V10.2 • Before and after recordings
 
 Compare fuel correction at stationary idle and raised RPM. Read source labels and confirm matched conditions. Different sources and insufficient qualifying samples prevent misleading change summaries.
