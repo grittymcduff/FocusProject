@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.17
+# Multi-Vehicle Mechanical Explorer v10.18
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+In service history, **Show records** filters the list. Totals cover the full journal excluding tagged simulations. Simulated reminders remain visible without due alerts. Unclassified entries count toward totals. Exports include every record.
 
 **Review simulations** in the ownership overview opens saved demo and simulated CSV records. The overview excludes those records from totals and reminders. Unclassified records remain included. Source labels are unverified and text mentions alone do not change totals.
 

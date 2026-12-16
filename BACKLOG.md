@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.18 • Service history sources
+- Share simulation exclusions with the garage overview. Show source labels and filter records without changing totals or backups.
+- Next review whether diagnostic cases clearly label simulated evidence when reopened.
+
 ## V10.17 • Garage simulation records
 - Separate tagged simulations from ownership counts, costs, mileage, open cases and reminders. Keep all records searchable and exportable.
 - Next audit service history totals and reminders for consistent source handling.

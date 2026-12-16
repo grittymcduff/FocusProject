@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.18 • Service history sources
+
+Filter simulation records and see the source of each entry. Tagged simulations stay out of costs, odometer totals and due alerts.
+
 ## V10.17 • Separate simulation records
 
 Ownership totals and reminders exclude records labeled as simulations. Review them together in vehicle history.
