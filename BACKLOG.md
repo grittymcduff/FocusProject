@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.4 • Custom powertrain selection
+- Added per-entry powertrain choice, backup validation, draft preservation and filtering for compatible workshop links. Unknown entries can save generic code definitions without gasoline-specific interpretations.
+- Next investigate neutral CSV trend viewing for non-gasoline entries, without fuel-specific checks or inferred manufacturer limits.
+
 ## V10.3 • Popular vehicles
 - Added offline year choices for the top 50 Q3 2026 U.S. sales groups, global search, coverage labeling and a journal-only Tesla path. See POPULAR_US.md.
 - Next prioritize fuel and propulsion confirmation for all custom profiles, then evaluate verified diagnostics for the most popular configurations before graphics. Keep the scheduled evaluation cadence unchanged.

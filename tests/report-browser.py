@@ -39,6 +39,7 @@ with sync_playwright() as pw:
     page.click('#garageLaunch')
     page.fill('#carQuery','2018 Honda Civic EX')
     page.click('#carCustom')
+    page.select_option('#ownerPower','gas')
     page.click('#scanDemo')
     page.get_by_text('Save report to journal',exact=True).click()
     assert '21.8%' in page.locator('#garageRecords').text_content()

@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.4 • Powertrain-aware garage
+
+Choose a powertrain on custom vehicles. Gasoline screening requires confirmation. Electric entries keep a journal, while unknown, diesel, hybrid and other entries offer generic code references without gasoline-specific checks.
+
 ## V10.3 • Quick vehicle onboarding
 
 Search 50 U.S. sales groups and choose from 363 model-year entries in My garage. Quick entries retain separate journals. Engine, model and scanner coverage require a matching configuration.

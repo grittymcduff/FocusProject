@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.3
+# Multi-Vehicle Mechanical Explorer v10.4
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.4 • Custom powertrains
+
+Open a custom entry in My garage to select its powertrain. Previously saved entries start as unknown unless identified as Tesla. Choose gasoline only when confirmed to unlock the generic gasoline screening workflow. Diesel, hybrid, unknown and other custom entries offer generic code definitions and journals. Battery electric entries are journal-only. Catalog profiles retain their existing tools. A saved choice is owner-supplied and does not verify an engine or module.
 
 ## V10.3 • U.S. quick picks
 
