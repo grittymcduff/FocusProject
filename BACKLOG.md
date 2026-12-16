@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.19 • Diagnostic case sources
+- Show the original source on the case picker and selected case. Preserve last edit dates during navigation. Test export and reimport.
+- Next review case save feedback under storage conflicts.
+
 ## V10.18 • Service history sources
 - Share simulation exclusions with the garage overview. Show source labels and filter records without changing totals or backups.
 - Next review whether diagnostic cases clearly label simulated evidence when reopened.

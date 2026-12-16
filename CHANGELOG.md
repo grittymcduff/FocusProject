@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.19 • Case source labels
+
+Identify simulations when picking or reopening a case. Switching cases preserves their last edit dates.
+
 ## V10.18 • Service history sources
 
 Filter simulation records and see the source of each entry. Tagged simulations stay out of costs, odometer totals and due alerts.

@@ -56,6 +56,22 @@ with sync_playwright() as pw:
     p.click('#diagnoseNav')
     p.click('#casesNav')
     assert '21.8%' in p.input_value('#v3Symptoms')
+    assert 'Built-in simulation' in p.inner_text('#v3CaseSource')
+    p.fill('#v3Title','Example')
+    assert 'Built-in simulation · Example' in p.inner_text('#v3CaseSelect option:checked')
+    original=p.input_value('#v3CaseSelect')
+    with p.expect_download() as case:
+        p.click('#v3Export')
+    import json
+    exported=json.loads(case.value.path().read_text())['case']
+    assert exported['origin']=='sample'
+    p.click('#v3New')
+    assert 'Manual entry' in p.inner_text('#v3CaseSource')
+    p.select_option('#v3CaseSelect',original)
+    assert p.evaluate("id=>JSON.parse(localStorage.getItem(caseStorageKey('trax-lt-awd'))).cases.find(c=>c.id===id).updated",original)==exported['updated']
+    p.set_input_files('#v3Import',str(case.value.path()))
+    p.wait_for_function("id=>document.querySelector('#v3CaseSelect').value!==id",arg=original)
+    assert 'Simulation excluded' in p.inner_text('#v3CaseSource')
     assert not errors,errors
     print('Trend, case, service costs, persistence, backup and last workspace passed')
     b.close()
