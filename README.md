@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.19
+# Multi-Vehicle Mechanical Explorer v10.20
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+If case saving pauses, select each **Unsaved** case and use **Export selected case**. Reload after saving every draft, then import each file as a separate case. Drafts live in memory. Browsers may suppress exit warnings, particularly on mobile.
 
 Case labels show the original recorded source. A simulation keeps its label after edits and JSON transfers. Start a new case for vehicle observations. Unclassified cases lack a recognized source label. Imported labels are unverified.
 

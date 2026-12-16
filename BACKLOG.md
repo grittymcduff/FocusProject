@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.20 • Unsaved case recovery
+- Show cross-tab changes and flag unsaved drafts. Offer export and request a browser exit warning.
+- Next evaluate recovery after interrupted sessions where browser exit events are unavailable.
+
 ## V10.19 • Diagnostic case sources
 - Show the original source on the case picker and selected case. Preserve last edit dates during navigation. Test export and reimport.
 - Next review case save feedback under storage conflicts.

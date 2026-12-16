@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.20 • Protect unsaved cases
+
+See when another tab changes saved cases. Export each unsaved draft before reloading and import it separately.
+
 ## V10.19 • Case source labels
 
 Identify simulations when picking or reopening a case. Switching cases preserves their last edit dates.
