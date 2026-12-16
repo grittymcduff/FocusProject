@@ -76,6 +76,18 @@ main[hidden],main [hidden]{display:none!important}
 #guideTools output{min-width:4ch}
 #guideExit{margin-right:auto}
 @media(max-width:480px){.guideBody,.guideIntro,.guideTop{padding:10px}#guide h2{font-size:19px}.guideNav{gap:4px}#guide button{padding:7px 9px}}
+#garage{width:min(710px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #48697e;border-radius:14px;background:#101923;color:#e1ecf6;padding:0;box-shadow:0 24px 90px #0009;overflow-wrap:anywhere}
+#garage::backdrop{background:#020912cc}
+#garage [hidden]{display:none!important}
+#garage :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;margin:6px 0 12px;padding:10px;background:#0d141f;color:white;border:1px solid #425c72;border-radius:7px;font:inherit}
+#garage button,#garage summary{min-height:42px;margin:3px 0;cursor:pointer}
+#garage :is(#savedCars,#carMatches) button{width:100%;text-align:left}
+#garage :is(h2,h3){text-transform:none;letter-spacing:normal;font-size:18px;color:#91dcff;margin:16px 0 10px}
+#garage p{line-height:1.5;white-space:pre-wrap}
+#garage details{border-top:1px solid #34485a;margin:8px 0}
+#garage summary{padding:11px 0;color:#a9dcf8}
+#garage [role=status]{color:#ffcf85}
+#garageLaunch,#garage #carCustom,#garage #garageSave{background:#12547a;color:white;border-color:#468db5}
 </style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.5 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
@@ -2094,8 +2106,8 @@ function installServiceHistory(){
  for(let type of SERVICE_TYPES)$('serviceType').append(new Option(type,type));
  let book={schema:1,profileId:variant,entries:[]},editId=null,issueId=null,activeGuide=null,storageOK=true,storedRaw=null;
  const status=t=>{$('serviceStatus').textContent=t};
- try{storedRaw=localStorage.getItem(serviceStorageKey(variant));if(storedRaw)book=validateServiceBook(JSON.parse(storedRaw),variant)}catch(e){storageOK=false;status('Local history could not be read. Stored data is preserved; export/recovery may be needed. '+e.message)}
- function persist(next){if(!storageOK)throw Error('Existing local storage is unavailable; no overwrite attempted.');let key=serviceStorageKey(variant);if(localStorage.getItem(key)!==storedRaw)throw Error('History changed in another tab. Export or copy your draft and reload before saving.');let raw=JSON.stringify(next);localStorage.setItem(key,raw);storedRaw=raw;book=next}
+ try{storedRaw=localStorage.getItem(serviceStorageKey(variant)+recordSuffix);if(storedRaw)book=validateServiceBook(JSON.parse(storedRaw),variant)}catch(e){storageOK=false;status('Local history could not be read. Stored data is preserved; export/recovery may be needed. '+e.message)}
+ function persist(next){if(!storageOK)throw Error('Existing local storage is unavailable; no overwrite attempted.');let key=serviceStorageKey(variant)+recordSuffix;if(localStorage.getItem(key)!==storedRaw)throw Error('History changed in another tab. Export or copy your draft and reload before saving.');let raw=JSON.stringify(next);localStorage.setItem(key,raw);storedRaw=raw;book=next}
  function fieldInt(id){let raw=$(id).value;return raw===''?null:Number(raw)}
  function clearDraft(){editId=null;issueId=null;$('serviceDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('serviceMileage').value='';$('serviceDue').value='';$('serviceType').value='Maintenance';$('serviceTitle').value='';$('serviceNotes').value='';$('serviceSave').textContent='Add record'}
  function draw(){let rows=$('serviceRows');rows.replaceChildren();let q=$('serviceSearch').value.toLowerCase().trim(),current=fieldInt('serviceCurrent');for(let e of [...book.entries].sort((a,b)=>b.date.localeCompare(a.date))){if(q&&!JSON.stringify(e).toLowerCase().includes(q))continue;let card=document.createElement('div');card.className='serviceEntry';let h=document.createElement('strong');h.textContent=e.date+' • '+e.type+' • '+e.title;let p=document.createElement('p');p.textContent=(e.mileage===null?'Mileage not recorded':e.mileage.toLocaleString()+' mi')+(e.due===null?'':' · Next due '+e.due.toLocaleString()+' mi'+(Number.isInteger(current)&&current>=0&&current>=e.due?' · Due / past due':''))+'\n'+e.notes;card.append(h,p);let edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editId=e.id;issueId=e.issueId;$('serviceDate').value=e.date;$('serviceMileage').value=e.mileage??'';$('serviceDue').value=e.due??'';$('serviceType').value=e.type;$('serviceTitle').value=e.title;$('serviceNotes').value=e.notes;$('serviceSave').textContent='Save changes';$('serviceDate').focus()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete this local service entry?'))return;try{persist({...book,entries:book.entries.filter(x=>x.id!==e.id)});if(editId===e.id)clearDraft();draw();status('Entry deleted.')}catch(err){status(err.message)}};card.append(edit,del);rows.append(card)}if(!rows.children.length){let p=document.createElement('p');p.textContent='No matching service records.';rows.append(p)}}
@@ -2120,12 +2132,173 @@ function installMobileNavigation(){
  layout();
 }
 
+// Each garage entry and each journal item has an independent storage key.
+// Adding a second car or writing from another tab cannot replace an existing book.
+const garagePrefix='explorer-car-v1:',entryPrefix='explorer-entry-v1:';
+function garageRead(id){
+ if(!/^[a-f0-9-]{36}$/.test(id||''))return null;
+ try{
+  const car=JSON.parse(localStorage.getItem(garagePrefix+id));
+  if(car?.id===id&&typeof car.name==='string'&&(!car.profile||Object.hasOwn(VEHICLES,car.profile)))return car;
+ }catch{}
+ return null;
+}
+function garageMatches(query){
+ const norm=s=>s.toLowerCase().replace(/chevy\b/g,'chevrolet').replace(/[-.]/g,'').match(/[a-z0-9]+/g)||[];
+ const words=norm(query);
+ return Object.values(VEHICLES).filter(p=>{
+  const terms=norm(vehicleLabel(p)+' '+p.transmission);
+  return words.every(word=>terms.some(term=>term.startsWith(word)));
+ });
+}
+function garageNavigate(car){
+ if(vehicleActivity.live)return alert('Stop the recording and disconnect the adapter or demo first.');
+ if((vehicleActivity.logs||vehicleActivity.wb||vehicleActivity.recording)&&!confirm('Switch workspace? Unsaved logs will be unloaded.'))return;
+ const url=new URL(location.href);
+ url.searchParams.set('vehicle',car?.profile||variant);
+ if(car)url.searchParams.set('garage',car.id);else url.searchParams.delete('garage');
+ location.href=url.href;
+}
+function installGarage(){
+ const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+ const button=(text,fn)=>{const b=el('button',text);b.onclick=fn;return b};
+ const dialog=document.createElement('dialog');dialog.id='garage';dialog.setAttribute('aria-labelledby','garageTitle');
+ dialog.innerHTML=`<div class="guideTop"><strong id="garageTitle">My garage</strong><button id="garageClose">Close</button></div>
+ <div class="guideBody">
+ <section id="garageList">
+ <h2>Find or add a vehicle</h2>
+ <label>Year, make, model and optional trim<input type="search" id="carQuery" maxlength="110" placeholder="2018 Honda Civic EX"></label>
+ <details><summary>Identify by VIN</summary>
+ <p>Decode a US-market vehicle with NHTSA vPIC. Decode sends the VIN to NHTSA. The garage saves only the description you review.</p>
+ <label>17-character VIN<input id="carVIN" maxlength="17" autocomplete="off" spellcheck="false"></label><button id="carDecode">Decode VIN</button><p id="vinResult" role="status"></p></details>
+ <label>Nickname or identifying note<input id="carAlias" maxlength="60" placeholder="Optional, e.g. blue commuter"></label>
+ <div id="carMatches"></div>
+ <button id="carCustom">Save as custom vehicle</button>
+ <p id="carMessage" role="status"></p>
+ <h3>Saved in this browser</h3><div id="savedCars"></div>
+ <p>Garage entries stay on this device. Save a copy of important notes before clearing browser data.</p>
+ </section>
+ <section id="garageDetail" hidden>
+ <button id="garageBack">← All vehicles</button>
+ <h2 id="garageName"></h2><p id="garageStatus"></p><div id="garageActions"></div>
+ <div id="garageAnalysis"></div>
+ <section id="garageJournal">
+ <h3>Vehicle journal</h3><label>Symptoms, work or follow-up<textarea id="garageNote" maxlength="4000" rows="3"></textarea></label>
+ <button id="garageSave">Save note</button> <button id="garageExport">Export journal</button>
+ <p id="garageMessage" role="status"></p><div id="garageRecords"></div>
+ </section></section></div>`;
+ document.body.append(dialog);
+ let current=null;
+ const label=car=>car.alias?car.alias+' · '+car.name:car.name;
+ function records(){
+  const list=[],prefix=entryPrefix+current.id+':';
+  for(const key of Object.keys(localStorage))if(key.startsWith(prefix)){
+   const item=JSON.parse(localStorage.getItem(key));
+   if(typeof item?.text!=='string'||!Number.isFinite(item.at))throw Error('Invalid journal entry');
+   list.push(item);
+  }
+  return list.sort((a,b)=>b.at-a.at);
+ }
+ function drawJournal(){
+  const out=$('garageRecords');out.replaceChildren();
+  try{
+   for(const item of records()){
+    const card=document.createElement('details');
+    card.append(el('summary',new Date(item.at).toLocaleString()+' · '+item.text.slice(0,52)),el('p',item.text));
+    out.append(card);
+   }
+  }catch{$('garageMessage').textContent='Cannot read this journal. Existing records have been preserved.'}
+ }
+ function saveNote(text){
+  if(!current?.id||!text.trim())return false;
+  try{
+   localStorage.setItem(entryPrefix+current.id+':'+crypto.randomUUID(),JSON.stringify({at:Date.now(),text}));
+   $('garageMessage').textContent='Saved to this vehicle.';drawJournal();return true;
+  }catch{$('garageMessage').textContent='Storage unavailable or full. Copy your text before leaving.';return false}
+ }
+ $('garageSave').onclick=()=>{if(saveNote($('garageNote').value))$('garageNote').value=''};
+ $('garageExport').onclick=()=>{
+  try{
+   const a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify({vehicle:current,records:records()},null,2)],{type:'application/json'}));
+   a.download='vehicle-journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  }catch{$('garageMessage').textContent='Could not export the journal.'}
+ };
+ function detail(car){
+  current=car;
+  $('garageList').hidden=true;$('garageDetail').hidden=false;
+  $('garageName').textContent=label(car);$('garageNote').value='';$('garageMessage').textContent='';
+  $('garageJournal').hidden=!car.id;
+  const actions=$('garageActions');actions.replaceChildren();
+  $('garageStatus').textContent=car.profile?'Catalog match · '+VEHICLES[car.profile].transmission+'. Geometry is illustrative.':'Custom entry · General code guidance is available now. This configuration has no confirmed model. Check back for a more detailed view.';
+  if(car.profile&&car.id)actions.append(button('Open model and workshop',()=>garageNavigate(car)));
+  if(car.id)drawJournal();
+  $('garageAnalysis').replaceChildren();
+  dialog.scrollTop=0;
+ }
+ function addCar(profile){
+  const name=profile?vehicleLabel(profile):$('carQuery').value.trim().replace(/\s+/g,' ');
+  if(!profile&&(!/^(18|19|20)\d\d \S+ \S+/.test(name)||/\b[A-HJ-NPR-Z0-9]{17}\b/i.test(name))){
+   $('carMessage').textContent='Enter a year, make and model. Use Decode VIN for a VIN.';return;
+  }
+  try{
+   const car={id:crypto.randomUUID(),name,alias:$('carAlias').value.trim(),profile:profile?.id||null};
+   localStorage.setItem(garagePrefix+car.id,JSON.stringify(car));
+   $('carQuery').value='';$('carAlias').value='';$('carVIN').value='';$('vinResult').textContent='';
+   detail(car);
+  }catch{$('carMessage').textContent='Could not save. Check browser storage and try again.'}
+ }
+ function matches(){
+  const query=$('carQuery').value.trim(),out=$('carMatches');
+  const choices=query?garageMatches(query):[vehicleProfile()];
+  out.replaceChildren(el('p',choices.length?'Choose only an exact match. Each saved vehicle gets separate records.':'No catalog match. Save a custom entry to start diagnosing now.'));
+  for(const p of choices)out.append(button('Add '+vehicleLabel(p)+' · '+p.transmission,()=>addCar(p)));
+  $('carMessage').textContent='';
+ }
+ $('carQuery').oninput=matches;$('carCustom').onclick=()=>addCar(null);
+ $('carDecode').onclick=async()=>{
+  const vin=$('carVIN').value.trim().toUpperCase(),status=$('vinResult'),query=$('carQuery').value;
+  if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){status.textContent='Check all 17 characters. VINs exclude I, O and Q.';return}
+  status.textContent='Checking NHTSA…';$('carDecode').disabled=true;
+  try{
+   const res=await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+vin+'?format=json',{signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error();
+   const v=(await res.json()).Results[0];
+   if(v.ErrorCode!=='0'||!v.ModelYear||!v.Make||!v.Model)throw Error();
+   if(query!==$('carQuery').value||vin!==$('carVIN').value.trim().toUpperCase()){status.textContent='Input changed. Decode again.';return}
+   $('carQuery').value=[v.ModelYear,v.Make,v.Model].join(' ');
+   status.textContent='Review before saving. '+[v.Trim,v.DriveType,v.EngineModel].filter(Boolean).join(' · ');
+   $('carVIN').value='';matches();
+  }catch{status.textContent='Could not verify this VIN. Check it or type the year, make and model.'}
+  finally{$('carDecode').disabled=false}
+ };
+ function list(){
+  current=null;$('garageList').hidden=false;$('garageDetail').hidden=true;
+  const out=$('savedCars');out.replaceChildren();matches();
+  try{
+   for(const key of Object.keys(localStorage))if(key.startsWith(garagePrefix)){
+    const car=garageRead(key.slice(garagePrefix.length));
+    if(car)out.append(button(label(car),()=>detail(car)));
+   }
+   if(!out.childElementCount)out.append(el('p','No saved vehicles yet.'));
+  }catch{out.textContent='Browser storage unavailable.'}
+  if(activeCar)out.append(button('Return to shared catalog records',()=>garageNavigate(null)));
+  dialog.scrollTop=0;
+ }
+ $('garageBack').onclick=list;$('garageClose').onclick=()=>dialog.close();
+ const launch=button('My garage',()=>{if(!current)list();dialog.showModal()});launch.id='garageLaunch';
+ $('howTo').after(launch);
+ return {dialog,detail,saveNote,button,el};
+}
+
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v8.5';
+const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'));
+const activeCar=requestedCar?.profile===variant?requestedCar:null;
+const recordSuffix=activeCar?':garage:'+activeCar.id:'';
+$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v8.5';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
-selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
+selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
 if(fordLayout()){
  groups.drive='Transmission & rear drive';
  groups.pcv='Crankcase ventilation';
@@ -2260,7 +2433,7 @@ function v3Model(load,vacuum,bias,restriction){
  for(let [name,num,partName,note] of catalog){let row=mk('div');row.className='v3row';let d=mk('div');d.append(mk('strong',name),mk('p',num+' • '+note));let btn=mk('button','Locate');btn.onclick=()=>locate(partName);row.append(d,btn);q('v3PartRows').append(row)}
  q('v3PCVAll').onclick=()=>{if(!rs())return;leave();hidden.clear();setScope('pcv');explode=.65;q('slider').value=65;ui()};
  // Storage validation and persistence.
- const storageKey=caseStorageKey(variant),id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),blank=()=>({id:id(),title:'New diagnostic case',vehicle:variant==='rs'?'':vehicleLabel(),profileId:variant,symptoms:'',mods:'',status:'Open',tests:[],updated:new Date().toISOString()});
+ const storageKey=caseStorageKey(variant)+recordSuffix,id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),blank=()=>({id:id(),title:'New diagnostic case',vehicle:variant==='rs'?'':vehicleLabel(),profileId:variant,symptoms:'',mods:'',status:'Open',tests:[],updated:new Date().toISOString()});
  function validate(x){if(!x||typeof x!=='object'||typeof x.title!=='string'||!Array.isArray(x.tests))throw Error('Not a valid case record');let c=blank();assertCaseProfile(x,variant);for(let k of ['title','vehicle','symptoms','mods'])if(typeof x[k]==='string')c[k]=x[k].slice(0,k==='title'?120:k==='vehicle'?250:15000);if(['Open','Testing','Resolved'].includes(x.status))c.status=x.status;c.tests=x.tests.slice(0,200).filter(t=>t&&typeof t.name==='string').map(t=>({name:t.name.slice(0,250),state:['Pending','Pass','Fail','Inconclusive','Completed'].includes(t.state)?t.state:'Pending',note:typeof t.note==='string'?t.note.slice(0,5000):''}));return c}
  let cases=[],activeId=null;try{let raw=JSON.parse(localStorage.getItem(storageKey)||'null');if(raw&&Array.isArray(raw.cases)){cases=raw.cases.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&Array.isArray(x.tests));activeId=raw.activeId}}catch(e){}
  if(!cases.length)cases=[blank()];if(!cases.some(c=>c.id===activeId))activeId=cases[0].id;
@@ -2605,4 +2778,5 @@ function installGuide(){
  launch.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
 }
 installGuide();
+const garage=installGarage();
 </script></body></html>

@@ -85,3 +85,8 @@ Track remaining work here through release. Reference validation, illustrative mo
 - Node suites passed after restoring the battery guide anchor. Chromium verified nine distinct RS views, including mobile bay, moving closures and the battery topic jump. Model complexity remains under 150,000 triangles.
 - Added deep links for six presentation presets, luggage compartment liners and footwell trim. All Node suites passed. The road RS assembly contains 1,440 model entries and 135,292 uploaded triangles, including legacy and alternative presentation pieces. Chromium checked the direct showroom link, mobile bay and guide selection. The offline V8.0 to V8.1 upgrade retained a populated test journal byte-for-byte.
 - Follow up with calibrated side and overhead measurements, wheel and suspension clearances, rear lamp fit and closed-panel gaps. Camera views and simulated gauges cannot establish part fitment, hidden line routing or live values.
+
+## V9.0 • Garage milestone
+- Added catalog search, custom vehicles, optional NHTSA VIN identification, separate case and service keys and an exportable vehicle journal. Existing shared records retain their original keys.
+- Node regressions and Chromium garage checks passed, including reload, mocked VIN decoding and two copies of the same model.
+- Next milestone adds interpretation to garage entries and recorded CSV data.
