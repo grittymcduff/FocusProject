@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.11
+# Multi-Vehicle Mechanical Explorer v10.12
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.12 • Which samples counted?
+
+In Diagnose → Compare recordings, expand Which samples counted? to see the first applicable reason for each stationary combined-trim inclusion or exclusion. Select a reason to inspect the first example. Chart positions count imported samples from one. Skipped rows are counted separately. Counts describe the current filters and do not establish a diagnosis.
 
 ## V10.11 • Mapping review
 

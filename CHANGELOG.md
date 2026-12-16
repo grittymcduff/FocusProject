@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.12 • Explain sample exclusions
+
+See which imported readings count toward stationary fuel correction. Review filter and channel exclusions separately from skipped rows and jump to an example in the chart.
+
 ## V10.11 • Review scanner mappings
 
 Ambiguous columns stay unassigned until selected. Numbered columns, missing-channel guidance and per-log reset controls help resolve duplicate assignments and mismatched fuel-trim banks.

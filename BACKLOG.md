@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.12 • Sample review
+- Added counts, exclusion explanations, skipped-row totals and chart navigation for both recording slots.
+- Next evaluate whether diagnostic reports and comparison results use consistent speed and temperature eligibility rules. Preserve clear distinctions between screening and factory limits.
+
 ## V10.11 • Mapping review
 - Added ambiguous-match handling, numbered headers, duplicate assignment checks, bank consistency checks and a separate mapping reset for each log.
 - Next check whether incomplete and excluded scanner samples remain visible in comparison summaries, including row counts and actionable reasons.

@@ -77,6 +77,22 @@ with sync_playwright() as w:
     card.get_by_text('Reset mappings',exact=True).click()
     assert st.input_value()=='-1' and p.is_visible('#v3Charts')
     assert p.locator('[data-log-slot="A"] [data-key="st"]').input_value()=='1'
+    p.click('#trimQuality summary')
+    quality=p.locator('#trimQuality')
+    assert 'Log B · 0 of 4' in quality.inner_text()
+    csv='RPM,STFT,LTFT,Speed,ECT,Fuel Control Status,Data source\n'+\
+        '800,1,2,0,40,Closed Loop,test\n800,1,2,0,90,,test\n800,1,2,,90,Closed Loop,test\n'+\
+        '800,1,2,12,90,Closed Loop,test\n1200,1,2,0,90,Closed Loop,test\n800,,2,0,90,Closed Loop,test\n'+\
+        '800,0,0,0,90,Closed Loop,test\n2000,0,0,0,90,Closed Loop,test\n999,1'
+    p.set_input_files('#v3FileB',dict(name='gaps.csv',mimeType='text/csv',buffer=csv.encode()))
+    quality.get_by_text('Log B · 2 of 8 imported samples counted',exact=True).wait_for()
+    assert '1 additional row skipped' in quality.inner_text()
+    assert 'Fuel-control status missing' in quality.inner_text()
+    quality.get_by_text('1 · Speed missing',exact=False).click()
+    assert p.input_value('#v3ChartLog')=='B' and p.input_value('#v3Cursor')=='2'
+    assert 'Sample 3' in p.inner_text('#v3CursorData') and 'Speed missing' in p.inner_text('#v3CursorData')
+    p.uncheck('#v3Warm')
+    assert 'Log B · 3 of 8' in quality.inner_text() and 'Preview only' in quality.inner_text()
     assert not errors,errors
     print('Comparison checks passed')
     b.close()
