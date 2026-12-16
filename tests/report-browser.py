@@ -26,12 +26,23 @@ with sync_playwright() as pw:
     with page.expect_download() as event:
         page.click('#liveExport')
     path=event.value.path()
+    import csv
+    with path.open() as source:
+        samples=list(csv.DictReader(source))
+    assert samples and all(r['Explorer export samples']==str(len(samples)) and r['Explorer sample number']==str(i+1) for i,r in enumerate(samples))
     page.click('#liveDemo')
     page.click('#liveBack')
     page.click('#diagnoseNav')
     page.click('#scanLaunch')
     page.set_input_files('#scanFile',path)
     page.wait_for_function("$('scanResult').textContent.includes('Simulated CSV')")
+    page.fill('#expectedSamples',str(len(samples)+1))
+    page.click('#scanExplain')
+    assert 'Fuel pattern suggestions paused' in page.inner_text('#scanResult')
+    page.fill('#expectedSamples',str(len(samples)))
+    page.click('#scanExplain')
+    assert 'Imported count matches' in page.inner_text('#scanResult')
+    assert 'Fuel pattern suggestions paused' not in page.inner_text('#scanResult')
     page.fill('#scanCodes','P0299')
     page.click('#scanExplain')
     page.get_by_text('Review related issues and parts',exact=True).click()

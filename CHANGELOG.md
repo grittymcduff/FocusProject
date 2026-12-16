@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V11.3 • Recording integrity and bay views
+
+Compare imported readings to the scanner sample count. New Explorer exports also check row order. Engine bay presets frame the compartment across the catalog.
+
 ## V11.2 • Nissan Rogue engine bay guide
 
 Explore ten numbered check locations and an illustrative QR25DE accessory drive in both 2015 Rogue SL models. Review blinking MIL guidance with the Nissan owner manual.

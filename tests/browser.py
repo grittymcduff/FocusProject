@@ -29,6 +29,8 @@ with sync_playwright() as playwright:
         assert page.input_value("#variant") == profile
         if mobile:
             page.click('[data-mobile-tab="controls"]')
+        if not page.eval_on_selector("#visualPanel","panel=>panel.open"):
+            page.click("#visualPanel > summary")
         mode = ["Show", "Bay", "Cabin"][i % 3]
         page.click("#vis"+mode)
         if mobile:

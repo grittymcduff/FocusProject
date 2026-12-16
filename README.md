@@ -1,6 +1,14 @@
-# Multi-Vehicle Mechanical Explorer v11.2
+# Multi-Vehicle Mechanical Explorer v11.3
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V11.3 • Recording integrity
+
+**Diagnose → Interpret codes / CSV** accepts an optional original sample count after loading an external recording. Enter the number of samples reported by the scanner, excluding header and unit rows, then interpret again. A mismatch pauses fuel pattern suggestions. Matching counts alone cannot establish completeness.
+
+Explorer CSV exports repeat a sample number and total. The importer flags missing rows, reordered sequences and duplicates with unchanged metadata. The checks cannot detect edits with renumbered rows or samples that were never recorded. Raw channel charts exclude these metadata fields.
+
+The engine bay preset now centers the compartment on all profiles. Illustrative assemblies may be shared across trims. They cannot establish fitment or exact routing.
 
 ## V11.2 • Nissan Rogue SL
 
@@ -16,7 +24,7 @@ The 2016 road model uses the supplied wheel, shifter and front three-quarter pho
 - Confirm a symptom suggestion before interpretation. **Explore by finding** focuses related components on the active model. Shared evidence can have multiple explanations.
 - The garage follow-up dashboard summarizes unresolved tests and compares an optional temporary odometer reading to recorded reminders. It does not assess roadworthiness or modify your service book.
 - Failed case edits now create local recovery snapshots when space permits. After reopening Cases, expand an interrupted draft and restore it as a separate case. Review the copy before discarding any other versions. Snapshots use this browser and vehicle workspace, outside normal backups. Clearing storage removes them.
-- New live CSV exports repeat the exported sample count. Diagnose and Compare flag missing complete rows even when the remaining CSV parses cleanly. This cannot detect recording gaps before export, substitutions of equal length or clean cuts to files without counts.
+- New live CSV exports repeat the exported sample count. Diagnose and Compare flag missing complete rows even when the remaining CSV parses cleanly. Count checks alone cannot detect recording gaps before export or substitutions of equal length.
 
 ### Primary references checked for V11
 

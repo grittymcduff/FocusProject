@@ -1,5 +1,10 @@
 # Workshop development
 
+## V11.3 • Recording integrity and bay framing
+- Added row order checks and optional independent sample totals. Reframed distant compartment presets after visual review of the catalog.
+- Outstanding work includes obtaining verified underhood references for Trax, Escape and XC60, validating real adapter logs against independent tools and building dedicated meshes for quick picks. Generic bay positions remain illustrative.
+- The additional manual downloads attempted for these models returned errors or website HTML. No inferred manufacturer procedures or dimensions were used.
+
 ## V11.2 • Rogue SL check locations
 - Built a QR25DE bay and accessory drive for FWD and AWD with ten selectable locations keyed to Nissan owner manual section 8-6. Added sourced MIL guidance.
 - Open work includes real adapter comparisons, vehicle-specific service documentation, additional verified model layouts and measured fit checks. No physical compatibility claims.
