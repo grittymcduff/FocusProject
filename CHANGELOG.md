@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.5 • Recorded values for custom vehicles
+
+Plot numeric CSV channels on electric, diesel, hybrid and other custom entries. Inspect a sample and save it to the journal with source context. Raw charts retain the file’s units without applying gasoline screening.
+
 ## V10.4 • Powertrain-aware garage
 
 Choose a powertrain on custom vehicles. Gasoline screening requires confirmation. Electric entries keep a journal, while unknown, diesel, hybrid and other entries offer generic code references without gasoline-specific checks.

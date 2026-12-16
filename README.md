@@ -1,10 +1,14 @@
-# Multi-Vehicle Mechanical Explorer v10.4
+# Multi-Vehicle Mechanical Explorer v10.5
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
 
+## V10.5 • Raw scanner trends
+
+For custom entries without gasoline screening, open Recorded values and choose a CSV or TSV with a unique header for each channel. Use decimal points and comma, tab or semicolon separators. The chart follows file order, keeps the source units and shows gaps. Save the selected reading to the journal before closing. Files remain local and are excluded from backups. Limits are 8 MB, 50,000 samples, 128 columns and 500,000 cells. A source label is supplied by the file and cannot confirm a vehicle identity.
+
 ## V10.4 • Custom powertrains
 
-Open a custom entry in My garage to select its powertrain. Previously saved entries start as unknown unless identified as Tesla. Choose gasoline only when confirmed to unlock the generic gasoline screening workflow. Diesel, hybrid, unknown and other custom entries offer generic code definitions and journals. Battery electric entries are journal-only. Catalog profiles retain their existing tools. A saved choice is owner-supplied and does not verify an engine or module.
+Open a custom entry in My garage to select its powertrain. Previously saved entries start as unknown unless identified as Tesla. Choose gasoline only when confirmed to unlock the generic gasoline screening workflow. Diesel, hybrid, unknown and other custom entries offer generic code definitions and journals. Battery electric entries support journals and raw recording charts. Catalog profiles retain their existing tools. A saved choice is owner-supplied and does not verify an engine or module.
 
 ## V10.3 • U.S. quick picks
 

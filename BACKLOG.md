@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.5 • Raw scanner trends
+- Added numeric charts and journal snapshots without gasoline-specific analysis for custom electric, hybrid, diesel, other and unconfirmed vehicles. Reject conflicting identities, mixed sources and ambiguous headers.
+- Next review how saved observations and cases can be retrieved from the garage dashboard, including simulated versus real evidence.
+
 ## V10.4 • Custom powertrain selection
 - Added per-entry powertrain choice, backup validation, draft preservation and filtering for compatible workshop links. Unknown entries can save generic code definitions without gasoline-specific interpretations.
 - Next investigate neutral CSV trend viewing for non-gasoline entries, without fuel-specific checks or inferred manufacturer limits.
