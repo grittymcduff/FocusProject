@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v9.1
+# Multi-Vehicle Mechanical Explorer v9.2
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V9.2 • Garage removal
+
+In My garage, use Remove beside a saved vehicle or Remove from garage on its detail page. Check the short ID before confirming. Removed vehicles and their records stay in this browser. Expand Removed vehicles and choose Restore to bring one back.
 
 ## V9.1 • What’s new and engine animation
 

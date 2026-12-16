@@ -36,6 +36,31 @@ with sync_playwright() as pw:
     page.wait_for_url('**/*garage=*')
     assert 'Second' in page.inner_text('#activeVehicle')
     assert page.evaluate("recordSuffix.endsWith(activeCar.id)")
+    page.click('#garageLaunch')
+    first = page.locator('#savedCars .garageRow').filter(has_text='First')
+    page.once('dialog',lambda d:d.dismiss())
+    first.get_by_text('Remove',exact=True).click()
+    assert first.count()==1
+    page.once('dialog',lambda d:d.accept())
+    first.get_by_text('Remove',exact=True).click()
+    assert first.count()==0
+    page.get_by_text('Current vehicle journal',exact=True).click()
+    page.once('dialog',lambda d:d.accept())
+    page.click('#garageRemove')
+    page.wait_for_url(lambda u:'garage=' not in u)
+    page.click('#garageLaunch')
+    assert page.locator('#savedCars .garageRow').count()==1
+    page.click('#removedGroup summary')
+    assert page.locator('#removedCars .garageRow').count()==2
+    page.locator('#removedCars .garageRow').filter(has_text='First').get_by_text('Restore').click()
+    assert first.count()==1
+    page.locator('#savedCars button').filter(has_text='Honda').click()
+    assert 'Cold start check' in page.inner_text('#garageRecords')
+    page.once('dialog',lambda d:d.accept())
+    page.click('#garageRemove')
+    page.locator('#removedCars .garageRow').filter(has_text='Honda').get_by_text('Restore').click()
+    page.locator('#savedCars button').filter(has_text='Honda').click()
+    assert 'Cold start check' in page.inner_text('#garageRecords')
     assert not errors,errors
-    print('Custom record, reload, VIN fixture and separate catalog entries passed',flush=True)
+    print('Custom record, reload, VIN fixture separate catalog entries, removal and restore passed',flush=True)
     browser.close()

@@ -1,5 +1,8 @@
 # Workshop development
 
+## V9.2 • Garage removal
+- Added reversible, ID-specific removal from both garage views and restore from Removed vehicles. Active vehicle removal uses the existing workspace switch safeguards.
+
 ## V9.1 • Feature overview and motion controls
 - Added an offline feature summary, version history and guided demo shortcut. The Markdown changelog is generated from the same release data.
 - Added automatic engine motion, a synchronized stop/start control, reduced-motion handling and a phone layout that places the model before the camera controls.

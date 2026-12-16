@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V9.2 • Remove and restore vehicles
+
+Remove a saved vehicle from the list or its detail page. Short IDs distinguish duplicates. Restore it under Removed vehicles with its saved records intact.
+
 ## V9.1 • Animation and feature guide
 
 The engine runs on first load with WebGL 2. Stop or restart it beside Sensor labels. Explicit view links and reduced-motion preferences keep their starting view. What’s new brings the feature summary and release history together.
@@ -66,7 +70,7 @@ Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by yea
 
 ## Keep a personal garage
 
-Give identical cars different nicknames. Save notes and interpreted reports, export a journal and link a custom entry to a catalog vehicle later. Open a linked car for separate cases and service records.
+Give identical cars different nicknames. Remove or restore individual entries without losing records. Save notes and interpreted reports, export a journal and link a custom entry to a catalog vehicle later. Open a linked car for separate cases and service records.
 
 ## Explore the whole vehicle
 
