@@ -1,5 +1,16 @@
 # Workshop development
 
+## V9.0 • Garage milestone
+- Added catalog search, custom vehicles, optional NHTSA VIN identification, separate case and service keys and an exportable vehicle journal. Existing shared records retain their original keys.
+- Node regressions and Chromium garage checks passed, including reload, mocked VIN decoding and two copies of the same model.
+- Added code and symptom screening, CSV interpretation, guided checks, recording snapshots, final sample overlays, links to related parts and journal reports. Confirmed a custom entry keeps its journal after linking to a catalog profile.
+- Browser checks include a synthetic recording exported and reimported as CSV. Unit tests cover source isolation, incomplete evidence and unsupported codes.
+
+## Follow-up after V9.0
+- Validate more scanner headers, additional banks and vehicle-specific references using consented, de-identified logs. Verify VIN and adapter integration against real services and hardware.
+- Expand catalog fitment and graphics as sources become available. Keep diagnostics available independently of model coverage.
+- Add validated garage backup restoration and cross-device migration. Existing journal JSON exports are archives.
+
 ## V8.5 • Interactive guide
 - Added the header guide and five-step model demo. Help adapts to the selected profile and scanner capabilities.
 - Next requested feature remains vehicle search and entry creation. Start with year, make and model matching, ask for trim and drivetrain where needed, and distinguish saved custom entries from verified configurations.
@@ -85,8 +96,3 @@ Track remaining work here through release. Reference validation, illustrative mo
 - Node suites passed after restoring the battery guide anchor. Chromium verified nine distinct RS views, including mobile bay, moving closures and the battery topic jump. Model complexity remains under 150,000 triangles.
 - Added deep links for six presentation presets, luggage compartment liners and footwell trim. All Node suites passed. The road RS assembly contains 1,440 model entries and 135,292 uploaded triangles, including legacy and alternative presentation pieces. Chromium checked the direct showroom link, mobile bay and guide selection. The offline V8.0 to V8.1 upgrade retained a populated test journal byte-for-byte.
 - Follow up with calibrated side and overhead measurements, wheel and suspension clearances, rear lamp fit and closed-panel gaps. Camera views and simulated gauges cannot establish part fitment, hidden line routing or live values.
-
-## V9.0 • Garage milestone
-- Added catalog search, custom vehicles, optional NHTSA VIN identification, separate case and service keys and an exportable vehicle journal. Existing shared records retain their original keys.
-- Node regressions and Chromium garage checks passed, including reload, mocked VIN decoding and two copies of the same model.
-- Next milestone adds interpretation to garage entries and recorded CSV data.

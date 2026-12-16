@@ -1,6 +1,30 @@
-# Multi-Vehicle Mechanical Explorer v8.5
+# Multi-Vehicle Mechanical Explorer v9.0
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V9.0 • My garage and diagnostic reports
+
+[Open the workshop](https://grittymcduff.github.io/FocusProject/)
+
+1. Choose **My garage**. Try `2017 Chevy Trax`. Confirm the year, engine, trim and drivetrain before adding a catalog vehicle. Each addition creates a separate car. A nickname helps distinguish identical vehicles.
+2. For a vehicle outside the catalog, enter a year, make and model and select **Save as custom vehicle**. Code screening, CSV interpretation and a vehicle journal work immediately. A matching 3D model is optional. Reopen the entry to review potential new catalog matches. Linking a confirmed configuration keeps the journal ID.
+3. Enter codes and an optional symptom, import a CSV, or choose **Try sample CSV**. Read the observations and proposed checks, then save the report to the vehicle journal. Unknown codes require an exact vehicle and module reference.
+4. On a matching catalog entry, choose **Open model and workshop**. The top **Interpret codes / CSV** button opens a report for the active workspace. Related topics can highlight parts in Common issues. The final numeric sample can populate mapped sensor labels when supported. Stop live sessions first.
+5. **Live OBD-II → Interpret recording** reads a snapshot of the recording without downloading anything. **Export CSV** retains the file. Reopen it using the report tool, or import both files in **Workshop V3 → Compare datalogs**. Interpret CSV A/B reads the original labeled columns, independently of manual chart mappings.
+
+### Evidence limits
+
+The interpreter recognizes the app's recording format and a subset of external headers. Use explicit units such as `STFT (%)`, `LTFT (%)`, `Coolant Temp (C)`, `Engine RPM`, `Vehicle Speed (km/h)` and `Fuel Control Status`. Only closed loop or numeric status 2 qualifies. Missing speed, temperature or loop status is never filled in. Fahrenheit coolant headers convert to Celsius. Untagged files require manual identity checks. Profile and garage tag mismatches are rejected. The direct report importer accepts files up to 8 MB.
+
+The comparison uses the existing stationary screening windows and at least three qualifying samples per group. Combined fuel correction is calculated per sample by multiplying the two correction factors. The idle pattern uses an illustrative 10% correction and 8 percentage point contrast. These are screening heuristics, not factory thresholds. The number of supporting observations orders checks and does not represent failure probability. A range describes the recording only. Verify with current service information. This release adds no diagnostic commands or manufacturer module coverage.
+
+### Data and privacy
+
+Optional **Decode VIN** sends the entered VIN to [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/) only on request. The decoder does not store the VIN. Verify the returned description, particularly trim, before adding a car. Manual creation works offline. Journal entries, saved reports, service history and cases are browser-local. Clearing site data removes them. Export important records separately. Journal JSON is a readable archive. There is no cloud sync or automatic restore. Existing catalog case and service keys are unchanged. Open the shared catalog workspace to return to those records.
+
+### V9 checks
+
+Run `sh tests/run.sh` and serve the repository root, then run `python tests/garage-browser.py`, `python tests/report-browser.py` and `python tests/guide-browser.py`. Set `EXPLORER_URL` if the server is not at localhost port 8123. VIN responses are mocked and the recording test uses the simulator.
 
 ## V8.5 • How to use
 

@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const src=require('fs').readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
+const part=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
+new Function('assert',[
+ part('function assertLogProfile(', '\n}')+'}',
+ part('function parseCSV(', 'function mappings('),
+ part('function obdSummary(', 'const DTC_MODES'),
+ part('const DTC_HINTS=', '\n'),
+ part('const scanColumns=', 'const garage=installGarage()'),
+ `
+ const header='Engine RPM,STFT (%),LTFT (%),Coolant Temp (F),Vehicle Speed (km/h),Fuel Control Status,Data source,Selected vehicle profile';
+ const csv=[header,...[800,801,810,1800,1900,2000].map(n=>[n,n<1000?16:-1,5,194,0,'Closed loop','SYNTHETIC DEMO','rs'].join(','))].join('\\n');
+ const log=parseCSV(csv), scan=readScan(log,'rs');
+ assert.equal(scan.rows[0].ect,90);assert.match(scan.source,/Simulated/);
+ const r=explainScan('P0171 P0171','',scan);
+ assert.equal(r.ranked[0],'lean');assert.equal(r.codes.length,1);
+ assert.match(r.lines.join(' '),/21.8% at idle/);
+ assert.throws(()=>readScan(log,'rx'));
+ const specific={headers:[...log.headers,'Garage vehicle ID'],data:log.data.map(row=>[...row,'one'])};
+ assert.throws(()=>readScan(specific,'rs','two'));
+ assert.equal(readScan(specific,'rs','one').rows.length,6);
+ assert.throws(()=>readScan(parseCSV(csv.replace('LTFT','STFT')),'rs'));
+ assert.throws(()=>readScan(parseCSV(csv.replace('SYNTHETIC DEMO','Vehicle PCM')),'rs'));
+ const partial=readScan(parseCSV(csv.replaceAll('Closed loop','Closed loop (feedback fault)')),'rs');
+ assert.deepEqual(explainScan('','',partial).ranked,[]);
+ const missing=readScan(parseCSV(csv.replaceAll(',0,Closed loop',',,Closed loop')),'rs');
+ assert.match(explainScan('','',missing).lines.join(' '),/Insufficient/);
+ assert.throws(()=>explainScan('PZZZZ','',scan));
+ assert.match(explainScan('P1234','',partial).lines.join(' '),/No verified/);
+ assert.match(explainScan('P0308','',partial,{cylinders:4}).lines.join(' '),/exceeds/);
+ `].join('\n'))(assert);
+console.log('CSV identity, units, screening, missing data and generic DTC tests passed');
