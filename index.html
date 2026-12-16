@@ -118,6 +118,66 @@ main[hidden],main [hidden]{display:none!important}
  #quickMotion,#sensorOverlayToggle{font-size:12px;padding:6px;flex:1 1 42%}
  #sensorOverlayStatus{width:100%;text-align:center}
 }
+/* V10 workspace */
+header{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:10px 18px;padding:12px 18px 0;background:#101923;border-bottom:1px solid #354655}
+header h1{font-size:16px;letter-spacing:.035em}
+#activeVehicle{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+#variant{min-width:0;width:100%;max-width:510px;justify-self:center;text-overflow:ellipsis}
+header .topright{display:flex;gap:6px;width:auto}
+header button{font-size:13px}
+#destinations{grid-column:1/-1;display:flex;gap:6px;align-items:stretch}
+#destinations button{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:5px 5px 0 0;color:#bacddd;font-weight:600;padding:11px}
+#destinations button:is(:hover,[aria-current]){color:#92e3ff;border-color:#67d7ff;background:#193346}
+#destinations button:disabled{opacity:.6}
+#destinations svg{width:18px;height:18px;vertical-align:middle;margin-right:9px}
+#globalFind{display:flex;align-items:center;gap:6px;color:#a9e2ff}
+#globalFind svg{width:17px;height:17px}
+#view>#tools{padding:6px;gap:4px}
+#view>#tools button{font-size:12px;padding:6px}
+#workspaceBar{display:flex;align-items:center;gap:6px;background:#152331;padding:6px 9px;order:-1}
+#workspaceBar button{font-size:12px}
+#workspaceBar #expandView{margin-left:auto}
+#view:fullscreen{height:100dvh!important;overflow:auto}
+#view:fullscreen #stage{flex:auto;min-height:50dvh}
+main{height:calc(100dvh - var(--head,114px));grid-template-columns:minmax(190px,18vw) minmax(320px,1fr) minmax(215px,19vw)}
+main.compact{grid-template-columns:1fr}
+main.compact>aside{display:none}
+#view{overflow:auto}
+#view>*:not(#stage){flex-shrink:0}
+#view>#stage{min-height:320px}
+#view>#visualPanel,#view>#gfxPanel{background:#14202c}
+#view>#visualPanel[open],#view>#gfxPanel[open]{max-height:none;overflow:visible}
+#diagnoseCenter,#finder{width:min(560px,95vw);border:1px solid #486581;padding:18px;border-radius:14px;background:#141f2b;color:#ebf5ff;max-height:90dvh}
+:is(#diagnoseCenter,#finder)::backdrop{background:#030b14bc}
+:is(#diagnoseCenter,#finder) h2{font-size:18px;letter-spacing:0;text-transform:none;color:#f0f6fb}
+.closeSheet{float:right}
+#diagnoseCenter button:not(.closeSheet),#findResults button{display:block;width:100%;text-align:left;padding:13px;margin:7px 0;color:#ccecff;font-weight:600}
+#diagnoseCenter button small{display:block;margin-top:5px;font-weight:400;font-size:13px}
+#diagnoseCenter #scanLaunch{background:#124362;border-color:#48bce9}
+#findText{width:100%;padding:13px}
+#findResults{max-height:55dvh;overflow:auto}
+:focus-visible{outline:3px solid #91e7ff;outline-offset:2px}
+@media(max-width:900px),(pointer:coarse) and (max-width:1100px){
+ header{grid-template-columns:1fr auto;gap:6px;padding:7px 10px}
+ header h1{font-size:13px}
+ #activeVehicle{max-width:40vw;font-size:10px}
+ header .topright{gap:4px}
+ header .topright button{padding:5px;font-size:11px}
+ #variant{grid-row:2;grid-column:1/-1;max-width:none}
+ #destinations{position:fixed;bottom:0;left:0;right:0;padding:3px 2px max(3px,env(safe-area-inset-bottom));z-index:60;background:#111e2a;gap:0;border-top:1px solid #435266}
+ #destinations button{font-size:clamp(9px,2.65vw,13px);padding:6px 1px;min-width:0}
+ #destinations svg{display:block;margin:0 auto 4px;width:20px;height:20px}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ main{height:auto}
+ #view>#stage{height:54svh;min-height:260px}
+ #workspaceBar{order:3;flex-wrap:wrap}
+ #workspaceBar #compactView{display:none}
+ #globalFind span{display:none}
+ #globalFind{min-width:44px;justify-content:center}
+ #view>#tools button{padding:4px}
+ #view:fullscreen #stage{height:62svh;min-height:160px}
+}
+@media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
 </style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v9.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
@@ -3039,7 +3099,7 @@ function installGuide(){
  topic('Add a car and interpret a scan',
   'Use My garage to search by year, make and model or optionally decode a VIN through NHTSA. Check the engine and drivetrain before choosing a match. Save as custom vehicle if none fits. Nicknames separate cars with the same configuration.',
   'Open a saved car to keep its own notes and reports. For a catalog match, Open model and workshop gives it separate cases and service history. The catalog still holds your original records.',
-  classic?'This vehicle uses mechanical observations.':'Select Interpret codes / CSV for the current vehicle or open a saved vehicle in My garage. Enter a code, choose a symptom or import a CSV. Try sample CSV shows a synthetic example. Scanner exports need explicit units. Use Workshop V3 to map other headers.');
+  classic?'This vehicle uses mechanical observations.':'Select Diagnose → Interpret codes / CSV for the current vehicle or open a saved vehicle in My garage. Enter a code, choose a symptom or import a CSV. Try sample CSV shows a synthetic example. Scanner exports need explicit units. Use Workshop V3 to map other headers.');
  topic('Choose a vehicle and change the view',
   'Check the year, engine and drivetrain in the top selector. Switching reloads the page. Export recordings and keep your original logs before switching.',
   'On a phone, open Controls to choose a preset, then Model to see it. Tap Enable orbit to rotate with a finger. Lock orbit to scroll again. On desktop, drag to orbit, Shift-drag to pan and scroll to zoom.',
@@ -3047,7 +3107,7 @@ function installGuide(){
  topic('Find a part and see what surrounds it',
   'Choose an assembly in Parts or the Assembly navigator, then search within it. Select a row or tap the model. Details shows the description and reference limits.',
   'Use Open assembly to focus on a system. Isolate keeps the selected part visible. Exit isolate restores its neighbors. Hide selected and Undo hide remove and return one part. Show all clears hidden parts.',
-  'Drag Explode to separate the assembly. Peel next hides a layer. Cutaway and Labels change what is visible. Reset all resets the model view.');
+  'Drag Explode to separate the assembly. Peel next hides a layer. Cutaway and Labels change what is visible. Reset view restores the starting model view.');
  topic('Animate the engine or follow a fluid path',
   'The engine starts automatically with WebGL 2 unless reduced motion is enabled or a specific view was requested. Stop or start animation beside Sensor labels. Open Graphics & motion to adjust RPM or move the crank angle slider.',
   'Choose a Flow overlay such as coolant and look for moving dots between visible components. Set it to Off to stop. The lines explain connections and do not specify hose routing.',
@@ -3057,12 +3117,12 @@ function installGuide(){
   'Open Common issues. Search by symptom or enter a diagnostic code and select Match codes. Try '+(vehicleProfile().turbo?'P0299 for underboost':'P0301 for cylinder one misfire')+'. A match suggests checks and cannot confirm a failed part.',
   'Expand a topic to review symptoms and checks. Choose a View button to locate a part or highlight related parts together. Start guided investigation opens a checklist in Service history. Record the outcome after verification.');
  if(live)topic('Try simulated readings, live data and replay',
-  'Open Live OBD-II and select Simulated demo. These readings are synthetic. Choose Show sample on 3D model, then use Sensor labels to find mapped components. Pin a baseline to compare readings from the same source.',
+  'Open Live data and select Simulated demo. These readings are synthetic. Choose Show sample on 3D model, then use Sensor labels to find mapped components. Pin a baseline to compare readings from the same source.',
   'For real data, park safely and use a compatible serial adapter in desktop Chrome or Edge over HTTPS. Select Connect and grant access only to your adapter. This experimental interface supports generic read-only engine data. Vehicle coverage varies.',
   'Record and export a session for later replay. Import replay JSON to step through saved samples without connecting. Stop recording and disconnect before changing vehicles.');
  else if(!classic)topic('Use an external scan report','This truck uses an external scanner. Enter report codes in Common issues or use compatible CSV files in Workshop V3. Direct connection through this app is unavailable.');
  topic('Manage cases and keep service records',
-  'Use Workshop V3 → Case manager to track symptoms, tests and notes. Add the profile checklist to organize an investigation.',
+  'Use Diagnose → Case manager to track symptoms, tests and notes. Add the profile checklist to organize an investigation.',
   ...(!classic?['Compare datalogs accepts CSV files. Check channel mappings and units before comparing a baseline with a later log.'] : []),
   'Service history keeps dated work, mileage and reminders. Add record saves an entry. Cases and records stay in this browser by configuration. Note which vehicle you worked on and export backups before clearing browser storage.');
  if(variant==='rs')topic('Explore Focus RS workshop tools','Diagnostic workbench includes system routing, fault simulation and log analysis. Workshop V3 also has parts references, electrical checks and a system simulator. Simulations are educational and do not command the vehicle.');
@@ -3324,6 +3384,117 @@ function installHighlights(){
  launch.onclick=()=>{dialog.showModal();show(false)};
 }
 installHighlights();
+function installWorkspace(){
+ const header=document.querySelector('header'),main=document.querySelector('main'),tools=header.querySelector('.topright');
+ const old=label=>[...tools.querySelectorAll('button')].find(b=>b.textContent===label);
+ const workshop=old('Workshop V3'),workbench=old('Diagnostic workbench');
+ const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+ function action(id,title,fn){
+  const node=make('button',title);node.id=id;node.onclick=fn;return node;
+ }
+ function sheet(id,title){
+  const d=document.createElement('dialog');d.id=id;
+  d.setAttribute('aria-label',title);
+  d.append(action(id+'Close','Close',()=>d.close()),make('h2',title));
+  d.firstChild.className='closeSheet';document.body.append(d);return d;
+ }
+ const center=sheet('diagnoseCenter','Diagnostic center'),find=sheet('finder','Search the explorer');
+ const nav=make('nav','');nav.id='destinations';nav.setAttribute('aria-label','Workspaces');
+ const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+ function explore(){
+  for(const id of ['liveOBD','wb','v3','issueLibrary','serviceHistory'])if($(id))$(id).hidden=true;
+  main.hidden=false;
+  if(mobileQuery.matches)document.querySelector('#mobileNav button').click();
+  scrollTo(0,0);render();
+ }
+ const diagnose=action('diagnoseNav','Diagnose',()=>center.showModal());
+ const home=action('exploreNav','Explore',explore);
+ const live=$('liveLaunch')||action('liveUnavailable','Live data',()=>alert('Direct readings are unavailable for this configuration. Use Diagnose for supported tools.'));
+ const service=$('serviceLaunch');
+ for(const [node,name,path] of [
+  [$('garageLaunch'),'My garage','M3 21V9l9-6 9 6v12M7 21V11h10v10M7 15h10M7 19h10'],
+  [home,'Explore','M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'],
+  [diagnose,'Diagnose','M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 15l6 6M7 10h6M10 7v6'],
+  [live,'Live data','M2 12h5l3-8 4 16 3-8h5'],
+  [service,'Maintenance','M5 4h14v17H5zM9 2v5M15 2v5M8 11h8M8 15h5']
+ ]){
+  node.style.borderColor='';node.innerHTML=icon(path)+name;nav.append(node);
+ }
+ if(!$('liveOBD')){live.disabled=true;live.title='No supported live connection for this configuration'}
+ header.querySelector('div').after(selection);header.append(nav);
+ const bar=make('div','');bar.id='workspaceBar';
+ const compact=action('compactView','Hide panels',()=>{
+  compact.textContent=main.classList.toggle('compact')?'Show panels':'Hide panels';render();
+ });
+ const expand=action('expandView','Fullscreen',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await $('view').requestFullscreen()}
+  catch{compact.click()}
+ });
+ document.addEventListener('fullscreenchange',()=>{expand.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';render()});
+ $('reset').textContent='Reset view';
+ bar.append(compact,$('reset'),expand);$('view').prepend(bar);
+ if(!mobileQuery.matches)$('visualPanel').open=false;
+ mobileQuery.addEventListener?.('change',()=>{main.classList.remove('compact');compact.textContent='Hide panels';$('visualPanel').open=mobileQuery.matches});
+ new ResizeObserver(()=>document.documentElement.style.setProperty('--head',header.offsetHeight+'px')).observe(header);
+ new ResizeObserver(()=>{if(!main.hidden)render()}).observe($('stage'));
+ const routes=[['liveOBD',live],['serviceHistory',service],['issueLibrary',diagnose],['v3',diagnose],['wb',diagnose]];
+ function mark(){
+  const current=$('garage').open?$('garageLaunch'):center.open?diagnose:routes.find(([id])=>$(id)&&!$(id).hidden)?.[1]||home;
+  for(const b of nav.children)if(b===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+ const observer=new MutationObserver(mark);
+ for(const el of [center,$('garage'),...routes.map(([id])=>$(id))])if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden','open']});
+ mark();
+ const note=make('p',vehicleLabel());center.append(note);
+ function tool(node,title,hint){
+  if(!node)return;
+  node.textContent=title;node.append(make('small',hint));
+  node.addEventListener('click',()=>center.close(),true);center.append(node);
+ }
+ tool($('scanLaunch'),'Interpret codes / CSV','Enter codes or symptoms, import a recording or try sample data.');
+ tool($('issueLaunch'),'Common issues','Investigate symptoms and locate related components.');
+ function tab(name){
+  if(vehicleActivity.live)return alert('Stop the demo or disconnect before switching tools.');
+  workshop.click();document.querySelector('[data-v3tab="'+name+'"]').click();scrollTo(0,0);
+ }
+ tool(action('casesNav','',()=>tab('case')),'Case manager','Continue an investigation or start a checklist.');
+ tool(action('compareNav','',()=>tab('analysis')),'Compare recordings','Review baseline and follow-up logs side by side.');
+ // Keep legacy launch elements available for existing panel-to-panel shortcuts.
+ const bridge=make('div','');bridge.hidden=true;tools.append(bridge);bridge.append(workshop,workbench);
+ tool(action('workshopNav','',()=>tab('parts')),'Workshop V3 · references','Vehicle information, electrical systems and available simulations.');
+ if(!workbench.disabled)tool(action('systemsNav','',()=>{if(!vehicleActivity.live)workbench.click();else alert('Disconnect before opening the simulator.')}),'Diagnostic workbench','Focus RS system routing, simulation and log tools.');
+ const lookup=action('globalFind','',()=>{input.value='';search();find.showModal();input.focus()});
+ lookup.innerHTML=icon('M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14M15 15l6 6')+'<span>Search</span>';
+ lookup.setAttribute('aria-label','Search vehicles, codes and components');tools.prepend(lookup);
+ const input=document.createElement('input');input.id='findText';input.type='search';input.placeholder='P0171, coolant, Ford, water pump…';input.setAttribute('aria-label','Search the explorer');
+ const results=make('div','');results.id='findResults';
+ find.append(input,results);input.oninput=search;
+ function search(){
+  const q=input.value.toLowerCase().trim();results.replaceChildren();
+  if(!q){results.append(make('p','Find components and symptoms for this vehicle, a trouble code, or another catalog model.'));return}
+  const match=value=>q.split(/\s+/).every(term=>value.toLowerCase().includes(term));
+  function add(label,fn){
+   results.append(action('result'+results.childElementCount,label,()=>{find.close();fn()}));
+  }
+  if($('scanLaunch')&&/^[pcbu][0-3][0-9a-f]{3}$/i.test(q))add('Interpret '+q.toUpperCase(),()=>{
+   $('scanLaunch').click();if($('garage').open&&$('scanCodes')){$('scanCodes').value=q.toUpperCase();$('scanExplain').click()}
+  });
+  for(const i of vehicleIssues().filter(i=>match(i.title+' '+i.symptoms)).slice(0,4))add('Issue · '+i.title,()=>{
+   $('issueSearch').value=i.title;$('issueLaunch').click();
+   const row=$('issueRows').querySelector('details');if(row)row.open=true;
+  });
+  for(const p of parts.filter(p=>match(p.name)&&!p.legacyShell).slice(0,12))add(groups[p.g]+' · '+p.name,()=>{
+   explore();presentation.detail=true;hidden.delete(p.id);setScope(p.g);select(p.id);
+   if(mobileQuery.matches)document.querySelector('#mobileNav [data-mobile-tab="details"]').click();
+  });
+  for(const profile of garageMatches(q).slice(0,10))add('Catalog · '+vehicleLabel(profile),()=>{
+   if(profile.id===variant)explore();else{selection.value=profile.id;selection.onchange()}
+  });
+  if(!results.children.length)results.append(make('p','No matches. Try a shorter term or add a vehicle in My garage.'));
+ }
+}
+installWorkspace();
+
 document.addEventListener('close',e=>{if(e.target.tagName==='DIALOG')render()},true);
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if(!reducedMotion.matches&&!new URL(location.href).searchParams.has('view')&&gfxActive()){

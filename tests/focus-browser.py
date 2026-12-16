@@ -27,6 +27,7 @@ with sync_playwright() as runtime:
     for mode in ["Show","Bay","Cabin","Under","Tech","Xray"]:
         page.click("#vis"+mode)
         capture(mode)
+    page.eval_on_selector('#visualPanel','el=>el.open=true')
     page.click("#visShow")
     page.evaluate("yaw=.67;pitch=.18;render()")
     capture("Rear")
@@ -40,6 +41,7 @@ with sync_playwright() as runtime:
     page.click('[data-mobile-tab="model"]')
     capture("BayMobile")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.click('#diagnoseNav')
     page.click("#issueLaunch")
     page.fill("#issueSearch","12-V battery")
     page.locator("#issueRows summary").first.click()

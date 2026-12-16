@@ -1,5 +1,8 @@
 # Workshop development
 
+## V10 • Workspace
+- Five destinations, desktop panel toggle, mobile bottom navigation, fullscreen and cross-vehicle search. Chromium tested navigation and model sizing at four widths.
+
 ## V10 • Garage foundation
 - Saved vehicles first, duplicate checks, nickname editing, last workspace and reversible archive. Validated JSON backup and non-overwriting restore include garage records, service books and cases.
 

@@ -10,6 +10,7 @@ with sync_playwright() as runtime:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(os.getenv('EXPLORER_URL','http://127.0.0.1:8123/')+'?vehicle=rogue-sl-awd')
+    page.click('#diagnoseNav')
     page.click('#issueLaunch')
     page.select_option('#cvtCode','P17F1')
     page.check('#cvtT32')

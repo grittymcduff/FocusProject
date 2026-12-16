@@ -44,6 +44,7 @@ with sync_playwright() as runtime:
         page.click('#guideNext')
         page.wait_for_selector('#view #stage',state='attached')
         assert page.evaluate(state)==before
+        page.click('#diagnoseNav')
         page.click('#issueLaunch')
         page.fill('#issueSearch','oil')
         page.click('#howTo')

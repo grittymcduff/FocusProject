@@ -56,6 +56,7 @@ with sync_playwright() as runtime:
             assert 'FORScan' not in page.locator('#liveOBD').text_content()
             assert page.locator('#liveForScan').count() == 1
             assert page.locator('#variant option:checked').evaluate('o=>o.parentElement.label') == 'Chevrolet'
+            page.click('#diagnoseNav')
             page.click('#issueLaunch')
             page.fill('#issueCodes', 'P0299')
             page.click('#issueApply')
@@ -76,6 +77,7 @@ with sync_playwright() as runtime:
             assert page.locator('#visRearLeft').evaluate('b=>b.hidden') != classic
             assert page.locator('#visLeft').evaluate('b=>b.hidden') == classic
             assert page.locator('#gfxFlow option[value=pcv]').count() == int(not classic)
+            page.click('#diagnoseNav')
             page.locator('#issueLaunch').click()
             assert page.locator('#issueEvidencePanel').is_visible() != classic
             if not classic:

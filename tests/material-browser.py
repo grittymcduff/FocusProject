@@ -14,6 +14,7 @@ with sync_playwright() as playwright:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(os.getenv("EXPLORER_URL", "http://127.0.0.1:8123/"))
     assert "Ford manual confirms" in page.inner_text("#visualPanel")
+    page.eval_on_selector('#visualPanel','el=>el.open=true')
     page.click("#visShow")
 
     def frame():
@@ -29,6 +30,7 @@ with sync_playwright() as playwright:
     assert sum(1 for r,g,b in pixels if r>30 and b>30)>1000
     page.click("#visCabin")
     assert ImageChops.difference(red, frame()).getbbox()
+    page.eval_on_selector('#visualPanel','el=>el.open=true')
     page.click("#visShow")
     restored = frame()
     assert ImageChops.difference(red, restored).getbbox() is None

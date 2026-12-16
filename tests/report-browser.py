@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda e: (errors.append(str(e)),print(e,flush=True)))
     page.goto(url+'?vehicle=trax-lt-awd')
+    page.click('#diagnoseNav')
     page.click('#scanLaunch')
     page.click('#scanDemo')
     assert '21.8%' in page.inner_text('#scanResult'),page.inner_text('#scanResult')
@@ -27,6 +28,7 @@ with sync_playwright() as pw:
     path=event.value.path()
     page.click('#liveDemo')
     page.click('#liveBack')
+    page.click('#diagnoseNav')
     page.click('#scanLaunch')
     page.set_input_files('#scanFile',path)
     page.wait_for_function("$('scanResult').textContent.includes('Simulated CSV')")
