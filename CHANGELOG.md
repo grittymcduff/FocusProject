@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V11.0 • Diagnostic evidence and recovery
+
+Review vehicle coverage and manufacturer references, explore parts by finding, track open tests and mileage reminders, restore interrupted cases and detect short Explorer CSV exports.
+
 ## V10.20 • Protect unsaved cases
 
 See when another tab changes saved cases. Export each unsaved draft before reloading and import it separately.

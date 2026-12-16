@@ -29,6 +29,14 @@ with sync_playwright() as pw:
     with b.expect_download() as download:
         b.click('#caseRecovery')
     assert json.loads(download.value.path().read_text())['case']['title']=='Separate draft'
+    b.close()
+    recovered=open_cases()
+    row=recovered.locator('#caseSnapshots details').filter(has_text='Separate draft')
+    row.locator('summary').click()
+    row.get_by_text('Restore as new case').click()
+    assert recovered.input_value('#v3Title')=='Separate draft'
+    assert 'Newer saved version' in recovered.inner_text('#v3CaseSelect')
+    assert recovered.locator('#caseSnapshots details').count()==1
     assert not errors,errors
     print('Two-tab conflict warning, saved version isolation and draft export passed')
     browser.close()

@@ -193,7 +193,7 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.20 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v11.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -1916,6 +1916,7 @@ const ISSUE_LIBRARY=Object.freeze({
  tire:['Tire wear / pressure warning','TPMS alert or uneven tread','Measure cold pressures against door placard; inspect tread and alignment.','Correct pressure, repair/replace damaged tire and address alignment or TPMS fault.','brake','Front left wheel / tire']
 });
 const ISSUE_SOURCES={
+ checkLamp:{label:'1996 Ford F-Series owner guide · Check Engine warning, PDF page 71',url:F_MANUAL.split('#')[0]+'#page=71',applies:p=>p.id==='f150'},
  head:{label:'Ford customer satisfaction program 17B32 (certain 2016–17 RS)',url:'https://static.nhtsa.gov/odi/tsbs/2019/MC-10153980-9999.pdf',applies:p=>p.id==='rs'},
  cvt:{label:'Nissan NTB15-084c: judder with P17F0/P17F1',url:'https://static.nhtsa.gov/odi/tsbs/2017/MC-10109245-9999.pdf',applies:p=>p.family==='rogue'},
  injector:{label:'Ford 22S73 historical fuel injector recall; check current VIN remedy',url:'https://static.nhtsa.gov/odi/rcl/2022/RCMN-22V859-1805.pdf',applies:p=>p.family==='escape'&&p.cylinders===3},
@@ -2507,7 +2508,16 @@ function installScanReport(car,initial,saveNote,el,button){
  const clear=()=>out.replaceChildren();
  codes.oninput=clear;symptom.onchange=clear;
  const story=$('story'),answer=$('storyAnswer'),hints=$('storyHints');
+ const extra=[
+  ['voltage','12 V battery or voltage warning',/battery|charging light|low voltage/i,'Which voltage or charging warning appeared and was the engine running?'],
+  ['rich','High negative fuel correction',/negative.*trim|running rich/i,'Which bank and operating conditions showed the correction?'],
+  ['fuel','Fuel pressure concern',/fuel pressure|rail pressure/i,'Which pressure channel and units did the scanner report?']
+ ];
+ if(profile?.id==='rs')extra.push(['head','White exhaust smoke or unexplained coolant loss',/white smoke|losing coolant|coolant loss/i,'Was there visible white exhaust smoke or a low coolant level without an external leak?']);
+ if(profile?.id==='f150')extra.push(['flashing','Flashing check engine lamp',/flash|blink/i,'Was the Check Engine light flashing while driving?']);
+ for(const [key,label] of extra)symptom.add(new Option(label,key));
  const questions=[
+  ...extra.map(([key,,pattern,question])=>[pattern,key,question]),
   [/shak|rough idle|misfir|vibrat|stutter/i,'misfire','Does it happen only at idle, under load or both?'],
   [/overheat|running hot|coolant|temperature/i,'cooling','Was a temperature warning displayed? Stop safely if overheating. Never open a hot cooling system.'],
   [/no boost|low boost|lost boost|loss of boost|underboost/i,'boost','When did power drop, and was a warning shown?'],
@@ -2537,6 +2547,8 @@ function installScanReport(car,initial,saveNote,el,button){
   if(!scan){out.textContent='Choose another file or clear the import.';return}
   try{
    const result=explainScan(codes.value,symptom.value,scan,profile);
+   const ref=symptom.value==='head'&&profile?.id==='rs'?ISSUE_SOURCES.head:symptom.value==='flashing'&&profile?.id==='f150'?ISSUE_SOURCES.checkLamp:null;
+   if(ref)result.lines.splice(1,0,'Manufacturer reference · '+ref.label+' · '+ref.url);
    if(story.value.trim())result.lines.splice(1,0,'Owner observation · '+story.value.trim()+(answer.value.trim()?' — '+answer.value.trim():''));
    const text=(car.profile?'':'Owner-selected gasoline · ')+(car.alias?car.alias+' · ':'')+car.name+(car.id?' #'+car.id.slice(0,6):'')+'\n'+result.lines.join('\n');
    const heading=el('h3','What the readings suggest');
@@ -2548,6 +2560,9 @@ function installScanReport(car,initial,saveNote,el,button){
    const title=(result.codes.join(', ')||(symptom.value&&symptom.selectedOptions[0]?.textContent)||'Recording').slice(0,90);
    const summary=el('div','');summary.className='scanSummary';
    summary.append(el('strong',scan.source),el('p',scan.rows.length?scan.rows.length+' samples · '+scan.warnings.length+' data warnings':'No recorded samples · Based on your inputs'));
+   if(ref){
+    const link=el('a','Open manufacturer document');link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';link.style.color='#8addff';summary.append(link);
+   }
    out.append(summary);
    if(scan.channels){
     const review=el('details','');review.id='scanCoverage';
@@ -2597,9 +2612,9 @@ function installScanReport(car,initial,saveNote,el,button){
    if(panel.closest('dialog').open)heading.scrollIntoView({block:'start'});
    if(car.id)out.append(button('Save report to journal',()=>saveNote(text,scan.origin)));
    if(profile){
-    const matches=issueEvidence(profile,result.codes,scan.rows);
+    const matches=issueEvidence(profile,result.codes,scan.incompleteEnd?[]:scan.rows);
     for(const key of result.ranked){
-     const id=({cooling:'coolant',evap:'purge'})[key]||key;
+     const id=({cooling:'coolant',evap:'purge',voltage:'battery',flashing:'misfire'})[key]||key;
      const item=vehicleIssues(profile).find(i=>i.id===id);
      if(item&&!matches.some(m=>m.id===id))matches.push({id,title:item.title,reasons:['Reported symptom or screening pattern']});
     }
@@ -2616,6 +2631,18 @@ function installScanReport(car,initial,saveNote,el,button){
       if(!leave())return;
       openIssueEvidence(context);$('issueMatches').querySelector('.issueExplore')?.click();
      }));
+     const paths=el('details','');paths.id='modelPaths';
+     paths.append(el('summary','Explore by finding'));
+     for(const match of matches){
+      const one={...context,matches:[match]};
+      const targets=evidenceTargets(profile,one);
+      if(!targets.length)continue;
+      paths.append(el('p',match.reasons.join(' · ')),button(match.title+' · '+targets.length+' in 3D',()=>{
+       if(!leave())return;
+       openIssueEvidence(one);$('issueMatches').querySelector('.issueExplore')?.click();
+      }));
+     }
+     if(paths.children.length>1)out.append(paths);
      const sample=scan.rows.at(-1);
      if(sample&&$('liveOBD')&&sensorOverlayRows(variant,{profileId:variant,values:sample}).length){
       out.append(button('Show final sample on model',()=>{
@@ -2895,8 +2922,27 @@ function installGarage(){
     if(miles.length)summary.append(el('p','Highest recorded mileage · '+Math.max(...miles).toLocaleString()+' mi'));
     if(prices.length)summary.append(el('p','Logged expenses · $'+(prices.reduce((t,e)=>t+e.cents,0)/100).toFixed(2)+' USD'));
     for(const c of open.slice(-3))summary.append(el('p',c.status+' · '+c.title));
-    for(const e of serviceRows.filter(e=>e.due!=null).sort((a,b)=>a.due-b.due).slice(0,3))
-     summary.append(el('p',e.title+' · reminder at '+e.due.toLocaleString()+' mi'));
+    const dashboard=el('section','');dashboard.id='healthDashboard';dashboard.className='scanSummary';
+    const included=saved.filter(c=>!simulatedRecord(c));
+    const checks=open.flatMap(c=>c.tests);
+    const due=serviceRows.filter(e=>e.due!=null).sort((a,b)=>a.due-b.due);
+    dashboard.append(el('strong','Follow-up dashboard'),
+     el('p','Resolved cases · '+(included.length-open.length)+'   /   Open case tests · '+checks.filter(t=>t.state==='Pending').length+' pending, '+checks.filter(t=>t.state==='Fail').length+' failed, '+checks.filter(t=>t.state==='Inconclusive').length+' inconclusive'));
+    const attention=open.filter(c=>c.tests.some(t=>t.state==='Fail'||t.state==='Inconclusive'));
+    if(attention.length)dashboard.append(el('p','Review test results · '+attention.map(c=>c.title).join(' • ')));
+    if(due.length){
+     const label=el('label','Current odometer in miles · temporary'),reading=el('input','');
+     reading.type='number';reading.min='0';reading.step='1';reading.id='healthMiles';
+     const status=el('p',''),list=el('div','');status.setAttribute('role','status');
+     reading.oninput=()=>{
+      const n=reading.valueAsNumber,valid=Number.isSafeInteger(n)&&n>=0;
+      status.textContent=valid?due.filter(e=>n>=e.due).length+' of '+due.length+' reminder thresholds reached. Check service history for completed work.' :'Enter whole miles to compare your saved reminders.';
+      list.replaceChildren();
+      for(const e of due)list.append(el('p',e.title+' · reminder at '+e.due.toLocaleString()+' mi'+(valid?(n>=e.due?' · reached':' · '+(e.due-n).toLocaleString()+' mi remaining'):'')));
+     };
+     label.append(reading);dashboard.append(label,status,list);reading.oninput();
+    }else dashboard.append(el('p','No mileage reminders recorded.'));
+    summary.append(dashboard);
     const history=historyPanel(notes,saved,entries);
     if(simulations){
      summary.append(el('p',simulations+(simulations===1?' simulation record excluded':' simulation records excluded')+' from totals and reminders based on saved source labels.'));
@@ -2933,6 +2979,30 @@ function installGarage(){
    detail(latest);$('garageNote').value=draft;power.focus();
   }catch{power.value=old;alert('Unable to save. Reopen this entry to check for changes.')}
  };
+ function drawCoverage(car){
+  $('vehicleCoverage')?.remove();
+  const p=VEHICLES[car.profile],fuel=powerFor(car),classic=p?.id==='model-t';
+  const panel=el('details','');panel.id='vehicleCoverage';panel.className='scanSummary';
+  const topics=p?vehicleIssues(p):[];
+  const refs=Object.values(ISSUE_SOURCES).filter(ref=>p&&ref.applies(p));
+  const mode=classic?'Mechanical only':p||fuel==='gas'?'Generic screening':fuel==='electric'?'Raw channels only':'Code reference and raw channels';
+  panel.append(el('summary','Coverage · '+mode+' · '+(p?'Illustrative 3D':'No 3D model')));
+  const line=(label,value)=>{const row=el('p','');row.append(el('strong',label+' · '),value);panel.append(row)};
+  line('Configuration',p?vehicleLabel(p):car.name+' · '+powerChoices[fuel]);
+  line('Connection',!p||classic||p.id==='f150'?'No direct adapter support for this entry.':
+   'Experimental generic read-only tools. Physical compatibility unverified. '+(navigator.serial?'Browser offers Web Serial.':'Web Serial unavailable here.'));
+  if(p){
+   line('Model',topics.length+' guided topics. '+referenceScope(ENGINE_IDS[p.id]));
+   if(p.id===variant)line('Component links',topics.filter(item=>issueTargets(item).length).length+' topics have anchors in the loaded model.');
+  }
+  line('Manufacturer information',refs.length?'Confirm the VIN, build and service history before applying any bulletin.':'No matching bulletin indexed here.');
+  for(const ref of refs){
+   const link=el('a',ref.label);link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';link.style.color='#8addff';
+   const row=el('p','');row.append(link);panel.append(row);
+  }
+  if(!classic)line('Limits','No manufacturer module scan or verified repair diagnosis. Confirm code definitions and scanner units. Generic reports cannot establish recall eligibility.');
+  $('garageStatus').after(panel);
+ }
  function detail(car,initial){
   $('powerField').hidden=!!car.profile||!car.id;
   power.value=powerFor(car);power.disabled=/\bTesla\b/i.test(car.name);
@@ -2982,7 +3052,7 @@ function installGarage(){
    $('garageStatus').textContent+=' '+level+' · '+vehicleIssues(p).length+' issue topics. Check vehicle applicability.';
   }
   if(car.profile&&car.id)actions.append(button('Open model and workshop',()=>garageNavigate(car)));
-  drawOverview(car);
+  drawCoverage(car);drawOverview(car);
   $('garageAnalysis').replaceChildren();installScanReport(car,initial,saveNote,el,button);
   dialog.scrollTop=0;
  }
@@ -3136,7 +3206,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.20';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v11.0';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -3168,13 +3238,19 @@ function parseCSV(text,raw=false){
  const unitRow=candidate?.length===headers.length&&candidate.some(Boolean)&&candidate.every(v=>!v||/^(?:rpm|%|°?[CF]|mph|km\/h|kph|kpa|psi|bar|v|s|sec|ms|hz|g\/s|kg\/h|a|kw|°|ratio|fraction|percent)$/i.test(v))?candidate:null;
  const start=h+(unitRow?2:1);
  const last=rows.at(-1);
- const incompleteEnd=last.length<headers.length&&last.some(c=>c!==''&&Number.isFinite(Number(c)))
+ let incompleteEnd=last.length<headers.length&&last.some(c=>c!==''&&Number.isFinite(Number(c)))
   ?'Possible incomplete recording. The last row has '+last.length+' of '+headers.length+' columns. Earlier readings remain visible. Finish exporting and reload before comparing or interpreting fuel patterns.':'';
  const data=[],breaks=new Set();
  for(let i=start;i<rows.length;i++){
   const row=rows[i];
   if(row.length===headers.length&&row.some(c=>c!==''&&Number.isFinite(Number(c))))data.push(row);
   else if(data.length)breaks.add(data.length);
+ }
+ const counts=headers.flatMap((h,i)=>h==='Explorer export samples'?[i]:[]);
+ if(counts.length){
+  const col=counts[0],expected=data[0]?.[col];
+  if(counts.length!==1||expected!==String(data.length)||data.some(r=>r[col]!==expected))
+   incompleteEnd='Recording length mismatch. The export sample count is inconsistent with the '+data.length+' imported samples. Reload the original export before interpreting fuel patterns.';
  }
  if(!data.length)throw Error('No numeric data');return{headers,data,breaks,unitRow,incompleteEnd,skipped:rows.length-start-data.length};
 }
@@ -3231,7 +3307,7 @@ const demo="Time (sec),Engine RPM,STFT (%),LTFT (%),Load Actual,Actual AFR,Comma
  let names={rpm:'Engine RPM',st:'STFT',lt:'LTFT',load:'Actual load',actual:'Actual AFR / lambda',target:'Commanded AFR / lambda',rail:'Actual rail pressure',desired:'Desired rail pressure',time:'Time (metadata)'};
  function clear(){vehicleActivity.wb=false;log=null;q('wbMapping').replaceChildren();q('wbResults').replaceChildren();q('wbOptions').hidden=true;q('wbPlotArea').hidden=true;q('wbFile').value='';q('wbStatus').textContent='No log loaded.'}
  function load(text,isDemo){try{log=parseCSV(text);assertLogProfile(log,variant,activeCar?.id);vehicleActivity.wb=true;map=mappings(log.headers);q('wbStatus').textContent=(isDemo?'SYNTHETIC EXAMPLE — not your vehicle. ':'')+log.data.length+' rows, '+log.headers.length+' columns. Confirm mappings.';q('wbMapping').replaceChildren();for(let [k,n] of Object.entries(names)){let label=document.createElement('label');label.textContent=n;let sel=document.createElement('select');sel.add(new Option('Not mapped','-1'));log.headers.forEach((h,i)=>sel.add(new Option(h,String(i))));sel.value=String(map[k]);sel.onchange=()=>{map[k]=+sel.value;analyze()};label.append(sel);q('wbMapping').append(label)}q('wbOptions').hidden=false;q('wbPlotArea').hidden=false;analyze()}catch(e){clear();q('wbStatus').textContent='Import failed: '+e.message}}
- function analyze(){if(!log)return;let {points,groups}=summarize(log.data,map,+q('wbUnits').value),root=q('wbResults');root.replaceChildren();let table=document.createElement('table'),h=table.insertRow();for(let v of ['RPM group','Rows','Mean STFT %','Mean LTFT %','Mean combined %','Mean load']){let th=document.createElement('th');th.textContent=v;h.append(th)}for(let g of groups){let r=table.insertRow();for(let v of [g.name,g.n,fmt(g.st),fmt(g.lt),fmt(g.total),fmt(g.load)])r.insertCell().textContent=v}root.append(table);let p=document.createElement('p'),a=groups[1].total??groups[1].st??groups[1].lt,b=groups[2].total??groups[2].st??groups[2].lt;p.textContent=(a!==null&&b!==null&&groups[1].n>=3&&groups[2].n>=3?(a>=10&&a-b>=8?'Idle-candidate correction is elevated relative to mid RPM. Check PCV/EVAP, manifold, exhaust sensor bias and calibration.':b>=10&&b-a>=8?'Correction increases at mid RPM; verify actual load, fuel pressure and charge system.':'No strong idle-to-mid-RPM contrast in these averages.'):'Insufficient samples or mapped trim channels for comparison.')+' Verify steady warm fuel-control conditions. Combined correction is a multiplicative approximation; confirm ECU monitor definitions.';root.append(p);let mode=q('wbMetric').value,keys=mode==='trim'?['st','lt','total']:mode==='afr'?['actual','target']:mode==='rail'?['rail','desired']:['rpm'];let labels={st:'STFT',lt:'LTFT',total:'Combined approx.',actual:'Actual',target:'Commanded',rail:'Actual rail',desired:'Desired rail',rpm:'RPM'},colors=['#6bc7f5','#e9bd70','#62d4bc'],stride=Math.max(1,Math.ceil(points.length/1500)),reduced=points.filter((_,i)=>i%stride===0||i===points.length-1);chart(q('wbLogPlot'),keys.map((k,i)=>({name:labels[k],color:colors[i],points:reduced.map(p=>[p.i,p[k]])})),'Sample index',mode==='trim'?'Trim (%)':mode==='rpm'?'RPM':'As logged (verify units)')}
+ function analyze(){if(!log)return;let {points,groups}=summarize(log.data,map,+q('wbUnits').value),root=q('wbResults');root.replaceChildren();let table=document.createElement('table'),h=table.insertRow();for(let v of ['RPM group','Rows','Mean STFT %','Mean LTFT %','Mean combined %','Mean load']){let th=document.createElement('th');th.textContent=v;h.append(th)}for(let g of groups){let r=table.insertRow();for(let v of [g.name,g.n,fmt(g.st),fmt(g.lt),fmt(g.total),fmt(g.load)])r.insertCell().textContent=v}root.append(table);let p=document.createElement('p'),a=groups[1].total??groups[1].st??groups[1].lt,b=groups[2].total??groups[2].st??groups[2].lt;p.textContent=(a!==null&&b!==null&&groups[1].n>=3&&groups[2].n>=3?(a>=10&&a-b>=8?'Idle-candidate correction is elevated relative to mid RPM. Check PCV/EVAP, manifold, exhaust sensor bias and calibration.':b>=10&&b-a>=8?'Correction increases at mid RPM; verify actual load, fuel pressure and charge system.':'No strong idle-to-mid-RPM contrast in these averages.'):'Insufficient samples or mapped trim channels for comparison.')+' Verify steady warm fuel-control conditions. Combined correction is a multiplicative approximation; confirm ECU monitor definitions.';if(log.incompleteEnd)p.textContent=log.incompleteEnd;root.append(p);let mode=q('wbMetric').value,keys=mode==='trim'?['st','lt','total']:mode==='afr'?['actual','target']:mode==='rail'?['rail','desired']:['rpm'];let labels={st:'STFT',lt:'LTFT',total:'Combined approx.',actual:'Actual',target:'Commanded',rail:'Actual rail',desired:'Desired rail',rpm:'RPM'},colors=['#6bc7f5','#e9bd70','#62d4bc'],stride=Math.max(1,Math.ceil(points.length/1500)),reduced=points.filter((_,i)=>i%stride===0||i===points.length-1);chart(q('wbLogPlot'),keys.map((k,i)=>({name:labels[k],color:colors[i],points:reduced.map(p=>[p.i,p[k]])})),'Sample index',mode==='trim'?'Trim (%)':mode==='rpm'?'RPM':'As logged (verify units)')}
  q('wbFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024){clear();q('wbStatus').textContent='File exceeds 20 MB local limit.';return}try{load(await f.text(),false)}catch(err){q('wbStatus').textContent='Read failed: '+err.message}};q('wbDemo').onclick=()=>load(demo,true);q('wbClear').onclick=clear;q('wbUnits').onchange=analyze;q('wbMetric').onchange=analyze;
  function guide(){let kind=q('wbSymptom').value,order=kind==='idle'?['pcv','evap','intake','exhaust','o2','tune','injector','fuel','charge']:kind==='load'?['fuel','charge','tune','o2','injector','intake','exhaust','pcv','evap']:['tune','o2','fuel','injector','intake','exhaust','pcv','evap','charge'];let root=q('wbGuide');root.replaceChildren();order.forEach((k,i)=>{let s=suspects[k],card=document.createElement('div');card.className='wbcard';let row=document.createElement('div');row.className='wbrow';let h=document.createElement('h3');h.textContent=(i+1)+'. '+s[0];let b=document.createElement('button');b.textContent='Locate in 3D';b.onclick=()=>locate(s[1]);row.append(h,b);let p=document.createElement('p');p.textContent=s[2];let test=document.createElement('p');test.textContent='Check: '+s[3];card.append(row,p,test);root.append(card)})}
  q('wbSymptom').onchange=guide;for(let b of panel.querySelectorAll('[data-tab]'))b.onclick=()=>{for(let p of panel.querySelectorAll('[data-pane]'))p.hidden=p.dataset.pane!==b.dataset.tab;for(let a of panel.querySelectorAll('[data-tab]'))a.classList.toggle('active',a===b);if(b.dataset.tab!=='motion'){playing=false;q('wbPlay').textContent='Play'}else drawMotion()};drawFlow();drawMotion();drawFault();guide();
@@ -3361,7 +3437,7 @@ function v3Model(load,vacuum,bias,restriction){
  <div class="v3nav"><button data-v3tab="parts" class="active">Parts & references</button><button data-v3tab="case">Case manager</button><button data-v3tab="electric">Electrical & sensors</button><button data-v3tab="analysis">Compare datalogs</button><button data-v3tab="sim">System simulator</button></div>
  <p class="v3notice">Catalog facts are separated from illustrative geometry. This is not a Ford workshop manual; verify fitment, wiring, repair procedures and limits against VIN-specific service information. No user logs or case records are transmitted by the app.</p>
  <div data-v3pane="parts"><div class="v3grid"><div class="v3card"><h3>Crankcase ventilation • first reference-based assembly</h3><p>2016 Focus RS, 2.3L EcoBoost. Catalog-listed service components are identified below. Select a row to open the component in the 3D explorer.</p><div id="v3PartRows"></div><button id="v3PCVAll">Open PCV assembly / peel layers</button></div><div class="v3card"><h3>Reference library</h3><p><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/emission_control_crankcase.html" target="_blank" rel="noopener">RS crankcase parts catalog</a> — separator, gasket, vent tube, hardware.</p><p><a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Ford Focus RS technical training</a> — engine, lubrication and balance shafts.</p><p><a href="https://cobbtuning.atlassian.net/wiki/spaces/PRS/pages/608632980/Focus%20RS%20Tuning%20Guide" target="_blank" rel="noopener">COBB RS tuning guide</a> — pressure inputs and load model.</p><p><a href="https://cobbtuning.atlassian.net/wiki/spaces/PRS/pages/96996998/Engine%20Transmission%20Monitor%20List%20for%20Ford%20Vehicles" target="_blank" rel="noopener">COBB monitor definitions</a> — datalog field meanings.</p><p class="muted">Links require internet. Exact geometry, internal baffles and valve dimensions remain unverified. Confirm all catalog numbers and production dates before ordering.</p></div></div></div>
- <div data-v3pane="case" hidden><div class="v3grid"><div class="v3card"><div class="v3bar"><label>Case <select id="v3CaseSelect"></select></label><button id="v3New">New case</button><button id="v3Delete">Delete case</button></div><div id="caseConflict" hidden><p role="alert" id="caseWarning" style="color:#ffd38a"></p><button id="caseRecovery">Export selected case</button></div><p id="v3CaseSource" role="status"></p><label>Title <input id="v3Title" maxlength="120"></label><label>Vehicle / configuration <input id="v3Vehicle" maxlength="250" placeholder="Model, engine, tune, mileage"></label><label>Symptoms / codes <textarea id="v3Symptoms" rows="3" placeholder="Describe symptoms and conditions"></textarea></label><label>Modifications / repair history <textarea id="v3Mods" rows="3"></textarea></label><label>Case status <select id="v3Status"><option>Open</option><option>Testing</option><option>Resolved</option></select></label><p id="v3Saved" role="status"></p><div class="v3bar"><button id="v3Export">Export case JSON</button><label>Import case <input type="file" id="v3Import" accept=".json,application/json"></label></div><p class="muted">Browser local storage; not synced. Back up before clearing browser data. Local-file storage behavior varies by browser. Export works even if persistence is blocked.</p></div><div class="v3card"><h3>Diagnostic test record</h3><div id="v3Tests"></div><button id="v3AddTest">Add test</button><button id="v3Template">Add lean-at-idle checklist</button><p id="v3Progress"></p></div></div></div>
+ <div data-v3pane="case" hidden><div class="v3grid"><div class="v3card"><div class="v3bar"><label>Case <select id="v3CaseSelect"></select></label><button id="v3New">New case</button><button id="v3Delete">Delete case</button></div><div id="caseSnapshots" class="v3card" hidden></div><div id="caseConflict" hidden><p role="alert" id="caseWarning" style="color:#ffd38a"></p><button id="caseRecovery">Export selected case</button></div><p id="v3CaseSource" role="status"></p><label>Title <input id="v3Title" maxlength="120"></label><label>Vehicle / configuration <input id="v3Vehicle" maxlength="250" placeholder="Model, engine, tune, mileage"></label><label>Symptoms / codes <textarea id="v3Symptoms" rows="3" placeholder="Describe symptoms and conditions"></textarea></label><label>Modifications / repair history <textarea id="v3Mods" rows="3"></textarea></label><label>Case status <select id="v3Status"><option>Open</option><option>Testing</option><option>Resolved</option></select></label><p id="v3Saved" role="status"></p><div class="v3bar"><button id="v3Export">Export case JSON</button><label>Import case <input type="file" id="v3Import" accept=".json,application/json"></label></div><p class="muted">Browser local storage; not synced. Back up before clearing browser data. Local-file storage behavior varies by browser. Export works even if persistence is blocked.</p></div><div class="v3card"><h3>Diagnostic test record</h3><div id="v3Tests"></div><button id="v3AddTest">Add test</button><button id="v3Template">Add lean-at-idle checklist</button><p id="v3Progress"></p></div></div></div>
  <div data-v3pane="electric" hidden><div class="v3grid"><div class="v3card"><h3>KOEO absolute-pressure comparison</h3><p>After pressures equalize, compare MAP, TIP and BARO using equivalent absolute units. This is a screening tool, not a Ford tolerance test.</p><label>Units <select id="v3PressureUnit"><option value="kpa">kPa absolute</option><option value="psi">psi absolute</option><option value="bar">bar absolute</option></select></label><label>MAP <input id="v3Map" type="number" step="any" min="0" placeholder="Measured"></label><label>TIP <input id="v3Tip" type="number" step="any" min="0" placeholder="Measured"></label><label>BARO <input id="v3Baro" type="number" step="any" min="0" placeholder="Measured"></label><div id="v3PressureResult" class="v3result">Enter all three readings.</div><button id="v3MapLocate">Locate MAP sensor</button></div><div class="v3card"><h3>OBD-II diagnostic connector</h3><p>Vehicle socket viewed from the mating face, wider side up. Standard CAN-related pins only; other assignments are not verified for your RS.</p><svg id="v3OBD" viewBox="0 0 500 220" aria-label="OBD II connector diagram"></svg><div id="v3PinInfo" class="v3result">Select a pin.</div><p class="muted">Standard J1962 functions. Do not short terminals, apply voltage, or probe unknown pins. Use approved breakout equipment and service procedures.</p><a href="https://circuitlens.app/pinouts/obd-ii-diagnostic-connector-sae-j1962-16-pin" target="_blank" rel="noopener">Standard connector reference</a></div></div><div class="v3card"><h3>Sensor circuit reference</h3><div id="v3SensorRows"></div><p class="muted">Ford-specific sensor cavity numbers, wire colors and PCM terminals are deliberately omitted until a verified wiring diagram is available. Never infer the connector pinout from generic functions.</p></div></div>
  <div data-v3pane="analysis" hidden><div class="v3card"><div class="v3bar"><label>Log A / baseline <input id="v3FileA" type="file" accept=".csv,.txt"></label><label>Log B / comparison <input id="v3FileB" type="file" accept=".csv,.txt"></label><button id="v3Demo">Load example pair</button><button id="v3ClearLogs">Clear logs</button></div><p id="v3LogMsg">Select two CSVs, or load a single log. Files are processed in memory, never uploaded.</p><details><summary>FORScan saved-file refresh (experimental)</summary><p>Export or save a CSV from FORScan, then select the file here. If FORScan updates that same file, refresh its contents without selecting it again. This does not connect to FORScan, the scanner or a vehicle. Only the user-selected file is read; no files are written or uploaded. Browser support varies.</p><div class="v3bar"><label>Destination <select id="v3WatchSlot"><option value="B">Log B / comparison</option><option value="A">Log A / baseline</option></select></label><button id="v3WatchPick">Choose saved CSV</button><button id="v3WatchRefresh" disabled>Refresh saved CSV</button><label><input type="checkbox" id="v3WatchAuto" disabled> Refresh every 5 seconds while visible</label><button id="v3WatchStop" disabled>Release file</button></div><p id="v3WatchStatus" role="status">No selected file.</p></details><div class="v3bar"><p>Explicit channel units take priority. Settings below apply to unlabeled channels. Speed defaults to km/h. Check assumptions before comparing.</p><label>Trim units <select id="v3TrimUnits"><option value="1">Percent</option><option value="100">Fraction</option></select></label><label>Load units <select id="v3LoadUnits"><option value="fraction">Fraction</option><option value="percent">Percent</option></select></label><label>ECT units <select id="v3Temp"><option value="c">°C</option><option value="f">°F</option></select></label><label>Warm threshold (°C) <input id="v3MinTemp" type="number" value="75" min="0" max="120"></label><label><input id="v3Warm" type="checkbox"> Warm only</label><label><input id="v3LoopOnly" type="checkbox"> Closed loop only</label><label>Closed-loop field value <input id="v3LoopValue" placeholder="e.g. Closed Loop"></label><button id="v3ReportFilters">Use report filters</button></div><p class="muted">Map channels explicitly. Only compare logs with matching units and calibration. Closed-loop codes differ by monitor; enter the value you verified. Stationary requires recorded zero speed. Moving candidates require over 0.5 km/h. Report filters use 75°C or warmer and accept “Closed Loop” or “2”. Verify scanner codes and units.</p></div><div class="v3grid" id="v3Mappings"></div><div class="v3card" id="v3Comparison" hidden><h3>Operating-condition comparison</h3><section class="scanSummary"><h3>Before and after · fuel correction</h3>
  <p id="compareSources" style="overflow-wrap:anywhere;white-space:pre-line"></p>
@@ -3399,6 +3475,41 @@ function v3Model(load,vacuum,bias,restriction){
  const current=()=>cases.find(c=>c.id===activeId);
  let lastCases;
  try{lastCases=localStorage.getItem(storageKey)}catch{}
+ const recoveryPrefix='explorer-recovery-v1:'+encodeURIComponent(storageKey)+':';
+ const writer=recoveryPrefix+id()+':';
+ function clearSnapshot(key,raw){
+  try{if(localStorage.getItem(key)===raw)localStorage.removeItem(key)}catch{}
+ }
+ function recoveryPanel(){
+  const box=q('caseSnapshots');box.replaceChildren();box.hidden=true;
+  let keys;
+  try{keys=Object.keys(localStorage).filter(k=>k.startsWith(recoveryPrefix)&&!k.startsWith(writer))}catch{return}
+  if(!keys.length)return;
+  box.hidden=false;
+  box.append(mk('strong','Interrupted drafts'),mk('p','Review recovered copies from this browser. Close other editing tabs first. Copies are separate from garage backups until restored.'));
+  for(const key of keys){
+   try{
+    const raw=localStorage.getItem(key),draft=JSON.parse(raw);
+    if(draft.profileId!==variant)continue;
+    const row=mk('details'),restore=mk('button','Restore as new case'),discard=mk('button','Discard snapshot');
+    row.append(mk('summary',caseLabel(draft)+' · '+new Date(draft.updated).toLocaleString()),mk('p',draft.symptoms),restore,discard);
+    const notice=mk('p','');row.append(notice);
+    restore.onclick=()=>{
+     try{
+      if(localStorage.getItem(key)!==raw||storageProblem())throw Error('Records changed. Reload to review the latest copies.');
+      const copy=validate(draft);
+      if(copy.symptoms!==draft.symptoms||copy.tests.length!==draft.tests.length)throw Error('Draft exceeds import limits. Keep this snapshot.');
+      const next=JSON.stringify({cases:[...cases,copy],activeId:copy.id});
+      localStorage.setItem(storageKey,next);
+      lastCases=next;cases.push(copy);activeId=copy.id;
+      clearSnapshot(key,raw);drawCase();
+     }catch(error){notice.textContent=error.message}
+    };
+    discard.onclick=()=>{if(confirm('Discard this recovery copy? Saved cases will stay unchanged.')){clearSnapshot(key,raw);recoveryPanel()}};
+    box.append(row);
+   }catch{box.append(mk('p','A recovery copy could not be read. It remains in browser storage.'))}
+  }
+ }
  const pendingCases=new Set();
  function warnOnExit(event){event.preventDefault();event.returnValue=''}
  function storageProblem(){
@@ -3424,6 +3535,7 @@ function v3Model(load,vacuum,bias,restriction){
    const next=JSON.stringify({cases,activeId});
    localStorage.setItem(storageKey,next);lastCases=next;
    if(pendingCases.size){
+    for(const key of pendingCases)try{localStorage.removeItem(writer+key)}catch{}
     pendingCases.clear();
     window.removeEventListener('beforeunload',warnOnExit);
     for(const [i,opt] of [...q('v3CaseSelect').options].entries())if(cases[i])opt.textContent=caseLabel(cases[i]);
@@ -3439,10 +3551,14 @@ function v3Model(load,vacuum,bias,restriction){
    if(selected?.value===activeId)selected.textContent=caseLabel(current());
   }
   showProblem(issue||'Browser storage unavailable.');
+  if(touch)try{
+   localStorage.setItem(writer+activeId,JSON.stringify(current()));
+   q('caseWarning').textContent+=' Recovery copy saved on this device.';
+  }catch{q('caseWarning').textContent+=' Recovery storage unavailable. Export now.'}
  }
  function caseSource(c){return recordOrigins[originFields(c.origin).origin]||'Source unclassified'}
  function caseLabel(c){return (pendingCases.has(c.id)?'Unsaved · ':'')+caseSource(c)+' · '+(c.title||'Untitled')}
- function drawCase(){let c=current(),sel=q('v3CaseSelect');
+ function drawCase(){recoveryPanel();let c=current(),sel=q('v3CaseSelect');
  const source=q('v3CaseSource');
  source.textContent='Original source · '+caseSource(c)+(simulatedRecord(c)
   ?' · Simulation excluded from garage active cases. Start a new case for vehicle readings.'
@@ -3844,7 +3960,8 @@ function liveWorkshop(){
  q('liveExport').onclick=()=>{if(!rows.length)return;
  const columns=[['Time (sec)','time'],['Test marker','marker'],['Engine RPM','rpm'],['STFT (%)','st'],['LTFT (%)','lt'],['Fuel Control Status','loop'],['Coolant Temp (C)','ect'],['Vehicle Speed (km/h)','speed'],['Load Actual (%)','load'],['MAP absolute (kPa)','map'],['BARO absolute (kPa)','baro'],['Fuel Rail Gauge Pressure Actual (kPa)','rail'],['Fuel Rail Absolute Pressure (kPa)','railAbs'],['Commanded EVAP Purge (%)','purge'],['Intake Air Temp (C)','iat'],['Throttle Position (%)','throttle'],['Module Voltage (V)','voltage'],['Commanded SAE Ratio','cmdEq'],['Wide Range O2 SAE Ratio','o2Eq'],['Wide Range O2 SAE Ratio Voltage PID','o2EqV'],['Scan duration (sec)','duration'],['Data source','source'],['Selected vehicle profile','profile']];
  if(activeCar)columns.push(['Garage vehicle ID','garage']);
- let esc=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let csv=[columns.map(c=>esc(c[0])).join(','),...rows.map(r=>columns.map(c=>esc(c[1]==='garage'?activeCar.id:c[1]==='profile'?variant:c[1]==='source'?mode==='demo'?'SYNTHETIC DEMO':'Vehicle PCM':c[1]==='loop'?labels[r.loop]??'Unknown':r[c[1]])).join(','))].join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download=variant+'-'+mode+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ columns.push(['Explorer export samples','expected']);
+ let esc=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let csv=[columns.map(c=>esc(c[0])).join(','),...rows.map(r=>columns.map(c=>esc(c[1]==='expected'?rows.length:c[1]==='garage'?activeCar.id:c[1]==='profile'?variant:c[1]==='source'?mode==='demo'?'SYNTHETIC DEMO':'Vehicle PCM':c[1]==='loop'?labels[r.loop]??'Unknown':r[c[1]])).join(','))].join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=url;a.download=variant+'-'+mode+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&recording){recording=false;controls();status('Recording paused because the tab was hidden. Return and press Start recording.')}});navigator.serial?.addEventListener('disconnect',e=>{if(session&&e.target===session.port)disconnect('Adapter unplugged')});window.addEventListener('pagehide',()=>{if(session)disconnect()});
  function stopReplay(){clearTimeout(replayTimer);replayTimer=null;q('liveReplayPlay').textContent='Play'}function setReplayIndex(i){if(!replay)return;let x=replaySnapshot(replay,i);replayIndex=x.index;q('liveReplaySlider').value=x.index;q('liveReplayPosition').textContent='Sample '+(x.index+1)+' / '+replay.samples.length+' • '+fmt(x.sample.time,2)+' s • '+x.sample.marker;renderDash()}function scheduleReplay(){if(!replay||replayIndex>=replay.samples.length-1){stopReplay();return}let dt=(replay.samples[replayIndex+1].time-replay.samples[replayIndex].time)*1000/(+q('liveReplaySpeed').value||1);replayTimer=setTimeout(()=>{setReplayIndex(replayIndex+1);scheduleReplay()},Math.min(10000,Math.max(30,dt)))}q('liveReplayPlay').onclick=()=>{if(replayTimer!==null){stopReplay();return}if(!replay)return;if(replayIndex===replay.samples.length-1)setReplayIndex(0);q('liveReplayPlay').textContent='Pause';scheduleReplay()};q('liveReplaySlider').oninput=e=>{stopReplay();setReplayIndex(+e.target.value)};q('liveReplayFile').onchange=async e=>{let file=e.target.files[0];if(!file||busy||session||demo)return;try{if(file.size>20*1024*1024)throw Error('File exceeds 20 MB');let parsed=validateRecording(JSON.parse(await file.text()),variant);if(busy||session||demo)throw Error('Connection started; disconnect before replay');stopReplay();replay=parsed;q('liveReplayControls').hidden=false;q('liveReplaySlider').max=replay.samples.length-1;q('liveReplayStatus').textContent='REPLAY • '+(replay.source==='demo'?'SYNTHETIC DEMO':'file declares vehicle PCM')+' • local file, not live data';setReplayIndex(0);controls()}catch(err){q('liveReplayStatus').textContent='Import failed: '+err.message}finally{e.target.value=''}};q('liveReplayClose').onclick=()=>{stopReplay();replay=null;lastEvidenceKey='';q('liveReplayControls').hidden=true;q('liveReplayStatus').textContent='Replay closed; original recording unchanged.';renderDash()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stopReplay()});window.addEventListener('pagehide',stopReplay);function refreshEvidence(){if(replay){let matches=issueEvidence(vehicleProfile(),[],replay.samples.slice(0,replayIndex+1));liveEvidence={profileId:variant,source:'REPLAY • '+(replay.source==='demo'?'SYNTHETIC DEMO':'file declares vehicle PCM'),matches};q('liveEvidenceText').textContent=liveEvidence.source+' · '+(matches.map(m=>m.title).join(' • ')||'No related topics matched.');return}let rowSource=mode==='demo'?'SYNTHETIC DEMO':mode==='vehicle'?'Vehicle PCM recording':null,codeSource=dtcReport?.source||null,compatible=!rowSource||!codeSource||(recordingEpoch===dtcEpoch&&rowSource.includes('SYNTHETIC')===codeSource.includes('SYNTHETIC'));let codes=Object.values(dtcReport?.results||{}).flatMap(x=>Array.isArray(x.codes)?x.codes:[]);let useRows=compatible?rows:[],source=[codeSource?'Codes: '+codeSource:null,rowSource&&useRows.length?'Samples: '+rowSource:null].filter(Boolean).join(' · ')||'No recorded evidence';let matches=issueEvidence(vehicleProfile(),codes,useRows);liveEvidence={profileId:variant,source:source+(compatible?'':' • incompatible recording excluded'),matches};let key=JSON.stringify(liveEvidence);if(key!==lastEvidenceKey){lastEvidenceKey=key;q('liveEvidenceText').textContent=liveEvidence.source+' · '+(matches.length?matches.map(m=>m.title).join(' • '):'No related topics matched. This does not establish a healthy vehicle.')}}q('liveEvidenceOpen').onclick=()=>{if(!session&&!demo&&!busy&&liveEvidence?.matches.length){stopReplay();openIssueEvidence(liveEvidence)}};function renderDash(){refreshEvidence();let replayView=replay?replaySnapshot(replay,replayIndex):null,shown=replayView?.sample||latest,summaryRows=replayView?replay.samples.slice(0,replayIndex+1):rows;for(let [key,node] of Object.entries(metricEls)){let v=shown[key];node.textContent=key==='loop'?(labels[v]??'—'):fmt(v,key.includes('Eq')?3:key==='rpm'?0:1);if(key==='loop')node.style.fontSize='15px'}
  q('liveCount').textContent=replayView?'REPLAY • '+(replayIndex+1)+' / '+replay.samples.length+' samples (not live)':(mode==='demo'?'SYNTHETIC • ':mode==='vehicle'?'VEHICLE • ':'')+rows.length+' recorded samples • '+(recording?'Recording':'Not recording')+' • current scan '+fmt(latest.duration,2)+' s';
@@ -4095,6 +4212,8 @@ function explainScan(input,symptom,scan,profile){
   reasons.get(key).add(why);
  };
  const checks={
+  head:'Ford 17B32 Supplement 2 describes white smoke or low coolant without an external leak on certain 2016–17 Focus RS vehicles. Program ended May 31, 2019. Verify VIN and prior work with Ford. Stop safely if overheating. Never open a hot cooling system.',
+  flashing:'The 1996 Ford F-Series guide associates a Check Engine lamp flashing at one-second intervals while driving with misfire and possible catalyst damage. Stop safely and arrange assistance.',
   lean:'Review intake sealing, crankcase ventilation and fuel delivery. Compare warm idle with raised RPM under matching conditions.',
   rich:'Review injector leakage, purge operation and fuel pressure data. Verify pressure units before comparison.',
   misfire:'Check ignition, injection and compression evidence for the indicated cylinder. A flashing warning lamp or severe shaking calls for stopping safely and arranging assistance.',
@@ -4119,7 +4238,12 @@ function explainScan(input,symptom,scan,profile){
   if(key==='boost'&&profile&&!profile.turbo){lines.push('Verify the vehicle selection. This configuration has no modeled turbo.');continue}
   add(key,code);
  }
- if(Object.hasOwn(checks,symptom))add(symptom,'reported symptom');
+ if(Object.hasOwn(checks,symptom)){
+  if(symptom==='boost'&&profile&&!profile.turbo)lines.push('Verify the selected configuration before reviewing boost. No turbo is modeled.');
+  else if(symptom==='auto'&&profile&&/manual/i.test(profile.transmission))lines.push('Verify the selected transmission. This profile has a manual gearbox.');
+  else add(symptom,'reported symptom');
+ }
+ if(reasons.has('lean')&&reasons.has('rich'))lines.push('Opposing correction evidence. Separate bank, timestamp and operating conditions before combining findings.');
  if(rows.length){
   lines.push(rows.length+' samples. Ranges below describe the log, not factory limits.');
   for(const [key,name] of Object.entries(scanUnits)){
@@ -4140,6 +4264,7 @@ function explainScan(input,symptom,scan,profile){
   }else lines.push('Insufficient evidence for an idle comparison ('+idle.n+' idle, '+raised.n+' raised). Use a log with at least three qualifying readings in each range. Verify units, loop status and vehicle speed.');
  }
  if(!codes.length&&!rows.length&&!symptom)throw Error('Add a code, a symptom or a CSV file first.');
+ if(reasons.has('misfire')&&reasons.has('lean'))lines.push('Misfire and lean evidence overlap. Review the same freeze frame before treating them as separate faults. A misfire can leave excess oxygen in the exhaust.');
  const ranked=[...reasons].sort((a,b)=>b[1].size-a[1].size);
  lines.push('Suggested checks · ordered by supporting observations');
  for(const [key,why] of ranked)lines.push([...why].join(' + ')+' — '+checks[key]);
@@ -4166,6 +4291,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["11.0","Diagnostic evidence and recovery","Review vehicle coverage and manufacturer references, explore parts by finding, track open tests and mileage reminders, restore interrupted cases and detect short Explorer CSV exports."],
   ["10.20","Protect unsaved cases","See when another tab changes saved cases. Export each unsaved draft before reloading and import it separately."],
   ["10.19","Case source labels","Identify simulations when picking or reopening a case. Switching cases preserves their last edit dates."],
   ["10.18","Service history sources","Filter simulation records and see the source of each entry. Tagged simulations stay out of costs, odometer totals and due alerts."],
@@ -4210,7 +4336,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.20</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V11.0</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

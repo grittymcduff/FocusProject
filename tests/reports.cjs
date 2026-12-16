@@ -21,6 +21,11 @@ new Function('assert',[
  assert.deepEqual(explainScan('','',cut).ranked,[]);
  assert.deepEqual(explainScan('P0171','',cut).ranked,['lean']);
  assert.equal(parseCSV(csv+'\\nEnd of data').incompleteEnd,'');
+ const marked=csv.split('\\n').map((row,i)=>row+','+(i?'6':'Explorer export samples'));
+ assert.equal(parseCSV(marked.join('\\n')).incompleteEnd,'');
+ const short=readScan(parseCSV(marked.slice(0,-1).join('\\n')),'rs');
+ assert.match(short.incompleteEnd,/length mismatch/);
+ assert.match(explainScan('P0301 P0171','',scan).lines.join(' '),/Misfire and lean evidence overlap/);
  const r=explainScan('P0171 P0171','',scan);
  assert.equal(r.ranked[0],'lean');assert.equal(r.codes.length,1);
  assert.match(r.lines.join(' '),/21.8% at idle/);

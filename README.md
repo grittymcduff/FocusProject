@@ -1,6 +1,18 @@
-# Multi-Vehicle Mechanical Explorer v10.20
+# Multi-Vehicle Mechanical Explorer v11.0
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V11 diagnostic workspace
+
+- Open **Interpret codes / CSV** or a garage vehicle and expand **Coverage** for the configuration, guided topics, available model links and manufacturer documents. A catalog entry represents an illustrative model. The coverage panel does not certify hardware or VIN applicability.
+- Confirm a symptom suggestion before interpretation. **Explore by finding** focuses related components on the active model. Shared evidence can have multiple explanations.
+- The garage follow-up dashboard summarizes unresolved tests and compares an optional temporary odometer reading to recorded reminders. It does not assess roadworthiness or modify your service book.
+- Failed case edits now create local recovery snapshots when space permits. After reopening Cases, expand an interrupted draft and restore it as a separate case. Review the copy before discarding any other versions. Snapshots use this browser and vehicle workspace, outside normal backups. Clearing storage removes them.
+- New live CSV exports repeat the exported sample count. Diagnose and Compare flag missing complete rows even when the remaining CSV parses cleanly. This cannot detect recording gaps before export, substitutions of equal length or clean cuts to files without counts.
+
+### Primary references checked for V11
+
+[Ford 17B32 Supplement 2, page 1](https://static.nhtsa.gov/odi/tsbs/2019/MC-10153980-9999.pdf) describes possible smoke and coolant loss on certain 2016–17 Focus RS vehicles. This historical program ended May 31, 2019. [1996 Ford owner guide, PDF page 71](https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=71) distinguishes flashing Check Engine behavior. Neither document authorizes a parts diagnosis from symptoms alone.
 
 If case saving pauses, select each **Unsaved** case and use **Export selected case**. Reload after saving every draft, then import each file as a separate case. Drafts live in memory. Browsers may suppress exit warnings, particularly on mobile.
 

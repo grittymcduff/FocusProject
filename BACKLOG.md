@@ -1,5 +1,9 @@
 # Workshop development
 
+## V11.0 • Diagnostic evidence and recovery
+- Added profile coverage, symptom and source links, component drilldown, dashboard follow-up, local recovery copies and sample count verification.
+- Physical OBD validation remains open. No connected vehicle or serial adapter in the build environment. See HARDWARE_VALIDATION.md.
+
 ## V10.20 • Unsaved case recovery
 - Show cross-tab changes and flag unsaved drafts. Offer export and request a browser exit warning.
 - Next evaluate recovery after interrupted sessions where browser exit events are unavailable.
