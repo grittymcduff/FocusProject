@@ -1,5 +1,8 @@
 # Workshop development
 
+## V13.0 • Vehicle research
+- Automatic model-family recall matching, electric gating for Ariya and richer vPIC review. Refresh snapshots with NHTSA recallsByVehicle for each listed year, make and model. Review new campaign text and counts before publishing.
+
 ## V12.0 • Evidence handoffs
 - Completed symptom-specific prompts, evidence type ranking, missing input prompts and printable owner, EV and comparison handoffs. Chromium verified safe print document construction. Physical printing remains device-dependent.
 

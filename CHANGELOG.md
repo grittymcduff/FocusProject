@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V13.0 • Automatic recall research
+
+Garage profiles match eight US model families to offline NHTSA records. Check open recalls by VIN. VIN review now includes available fuel and electrification fields.
+
 ## V12.0 • Evidence and technician handoffs
 
 Review missing evidence, answer targeted symptom questions and print diagnostic findings, EV observations, follow-up tasks and paired log comparisons.

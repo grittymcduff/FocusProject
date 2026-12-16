@@ -10,6 +10,11 @@ with sync_playwright() as w:
  p.set_default_timeout(16000)
  p.goto(url+'?vehicle=ariya')
  assert p.is_visible('#evModel') and '87 kWh' in p.inner_text('#evStats')
+ assert p.locator("#campaigns details").count()==4
+ p.click("#campaigns > summary")
+ p.locator("#campaigns details summary").first.click()
+ assert "23V131000" in p.inner_text("#campaigns") and "steering wheel" in p.inner_text("#campaigns").lower()
+ p.click("#campaigns > summary")
  assert not p.is_visible('#scanDemo') and p.is_visible('#rawCSV')
  assert p.evaluate("$('garage').scrollWidth<=$('garage').clientWidth")
  frames=set()
@@ -33,6 +38,11 @@ with sync_playwright() as w:
  p.locator('#savedCars button').first.click()
  assert 'Example charge interruption' in p.text_content('#garageRecords')
  assert p.is_visible('#evModel') and not p.is_visible('#powerField')
+ assert p.locator("#campaigns details").count()==4
+ p.click("#campaigns > summary")
+ p.locator("#campaigns details summary").first.click()
+ assert "23V131000" in p.inner_text("#campaigns") and "steering wheel" in p.inner_text("#campaigns").lower()
+ p.click("#campaigns > summary")
  p.click('#garageBack')
  p.fill('#carQuery','2023 Nissan Ariya ENGAGE +e4ORCE')
  assert 'ENGAGE+' in p.inner_text('#carMatches')
@@ -40,6 +50,11 @@ with sync_playwright() as w:
  p.set_viewport_size({'width':1280,'height':920})
  p.select_option('#variant','ariya')
  assert p.is_visible('#evModel')
+ assert p.locator("#campaigns details").count()==4
+ p.click("#campaigns > summary")
+ p.locator("#campaigns details summary").first.click()
+ assert "23V131000" in p.inner_text("#campaigns") and "steering wheel" in p.inner_text("#campaigns").lower()
+ p.click("#campaigns > summary")
  assert not errors,errors
  print('Ariya views, EV gates, energy, saved observations, backup, selection and reload passed')
  b.close()
