@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V16.0 • Multi-vehicle workshop planner
+
+Open My garage and expand Workshop planner to review open cases and print per-vehicle repair plans. Enter temporary odometer and weekly mileage estimates to project saved reminder thresholds. Custom and electric profiles retain their separate journals.
+
 ## V15.0 • Replay integrity and signal coverage
 
 New JSON exports include sample counts. Local replay checks counts, shows gaps and repeated timestamps, and counts available readings per signal. Legacy files remain supported. Adapter behavior requires physical validation.

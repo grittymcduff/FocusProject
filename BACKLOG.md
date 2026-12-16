@@ -1,5 +1,8 @@
 # Workshop development
 
+## V16.0 • Multi-vehicle workshop planner
+- Open My garage and expand Workshop planner to review open cases and print per-vehicle repair plans. Enter temporary odometer and weekly mileage estimates to project saved reminder thresholds. Custom and electric profiles retain their separate journals.
+
 ## V15.0 • Replay integrity and signal coverage
 - New JSON exports include sample counts. Local replay checks counts, shows gaps and repeated timestamps, and counts available readings per signal. Legacy files remain supported. Adapter behavior requires physical validation.
 
@@ -12,7 +15,9 @@
 ## V12.0 • Evidence handoffs
 - Completed symptom-specific prompts, evidence type ranking, missing input prompts and printable owner, EV and comparison handoffs. Chromium verified safe print document construction. Physical printing remains device-dependent.
 
-## Active delivery plan through V16
+## Delivery scope through V16
+
+Remaining field work includes physical adapter trials, trim-specific service information, VIN applicability and measured EV geometry. The planner does not prescribe manufacturer intervals.
 
 - V11.4 delivered the US 2023 Nissan ARIYA ENGAGE+ e-4ORCE workshop. Use tests/ariya-browser.py for the EV and the browser matrix for the 16 combustion and hybrid configurations. Preserve the separate EV gates.
 - V12 • Provide adaptive symptom follow-up, evidence ranking and missing evidence, owner dashboard, automatic log findings, before and after assessment and technician-ready printing. Include EV observations without inferring unsupported faults.
