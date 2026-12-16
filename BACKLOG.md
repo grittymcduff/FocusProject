@@ -1,5 +1,8 @@
 # Workshop development
 
+## V10 • Garage foundation
+- Saved vehicles first, duplicate checks, nickname editing, last workspace and reversible archive. Validated JSON backup and non-overwriting restore include garage records, service books and cases.
+
 ## V9.2 • Garage removal
 - Added reversible, ID-specific removal from both garage views and restore from Removed vehicles. Active vehicle removal uses the existing workspace switch safeguards.
 

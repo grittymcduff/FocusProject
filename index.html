@@ -2319,6 +2319,73 @@ function installScanReport(car,initial,saveNote,el,button){
  if(initial)report();
 }
 
+function garagePackage(entries){
+ const cars=new Map(),keys=new Set(),stores=new Map();
+ const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+ const invalid=()=>{throw Error('Invalid garage backup. No records imported.')};
+ if(!Array.isArray(entries))invalid();
+ for(const pair of entries){
+  if(!Array.isArray(pair)||pair.length!==2||pair.some(x=>typeof x!=='string')||keys.has(pair[0]))invalid();
+  const [key,value]=pair;
+  keys.add(key);
+  if(key.startsWith(garagePrefix)){
+   const car=JSON.parse(value);
+   if(!car||!uuid.test(car.id)||garagePrefix+car.id!==key||typeof car.name!=='string'||typeof car.alias!=='string'||!(car.profile===null||Object.hasOwn(VEHICLES,car.profile)))invalid();
+   cars.set(car.id,car);
+  }
+ }
+ function allow(profile,suffix){
+  stores.set(caseStorageKey(profile)+suffix,{profile});
+  stores.set(serviceStorageKey(profile)+suffix,{profile,service:true});
+ }
+ for(const id of Object.keys(VEHICLES))allow(id,'');
+ for(const car of cars.values())if(car.profile)allow(car.profile,':garage:'+car.id);
+ for(const [key,value] of entries){
+  if(key.startsWith(garagePrefix))continue;
+  if(key.startsWith(removedPrefix)){
+   if(!cars.has(key.slice(removedPrefix.length))||value!=='1')invalid();
+  }else if(key.startsWith(entryPrefix)){
+   const [id,note,...extra]=key.slice(entryPrefix.length).split(':'),item=JSON.parse(value);
+   if(extra.length||!cars.has(id)||!uuid.test(note)||typeof item?.text!=='string'||!Number.isFinite(item.at))invalid();
+  }else{
+   const store=stores.get(key),data=JSON.parse(value);
+   if(!store)invalid();
+   if(store.service)validateServiceBook(data,store.profile);
+   else{
+    if(!Array.isArray(data?.cases))invalid();
+    for(const c of data.cases){
+     if(typeof c?.id!=='string'||typeof c.title!=='string'||!Array.isArray(c.tests)||c.tests.some(t=>typeof t?.name!=='string'))invalid();
+     assertCaseProfile(c,store.profile);
+    }
+   }
+  }
+ }
+ return entries;
+}
+function exportGarage(){
+ const prefixes=[garagePrefix,removedPrefix,entryPrefix,'vehicle-service-history-v1:','focus-workshop-cases-v3','vehicle-workshop-cases-v6:'];
+ const entries=Object.keys(localStorage).filter(k=>prefixes.some(p=>k.startsWith(p))).map(k=>[k,localStorage.getItem(k)]);
+ return JSON.stringify({format:'explorer-garage-1',entries:garagePackage(entries)});
+}
+function restoreGarage(raw,approve){
+ const data=JSON.parse(raw);
+ if(data?.format!=='explorer-garage-1')throw Error('Choose a Mechanical Explorer garage backup.');
+ const pending=garagePackage(data.entries).filter(([key,value])=>{
+  const old=localStorage.getItem(key);
+  if(old!==null&&old!==value)throw Error('Conflicting saved data. Restore in an empty browser profile to keep both copies.');
+  return old===null;
+ });
+ if(!pending.length)return 'All records already present.';
+ if(!approve(pending.length))return 'Restore canceled.';
+ const written=[];
+ try{
+  for(const [key,value] of pending){
+   if(localStorage.getItem(key)!==null)throw Error('Storage changed during restore.');
+   localStorage.setItem(key,value);written.push(key);
+  }
+ }catch(e){for(const key of written)localStorage.removeItem(key);throw e}
+ return 'Restored '+written.length+' records. Reload before editing cases or service history.';
+}
 function installGarage(){
  const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
  const button=(text,fn)=>{const b=el('button',text);b.onclick=fn;return b};
@@ -2326,6 +2393,14 @@ function installGarage(){
  dialog.innerHTML=`<div class="guideTop"><strong id="garageTitle">My garage</strong><button id="garageClose">Close</button></div>
  <div class="guideBody">
  <section id="garageList">
+ <h3>Saved in this browser</h3><div id="savedCars"></div>
+ <details id="removedGroup" hidden><summary>Removed vehicles</summary><div id="removedCars"></div></details>
+ <p>Garage entries stay on this device. Save a copy of important notes before clearing browser data.</p>
+ <details id="garageBackup"><summary>Backup and restore</summary>
+ <p>Includes saved and removed vehicles, journals, service histories and workshop cases across this browser. Keep this private file safe. Export recordings separately.</p>
+ <button id="backupAll">Download garage backup</button>
+ <label>Restore from backup<input id="restoreAll" type="file" accept=".json"></label>
+ <p id="backupStatus" role="status"></p></details>
  <h2>Find or add a vehicle</h2>
  <label>Year, make, model and optional trim<input type="search" id="carQuery" maxlength="110" placeholder="2018 Honda Civic EX"></label>
  <details><summary>Identify by VIN</summary>
@@ -2335,13 +2410,10 @@ function installGarage(){
  <div id="carMatches"></div>
  <button id="carCustom">Save as custom vehicle</button>
  <p id="carMessage" role="status"></p>
- <h3>Saved in this browser</h3><div id="savedCars"></div>
- <details id="removedGroup" hidden><summary>Removed vehicles</summary><div id="removedCars"></div></details>
- <p>Garage entries stay on this device. Save a copy of important notes before clearing browser data.</p>
  </section>
  <section id="garageDetail" hidden>
  <button id="garageBack">← All vehicles</button>
- <h2 id="garageName"></h2><p id="garageStatus"></p><div id="garageActions"></div><button id="garageRemove">Remove from garage</button>
+ <h2 id="garageName"></h2><p id="garageStatus"></p><div id="garageActions"></div><button id="garageRename">Edit nickname</button> <button id="garageRemove">Remove from garage</button>
  <div id="garageAnalysis"></div>
  <section id="garageJournal">
  <h3>Vehicle journal</h3><label>Symptoms, work or follow-up<textarea id="garageNote" maxlength="4000" rows="3"></textarea></label>
@@ -2349,6 +2421,25 @@ function installGarage(){
  <p id="garageMessage" role="status"></p><div id="garageRecords"></div>
  </section></section></div>`;
  document.body.append(dialog);
+ const status=$('backupStatus');
+ $('backupAll').onclick=()=>{
+  try{
+   const a=el('a',''),raw=exportGarage();
+   a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+   a.download='mechanical-garage-'+new Date().toISOString().slice(0,10)+'.json';
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+   status.textContent='Download requested · '+Math.ceil(raw.length/1024)+' KB of JSON';
+  }catch(e){status.textContent=e.message}
+ };
+ $('restoreAll').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{
+   if(file.size>32*1024*1024)throw Error('Backup exceeds 32 MB.');
+   status.textContent=restoreGarage(await file.text(),n=>confirm('Restore '+n+' missing records? Existing records will be preserved.'));
+   list();
+  }catch(err){status.textContent=err.message}
+ };
  let current=null;
  const label=car=>car.alias?car.alias+' · '+car.name:car.name;
  function records(){
@@ -2387,7 +2478,19 @@ function installGarage(){
  function detail(car,initial){
   current=car;
   $('garageList').hidden=true;$('garageDetail').hidden=false;
-  $('garageRemove').hidden=!car.id;
+  $('garageRename').hidden=$('garageRemove').hidden=!car.id;
+  $('garageRename').onclick=()=>{
+   const alias=prompt('Vehicle nickname',car.alias);
+   if(alias===null)return;
+   try{
+    const latest=garageRead(car.id);
+    if(!latest)throw Error();
+    latest.alias=alias.trim().slice(0,60);
+    localStorage.setItem(garagePrefix+car.id,JSON.stringify(latest));
+    car.alias=latest.alias;$('garageName').textContent=identity(car);
+    if(activeCar?.id===car.id){activeCar.alias=car.alias;refreshVehicleTitle()}
+   }catch{alert('Could not update this vehicle.')}
+  };
   $('garageRemove').onclick=()=>removeCar(car);
   $('garageName').textContent=car.id?identity(car):label(car);$('garageNote').value='';$('garageMessage').textContent='';
   $('garageJournal').hidden=!car.id;
@@ -2423,6 +2526,11 @@ function installGarage(){
   }
   try{
    const car={id:crypto.randomUUID(),name,alias:$('carAlias').value.trim(),profile:profile?.id||null};
+   const same=Object.keys(localStorage).filter(k=>k.startsWith(garagePrefix)).some(k=>{
+    const saved=garageRead(k.slice(garagePrefix.length));
+    return saved&&saved.name.toLowerCase()===name.toLowerCase()&&saved.alias.toLowerCase()===car.alias.toLowerCase();
+   });
+   if(same&&!confirm('This vehicle and nickname already exist. Add a separate vehicle with its own records?'))return;
    localStorage.setItem(garagePrefix+car.id,JSON.stringify(car));
    $('carQuery').value='';$('carAlias').value='';$('carVIN').value='';$('vinResult').textContent='';
    detail(car);
@@ -2432,7 +2540,7 @@ function installGarage(){
   const query=$('carQuery').value.trim(),out=$('carMatches');
   const choices=query?garageMatches(query):[vehicleProfile()];
   out.replaceChildren(el('p',choices.length?'Choose only an exact match. Each saved vehicle gets separate records.':'No catalog match. Save a custom entry to start diagnosing now.'));
-  for(const p of choices)out.append(button('Add '+vehicleLabel(p)+' · '+p.transmission,()=>addCar(p)));
+  for(const p of choices)out.append(button((query?'Add ':'Add current vehicle · ')+vehicleLabel(p)+' · '+p.transmission,()=>addCar(p)));
   $('carMessage').textContent='';
  }
  $('carQuery').oninput=matches;$('carCustom').onclick=()=>addCar(null);
@@ -2509,11 +2617,25 @@ function installGarage(){
 
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
+const lastWorkspace='explorer-last-workspace';
+try{
+ const url=new URL(location.href);
+ if(!url.search&&!url.hash){
+  const last=JSON.parse(localStorage.getItem(lastWorkspace));
+  if(last&&Object.hasOwn(VEHICLES,last.vehicle)){
+   url.searchParams.set('vehicle',last.vehicle);
+   if(garageRead(last.garage)?.profile===last.vehicle)url.searchParams.set('garage',last.garage);
+   window.history.replaceState(null,'',url);
+  }
+ }
+}catch{}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
 const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'));
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
+try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v9.2';
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v9.2';}
+refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
 if(fordLayout()){

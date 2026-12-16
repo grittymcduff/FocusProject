@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     assert 'Cold start check' in page.inner_text('#garageRecords')
     page.click('#garageBack')
     page.route('https://vpic.nhtsa.dot.gov/**',lambda route:route.fulfill(json={'Results':[{'ErrorCode':'0','ModelYear':'2017','Make':'CHEVROLET','Model':'Trax','DriveType':'AWD'}]}))
-    page.click('#garageList summary')
+    page.click('#garageList details:has(#carVIN) summary')
     page.fill('#carVIN','1'*17)
     page.click('#carDecode')
     page.wait_for_function("document.getElementById('carQuery').value==='2017 CHEVROLET Trax'")
