@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Explorer">
+<link rel="apple-touch-icon" href="dial-180.png">
+<link rel="manifest" href="dashboard.webmanifest">
+<title>Mechanical Explorer • Ford dashboard</title>
+<style>
+*{box-sizing:border-box}html{background:#08131c;color-scheme:dark;--mint:#61e5c5;--dim:#adc4d6}body{margin:auto;max-width:1150px;color:#f4fbff;font:15px system-ui;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px;min-height:100vh;min-height:100dvh}
+html.night{filter:brightness(.59)}
+header,footer,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}button,select,a{font:inherit;color:inherit;background:#132738;border:1px solid #29445b;padding:9px;border-radius:11px;min-height:42px;cursor:pointer;text-decoration:none}button:disabled{opacity:.55}
+select{min-width:0;font-size:16px}header select{flex:1;font-weight:650}header img{width:42px;border-radius:12px}
+#source{font-weight:750;text-transform:uppercase;letter-spacing:.08em;color:#ffc37f}small,footer,.row{font-size:13px;color:var(--dim)}
+main{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr);flex:1}
+main button{background:linear-gradient(150deg,#19374c,#0e1e2c);position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:16px}
+main button:first-child{border-color:#309886;background:linear-gradient(150deg,#10483f,#0e222b)}
+main strong{font-size:clamp(26px,9vmin,64px);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+main small{color:var(--mint);font-weight:600}
+main svg{width:100%;height:22%;position:absolute;bottom:0;right:0;opacity:.46;pointer-events:none}
+nav button{flex:1}#play,#demo{color:#092323;background:var(--mint);font-weight:700}
+input[type=range]{accent-color:var(--mint);width:100%;min-height:26px;margin:0}dialog{color:inherit;background:#102536;border:1px solid #355263;border-radius:18px;width:min(440px,95vw);max-height:88dvh}dialog::backdrop{background:#040b13cb}dialog p{line-height:1.45}dialog label{display:block;padding:10px 0}dialog button{margin:3px 0}#choices button{width:100%;text-align:left}#message:empty{display:none}#message{color:#ffcf89;margin:0}footer a{min-height:0;padding:5px 8px}#seek:disabled{opacity:.3}
+@media(min-aspect-ratio:6/5){main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,1fr)}}
+@media(max-height:510px){body{gap:4px}main button{padding:6px 12px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px}main strong{font-size:8vmin}main span{grid-column:1/3;font-size:13px}main{gap:5px}header img{width:36px}footer{display:none}button,select{min-height:36px;padding:6px}input[type=range]{min-height:20px}}
+@media(max-width:360px){body{gap:5px}main button{padding:6px 10px}nav button{padding:5px}header select{font-size:14px}footer{font-size:11px}}
+</style>
+<header><img src="dial-180.png" alt=""><select id="vehicle" aria-label="Ford profile"><option value="rs">2016 Focus RS</option><option value="escape20-awd">2021 Escape 2.0L</option></select><button id="settings">Options</button></header>
+<div class="row"><span id="source">No recording</span><span id="position">Tap a tile to customize</span></div>
+<main id="grid"></main>
+<p role="status" id="message"></p>
+<input type="range" min="0" max="1" value="0" id="seek" aria-label="Recording sample" disabled>
+<nav><button id="load">Import CSV</button><button id="demo">Try demo</button><button id="play" disabled>Play</button></nav>
+<footer><span>Parked review · — unavailable</span><a id="workshop" href="./">Workshop</a></footer>
+<input type="file" accept=".csv,text/csv" id="file" hidden>
+<dialog id="options">
+<div class="row"><strong>Dashboard options</strong><button onclick="this.closest('dialog').close()">Done</button></div>
+<label><input type="checkbox" id="metric"> Metric units</label>
+<label><input type="checkbox" id="night"> Dim dashboard</label>
+<label><input type="checkbox" id="awake"> Keep screen awake</label>
+<small id="wakeState"></small>
+<label>Playback speed <select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<button id="reset">Reset gauges</button> <button id="clear">Clear recording</button>
+<h3>Install on iPhone</h3>
+<p>Open this page in Safari. Tap Share → Add to Home Screen → Open as Web App → Add. Open the icon once online before going offline.</p>
+<p id="offline">Preparing offline files…</p>
+<h3>Review an OBDLink recording</h3>
+<p>While parked, export a CSV from the OBDLink app to Files. Select the correct Ford here and tap Import CSV. Tap any gauge to change it. The line shows the last 40 samples on a relative scale.</p>
+<p>Use a header row with engine RPM and channel units. Elapsed seconds or milliseconds enable timed playback. Other logs advance one row each second. Unavailable values appear as dashes.</p>
+<p>Files stay in memory on this device. This phone dashboard cannot connect directly to the MX+ or appear on CarPlay. No live readings. Review only while parked.</p>
+<a id="model" href="./">Open vehicle workshop</a>
+</dialog>
+<dialog id="chooser"><div class="row"><strong>Choose a gauge</strong><button onclick="this.closest('dialog').close()">Cancel</button></div><div id="choices"></div></dialog>
+<script src="./dashboard-csv.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const channels={
+ rpm:['Engine speed','rpm'],speed:['Road speed','km/h'],ect:['Coolant','°C'],iat:['Intake air','°C'],load:['Engine load','%'],map:['Manifold abs.','kPa'],st:['Short trim B1','%'],lt:['Long trim B1','%'],volts:['Module voltage','V'],throttle:['Throttle','%']
+};
+const presets={rs:['rpm','map','speed','iat','ect','load'],'escape20-awd':['speed','rpm','ect','load','st','lt']};
+function read(k){try{return localStorage.getItem('ford17.'+k)}catch{return null}}
+function save(k,v){try{localStorage.setItem('ford17.'+k,v)}catch{$('message').textContent='Preferences could not be saved.'}}
+const vehicle=$('vehicle');
+vehicle.value=[new URLSearchParams(location.search).get('vehicle'),read('vehicle'),'rs'].find(k=>Object.hasOwn(presets,k));
+let layout,rows=[],index=0,timer=null,revision=0,available=new Set(),timed=false;
+function profile(){
+ clearLog();save('vehicle',vehicle.value);
+ const saved=(read(vehicle.value)||'').split(',');
+ layout=saved.length===6&&saved.every(k=>Object.hasOwn(channels,k))?saved:[...presets[vehicle.value]];
+ $('model').href=$('workshop').href='./?vehicle='+vehicle.value;
+ draw();
+}
+function stop(){clearTimeout(timer);timer=null;$('play').textContent='Play'}
+function clearLog(){
+ revision++;stop();rows=[];index=0;available.clear();$('source').textContent='No recording';
+ $('seek').disabled=$('play').disabled=true;$('message').textContent='';$('seek').value=0;
+ if(layout)draw();
+}
+function display(key,value){
+ let unit=channels[key][1];
+ if(!$('metric').checked){
+  if(unit==='km/h'){unit='mph';value/=1.609344}
+  if(unit==='°C'){unit='°F';value=value*1.8+32}
+  if(unit==='kPa'){unit='psi';value/=6.894757}
+ }
+ return [Number.isFinite(value)?value.toFixed(['rpm','speed','ect','iat'].includes(key)?0:1):'—',unit];
+}
+const tiles=Array.from({length:6},(_,i)=>{
+ const tile=document.createElement('button');
+ tile.innerHTML='<span></span><strong></strong><small></small><svg viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#63ead2" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+ tile.onclick=()=>{
+  stop();$('choices').replaceChildren();
+  for(const [k,[label]] of Object.entries(channels)){
+   const b=document.createElement('button');b.textContent=label+(rows.length&&!available.has(k)?' · unavailable':'');
+   b.onclick=()=>{const old=layout.indexOf(k);if(old>=0)layout[old]=layout[i];layout[i]=k;save(vehicle.value,layout.join(','));draw();$('chooser').close()};
+   $('choices').append(b);
+  }
+  $('chooser').showModal();
+ };
+ $('grid').append(tile);return tile;
+});
+function draw(){
+ $('seek').value=index;
+ $('position').textContent=rows.length?(timed?rows[index].time.toFixed(1)+' s · ':'')+(index+1)+' / '+rows.length:'Tap a tile to customize';
+ tiles.forEach((tile,i)=>{
+  const k=layout[i], [text,unit]=display(k,rows[index]?.[k]);
+  tile.children[0].textContent=channels[k][0];tile.children[1].textContent=text;tile.children[2].textContent=unit;
+  const ys=rows.slice(Math.max(0,index-39),index+1).map(r=>r[k]),valid=ys.filter(Number.isFinite);
+  const low=Math.min(...valid),span=Math.max(...valid)-low;
+  let d='',pen='M';
+  ys.forEach((v,j)=>{if(!Number.isFinite(v)){pen='M';return}d+=pen+j*160/Math.max(1,ys.length-1)+' '+(span?27-24*(v-low)/span:15);pen='L'});
+  tile.querySelector('path').setAttribute('d',d);
+ });
+}
+const matchers={
+ rpm:/^(engine (speed|rpm)|rpm)\b/,speed:/^(vehicle speed|speed|road speed)\b/,
+ ect:/^(engine coolant (temperature|temp)|coolant (temperature|temp)|ect)\b/,
+ iat:/^(intake air (temperature|temp)|iat)\b/,
+ load:/^(calculated (engine )?load|engine load)\b/,
+ map:/^(intake manifold absolute pressure|manifold absolute pressure|map)\b/,
+ st:/^(short term fuel trim|stft|shrtft)/,lt:/^(long term fuel trim|ltft|longft)/,
+ volts:/^(control module voltage|module voltage)\b/,throttle:/^throttle position\b/,
+ time:/^(time|elapsed time|elapsed)\b/
+};
+function decode(text){
+ const log=parseCSV(text);
+ if(log.incompleteEnd||log.skipped)throw Error(log.incompleteEnd||'Uneven or empty samples. Verify the original CSV.');
+ if(log.data.length>50000||log.headers.length>128||log.data.length*log.headers.length>500000)throw Error('Use a shorter recording.');
+ const identified=assertLogProfile(log,vehicle.value);
+ const fields={};
+ log.headers.forEach((h,i)=>{
+  const name=(h+' '+(log.unitRow?.[i]||'')).toLowerCase().replace(/[()_:[\]°-]/g,' ').replace(/\s+/g,' ').trim();
+  for(const [k,re] of Object.entries(matchers)){
+   if(!re.test(name)||/\b(bank ?2|b2|sensor ?2|stft2|ltft2|shrtft2|longft2|desired|commanded|target|average)\b/.test(name))continue;
+   let convert=n=>n;
+   if(k==='time'){
+    if(/\b(ms|milliseconds?)$/.test(name))convert=n=>n/1000;
+    else if(!/\b(s|sec|seconds?)$/.test(name))continue;
+   }else if(k==='rpm'){if(!/\brpm\b/.test(name))continue}
+   else if(k==='ect'||k==='iat'){
+    if(/\b(f|fahrenheit)$/.test(name))convert=n=>(n-32)/1.8;
+    else if(!/\b(c|celsius)$/.test(name))continue;
+   }else if(k==='speed'){
+    if(/\bmph$/.test(name))convert=n=>n*1.609344;
+    else if(!/\b(kph|km\/h|km\/hr)$/.test(name))continue;
+   }else if(k==='map'){
+    if(/\bpsi$/.test(name))convert=n=>n*6.894757;
+    else if(!/\bkpa$/.test(name))continue;
+   }else if(k==='volts'){if(!/\b(v|volts?)$/.test(name))continue}
+   else if(!/(%|percent)$/.test(name))continue;
+   if(fields[k])throw Error('Multiple columns for '+(channels[k]?.[0]||k)+'. Keep only one.');
+   fields[k]={i,convert};
+  }
+ });
+ const result=log.data.map(row=>{
+  const r={};
+  for(const [key,{i,convert}] of Object.entries(fields)){
+   if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(row[i]))continue;
+   const n=convert(Number(row[i]));if(Number.isFinite(n))r[key]=n;
+  }
+  return r;
+ });
+ if(!result.some(r=>Number.isFinite(r.rpm)))throw Error('An engine RPM column with numeric readings is required.');
+ if(fields.time&&result.some((r,i)=>!Number.isFinite(r.time)||r.time<0||(i&&r.time<result[i-1].time)))throw Error('Check missing or out-of-order elapsed times.');
+ return {result,identified,clock:!!fields.time};
+}
+function openLog(data,label,clock,identified){
+ rows=data;timed=clock;index=0;
+ for(const k of Object.keys(channels))if(rows.some(r=>Number.isFinite(r[k])))available.add(k);
+ $('source').textContent=label;$('seek').max=rows.length-1;
+ $('play').disabled=$('seek').disabled=rows.length<2;
+ $('message').textContent=[identified?'':'Confirm vehicle · untagged CSV',timed?'':'Preview · 1 row/s',layout.every(k=>available.has(k))?'':'Tap a dash to change gauge'].filter(Boolean).join(' · ');
+ draw();
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';clearLog();const ticket=revision;
+ try{
+  if(f.size>5*1024*1024)throw Error('Choose a CSV under 5 MB.');
+  const text=await f.text();if(ticket!==revision)return;
+  const {result,identified,clock}=decode(text);openLog(result,'CSV replay',clock,identified);
+ }catch(err){if(ticket===revision)$('message').textContent=err.message}
+};
+$('load').onclick=()=>{stop();$('file').click()};
+$('demo').onclick=()=>{
+ clearLog();
+ openLog(Array.from({length:121},(_,i)=>{
+  const x=Math.sin(i/9),y=Math.sin(i/5);
+  return {time:i/2,rpm:1900+850*x,speed:54+25*x,ect:88+2*y,iat:32+y,load:39+24*x,map:84+42*x,st:3*y,lt:2+x,volts:14+.2*y,throttle:24+15*x};
+ }),'Simulation',true,true);
+};
+function schedule(){
+ if(index>=rows.length-1)return stop();
+ const delay=timed?(rows[index+1].time-rows[index].time)*1000:1000;
+ if(delay>60000){stop();$('message').textContent='Over a minute between samples. Move the slider to continue.';return}
+ timer=setTimeout(()=>{index++;draw();schedule()},Math.max(16,delay/Number($('rate').value)));
+}
+$('play').onclick=()=>{
+ if(timer!==null)return stop();
+ if(index===rows.length-1){index=0;draw()}
+ $('play').textContent='Pause';schedule();
+};
+$('seek').oninput=()=>{stop();index=+$('seek').value;draw()};
+vehicle.onchange=()=>{history.replaceState(null,'',location.pathname);profile()};
+$('settings').onclick=()=>{stop();$('options').showModal()};
+$('clear').onclick=()=>{clearLog();$('options').close()};
+$('reset').onclick=()=>{layout=[...presets[vehicle.value]];save(vehicle.value,layout.join(','));draw()};
+for(const key of ['metric','night']){
+ $(key).checked=read(key)==='1';
+ $(key).onchange=()=>{save(key,$(key).checked?'1':'0');document.documentElement.classList.toggle('night',$('night').checked);draw()};
+}
+document.documentElement.classList.toggle('night',$('night').checked);
+let lock=null,pending=false;
+async function wake(){
+ if(document.hidden||!$('awake').checked){await lock?.release();return}
+ if(pending||lock)return;
+ pending=true;
+ try{
+  const next=await navigator.wakeLock.request('screen');
+  if(document.hidden||!$('awake').checked){await next.release();return}
+  lock=next;$('wakeState').textContent='Screen wake lock active';
+  next.addEventListener('release',()=>{if(lock===next){lock=null;$('wakeState').textContent='Wake lock released'}});
+ }catch{$('awake').checked=false;$('wakeState').textContent='Screen wake lock unavailable'}
+ finally{pending=false}
+}
+$('awake').onchange=wake;
+if(!navigator.wakeLock){$('awake').disabled=true;$('wakeState').textContent='Screen wake lock unsupported'}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();wake()});
+window.addEventListener('pagehide',()=>{stop();lock?.release()});
+profile();
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+  const cached=await caches.match('./dashboard.html');
+  $('offline').textContent=cached?'Dashboard cached for offline use.':'Reload once online to finish setup.';
+ }).catch(()=>$('offline').textContent='Offline setup unavailable.');
+}else $('offline').textContent='Offline mode unsupported.';
+</script></html>

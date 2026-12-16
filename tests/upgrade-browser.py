@@ -39,7 +39,7 @@ with TemporaryDirectory() as folder, sync_playwright() as runtime:
     storage = "localStorage.getItem(serviceStorageKey('rs'))"
     original = page.evaluate(storage)
     assert original and '15500' in original
-    for name in files:
+    for name in files + ('dashboard.html','dashboard-csv.js','dashboard.webmanifest','dial-180.png','dial-192.png','dial-512.png'):
         shutil.copyfile(repo/name,root/name)
     page.evaluate("""async () => {
       const reg=await navigator.serviceWorker.ready;

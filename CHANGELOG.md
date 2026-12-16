@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.0 • Ford phone dashboard
+
+Install the dashboard from Safari for Focus RS and Escape 2.0L. Review compatible CSV recordings offline with configurable gauges, playback, dim mode and optional screen wake lock.
+
 ## V16.1 • Large OBD-II gauges
 
 Open Live OBD-II and select Large gauges for six readings, unit switching and stale sample protection. The separate experimental iOS companion requires a compatible BLE adapter and a signed build.

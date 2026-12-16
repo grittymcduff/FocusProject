@@ -1,4 +1,20 @@
-const CACHE='focus-explorer-v16.1';const INDEX=new URL('./index.html',self.location.href).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.add(INDEX)).then(()=>self.skipWaiting())));
+const CACHE='focus-explorer-v17.0';
+const files=['index.html','dashboard.html','dashboard-csv.js','dashboard.webmanifest','dial-180.png','dial-192.png','dial-512.png'];
+const base=new URL('./',self.location.href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files.map(file=>new Request(new URL(file,base),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('focus-explorer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.mode!=='navigate'||!e.request.url.startsWith(self.registration.scope))return;const p=new URL(e.request.url).pathname;if(![new URL('./',self.location.href).pathname,new URL(INDEX).pathname].includes(p))return;e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const copy=r.clone();await caches.open(CACHE).then(c=>c.put(INDEX,copy)).catch(()=>{});}return r;}).catch(()=>caches.open(CACHE).then(c=>c.match(INDEX))));});
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url);
+ if(e.request.method!=='GET'||!url.href.startsWith(base.href))return;
+ const file=url.pathname.slice(base.pathname.length)||'index.html';
+ if(!files.includes(file))return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(CACHE),key=new URL(file,base).href;
+  if(e.request.mode!=='navigate')return (await cache.match(key))||fetch(e.request);
+  try{
+   const response=await fetch(e.request);
+   if(response.ok){await cache.put(key,response.clone()).catch(()=>{});return response}
+   return (await cache.match(key))||response;
+  }catch{return (await cache.match(key))||Response.error()}
+ })());
+});

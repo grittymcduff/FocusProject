@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v16.1
+# Multi-Vehicle Mechanical Explorer v17.0
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## [Ford phone dashboard](https://grittymcduff.github.io/FocusProject/dashboard.html)
+Open in iPhone Safari, use Share → Add to Home Screen and enable Open as Web App if offered. Launch online once and check Options for offline readiness. Review while parked. Select the 2016 Focus RS or 2021 Escape 2.0L and import an OBDLink CSV from Files. Use engine RPM and unit-labelled channels. Untagged recordings require owner verification. Each profile saves its own tile choices. Recordings stay in memory. No direct iOS MX+ connection or CarPlay projection.
 
 ## Parked engine dashboard
 Open Live OBD-II and select a USB serial scanner in a Web Serial browser, or choose Simulated demo. Open Large gauges. For iPhone see the [CarPlay companion setup](ios/README.md). The browser cannot launch Apple CarPlay.
