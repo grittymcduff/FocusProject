@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.15 • Recording charts
+- Preserve extrema and show breaks for missing values and skipped rows. Test a 1,201-sample log in mobile Chromium.
+- Next improve chart navigation to inspect individual missing values.
+
 ## V10.14 • Partial recordings
 - Warn on short numeric final rows in scanner reports and comparisons. Keep prior readings and independent code evidence.
 - Next check how missing data inside a recording appears in plots.

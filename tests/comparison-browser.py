@@ -105,6 +105,17 @@ with sync_playwright() as w:
     quality.get_by_text('Log B · 2 of 6 imported samples counted',exact=True).wait_for()
     assert 'incomplete recording' not in review.inner_text()
     assert p.evaluate("text=>obdSummary(readScan(parseCSV(text),'rs').rows).map(g=>g.n)",csv)==[1,1]
+    rows=['800,1,2,0,90,2,test']*1201
+    rows[101]='2500,1,2,0,90,2,test'
+    rows[301]='800,,2,0,90,2,test'
+    rows.insert(600,'800,1')
+    data='\n'.join([csv.splitlines()[0],*rows])
+    p.set_input_files('#v3FileB',dict(name='long.csv',mimeType='text/csv',buffer=data.encode()))
+    p.wait_for_function("()=>document.querySelector('#v3Cursor').max==='1200'")
+    rpm=p.locator('#v3Plot [data-channel=rpm]').get_attribute('d')
+    trim=p.locator('#v3Plot [data-channel=total]').get_attribute('d')
+    assert rpm.count('M')==2 and trim.count('M')==4
+    assert 'L165.65 10 ' in rpm
     assert not errors,errors
     print('Comparison checks passed')
     b.close()

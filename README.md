@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.14
+# Multi-Vehicle Mechanical Explorer v10.15
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+Compare charts preserve highs and lows when simplifying long recordings. Dots mark isolated values around gaps. Sample positions use imported row order. A pause between complete rows may be invisible.
 
 If a CSV ends with a short numeric row, reload the completed export. Compare pauses differences and Diagnose keeps code and symptom evidence while withholding fuel pattern suggestions. A file that ends cleanly between rows can still be incomplete.
 
