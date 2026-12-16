@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.9 • Comparison units
+- Tested mixed Fahrenheit and Celsius, mph and km/h, independent trim fractions, and invalid mappings in mobile Chromium. Blocked results clear previous charts.
+- Next review mapped pressure and mixture pairs for incompatible quantities and ambiguous gauge versus absolute references.
+
 ## V10.8 • Scanner import review
 - Added recognized and unused header lists, per-channel counts, speed plots and explicit unit normalization. Tests include missing cells, bracketed units, unit rows and conflicting labels.
 - Next review manual comparison mappings for potential mismatches between declared units and shared comparison settings.

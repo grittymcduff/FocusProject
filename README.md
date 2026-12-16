@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.8
+# Multi-Vehicle Mechanical Explorer v10.9
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.9 • Comparison units
+
+Under Diagnose → Compare recordings, inspect each log’s unit summary. Supported explicit coolant, speed, trim and load units override fallback settings per channel. Speed uses km/h internally. Unlabeled values show assumed units. Check mappings and units against the original export before confirming. Conflicting or unsupported bracketed units on these channels block the comparison.
 
 ## V10.8 • Scanner import review
 

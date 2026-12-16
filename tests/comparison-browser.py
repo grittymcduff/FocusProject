@@ -31,6 +31,27 @@ with sync_playwright() as w:
     upload('B','test',2)
     p.check('#compareConfirmed')
     assert 'Found 4 and 2' in review.inner_text() and 'percentage points' not in review.inner_text()
+    def measured(slot,header,row):
+        text=header+',Fuel Control Status,Data source\n'+(row+',Closed Loop,test\n')*4
+        p.evaluate("document.getElementById('v3LogMsg').textContent=''")
+        p.set_input_files('#v3File'+slot,dict(name=slot+'.csv',mimeType='text/csv',buffer=text.encode()))
+        p.wait_for_function("document.getElementById('v3LogMsg').textContent.includes('imported')")
+    measured('A','RPM,STFT (%),LTFT (%),Speed (km/h),ECT (C)','800,2,1,0,90')
+    header='RPM,STFT [fraction],LTFT (%),Speed [mph],ECT [°F]'
+    measured('B',header,'800,0.02,1,0,194')
+    p.select_option('#v3TrimUnits','100')
+    p.check('#compareConfirmed')
+    assert '0.0 percentage points' in review.inner_text(),review.inner_text()
+    assert 'ST fraction' in p.inner_text('#compareSources')
+    measured('B',header,'800,0.02,1,0,95')
+    p.check('#compareConfirmed')
+    assert 'Found 4 and 0' in review.inner_text()
+    measured('B',header,'800,0.02,1,0.4,194')
+    p.check('#compareConfirmed')
+    assert 'Found 4 and 0' in review.inner_text()
+    measured('B',header.replace('[mph]','[knots]'),'800,0.02,1,0,194')
+    assert 'unsupported unit' in review.inner_text()
+    assert not p.is_visible('#v3Charts') and not p.inner_text('#v3Table')
     assert not errors,errors
     print('Comparison checks passed')
     b.close()

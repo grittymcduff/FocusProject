@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.9 • Unit-aware recording comparisons
+
+Compare logs with different temperature, speed, load and trim units. Each mapped channel lists its units and flags assumptions. Unsupported bracketed units block comparison.
+
 ## V10.8 • Scanner import review
 
 Inspect recognized channels, missing readings and unused columns. Reports accept bracketed units and supported separate unit rows. Explicit mph and Fahrenheit channels convert to km/h and Celsius.
