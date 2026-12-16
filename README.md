@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v11.0
+# Multi-Vehicle Mechanical Explorer v11.1
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V11.1 • Focus RS details
+
+The 2016 road model uses the supplied wheel, shifter and front three-quarter photographs as visual references for the split spokes, five recessed lugs, satin trim, stitching and front lamps. The intake bands are illustrative. WebGL smooth finishes use procedural reflections and projected tire contact shadows. No source photos are redistributed. Shapes, materials and locations remain approximate.
 
 ## V11 diagnostic workspace
 
@@ -14,7 +18,7 @@ Explore 16 configurations built from twelve engine architectures. Select a vehic
 
 [Ford 17B32 Supplement 2, page 1](https://static.nhtsa.gov/odi/tsbs/2019/MC-10153980-9999.pdf) describes possible smoke and coolant loss on certain 2016–17 Focus RS vehicles. This historical program ended May 31, 2019. [1996 Ford owner guide, PDF page 71](https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=71) distinguishes flashing Check Engine behavior. Neither document authorizes a parts diagnosis from symptoms alone.
 
-If case saving pauses, select each **Unsaved** case and use **Export selected case**. Reload after saving every draft, then import each file as a separate case. Drafts live in memory. Browsers may suppress exit warnings, particularly on mobile.
+If case saving pauses, select each **Unsaved** case and use **Export selected case**. Reload after saving every draft, then import each file as a separate case. If snapshot storage also fails, drafts live only in memory. Browsers may suppress exit warnings, particularly on mobile.
 
 Case labels show the original recorded source. A simulation keeps its label after edits and JSON transfers. Start a new case for vehicle observations. Unclassified cases lack a recognized source label. Imported labels are unverified.
 

@@ -79,6 +79,9 @@ for(let id of Object.keys(VEHICLES)){
  if(id==="rs"){
   for(const feature of ["Hexagonal intake surround","Upper grille","Rear diffuser","Rear aerodynamic spoiler","Engine undertray","Rear transverse silencer","Representative battery enclosure","Intake grille rim","Auxiliary gauge pod","Shift boot"])check(v.some(part=>part.name===feature),feature);
   check(v.filter(part=>part.name.startsWith("Exhaust tip")).length===2,"dual outlets");
+  check(v.filter(part=>part.name.includes("lug face")).length===20,"RS lug geometry");
+  check(v.filter(part=>part.name.startsWith("Fog optic")).length===6,"RS fog optics");
+  check(v.filter(part=>part.name.startsWith("Shift boot blue stitch")).length===12,"RS shifter stitching");
   const tire=parts.find(part=>part.name==="Front left wheel / tire");check(Math.abs(Math.max(...tire.m.v.map(v=>v[1]))-.6723)<.001,"RS tire silhouette");
  }
  if(!fordLayout(p)){check(v.filter(x=>x.name.includes('bumper corner')).length===4,'corner closures');check(v.filter(x=>x.name.startsWith('Vent vane')).length===12,'dash vents');}

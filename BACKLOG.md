@@ -1,5 +1,9 @@
 # Workshop development
 
+## V11.1 • Visual detail
+- Refined the RS wheel, front lighting, console and intake appearance. Added contact shadows and smooth surface reflections. Validated nine views and a V10.20 offline upgrade.
+- Next apply verified owner diagrams to other catalog configurations.
+
 ## V11.0 • Diagnostic evidence and recovery
 - Added profile coverage, symptom and source links, component drilldown, dashboard follow-up, local recovery copies and sample count verification.
 - Physical OBD validation remains open. No connected vehicle or serial adapter in the build environment. See HARDWARE_VALIDATION.md.

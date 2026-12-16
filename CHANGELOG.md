@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V11.1 • Focus RS photo details
+
+Inspect sculpted split spokes, recessed lugs, separated lamp optics, shift boot stitching and intake bands. Smooth finishes reflect side lights in WebGL.
+
 ## V11.0 • Diagnostic evidence and recovery
 
 Review vehicle coverage and manufacturer references, explore parts by finding, track open tests and mileage reminders, restore interrupted cases and detect short Explorer CSV exports.

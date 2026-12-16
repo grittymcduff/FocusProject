@@ -13,8 +13,8 @@ with sync_playwright() as playwright:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(os.getenv("EXPLORER_URL", "http://127.0.0.1:8123/"))
+    page.click('#visualPanel > summary')
     assert "Ford manual confirms" in page.inner_text("#visualPanel")
-    page.eval_on_selector('#visualPanel','el=>el.open=true')
     page.click("#visShow")
 
     def frame():

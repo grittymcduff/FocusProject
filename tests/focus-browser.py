@@ -24,6 +24,7 @@ with sync_playwright() as runtime:
         frames.add(image)
         assert not errors, errors
 
+    page.click("#visualPanel > summary")
     for mode in ["Show","Bay","Cabin","Under","Tech","Xray"]:
         page.click("#vis"+mode)
         capture(mode)
