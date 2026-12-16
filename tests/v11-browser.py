@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     for vehicle,observation,choice,phrase in [
+        ('rogue-sl-awd','blinking engine light','rogueMIL','2015 Nissan Rogue'),
         ('rs','white smoke','head','17B32'),
         ('f150','flashing check engine light','flashing','one-second intervals')]:
         p.goto(url+'?vehicle='+vehicle)
@@ -25,6 +26,15 @@ with sync_playwright() as pw:
         p.click('#modelPaths summary')
         p.locator('#modelPaths button').first.click()
         assert p.evaluate('diagnosticParts.size>0 && diagnosticParts.has(selected)')
+    p.set_viewport_size({'width':1350,'height':940})
+    for vehicle in ['rogue-sl-fwd','rogue-sl-awd']:
+        p.goto(url+'?vehicle='+vehicle+'&view=bay')
+        p.click('#visualPanel > summary')
+        assert p.locator('#rogueLocations option').count()==11
+        for index in range(1,11):
+            p.select_option('#rogueLocations',index=index)
+            assert p.evaluate("presentation.mode==='bay' && selected===Number($('rogueLocations').value) && visible(parts[selected])")
+        assert p.evaluate("parts.filter(x=>x.name.startsWith('QR25DE ')&&x.name.endsWith(' pulley')).length===5")
     assert not errors,errors
     print('RS and F-150 coverage, source links and focused component navigation passed')
     browser.close()

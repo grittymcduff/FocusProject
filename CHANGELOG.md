@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V11.2 • Nissan Rogue engine bay guide
+
+Explore ten numbered check locations and an illustrative QR25DE accessory drive in both 2015 Rogue SL models. Review blinking MIL guidance with the Nissan owner manual.
+
 ## V11.1 • Focus RS photo details
 
 Inspect sculpted split spokes, recessed lugs, separated lamp optics, shift boot stitching and intake bands. Smooth finishes reflect side lights in WebGL.

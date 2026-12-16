@@ -1,5 +1,9 @@
 # Workshop development
 
+## V11.2 • Rogue SL check locations
+- Built a QR25DE bay and accessory drive for FWD and AWD with ten selectable locations keyed to Nissan owner manual section 8-6. Added sourced MIL guidance.
+- Open work includes real adapter comparisons, vehicle-specific service documentation, additional verified model layouts and measured fit checks. No physical compatibility claims.
+
 ## V11.1 • Visual detail
 - Refined the RS wheel, front lighting, console and intake appearance. Added contact shadows and smooth surface reflections. Validated nine views and a V10.20 offline upgrade.
 - Next apply verified owner diagrams to other catalog configurations.

@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v11.1
+# Multi-Vehicle Mechanical Explorer v11.2
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V11.2 • Nissan Rogue SL
+
+Open [FWD](https://grittymcduff.github.io/FocusProject/?vehicle=rogue-sl-fwd&view=bay) or [AWD](https://grittymcduff.github.io/FocusProject/?vehicle=rogue-sl-awd&view=bay). In Vehicle presentation use the numbered menu to highlight locations from [Nissan’s 2015 Rogue manual](https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363). PDF pages 363 and 373 informed relative positions and accessory drive geometry. Page 99 covers a blinking malfunction indicator. Dimensions and clearances are illustrative. Do not use the model as a service diagram.
 
 ## V11.1 • Focus RS details
 
