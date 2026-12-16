@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.17 • Garage simulation records
+- Separate tagged simulations from ownership counts, costs, mileage, open cases and reminders. Keep all records searchable and exportable.
+- Next audit service history totals and reminders for consistent source handling.
+
 ## V10.16 • Inspect chart gaps
 - Added previous and next controls for interrupted chart channels and skipped rows. Check log replacement and cursor boundaries on mobile.
 - Next review whether garage summaries distinguish simulated readings from vehicle evidence.

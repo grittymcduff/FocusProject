@@ -22,7 +22,7 @@ with sync_playwright() as w:
     p.locator('#savedCars button').filter(has_text='Alpha').click()
     p.click('#ownerHistory > summary')
     panel=p.locator('#ownerHistory')
-    assert '15 of 18' in panel.inner_text()
+    panel.get_by_text('Showing 15 of 18',exact=True).wait_for()
     panel.get_by_text('Show more',exact=True).click()
     assert '18 of 18' in panel.inner_text() and 'Bravo' not in panel.text_content()
     p.fill('#historyQuery','p0171')

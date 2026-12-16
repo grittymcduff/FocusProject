@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.16
+# Multi-Vehicle Mechanical Explorer v10.17
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+**Review simulations** in the ownership overview opens saved demo and simulated CSV records. The overview excludes those records from totals and reminders. Unclassified records remain included. Source labels are unverified and text mentions alone do not change totals.
 
 In Compare, use **Previous gap** and **Next gap** to inspect each affected sample position. Multiple missing channels at one position share a stop. Entirely unavailable channels are excluded. Skipped rows are marked at the next imported reading.
 

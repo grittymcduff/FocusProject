@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.17 • Separate simulation records
+
+Ownership totals and reminders exclude records labeled as simulations. Review them together in vehicle history.
+
 ## V10.16 • Inspect chart gaps
 
 Jump between missing readings and skipped rows in Compare. See the affected channels beside the sample cursor.

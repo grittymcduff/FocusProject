@@ -22,10 +22,22 @@ with sync_playwright() as w:
     demo()
     p.click('#reportService')
     p.click('#serviceSave')
+    p.evaluate("""id=>{
+        const key=serviceStorageKey('rs')+':garage:'+id;
+        const book=JSON.parse(localStorage.getItem(key));
+        Object.assign(book.entries[0],{mileage:500,due:900,cents:10000});
+        localStorage.setItem(key,JSON.stringify(book));
+    }""",uid)
     p.reload()
     p.click('#garageLaunch')
     p.locator('#savedCars .garageRow button').first.click()
-    p.click('#ownerHistory > summary')
+    overview=p.inner_text('#ownerSummary')
+    assert '1 journal entry · 0 active cases · 0 service records' in overview,overview
+    assert '3 simulation records excluded' in overview
+    assert 'Logged expenses' not in overview and 'Highest recorded' not in overview and 'reminder at' not in overview
+    p.get_by_text('Review simulations',exact=True).click()
+    assert p.input_value('#historyOrigin')=='simulations'
+    assert '3 of 3' in p.inner_text('#ownerHistory')
     p.select_option('#historyOrigin','sample')
     panel=p.locator('#ownerHistory')
     assert '3 of 3' in panel.inner_text(),panel.inner_text()
