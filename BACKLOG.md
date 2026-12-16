@@ -1,5 +1,8 @@
 # Workshop development
 
+## V17.1 • RS drivetrain correction
+- Rebuilt road RS transaxle and front axle geometry, independent of the RX. Geometry regression covers side, crank alignment and camera reversal. Audit remaining transverse profiles before relying on placement.
+
 ## V17.0 • Standalone Ford playback
 - Added installable dashboard, offline shell, per-profile tiles, elapsed-time playback, dim mode and screen wake lock. Pending physical Safari install and real MX+ export validation. Keep dashboard-csv.js synchronized with parseCSV and assertLogProfile.
 

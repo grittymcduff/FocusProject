@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.1 • Focus RS transmission placement
+
+Locate transmission shows the road RS clutch and gearbox on vehicle left, opposite the timing cover. Axle lengths and gear details remain illustrative.
+
 ## V17.0 • Ford phone dashboard
 
 Install the dashboard from Safari for Focus RS and Escape 2.0L. Review compatible CSV recordings offline with configurable gauges, playback, dim mode and optional screen wake lock.

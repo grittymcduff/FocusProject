@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v17.0
+# Multi-Vehicle Mechanical Explorer v17.1
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## [Focus RS transmission view](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=transmission)
+Vehicle left is negative X. The US driver side is on your right facing the front bumper. The road RS clutch now meets the crank opposite the timing drive. Owner observation and the [cp-e driver side mount listing](https://cp-e.com/products/xflex-ford-focus-st-driver-side-mount) inform orientation. Exact gearbox, axle and differential dimensions are illustrative.
 
 ## [Ford phone dashboard](https://grittymcduff.github.io/FocusProject/dashboard.html)
 Open in iPhone Safari, use Share → Add to Home Screen and enable Open as Web App if offered. Launch online once and check Options for offline readiness. Review while parked. Select the 2016 Focus RS or 2021 Escape 2.0L and import an OBDLink CSV from Files. Use engine RPM and unit-labelled channels. Untagged recordings require owner verification. Each profile saves its own tile choices. Recordings stay in memory. No direct iOS MX+ connection or CarPlay projection.
