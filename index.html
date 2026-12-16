@@ -50,7 +50,33 @@ main[hidden],main [hidden]{display:none!important}
 }
 @media(min-width:561px) and (max-width:900px){#stage{height:clamp(250px,50svh,480px)}}
 @media(max-height:500px) and (pointer:coarse){#stage{height:240px}}
-.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.4 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+.partname:focus-visible{outline:2px solid #8de0ff;outline-offset:1px}#sensorOverlayBar select,#diagnosticFocus select{min-width:0;max-width:100%}#diagnosticFocus[hidden],#sensorOverlayBar [hidden]{display:none!important}#howTo,#guideStart,#guideNext{background:#88daf9;color:#0b2334;font-weight:700;border-color:#a4e6ff}
+#guide{width:min(660px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #49667b;border-radius:16px;background:#101923;color:#e1ecf6;padding:0;box-shadow:0 24px 90px #0009}
+#guide::backdrop{background:#020912cc}
+#guide [hidden]{display:none!important}
+#guide button{min-height:43px}
+#guide :focus-visible,#howTo:focus-visible{outline:3px solid #faca72;outline-offset:2px}
+.guideTop,.guideNav,#guideTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.guideTop{position:sticky;top:0;background:#182634;border-bottom:1px solid #344858;padding:10px 16px;z-index:5}
+.guideTop strong{font-size:16px}
+.guideBody{padding:16px}
+.guideIntro{background:linear-gradient(120deg,#183952,#172532);border:1px solid #33556c;border-radius:12px;padding:18px}
+#guide small{color:#90dcff;font-weight:600}
+#guide h2{font-size:22px;color:white;text-transform:none;letter-spacing:normal;margin:8px 0}
+#guide h3{font-size:16px;margin:20px 0 10px}
+#guide p{font-size:14px;line-height:1.5;margin:8px 0 14px}
+#guide details{border-top:1px solid #324250}
+#guide summary{cursor:pointer;font-weight:600;padding:14px 0;color:#c1e9fc}
+#guide .guideNote{font-size:12px;color:#a0b5c5}
+#guideScene #stage{height:clamp(175px,38dvh,370px);min-height:0;overflow:hidden;border-radius:10px}
+#guide #legend{display:none}
+#guideTools{min-height:51px;margin:6px 0}
+#guideTools label{display:flex;align-items:center;gap:10px;width:100%}
+#guideTools input{flex:1;min-width:50px}
+#guideTools output{min-width:4ch}
+#guideExit{margin-right:auto}
+@media(max-width:480px){.guideBody,.guideIntro,.guideTop{padding:10px}#guide h2{font-size:19px}.guideNav{gap:4px}#guide button{padding:7px 9px}}
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v8.5 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -1701,7 +1727,7 @@ function installGraphics(){
 function render(){if(!raf)raf=requestAnimationFrame(gfxDraw)}function matches(p){let q=$('search').value.toLowerCase().trim();return inScope(p)&&(!q||p.name.toLowerCase().includes(q)||groups[p.g].toLowerCase().includes(q))}let partListKey='';function ui(){document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===scope);b.hidden=!['vehicle','engine'].includes(b.dataset.group)&&!parts.some(p=>p.g===b.dataset.group);if(genericSelected()&&!fordLayout()&&b.dataset.group==='pcv')b.textContent='Crankcase ventilation / EVAP'});let list=parts.filter(matches),key=variant+'|'+list.map(p=>p.id).join(',');$('count').textContent=`(${list.length})`;if(key!==partListKey){partListKey=key;let fragment=document.createDocumentFragment();for(let p of list){let row=document.createElement('div');row.className='item'+(p.id===selected?' sel':'');row.dataset.partId=p.id;let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(p.id);check.title='Show or hide part';check.setAttribute('aria-label','Visibility of '+p.name);check.onchange=e=>{if(e.target.checked)hidden.delete(p.id);else {hidden.add(p.id);history.push(p.id)}ui();render()};let sw=document.createElement('span');sw.className='swatch';sw.style.background=visualColor(p);let name=document.createElement('span');name.className='partname';name.textContent=p.name;name.tabIndex=0;name.setAttribute('role','button');
  name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id)}};
  row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?p.description:(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':p.id==='f150-2020'?'2020 Ford sales brochure.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();render()}
-function select(id){selected=id;ui()}function setScope(s){presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[.66,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=.52;$('slider').value=52;yaw=.66;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
+function select(id){selected=id;const label=$('guidePart');if(label)label.textContent=parts[id]?.name||'Select a part';ui()}function setScope(s){presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[.66,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=.52;$('slider').value=52;yaw=.66;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
 
 
 const ISSUE_LIBRARY=Object.freeze({
@@ -2097,7 +2123,7 @@ function installMobileNavigation(){
 const selection=$('variant');selection.replaceChildren();
 for(let group of manufacturerGroups()){let opt=document.createElement('optgroup');opt.label=group.name;for(let p of group.profiles)opt.append(new Option([p.year,p.model,p.engine,p.drivetrain].join(' • '),p.id));selection.append(opt)}
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
-$('activeVehicle').textContent=vehicleLabel()+' • v8.4';
+$('activeVehicle').textContent=vehicleLabel()+' • v8.5';
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.set('vehicle',next);location.href=url.href};
 if(fordLayout()){
@@ -2445,4 +2471,138 @@ function liveWorkshop(){
 
 installIssueLibrary();
 installServiceHistory();
+
+// Install last so opening help never triggers a workspace's navigation handlers.
+function installGuide(){
+ const launch=document.createElement('button');
+ launch.id='howTo';launch.textContent='How to use · Demo';launch.setAttribute('aria-haspopup','dialog');
+ document.querySelector('.topright').prepend(launch);
+ const dialog=document.createElement('dialog');
+ dialog.id='guide';dialog.setAttribute('aria-labelledby','guideTitle');
+ dialog.innerHTML=`
+ <div class="guideTop"><strong id="guideTitle">How to use the explorer</strong><button id="guideClose" autofocus>Close</button></div>
+ <div class="guideBody">
+  <div id="guideHome">
+   <div class="guideIntro">
+    <small id="guideVehicle"></small>
+    <h2>Explore your vehicle in five steps</h2>
+    <p>Open the hood, take the engine apart on screen and trace a symptom to a part. No scanner required. Your current view returns when you leave the demo.</p>
+    <button id="guideStart">Start guided demo →</button>
+   </div>
+   <h3>What would you like to do?</h3>
+   <div id="guideTopics"></div>
+   <p class="guideNote">Models and motion are illustrative. Confirm fitment and use current manufacturer service information. Work only while safely parked.</p>
+  </div>
+  <div id="guideTour" hidden>
+   <div aria-live="polite" aria-atomic="true"><small id="guideCount"></small><h2 id="guideStep"></h2><p id="guidePrompt"></p></div>
+   <div id="guideScene"></div>
+   <div id="guideTools"></div>
+   <div class="guideNav"><button id="guideExit">Guide index</button><button id="guidePrev">Back</button><button id="guideNext">Next →</button></div>
+  </div>
+ </div>`;
+ document.body.append(dialog);
+ const classic=variant==='model-t',live=!!$('liveOBD'),stage=$('stage');
+ $('guideVehicle').textContent=vehicleLabel();
+ function topic(title,...lines){
+  const section=document.createElement('details'),label=document.createElement('summary');
+  label.textContent=title;section.append(label);
+  for(const line of lines){const p=document.createElement('p');p.textContent=line;section.append(p)}
+  $('guideTopics').append(section);
+ }
+ topic('Choose a vehicle and change the view',
+  'Check the year, engine and drivetrain in the top selector. Switching reloads the page. Export recordings and keep your original logs before switching.',
+  'On a phone, open Controls to choose a preset, then Model to see it. Tap Enable orbit to rotate with a finger. Lock orbit to scroll again. On desktop, drag to orbit, Shift-drag to pan and scroll to zoom.',
+  'In Vehicle presentation, try Showroom for paint and opening panels, Cabin for the interior, Engine bay for service points or Underbody for the drivetrain. X-ray reveals hidden assemblies. Technical opens the exploded engine.');
+ topic('Find a part and see what surrounds it',
+  'Choose an assembly in Parts or the Assembly navigator, then search within it. Select a row or tap the model. Details shows the description and reference limits.',
+  'Use Open assembly to focus on a system. Isolate keeps the selected part visible. Exit isolate restores its neighbors. Hide selected and Undo hide remove and return one part. Show all clears hidden parts.',
+  'Drag Explode to separate the assembly. Peel next hides a layer. Cutaway and Labels change what is visible. Reset all resets the model view.');
+ topic('Animate the engine or follow a fluid path',
+  'Open Graphics & motion. Choose Animate engine, adjust RPM or move the crank angle slider to study the cycle. Pause to inspect a position.',
+  'Choose a Flow overlay such as coolant and look for moving dots between visible components. Set it to Off to stop. The lines explain connections and do not specify hose routing.',
+  'Animation, flow and ghosting need WebGL 2. If they are disabled, check the renderer and device support. Lower graphics quality if interaction feels slow.');
+ topic('Investigate a symptom',
+  classic?'Open Common issues and search for magneto or cooling. This vehicle predates onboard diagnostics. Record mechanical observations and any modifications.':
+  'Open Common issues. Search by symptom or enter a diagnostic code and select Match codes. Try '+(vehicleProfile().turbo?'P0299 for underboost':'P0301 for cylinder one misfire')+'. A match suggests checks and cannot confirm a failed part.',
+  'Expand a topic to review symptoms and checks. Choose a View button to locate a part or highlight related parts together. Start guided investigation opens a checklist in Service history. Record the outcome after verification.');
+ if(live)topic('Try simulated readings, live data and replay',
+  'Open Live OBD-II and select Simulated demo. These readings are synthetic. Choose Show sample on 3D model, then use Sensor labels to find mapped components. Pin a baseline to compare readings from the same source.',
+  'For real data, park safely and use a compatible serial adapter in desktop Chrome or Edge over HTTPS. Select Connect and grant access only to your adapter. This experimental interface supports generic read-only engine data. Vehicle coverage varies.',
+  'Record and export a session for later replay. Import replay JSON to step through saved samples without connecting. Stop recording and disconnect before changing vehicles.');
+ else if(!classic)topic('Use an external scan report','This truck uses an external scanner. Enter report codes in Common issues or use compatible CSV files in Workshop V3. Direct connection through this app is unavailable.');
+ topic('Manage cases and keep service records',
+  'Use Workshop V3 → Case manager to track symptoms, tests and notes. Add the profile checklist to organize an investigation.',
+  ...(!classic?['Compare datalogs accepts CSV files. Check channel mappings and units before comparing a baseline with a later log.'] : []),
+  'Service history keeps dated work, mileage and reminders. Add record saves an entry. Cases and records stay in this browser by configuration. Note which vehicle you worked on and export backups before clearing browser storage.');
+ if(variant==='rs')topic('Explore Focus RS workshop tools','Diagnostic workbench includes system routing, fault simulation and log analysis. Workshop V3 also has parts references, electrical checks and a system simulator. Simulations are educational and do not command the vehicle.');
+ const issue=vehicleIssues().find(i=>i.id===(classic?'magneto':vehicleProfile().turbo?'boost':'misfire'));
+ const target=issue&&issueTargets(issue)[0];
+ const pages=[
+  ['Showroom','Drag the model to rotate it. Select a visible part to see its name below. Try the door control to see how panels move.','Show'],
+  ['Look under the hood','The Engine bay preset opens the hood. Drag to look around the engine or select a component.','Bay'],
+  ['Separate the engine','Move Explode to see how the components fit together. In the explorer, use Parts to search within an assembly.','Tech'],
+  ['Watch the cycle',gfxActive()?'Move the crank angle through two rotations. Watch how the pistons and valves move together.':'This renderer shows a static cutaway. Drag to inspect the pistons. Switch to WebGL 2 in Graphics & motion for animation.','Tech'],
+  ['Follow a symptom',target?issue.title+' — '+target.name+' is one component to investigate. In Common issues, expand this topic for checks and other possible causes.':'Open Common issues and expand a symptom to find related parts and checks.','Tech']
+ ];
+ let snapshot=null,index=0;
+ function restore(){
+  if(!snapshot)return;
+  const saved=snapshot;snapshot=null;
+  saved.marker.replaceWith(stage);stage.dataset.touch=saved.touch;
+  ({scope,selected,hidden,history,isolated,body,cut,labels,explode,yaw,pitch,zoom,pan}=saved);
+  Object.assign(presentation,saved.view);Object.assign(gfx,saved.graphics,{last:0});
+  $('slider').value=saved.slider;$('search').value=saved.query;
+  $('guideHome').hidden=false;$('guideTour').hidden=true;
+  refreshGfx();ui();$('parts').scrollTop=saved.scroll;render();
+ }
+ function step(n){
+  index=n;
+  const [title,prompt,preset]=pages[n],tools=$('guideTools');
+  $('guideCount').textContent='STEP '+(n+1)+' OF '+pages.length;
+  $('guideStep').textContent=title;$('guidePrompt').textContent=prompt;
+  $('guidePrev').disabled=n===0;$('guideNext').textContent=n===pages.length-1?'Finish':'Next →';
+  Object.assign(gfx,{motion:false,pose:false,flow:'off',ghost:false,angle:0});
+  $('vis'+preset).click();tools.replaceChildren();
+  if(n<2){
+   const name=document.createElement('span');name.id='guidePart';name.textContent='Select a part';
+   tools.append(name);
+   if(!n){
+    const key=classic?'right':'left',toggle=document.createElement('button');
+    toggle.textContent='Open front door';toggle.onclick=()=>{presentation[key]=!presentation[key];toggle.textContent=presentation[key]?'Close front door':'Open front door';render()};
+    tools.append(toggle);
+   }
+  }else if(n===2||n===3){
+   const cycle=n===3;
+   if(cycle){explode=0;labels=false;gfx.pose=!!gfxActive();gfx.ghost=gfx.pose}
+   if(!cycle||gfx.pose){
+    const label=document.createElement('label'),input=document.createElement('input'),value=document.createElement('output');
+    input.type='range';input.min=0;input.max=cycle?719:100;input.value=cycle?0:52;
+    label.append(cycle?'Crank angle':'Explode',input,value);
+    input.oninput=()=>{if(cycle)gfx.angle=+input.value;else explode=+input.value/100;value.textContent=input.value+(cycle?'°':'%');render()};
+    tools.append(label);input.oninput();
+   }
+  }else if(target){
+   scope=target.g;selected=target.id;cut=false;explode=0;labels=false;isolated=new Set([target.id]);
+   const toggle=document.createElement('button');toggle.textContent='Show assembly';
+   toggle.onclick=()=>{isolated=isolated?null:new Set([target.id]);toggle.textContent=isolated?'Show assembly':'Isolate part';render()};
+   tools.append(toggle);
+  }
+  refreshGfx();render();dialog.scrollTop=0;
+ }
+ $('guideStart').onclick=()=>{
+  const marker=document.createComment('model position');
+  snapshot={scope,selected,hidden,history,isolated,body,cut,labels,explode,yaw,pitch,zoom,pan,marker,touch:stage.dataset.touch,
+   view:{...presentation},graphics:{...gfx},slider:$('slider').value,query:$('search').value,scroll:$('parts').scrollTop};
+  hidden=new Set();history=[];pan=[...pan];
+  stage.before(marker);$('guideScene').append(stage);stage.dataset.touch='orbit';
+  $('guideHome').hidden=true;$('guideTour').hidden=false;step(0);$('guideNext').focus({preventScroll:true});
+ };
+ $('guideExit').onclick=()=>{restore();$('guideStart').focus();dialog.scrollTop=0};
+ $('guideNext').onclick=()=>index===pages.length-1?dialog.close():step(index+1);
+ $('guidePrev').onclick=()=>step(index-1);
+ $('guideClose').onclick=()=>dialog.close();
+ dialog.onclose=()=>{restore();launch.focus({preventScroll:true})};
+ launch.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+}
+installGuide();
 </script></body></html>

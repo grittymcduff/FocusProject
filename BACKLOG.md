@@ -1,5 +1,9 @@
 # Workshop development
 
+## V8.5 • Interactive guide
+- Added the header guide and five-step model demo. Help adapts to the selected profile and scanner capabilities.
+- Next requested feature remains vehicle search and entry creation. Start with year, make and model matching, ask for trim and drivetrain where needed, and distinguish saved custom entries from verified configurations.
+
 ## V8.4 • Chevrolet Trax
 - Added the US 2017 LT AWD with its own case and journal keys. Covered proportions, four disc brakes, driven axles, turbo evidence and transmission links.
 - Follow up with year-specific engine drawings, physical adapter checks and a separate rear-drum model if FWD is added. Vehicle search remains queued.

@@ -1,6 +1,14 @@
-# Multi-Vehicle Mechanical Explorer v8.4
+# Multi-Vehicle Mechanical Explorer v8.5
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V8.5 • How to use
+
+Choose **How to use · Demo** at the top of the page. Expand a topic for help with the current profile or select **Start guided demo** to try the selected vehicle. Open a door, inspect the engine bay, move the explosion slider, scrub the engine cycle and isolate a component related to a symptom. The cycle uses a static cutaway when WebGL 2 is unavailable.
+
+Finish, Guide index, Close and Escape return the model to its previous state. The tour uses the existing renderer and does not initiate a scanner connection or write service records. The help topics cover navigation, assembly tools, graphics, troubleshooting, supported scan workflows, cases and local record backups.
+
+Run `python tests/guide-browser.py` with a local server at port 8123 or set `EXPLORER_URL`. Set `SCREEN_DIR` to an existing directory to capture tour screens.
 
 ## V8.4 • 2017 Chevrolet Trax LT AWD
 
