@@ -13,8 +13,8 @@ repo = Path(__file__).resolve().parents[1]
 with TemporaryDirectory() as folder, sync_playwright() as runtime:
     root = Path(folder)
     baseline = os.getenv('UPGRADE_FROM','v8.0')
-    assert baseline in ('v8.0','v7.7')
-    revision = 'c639e1c' if baseline == 'v7.7' else 'fcfc106'
+    assert baseline in ('v8.0','v7.7','v9.2')
+    revision = 'e841787' if baseline=='v9.2' else 'c639e1c' if baseline == 'v7.7' else 'fcfc106'
     files = ('index.html','sw.js')
     for name in files:
         (root/name).write_bytes(subprocess.check_output(['git','show',revision+':'+name],cwd=repo))

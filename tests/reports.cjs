@@ -6,7 +6,7 @@ new Function('assert',[
  part('function parseCSV(', 'function mappings('),
  part('function obdSummary(', 'const DTC_MODES'),
  part('const DTC_HINTS=', '\n'),
- part('const scanColumns=', 'const garage=installGarage()'),
+ part('const scanUnits=', 'const garage=installGarage()'),
  `
  const header='Engine RPM,STFT (%),LTFT (%),Coolant Temp (F),Vehicle Speed (km/h),Fuel Control Status,Data source,Selected vehicle profile';
  const csv=[header,...[800,801,810,1800,1900,2000].map(n=>[n,n<1000?16:-1,5,194,0,'Closed loop','SYNTHETIC DEMO','rs'].join(','))].join('\\n');

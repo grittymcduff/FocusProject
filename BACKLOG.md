@@ -1,5 +1,11 @@
 # Workshop development
 
+## V10.0 • Connected workshop release
+- Added recording charts with sample selection, report download, case creation and maintenance drafts. Service records now support optional USD costs, with totals and highest recorded mileage. Existing schemas retain optional fields and existing keys.
+- Verified the V9.2 offline upgrade with a populated service record. Regression tests cover 16 configurations. Chromium checks include navigation, simulated CSV replay, sensor and issue links, chart scrubbing, case and maintenance transfers, backups and record conflicts.
+- Follow-up work includes physical-device performance measurements, hardware compatibility checks, browser coverage beyond Chromium, user-controlled conflict resolution, vehicle photos and document storage.
+- Continue onboarding verified vehicle diagnostics ahead of higher-detail graphics. Require references for manufacturer data and keep illustrative geometry labeled.
+
 ## V10 • Workspace
 - Five destinations, desktop panel toggle, mobile bottom navigation, fullscreen and cross-vehicle search. Chromium tested navigation and model sizing at four widths.
 

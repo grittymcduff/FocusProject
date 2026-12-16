@@ -119,6 +119,14 @@ main[hidden],main [hidden]{display:none!important}
  #sensorOverlayStatus{width:100%;text-align:center}
 }
 /* V10 workspace */
+.scanSummary,.trend{padding:13px;border:1px solid #335977;border-radius:9px;background:#12273a;color:#c5eaff;margin:10px 0}
+.trend canvas{height:auto;cursor:default;touch-action:pan-y}
+#garage .trend input{padding:0;min-height:34px}
+#garage #scanResult p{color:#d0dfec}
+#garage .scanSummary p{margin:4px 0}
+#garage #scanResult button{min-height:44px}
+#garage #reportCase{background:#145375}
+
 header{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;gap:10px 18px;padding:12px 18px 0;background:#101923;border-bottom:1px solid #354655}
 header h1{font-size:16px;letter-spacing:.035em}
 #activeVehicle{display:block;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
@@ -178,7 +186,7 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v9.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2193,7 +2201,8 @@ function validateServiceBook(data,id){
  if(e.mileage!==null&&(!Number.isInteger(e.mileage)||e.mileage<0||e.mileage>10000000))throw Error('Invalid mileage');
  if(!SERVICE_TYPES.includes(e.type)||typeof e.title!=='string'||!e.title.trim()||e.title.length>140||typeof e.notes!=='string'||e.notes.length>6000)throw Error('Invalid entry content');
  let due=e.due??null;if(due!==null&&(!Number.isInteger(due)||due<0||due>10000000||e.mileage!==null&&due<e.mileage))throw Error('Invalid next-due mileage');
- return {id:e.id,date:e.date,mileage:e.mileage,type:e.type,title:e.title.trim(),notes:e.notes,due,issueId:typeof e.issueId==='string'&&Object.hasOwn(ISSUE_LIBRARY,e.issueId)?e.issueId:null};
+ if(e.cents!=null&&(!Number.isSafeInteger(e.cents)||e.cents<0||e.cents>100000000000))throw Error('Invalid cost');
+ return {id:e.id,date:e.date,mileage:e.mileage,...(e.cents!=null?{cents:e.cents}:{}),type:e.type,title:e.title.trim(),notes:e.notes,due,issueId:typeof e.issueId==='string'&&Object.hasOwn(ISSUE_LIBRARY,e.issueId)?e.issueId:null};
  })};
 }
 function mergeServiceBooks(base,incoming){
@@ -2212,7 +2221,7 @@ function guidedSteps(item){
 }
 let openServiceGuide=null;
 function installServiceHistory(){
- const root=document.createElement('section');root.id='serviceHistory';root.hidden=true;root.innerHTML='<div class="issueHead"><h2>Maintenance & diagnostic journal</h2><button id="serviceBack">Back to model</button></div><p id="serviceProfile"></p><p class="issueNotice">Records stay in this browser. Opening a saved garage vehicle gives it separate records. The catalog view keeps shared records by configuration. Mileage reminders are user-entered, not manufacturer intervals. Export a backup before clearing browser data.</p><div class="serviceCard"><h3>Record service or inspection</h3><div class="serviceGrid"><label>Date <input id="serviceDate" type="date"></label><label>Odometer (miles) <input id="serviceMileage" type="number" min="0" max="10000000" step="1"></label><label>Category <select id="serviceType"></select></label><label>Next due (miles, optional) <input id="serviceDue" type="number" min="0" max="10000000" step="1"></label></div><label>Title <input id="serviceTitle" maxlength="140"></label><label>Notes / parts / findings <textarea id="serviceNotes" maxlength="6000" rows="5"></textarea></label><button id="serviceSave">Add record</button><button id="serviceCancel">Cancel edit</button></div><div id="serviceGuide" class="serviceCard" hidden><h3 id="serviceGuideTitle"></h3><div id="serviceSteps"></div><button id="serviceUseGuide">Copy checklist results into draft</button><p class="muted">A checklist is a record of your observations, not an automated diagnosis or a substitute for service instructions.</p></div><div class="serviceCard"><div class="serviceGrid"><label>Current odometer for reminders <input id="serviceCurrent" type="number" min="0" max="10000000" step="1"></label><label>Search history <input id="serviceSearch" type="search"></label></div><button id="serviceExport">Export history JSON</button><label>Merge backup <input id="serviceImport" type="file" accept=".json,application/json"></label><p id="serviceStatus" role="status"></p><div id="serviceRows"></div></div>';
+ const root=document.createElement('section');root.id='serviceHistory';root.hidden=true;root.innerHTML='<div class="issueHead"><h2>Maintenance & diagnostic journal</h2><button id="serviceBack">Back to model</button></div><p id="serviceProfile"></p><div id="serviceTotals" class="scanSummary"></div><p class="issueNotice">Records stay in this browser. Opening a saved garage vehicle gives it separate records. The catalog view keeps shared records by configuration. Mileage reminders are user-entered, not manufacturer intervals. Export a backup before clearing browser data.</p><div class="serviceCard"><h3>Record service or inspection</h3><div class="serviceGrid"><label>Date <input id="serviceDate" type="date"></label><label>Odometer (miles) <input id="serviceMileage" type="number" min="0" max="10000000" step="1"></label><label>Cost (USD, optional) <input id="serviceCost" type="number" min="0" step="0.01"></label><label>Category <select id="serviceType"></select></label><label>Next due (miles, optional) <input id="serviceDue" type="number" min="0" max="10000000" step="1"></label></div><label>Title <input id="serviceTitle" maxlength="140"></label><label>Notes / parts / findings <textarea id="serviceNotes" maxlength="6000" rows="5"></textarea></label><button id="serviceSave">Add record</button><button id="serviceCancel">Cancel edit</button></div><div id="serviceGuide" class="serviceCard" hidden><h3 id="serviceGuideTitle"></h3><div id="serviceSteps"></div><button id="serviceUseGuide">Copy checklist results into draft</button><p class="muted">A checklist is a record of your observations, not an automated diagnosis or a substitute for service instructions.</p></div><div class="serviceCard"><div class="serviceGrid"><label>Current odometer for reminders <input id="serviceCurrent" type="number" min="0" max="10000000" step="1"></label><label>Search history <input id="serviceSearch" type="search"></label></div><button id="serviceExport">Export history JSON</button><label>Merge backup <input id="serviceImport" type="file" accept=".json,application/json"></label><p id="serviceStatus" role="status"></p><div id="serviceRows"></div></div>';
  document.body.append(root);
  let css=document.createElement('style');css.textContent='#serviceHistory[hidden],#serviceHistory [hidden]{display:none!important}#serviceHistory{max-width:1050px;margin:auto;padding:16px}#serviceHistory label{display:flex;flex-direction:column;gap:4px;margin:8px 0;min-width:0}#serviceHistory input,#serviceHistory select,#serviceHistory textarea{width:100%;max-width:100%;font:inherit;color:#e7edf4;background:#202b37;border:1px solid #3b4b5d;border-radius:6px;padding:8px;box-sizing:border-box}#serviceHistory button{min-height:44px;margin:4px}.serviceCard{padding:14px;background:#151e28;border:1px solid #344657;border-radius:8px;margin:12px 0;overflow-wrap:anywhere}.serviceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.serviceEntry{padding:12px 0;border-top:1px solid #344657}.serviceEntry p{white-space:pre-wrap}@media(max-width:560px){.serviceGrid{grid-template-columns:1fr}}';document.head.append(css);
  const main=document.querySelector('main'),launch=document.createElement('button');launch.id='serviceLaunch';launch.textContent='Service history';document.querySelector('.topright').prepend(launch);
@@ -2222,11 +2231,18 @@ function installServiceHistory(){
  try{storedRaw=localStorage.getItem(serviceStorageKey(variant)+recordSuffix);if(storedRaw)book=validateServiceBook(JSON.parse(storedRaw),variant)}catch(e){storageOK=false;status('Local history could not be read. Stored data is preserved; export/recovery may be needed. '+e.message)}
  function persist(next){if(!storageOK)throw Error('Existing local storage is unavailable; no overwrite attempted.');let key=serviceStorageKey(variant)+recordSuffix;if(localStorage.getItem(key)!==storedRaw)throw Error('History changed in another tab. Export or copy your draft and reload before saving.');let raw=JSON.stringify(next);localStorage.setItem(key,raw);storedRaw=raw;book=next}
  function fieldInt(id){let raw=$(id).value;return raw===''?null:Number(raw)}
- function clearDraft(){editId=null;issueId=null;$('serviceDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('serviceMileage').value='';$('serviceDue').value='';$('serviceType').value='Maintenance';$('serviceTitle').value='';$('serviceNotes').value='';$('serviceSave').textContent='Add record'}
- function draw(){let rows=$('serviceRows');rows.replaceChildren();let q=$('serviceSearch').value.toLowerCase().trim(),current=fieldInt('serviceCurrent');for(let e of [...book.entries].sort((a,b)=>b.date.localeCompare(a.date))){if(q&&!JSON.stringify(e).toLowerCase().includes(q))continue;let card=document.createElement('div');card.className='serviceEntry';let h=document.createElement('strong');h.textContent=e.date+' • '+e.type+' • '+e.title;let p=document.createElement('p');p.textContent=(e.mileage===null?'Mileage not recorded':e.mileage.toLocaleString()+' mi')+(e.due===null?'':' · Next due '+e.due.toLocaleString()+' mi'+(Number.isInteger(current)&&current>=0&&current>=e.due?' · Due / past due':''))+'\n'+e.notes;card.append(h,p);let edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editId=e.id;issueId=e.issueId;$('serviceDate').value=e.date;$('serviceMileage').value=e.mileage??'';$('serviceDue').value=e.due??'';$('serviceType').value=e.type;$('serviceTitle').value=e.title;$('serviceNotes').value=e.notes;$('serviceSave').textContent='Save changes';$('serviceDate').focus()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete this local service entry?'))return;try{persist({...book,entries:book.entries.filter(x=>x.id!==e.id)});if(editId===e.id)clearDraft();draw();status('Entry deleted.')}catch(err){status(err.message)}};card.append(edit,del);rows.append(card)}if(!rows.children.length){let p=document.createElement('p');p.textContent='No matching service records.';rows.append(p)}}
+ function clearDraft(){editId=null;issueId=null;$('serviceCost').value='';$('serviceDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('serviceMileage').value='';$('serviceDue').value='';$('serviceType').value='Maintenance';$('serviceTitle').value='';$('serviceNotes').value='';$('serviceSave').textContent='Add record'}
+ function draw(){let rows=$('serviceRows');rows.replaceChildren();let q=$('serviceSearch').value.toLowerCase().trim(),current=fieldInt('serviceCurrent');
+ const priced=book.entries.filter(e=>e.cents!=null),miles=book.entries.filter(e=>e.mileage!=null);
+ const usd=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+ const high=miles.length?Math.max(...miles.map(e=>e.mileage)):null;
+ $('serviceTotals').textContent=[book.entries.length+' records',high===null?'No mileage logged':'Highest odometer '+high.toLocaleString()+' mi',priced.length?usd(priced.reduce((total,e)=>total+e.cents,0))+' across '+priced.length+' priced records':'No costs entered'].join(' · ');
+ for(let e of [...book.entries].sort((a,b)=>b.date.localeCompare(a.date))){if(q&&!JSON.stringify(e).toLowerCase().includes(q))continue;let card=document.createElement('div');card.className='serviceEntry';let h=document.createElement('strong');h.textContent=e.date+' • '+e.type+' • '+e.title+(e.cents!=null?' · '+usd(e.cents):'');let p=document.createElement('p');p.textContent=(e.mileage===null?'Mileage not recorded':e.mileage.toLocaleString()+' mi')+(e.due===null?'':' · Next due '+e.due.toLocaleString()+' mi'+(Number.isInteger(current)&&current>=0&&current>=e.due?' · Due / past due':''))+'\n'+e.notes;card.append(h,p);let edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editId=e.id;issueId=e.issueId;$('serviceCost').value=e.cents==null?'':(e.cents/100).toFixed(2);$('serviceDate').value=e.date;$('serviceMileage').value=e.mileage??'';$('serviceDue').value=e.due??'';$('serviceType').value=e.type;$('serviceTitle').value=e.title;$('serviceNotes').value=e.notes;$('serviceSave').textContent='Save changes';$('serviceDate').focus()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete this local service entry?'))return;try{persist({...book,entries:book.entries.filter(x=>x.id!==e.id)});if(editId===e.id)clearDraft();draw();status('Entry deleted.')}catch(err){status(err.message)}};card.append(edit,del);rows.append(card)}if(!rows.children.length){let p=document.createElement('p');p.textContent='No matching service records.';rows.append(p)}}
  function show(){if(vehicleActivity.live){alert('Disconnect the adapter or stop the demo before opening the journal.');return false}for(let id of ['wb','v3','liveOBD','issueLibrary']){let x=$(id);if(x)x.hidden=true}main.hidden=true;root.hidden=false;$('serviceProfile').textContent=$('activeVehicle').textContent;draw();window.scrollTo(0,0);return true}
  launch.onclick=show;$('serviceBack').onclick=()=>{root.hidden=true;main.hidden=false;render()};$('serviceCancel').onclick=clearDraft;$('serviceCurrent').oninput=draw;$('serviceSearch').oninput=draw;
- $('serviceSave').onclick=()=>{try{let id=editId||(globalThis.crypto?.randomUUID?.()||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2));let entry={id,date:$('serviceDate').value,mileage:fieldInt('serviceMileage'),type:$('serviceType').value,title:$('serviceTitle').value,notes:$('serviceNotes').value,due:fieldInt('serviceDue'),issueId};let next=validateServiceBook({...book,entries:[...book.entries.filter(x=>x.id!==id),entry]},variant);persist(next);clearDraft();draw();status('Saved locally.')}catch(e){status('Not saved: '+e.message)}};
+ $('serviceSave').onclick=()=>{try{let id=editId||(globalThis.crypto?.randomUUID?.()||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2));const cost=$('serviceCost');
+ if(!cost.validity.valid)throw Error('Use a nonnegative amount with at most two decimals.');
+ let entry={id,cents:cost.value===''?null:Math.round(Number(cost.value)*100),date:$('serviceDate').value,mileage:fieldInt('serviceMileage'),type:$('serviceType').value,title:$('serviceTitle').value,notes:$('serviceNotes').value,due:fieldInt('serviceDue'),issueId};let next=validateServiceBook({...book,entries:[...book.entries.filter(x=>x.id!==id),entry]},variant);persist(next);clearDraft();draw();status('Saved locally.')}catch(e){status('Not saved: '+e.message)}};
  $('serviceExport').onclick=()=>{if(!storageOK){status('Existing history could not be read; no backup generated.');return}let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(book,null,2)],{type:'application/json'}));a.href=url;a.download=variant+'-service-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  $('serviceImport').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>15*1024*1024)throw Error('File exceeds 15 MB');let incoming=validateServiceBook(JSON.parse(await file.text()),variant),next=mergeServiceBooks(book,incoming);persist(next);draw();status('Backup merged; no existing entries overwritten.')}catch(err){status('Import failed: '+err.message)}finally{e.target.value=''}};
  openServiceGuide=item=>{if(!show())return;activeGuide=item;$('serviceGuide').hidden=false;$('serviceGuideTitle').textContent='Guided investigation • '+item.title;let steps=$('serviceSteps');steps.replaceChildren();for(let [i,s] of guidedSteps(item).entries()){let row=document.createElement('div'),title=document.createElement('strong'),p=document.createElement('p'),select=document.createElement('select'),note=document.createElement('textarea');title.textContent=(i+1)+'. '+s.title;p.textContent=s.text;select.setAttribute('aria-label','Result for '+s.title);for(let result of CHECK_RESULTS)select.append(new Option(result,result));note.placeholder='Observation / measured value / unit';note.rows=2;note.maxLength=700;row.className='serviceEntry';row.append(title,p,select,note);steps.append(row)}};
@@ -2275,6 +2291,37 @@ function garageNavigate(car,beforeSwitch){
  if(car)url.searchParams.set('garage',car.id);else url.searchParams.delete('garage');
  location.href=url.href;
 }
+function scanTrend(rows,el){
+ const box=el('section',''),channel=el('select',''),caption=el('p',''),plot=el('canvas',''),cursor=el('input','');
+ box.className='trend';channel.id='trendChannel';channel.setAttribute('aria-label','Chart channel');
+ for(const [key,label] of Object.entries(scanUnits))if(rows.some(r=>Number.isFinite(r[key])))channel.add(new Option(label,key));
+ if(!channel.length)return box;
+ cursor.type='range';cursor.min=0;cursor.max=rows.length-1;cursor.value=0;
+ cursor.setAttribute('aria-label','Sample number');plot.width=740;plot.height=162;
+ box.append(el('h3','Recording by sample'),channel,plot,cursor,caption);
+ function draw(){
+  const key=channel.value,n=+cursor.value,ctx=plot.getContext('2d');
+  let min=Infinity,max=-Infinity;
+  for(const r of rows)if(Number.isFinite(r[key])){min=Math.min(min,r[key]);max=Math.max(max,r[key])}
+  const x=i=>10+720*i/Math.max(1,rows.length-1);
+  const y=v=>max===min?81:148-134*(v-min)/(max-min);
+  ctx.clearRect(0,0,740,162);ctx.fillStyle='#2d4052';
+  for(const line of [14,81,148])ctx.fillRect(0,line,740,1);
+  ctx.lineWidth=3;ctx.strokeStyle='#72dcff';ctx.fillStyle='#72dcff';ctx.beginPath();
+  let gap=true;
+  rows.forEach((row,i)=>{
+   const v=row[key];
+   if(!Number.isFinite(v)){gap=true;return}
+   if(gap){ctx.moveTo(x(i),y(v));ctx.fillRect(x(i)-3,y(v)-3,6,6)}else ctx.lineTo(x(i),y(v));
+   gap=false;
+  });
+  ctx.stroke();ctx.fillStyle='#ffc474';ctx.fillRect(x(n)-1,0,3,162);
+  const value=rows[n][key];
+  caption.textContent='Sample '+(n+1)+' of '+rows.length+' · '+scanUnits[key]+' · '+(Number.isFinite(value)?value.toFixed(2):'Missing')+'\nRecorded range '+min.toFixed(2)+' to '+max.toFixed(2);
+  cursor.setAttribute('aria-valuetext',caption.textContent);
+ }
+ channel.onchange=cursor.oninput=draw;draw();return box;
+}
 function installScanReport(car,initial,saveNote,el,button){
  const panel=$('garageAnalysis'),profile=VEHICLES[car.profile];
  if(car.profile==='model-t'){
@@ -2301,19 +2348,50 @@ function installScanReport(car,initial,saveNote,el,button){
   if(!scan){out.textContent='Choose another file or clear the import.';return}
   try{
    const result=explainScan(codes.value,symptom.value,scan,profile);
-   const text=car.name+'\n'+result.lines.join('\n');
+   const text=(car.alias?car.alias+' · ':'')+car.name+(car.id?' #'+car.id.slice(0,6):'')+'\n'+result.lines.join('\n');
    const heading=el('h3','What the readings suggest');
    const divider=result.lines.findIndex(line=>line.startsWith('Suggested checks'));
    const observations=result.lines.slice(0,divider);
    const checks=result.lines.slice(divider+1,-1);
    const measurements=observations.filter(line=>line.endsWith(' samples)'));
    out.append(heading);
-   for(const line of observations.filter(line=>!measurements.includes(line)))out.append(el('p',line));
+   const title=(result.codes.join(', ')||(symptom.value&&symptom.selectedOptions[0]?.textContent)||'Recording').slice(0,90);
+   const summary=el('div','');summary.className='scanSummary';
+   summary.append(el('strong',scan.source),el('p',scan.rows.length?scan.rows.length+' samples · '+scan.warnings.length+' data warnings':'No recorded samples · Based on your inputs'));
+   out.append(summary);
+   const download=button('Download report',()=>{
+    const a=el('a','');
+    a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    a.download='diagnostic-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   });
+   out.append(download);
+   if(profile?.id===variant&&(car.id||null)===(activeCar?.id||null)){
+    const start=button('Start case',()=>{
+     if(vehicleActivity.live)return alert('Disconnect or stop the demo first.');
+     if(text.length>15000)return alert('Report too long for a case. Download a copy instead.');
+     $('garage').close();$('casesNav').click();$('v3New').click();
+     for(const [id,value] of [['v3Title','Scan · '+title],['v3Symptoms',text]]){
+      $(id).value=value;$(id).dispatchEvent(new Event('input'));
+     }
+    });
+    start.id='reportCase';out.append(start);
+    const maintain=button('Add to maintenance',()=>{
+     if(vehicleActivity.live)return alert('Disconnect or stop the demo first.');
+     if(text.length>6000)return alert('Report too long for a service entry. Download a copy instead.');
+     if(($('serviceTitle').value||$('serviceNotes').value||$('serviceMileage').value||$('serviceDue').value)&&!confirm('Replace the current unsaved maintenance draft?'))return;
+     $('garage').close();$('serviceLaunch').click();$('serviceCancel').click();
+     $('serviceType').value='Diagnostic';$('serviceTitle').value='Scan · '+title;$('serviceNotes').value=text;
+     $('serviceTitle').focus();
+    });
+    maintain.id='reportService';out.append(maintain);
+   }
+   for(const line of observations.slice(1).filter(line=>!measurements.includes(line)))out.append(el('p',line));
    out.append(el('h3','What to check next'));
    const steps=el('ol','');
    for(const check of checks)steps.append(el('li',check));
    out.append(steps,el('p',result.lines.at(-1)));
    if(measurements.length){
+    out.append(scanTrend(scan.rows,el));
     const ranges=el('details','');
     ranges.append(el('summary','Review channel ranges'),el('p',measurements.join('\n')));
     out.append(ranges);
@@ -2538,6 +2616,7 @@ function installGarage(){
  function detail(car,initial){
   current=car;
   $('garageList').hidden=true;$('garageDetail').hidden=false;
+  $('garageTitle').textContent=car.id?'My garage':'Interpret codes / CSV';
   $('garageRename').hidden=$('garageRemove').hidden=!car.id;
   $('garageRename').onclick=()=>{
    const alias=prompt('Vehicle nickname',car.alias);
@@ -2574,6 +2653,11 @@ function installGarage(){
    }
   }
   if(car.profile&&car.id&&car.name!==vehicleLabel(VEHICLES[car.profile]))$('garageStatus').textContent+=' Linked to '+vehicleLabel(VEHICLES[car.profile])+'.';
+  if(car.profile){
+   const p=VEHICLES[car.profile];
+   const level=p.id==='model-t'?'Mechanical observations only':p.id==='f150'?'External scanner reports only':'Generic screening and experimental read-only live tools';
+   $('garageStatus').textContent+=' '+level+' · '+vehicleIssues(p).length+' issue topics. Check vehicle applicability.';
+  }
   if(car.profile&&car.id)actions.append(button('Open model and workshop',()=>garageNavigate(car)));
   if(car.id)drawJournal();
   $('garageAnalysis').replaceChildren();installScanReport(car,initial,saveNote,el,button);
@@ -2637,7 +2721,7 @@ function installGarage(){
   if(markRemoved(car,true))list();
  }
  function list(){
-  current=null;$('garageList').hidden=false;$('garageDetail').hidden=true;
+  $('garageTitle').textContent='My garage';current=null;$('garageList').hidden=false;$('garageDetail').hidden=true;
   const out=$('savedCars'),removed=$('removedCars');
   removed.replaceChildren();$('removedGroup').hidden=true;
   out.replaceChildren();matches();
@@ -2671,7 +2755,11 @@ function installGarage(){
  quick.id='scanLaunch';
  if(variant!=='model-t')launch.after(quick);
  if(activeCar)$('savedCars').before(button('Current vehicle journal',()=>detail(activeCar)));
- return {inspect};
+ return {inspect,openSaved(car){
+  if(current?.id&&$('garageNote').value.trim()&&!confirm('Discard this unsaved note?'))return;
+  const saved=garageRead(car.id);
+  if(saved){detail(saved);dialog.showModal()}
+ }};
 
 }
 
@@ -2694,7 +2782,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v9.2';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.0';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -2837,7 +2925,11 @@ function v3Model(load,vacuum,bias,restriction){
  let cases=[],activeId=null;try{let raw=JSON.parse(localStorage.getItem(storageKey)||'null');if(raw&&Array.isArray(raw.cases)){cases=raw.cases.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&Array.isArray(x.tests));activeId=raw.activeId}}catch(e){}
  if(!cases.length)cases=[blank()];if(!cases.some(c=>c.id===activeId))activeId=cases[0].id;
  const current=()=>cases.find(c=>c.id===activeId);
- function save(){current().updated=new Date().toISOString();try{localStorage.setItem(storageKey,JSON.stringify({cases,activeId}));q('v3Saved').textContent='Saved locally • '+new Date().toLocaleTimeString()}catch(e){q('v3Saved').textContent='Browser storage unavailable; export this case to retain it.'}}
+ let lastCases;
+ try{lastCases=localStorage.getItem(storageKey)}catch{}
+ function save(){current().updated=new Date().toISOString();try{
+  if(localStorage.getItem(storageKey)!==lastCases){q('v3Saved').textContent='Cases changed outside this workspace. Export your draft and reload before saving.';return}
+  const next=JSON.stringify({cases,activeId});localStorage.setItem(storageKey,next);lastCases=next;q('v3Saved').textContent='Saved locally • '+new Date().toLocaleTimeString()}catch(e){q('v3Saved').textContent='Browser storage unavailable; export this case to retain it.'}}
  function drawCase(){let c=current(),sel=q('v3CaseSelect');sel.replaceChildren();for(let item of cases)sel.add(new Option(item.title||'Untitled',item.id));sel.value=c.id;for(let [key,el] of [['title','v3Title'],['vehicle','v3Vehicle'],['symptoms','v3Symptoms'],['mods','v3Mods'],['status','v3Status']])q(el).value=c[key]||'';drawTests();try{q('v3Saved').textContent=localStorage.getItem(storageKey)?'Local case storage available.':'New case — changes save locally.'}catch(e){q('v3Saved').textContent='Browser storage unavailable; export to retain case.'}}
  function progress(){let t=current().tests;q('v3Progress').textContent=t.filter(x=>x.state!=='Pending').length+' of '+t.length+' tests recorded.'}
  function drawTests(){let root=q('v3Tests');root.replaceChildren();current().tests.forEach((t,i)=>{let row=mk('div');row.className='v3test';let bar=mk('div');bar.className='v3bar';let title=mk('input');title.type='text';title.value=t.name;title.setAttribute('aria-label','Test name');title.oninput=()=>{t.name=title.value;save()};let select=mk('select');for(let s of ['Pending','Pass','Fail','Inconclusive','Completed'])select.add(new Option(s,s));select.value=t.state;select.onchange=()=>{t.state=select.value;save();progress()};let del=mk('button','Remove');del.onclick=()=>{current().tests.splice(i,1);save();drawTests()};let note=mk('textarea');note.rows=2;note.placeholder='Readings, conditions, findings';note.value=t.note;note.oninput=()=>{t.note=note.value;save()};bar.append(title,select,del);row.append(bar,note);root.append(row)});progress()}
@@ -3115,7 +3207,7 @@ function installGuide(){
  topic('Investigate a symptom',
   classic?'Open Common issues and search for magneto or cooling. This vehicle predates onboard diagnostics. Record mechanical observations and any modifications.':
   'Open Common issues. Search by symptom or enter a diagnostic code and select Match codes. Try '+(vehicleProfile().turbo?'P0299 for underboost':'P0301 for cylinder one misfire')+'. A match suggests checks and cannot confirm a failed part.',
-  'Expand a topic to review symptoms and checks. Choose a View button to locate a part or highlight related parts together. Start guided investigation opens a checklist in Service history. Record the outcome after verification.');
+  'Expand a topic to review symptoms and checks. Choose a View button to locate a part or highlight related parts together. Start guided investigation opens a checklist in Maintenance. Record the outcome after verification.');
  if(live)topic('Try simulated readings, live data and replay',
   'Open Live data and select Simulated demo. These readings are synthetic. Choose Show sample on 3D model, then use Sensor labels to find mapped components. Pin a baseline to compare readings from the same source.',
   'For real data, park safely and use a compatible serial adapter in desktop Chrome or Edge over HTTPS. Select Connect and grant access only to your adapter. This experimental interface supports generic read-only engine data. Vehicle coverage varies.',
@@ -3197,6 +3289,7 @@ function installGuide(){
 }
 installGuide();
 // Interpret only identified channels. Keep missing samples distinct from zeros.
+const scanUnits={rpm:'Engine RPM',ect:'Coolant °C',st:'Short-term correction %',lt:'Long-term correction %',map:'Manifold absolute kPa',baro:'Atmospheric kPa',voltage:'Module V',rail:'Rail gauge kPa',railAbs:'Rail absolute kPa',throttle:'Throttle %',purge:'Purge command %',load:'Calculated load %',iat:'Intake air °C'};
 const scanColumns={
  rpm:/^(?:engine )?rpm(?: \(rpm\))?$|^engine speed \(rpm\)$/i,
  st:/^(?:stft|short term fuel trim)(?: ?(?:b|bank ?)1)?(?: \(%\)| %|%)$/i,
@@ -3288,7 +3381,7 @@ function explainScan(input,symptom,scan,profile){
  if(Object.hasOwn(checks,symptom))add(symptom,'reported symptom');
  if(rows.length){
   lines.push(rows.length+' samples. Ranges below describe the log, not factory limits.');
-  for(const [key,name] of Object.entries({rpm:'Engine RPM',ect:'Coolant °C',st:'Short-term correction %',lt:'Long-term correction %',map:'Manifold absolute kPa',baro:'Atmospheric kPa',voltage:'Module V',rail:'Rail gauge kPa',railAbs:'Rail absolute kPa',throttle:'Throttle %',purge:'Purge command %',load:'Calculated load %',iat:'Intake air °C'})){
+  for(const [key,name] of Object.entries(scanUnits)){
    let lo=Infinity,hi=-Infinity,n=0;
    for(const row of rows)if(Number.isFinite(row[key])){lo=Math.min(lo,row[key]);hi=Math.max(hi,row[key]);n++}
    if(n)lines.push(name+' · '+lo.toFixed(1)+' to '+hi.toFixed(1)+' ('+n+' samples)');
@@ -3318,6 +3411,8 @@ const garage=installGarage();
 const explorerHighlights={
  "features":[
   ["Find your vehicle","Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model."],
+  ["Navigate the workshop","Choose Explore for the interactive model, Diagnose for codes, issues, cases and comparisons, Live data for supported connections and Maintenance for service records and costs. Search also finds saved vehicles. The last catalog workspace reopens on an unqualified visit."],
+  ["Back up records","My garage → Backup and restore downloads garage vehicles, journals, service entries and cases. Restore adds missing records and stops on conflicts. Export live recordings separately."],
   ["Keep a personal garage","Give identical cars different nicknames. Remove or restore individual entries without losing records. Save notes and interpreted reports, export a journal and link a custom entry to a catalog vehicle later. Open a linked car for separate cases and service records."],
   ["Explore the whole vehicle","Orbit, pan and zoom. Try Showroom, Engine bay, Cabin, Underbody, X-ray and Technical views. Change paint and open available doors, hoods and tailgates. Share a link to a vehicle and preset."],
   ["Take an assembly apart","Search components, select them on the model, read their descriptions and open assemblies. Isolate, hide or restore parts. Use cutaways, labels, Explode and Peel next to see what sits underneath."],
@@ -3329,6 +3424,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["10.0","Connected workshop","Five destinations bring together exploration, diagnosis, live data, maintenance and the garage. Search parts, vehicles, symptoms or codes. Review recordings by sample and transfer reports to cases or maintenance drafts. Save costs, rename vehicles and back up garage records."],
   ["9.2","Remove and restore vehicles","Remove a saved vehicle from the list or its detail page. Short IDs distinguish duplicates. Restore it under Removed vehicles with its saved records intact."],
   ["9.1","Animation and feature guide","The engine runs on first load with WebGL 2. Stop or restart it beside Sensor labels. Explicit view links and reduced-motion preferences keep their starting view. What’s new brings the feature summary and release history together."],
   ["9.0","Personal garage and diagnostic reports","Added vehicle search, optional VIN decoding, custom entries, per-car journals and links to catalog models. Codes, symptoms and scanner logs now lead to plain-language findings, suggested checks and mapped readings."],
@@ -3352,7 +3448,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V9.2</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.0</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>
@@ -3434,6 +3530,7 @@ function installWorkspace(){
  $('reset').textContent='Reset view';
  bar.append(compact,$('reset'),expand);$('view').prepend(bar);
  if(!mobileQuery.matches)$('visualPanel').open=false;
+ if(!document.fullscreenEnabled)expand.hidden=true;
  mobileQuery.addEventListener?.('change',()=>{main.classList.remove('compact');compact.textContent='Hide panels';$('visualPanel').open=mobileQuery.matches});
  new ResizeObserver(()=>document.documentElement.style.setProperty('--head',header.offsetHeight+'px')).observe(header);
  new ResizeObserver(()=>{if(!main.hidden)render()}).observe($('stage'));
@@ -3446,6 +3543,7 @@ function installWorkspace(){
  for(const el of [center,$('garage'),...routes.map(([id])=>$(id))])if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden','open']});
  mark();
  const note=make('p',vehicleLabel());center.append(note);
+ if(!live.isConnected||live.disabled)center.append(make('p',variant==='model-t'?'Mechanical observations only. No electronic diagnostics.':'Use an external scanner report. Direct connection unavailable.'));
  function tool(node,title,hint){
   if(!node)return;
   node.textContent=title;node.append(make('small',hint));
@@ -3479,6 +3577,12 @@ function installWorkspace(){
   if($('scanLaunch')&&/^[pcbu][0-3][0-9a-f]{3}$/i.test(q))add('Interpret '+q.toUpperCase(),()=>{
    $('scanLaunch').click();if($('garage').open&&$('scanCodes')){$('scanCodes').value=q.toUpperCase();$('scanExplain').click()}
   });
+  try{
+   for(const key of Object.keys(localStorage))if(key.startsWith(garagePrefix)){
+    const car=garageRead(key.slice(garagePrefix.length));
+    if(car&&match(car.alias+' '+car.name))add('My garage · '+car.alias+' '+car.name+' #'+car.id.slice(0,6),()=>garage.openSaved(car));
+   }
+  }catch{}
   for(const i of vehicleIssues().filter(i=>match(i.title+' '+i.symptoms)).slice(0,4))add('Issue · '+i.title,()=>{
    $('issueSearch').value=i.title;$('issueLaunch').click();
    const row=$('issueRows').querySelector('details');if(row)row.open=true;
@@ -3488,7 +3592,7 @@ function installWorkspace(){
    if(mobileQuery.matches)document.querySelector('#mobileNav [data-mobile-tab="details"]').click();
   });
   for(const profile of garageMatches(q).slice(0,10))add('Catalog · '+vehicleLabel(profile),()=>{
-   if(profile.id===variant)explore();else{selection.value=profile.id;selection.onchange()}
+   if(profile.id===variant){if(activeCar)garageNavigate(null);else explore()}else{selection.value=profile.id;selection.onchange()}
   });
   if(!results.children.length)results.append(make('p','No matches. Try a shorter term or add a vehicle in My garage.'));
  }

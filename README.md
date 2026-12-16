@@ -1,6 +1,20 @@
-# Multi-Vehicle Mechanical Explorer v9.2
+# Multi-Vehicle Mechanical Explorer v10.0
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.0 • Connected workshop
+
+- **My garage** lists saved vehicles first. Give identical vehicles different nicknames. Selecting an exact duplicate asks for confirmation. Use **Open model and workshop** to work with its private history. The root URL remembers the last opened configuration in this browser. Explicit vehicle links take precedence.
+- **Explore** keeps the engine and sensor controls together. Hide desktop sidebars, use fullscreen in supported browsers, or open Controls on a phone. Search finds saved cars, catalog profiles, components, issue descriptions and five-character trouble codes.
+- **Diagnose** brings together Interpret codes / CSV, Common issues, Case manager, Compare recordings, workshop references and supported simulators. The sample is simulated. Select a chart channel and scrub by sample index. Gaps represent missing readings. Recorded ranges are descriptive. Interpretations require confirmation against vehicle-specific service information.
+- **Live data** opens the existing read-only tools on compatible profiles. The Model T and 1996 F-150 have no direct adapter connection here.
+- **Maintenance** shows a service timeline, mileage reminders and optional expenses in USD. Totals include only entered amounts. Start a case from a report or send it to a maintenance draft for review. These shortcuts require the matching workspace. Retain original logs separately.
+
+### Garage recovery
+
+Choose **My garage → Backup and restore**. A private JSON download includes saved and removed vehicles, journals, cases and service histories, including shared catalog records for this site. It excludes unsaved input, raw recordings and device preferences. Save those recordings separately. Keep backups secure. Import accepts this format up to 32 MB, checks known record types and vehicle associations, skips identical values and aborts on conflicting stored records. Review the count before confirming. Reload after restore to reopen the imported histories. To inspect a conflicting backup safely, open the site in a separate browser profile and restore there.
+
+Run `sh tests/run.sh` and point `EXPLORER_URL` to the local root URL with trailing slash for `tests/workspace-browser.py`, `tests/connected-browser.py`, `tests/backup-browser.py` and the earlier browser suites. Run `UPGRADE_FROM=v9.2 python tests/upgrade-browser.py` for a disposable offline migration test.
 
 ## V9.2 • Garage removal
 

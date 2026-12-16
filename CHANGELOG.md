@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.0 • Connected workshop
+
+Five destinations bring together exploration, diagnosis, live data, maintenance and the garage. Search parts, vehicles, symptoms or codes. Review recordings by sample and transfer reports to cases or maintenance drafts. Save costs, rename vehicles and back up garage records.
+
 ## V9.2 • Remove and restore vehicles
 
 Remove a saved vehicle from the list or its detail page. Short IDs distinguish duplicates. Restore it under Removed vehicles with its saved records intact.
@@ -67,6 +71,14 @@ Introduced selectable mechanical assemblies, exploded views, the Focus diagnosti
 ## Find your vehicle
 
 Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model.
+
+## Navigate the workshop
+
+Choose Explore for the interactive model, Diagnose for codes, issues, cases and comparisons, Live data for supported connections and Maintenance for service records and costs. Search also finds saved vehicles. The last catalog workspace reopens on an unqualified visit.
+
+## Back up records
+
+My garage → Backup and restore downloads garage vehicles, journals, service entries and cases. Restore adds missing records and stops on conflicts. Export live recordings separately.
 
 ## Keep a personal garage
 
