@@ -1,6 +1,14 @@
-# Multi-Vehicle Mechanical Explorer v9.0
+# Multi-Vehicle Mechanical Explorer v9.1
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V9.1 • What’s new and engine animation
+
+Select **What’s new** immediately before **How to use · Demo** to browse the [feature overview and changelog](CHANGELOG.md). Both are available in the offline shell. Use **Try the guided demo** to explore the selected vehicle.
+
+With WebGL 2, the default engine view starts moving automatically. **Stop animation** beside Sensor labels holds the current crank position. **Start animation** resumes motion. The same control remains available on vehicles without live sensor labels. Explicit view links and reduced-motion preferences open paused. Static Canvas rendering has no animation.
+
+After editing the release data in `index.html`, run `node tests/changelog.cjs --write` to update the Markdown copy. Run `sh tests/run.sh`, `python tests/highlights-browser.py` and `python tests/offline-browser.py` against a local server. Set `EXPLORER_URL` if the server uses a different address from http://127.0.0.1:8123/.
 
 ## V9.0 • My garage and diagnostic reports
 

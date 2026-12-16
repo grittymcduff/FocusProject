@@ -1,5 +1,10 @@
 # Workshop development
 
+## V9.1 • Feature overview and motion controls
+- Added an offline feature summary, version history and guided demo shortcut. The Markdown changelog is generated from the same release data.
+- Added automatic engine motion, a synchronized stop/start control, reduced-motion handling and a phone layout that places the model before the camera controls.
+- Continue measuring animation cost on representative phones and low-power devices.
+
 ## V9.0 • Garage milestone
 - Added catalog search, custom vehicles, optional NHTSA VIN identification, separate case and service keys and an exportable vehicle journal. Existing shared records retain their original keys.
 - Node regressions and Chromium garage checks passed, including reload, mocked VIN decoding and two copies of the same model.

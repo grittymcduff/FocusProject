@@ -23,6 +23,11 @@ with sync_playwright() as playwright:
     assert page.input_value("#variant") == "rogue-sl-fwd"
     assert page.evaluate("localStorage.getItem(caseStorageKey('rs')) === '[]'")
     assert page.evaluate("!gfxActive()")
+    assert page.is_disabled("#quickMotion")
+    page.click("#whatsNew")
+    page.click("#releaseIndex")
+    assert page.is_visible("#releaseList")
+    page.keyboard.press("Escape")
     page.click("#visShow")
     page.wait_for_function("document.getElementById('c').width > 0 && !raf")
     assert page.evaluate("presentation.mode === 'showroom'")

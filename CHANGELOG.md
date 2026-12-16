@@ -1,0 +1,101 @@
+# Mechanical Explorer changelog
+
+Major releases and enhancements, newest first. Older releases are grouped by milestone.
+
+## V9.1 • Animation and feature guide
+
+The engine runs on first load with WebGL 2. Stop or restart it beside Sensor labels. Explicit view links and reduced-motion preferences keep their starting view. What’s new brings the feature summary and release history together.
+
+## V9.0 • Personal garage and diagnostic reports
+
+Added vehicle search, optional VIN decoding, custom entries, per-car journals and links to catalog models. Codes, symptoms and scanner logs now lead to plain-language findings, suggested checks and mapped readings.
+
+## V8.5 • Guided demo
+
+Introduced a five-step interactive tour and help tailored to the selected vehicle.
+
+## V8.4 • Chevrolet Trax
+
+Added the 2017 Trax LT AWD with a turbo four, six-speed automatic, AWD components and troubleshooting links.
+
+## V8.3 • Modern F-150
+
+Added the 2020 regular cab with a two-bank V8, ten-speed automatic and cylinder-specific diagnostic links.
+
+## V8.2 • Two rear-drive Fords
+
+Added the 1925 Model T Touring and 1996 F-150, including period-specific mechanical checks and support for external scan reports on the pickup.
+
+## V8.1 • Focus RS detail
+
+Refined the 2016 road car’s shape, lights, wheels, cabin, bay and underfloor using photo references. Added direct links to vehicle views.
+
+## V8.0 • Workshop integration
+
+Brought vehicle views, guided checks, replay and related-part highlighting together. Verified offline upgrades and the Rogue bulletin checklist.
+
+## V7.8–7.23 • Mechanical and visual refinements
+
+Improved hose routing, rotating assembly alignment, turbo shapes, suspension, interiors, materials and drawing performance. Added baseline comparisons, stale-reading safeguards and keyboard part selection.
+
+## V7.0–7.7 • Vehicle and diagnostic tools
+
+Added opening body panels, six presets, manufacturer navigation, engine detail layers, mobile navigation, issue guides, replay, sensor labels and the maintenance journal.
+
+## V6.x • Multiple vehicles and code matching
+
+Expanded beyond Focus profiles, separated vehicle records and connected diagnostic codes with relevant issues.
+
+## V5.x • Read-only live diagnostics
+
+Added serial adapter support, simulated data and recording for compatible setups.
+
+## V4.x • Graphics engine
+
+Added WebGL rendering, animated assemblies, flow paths and a static Canvas fallback.
+
+## V1.x–3.x • Explorer and workshop foundations
+
+Introduced selectable mechanical assemblies, exploded views, the Focus diagnostic workbench, case management and log comparison.
+
+# Feature overview
+
+## Find your vehicle
+
+Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model.
+
+## Keep a personal garage
+
+Give identical cars different nicknames. Save notes and interpreted reports, export a journal and link a custom entry to a catalog vehicle later. Open a linked car for separate cases and service records.
+
+## Explore the whole vehicle
+
+Orbit, pan and zoom. Try Showroom, Engine bay, Cabin, Underbody, X-ray and Technical views. Change paint and open available doors, hoods and tailgates. Share a link to a vehicle and preset.
+
+## Take an assembly apart
+
+Search components, select them on the model, read their descriptions and open assemblies. Isolate, hide or restore parts. Use cutaways, labels, Explode and Peel next to see what sits underneath.
+
+## Watch the engine work
+
+Follow pistons, rods and valves across twelve engine architectures. Stop the animation beside Sensor labels. In Graphics & motion, adjust speed, scrub the crank angle or follow a flow overlay such as fuel or coolant. Motion and flow need WebGL 2.
+
+## Investigate a symptom
+
+Search Common issues or match trouble codes to possible causes. Review supporting evidence, open a guided investigation and highlight related parts. Profile-specific resources include Focus RS simulations and a Rogue transmission bulletin checklist.
+
+## Interpret a scan
+
+Enter codes and symptoms, try sample data or import a scanner CSV. Review observed ranges, warm fuel correction patterns, missing evidence and suggested checks. Compare two logs in Workshop V3 and inspect individual samples.
+
+## Record, replay and locate readings
+
+On supported profiles, try simulated data or connect a compatible serial adapter for experimental read-only OBD-II. Read codes, record samples, export CSV or replay JSON, locate mapped readings and compare against a pinned baseline.
+
+## Track work over time
+
+Manage cases and test checklists. Record mileage, service work and reminders. Export backups before clearing browser data. Records stay in this browser.
+
+## Use the workshop on the go
+
+Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access.
