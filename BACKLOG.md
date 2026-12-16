@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.1 • Owner tools
+- Confirm keyword matches before analysis, preserve follow-up observations in reports, open mapped parts directly, and review saved vehicle costs, cases and reminders.
+- Next evaluate comparison of before and after logs under comparable conditions, prototype better custom vehicle onboarding, and improve guided intake, recall references and dashboard history. Keep coverage honest and diagnostics read-only.
+
 ## V10.0 • Connected workshop release
 - Added recording charts with sample selection, report download, case creation and maintenance drafts. Service records now support optional USD costs, with totals and highest recorded mileage. Existing schemas retain optional fields and existing keys.
 - Verified the V9.2 offline upgrade with a populated service record. Regression tests cover 16 configurations. Chromium checks include navigation, simulated CSV replay, sensor and issue links, chart scrubbing, case and maintenance transfers, backups and record conflicts.

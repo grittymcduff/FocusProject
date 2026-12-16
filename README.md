@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.0
+# Multi-Vehicle Mechanical Explorer v10.1
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.1 • Owner tools
+
+Use Diagnose → Interpret codes / CSV to describe an issue. The offline guide uses keywords and asks you to confirm a symptom. Add a code or recording for more context. Supported reports can highlight related parts directly. Open a saved vehicle in My garage to review expenses, cases and mileage reminders. No current health assessment is inferred from missing records.
 
 ## V10.0 • Connected workshop
 

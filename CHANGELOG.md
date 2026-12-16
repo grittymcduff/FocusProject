@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.1 • Symptom guide and ownership overview
+
+Describe a problem, confirm suggested symptoms and record follow-up observations. Open mapped parts from supported reports. Saved vehicles show service totals, mileage reminders and active cases.
+
 ## V10.0 • Connected workshop
 
 Five destinations bring together exploration, diagnosis, live data, maintenance and the garage. Search parts, vehicles, symptoms or codes. Review recordings by sample and transfer reports to cases or maintenance drafts. Save costs, rename vehicles and back up garage records.
