@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.6 • Search vehicle history
+
+Find saved observations, diagnostic cases and service records together in My garage. Filter by record type or mentions of simulation and expand entries to review the evidence.
+
 ## V10.5 • Recorded values for custom vehicles
 
 Plot numeric CSV channels on electric, diesel, hybrid and other custom entries. Inspect a sample and save it to the journal with source context. Raw charts retain the file’s units without applying gasoline screening.

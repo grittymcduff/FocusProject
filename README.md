@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.5
+# Multi-Vehicle Mechanical Explorer v10.6
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.6 • Search vehicle history
+
+In My garage, open a saved vehicle and expand Search vehicle history. Search journal text, case symptoms and test notes, or maintenance details. Filter by record type or mentions of simulation. Dates use local journal time, the latest case update and the entered service day. A simulation label reflects words in the saved text. Unmarked entries have no implied verification. This view only reads saved records for the selected entry.
 
 ## V10.5 • Raw scanner trends
 

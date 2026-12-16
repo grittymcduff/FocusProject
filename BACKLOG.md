@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.6 • History review
+- Added per-vehicle history search with expandable journal, case and service records, filters and pagination. No storage migration.
+- Next evaluate structured source tracking for new scan reports so simulation labels can distinguish actual metadata from mentions in free text.
+
 ## V10.5 • Raw scanner trends
 - Added numeric charts and journal snapshots without gasoline-specific analysis for custom electric, hybrid, diesel, other and unconfirmed vehicles. Reject conflicting identities, mixed sources and ambiguous headers.
 - Next review how saved observations and cases can be retrieved from the garage dashboard, including simulated versus real evidence.
