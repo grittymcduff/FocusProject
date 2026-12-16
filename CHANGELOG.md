@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V12.0 • Evidence and technician handoffs
+
+Review missing evidence, answer targeted symptom questions and print diagnostic findings, EV observations, follow-up tasks and paired log comparisons.
+
 ## V11.4 • Nissan ARIYA electric workshop
 
 Choose the US 2023 ENGAGE+ e-4ORCE for a rotating EV cutaway, Nissan specifications, EV symptom prompts, energy estimates, journal and raw scanner trends.

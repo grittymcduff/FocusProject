@@ -1,5 +1,8 @@
 # Workshop development
 
+## V12.0 • Evidence handoffs
+- Completed symptom-specific prompts, evidence type ranking, missing input prompts and printable owner, EV and comparison handoffs. Chromium verified safe print document construction. Physical printing remains device-dependent.
+
 ## Active delivery plan through V16
 
 - V11.4 delivered the US 2023 Nissan ARIYA ENGAGE+ e-4ORCE workshop. Use tests/ariya-browser.py for the EV and the browser matrix for the 16 combustion and hybrid configurations. Preserve the separate EV gates.

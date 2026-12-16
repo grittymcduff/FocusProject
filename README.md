@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v11.4
+# Multi-Vehicle Mechanical Explorer v12.0
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V12 • Evidence and handoffs
+
+Confirm a symptom to receive a focused question. Reports rank checks by the variety of supporting inputs before raw counts. They cannot assign a failure probability. Use **Technician report**, **Print follow-up summary** or **Print comparison** to preview selected information and add a temporary question before printing. Check sensitive information before sharing.
 
 ## 2023 Nissan ARIYA ENGAGE+ e-4ORCE
 
