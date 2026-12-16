@@ -1,10 +1,19 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync(require('path').join(__dirname,'../index.html'),'utf8');
 const block=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)));
-new Function('assert',block('const palette=','function inScope(')+block('function triangulateModel(','function gpuEngine(')+`
+const reports={};
+new Function('assert','reports',block('const palette=','function inScope(')+block('function triangulateModel(','function gpuEngine(')+`
 for(const id of Object.keys(VEHICLES)){
  variant=id;build();buildEngineDetail();buildPresentation();
  const report=modelAudit();
+ reports[id]=report;
+ assert(report.sources.every(([label,url])=>label&&url.startsWith('https://')),id+' missing source link');
+ for(const side of ['Front left','Front right','Rear left','Rear right']){
+ const wheelIndex=parts.findIndex(p=>p.name===side+' wheel / tire');
+ const [removed]=parts.splice(wheelIndex,1);
+ assert(modelAudit().checks.some(c=>!c.ok&&c.name==='Four wheel positions'),id+' missed wheel loss');
+ parts.splice(wheelIndex,0,removed);
+ }
  const bad=report.checks.filter(c=>!c.ok);
  assert.deepEqual(bad,[],id+' model mismatch');
  // Existing profiles awaiting manufacturer data may stay visible with a warning.
@@ -41,5 +50,21 @@ for(const id of Object.keys(VEHICLES)){
    assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Transmission on')));
  }
 }
-`)(assert)
+`)(assert,reports)
+const marker=/^const releaseAudits=.*;$/m;
+const expected='const releaseAudits='+JSON.stringify(reports,null,0).replace(/</g,'\\u003c')+';';
+assert(marker.test(html));
+if(process.argv.includes('--write')){
+ fs.writeFileSync(require('path').join(__dirname,'../index.html'),html.replace(marker,()=>expected));
+}else assert(html.match(marker)[0]===expected,'Garage evidence stale. Review changes and run node tests/model-audit.cjs --write');
 console.log('All engine models checked, mirrored gearbox and changed wheelbase detected');
+
+// Exercise the separate electric renderer's actual wheel positions.
+new Function('assert',block('const axle=109.3/2','const evReport=')+`
+assert(matched);
+for(let i=0;i<wheelSites.length;i++){
+ const incomplete=wheelSites.filter((_,j)=>i!==j);
+ assert(!completeWheels(incomplete));
+ assert(!completeWheels([...incomplete,incomplete[0]]));
+}
+`)(assert);

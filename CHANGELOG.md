@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.5 • Model evidence in My garage
+
+Review the latest release checks, sources and open questions for each linked model. Entries without a confirmed configuration show what still needs verification.
+
 ## V17.4 • Vehicle accuracy review
 
 Model checks now measure finished body meshes, track dimensions and RS forward gear ratios. Revised vehicle-specific layouts and remaining uncertainties appear in the audit.

@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.5 • Fleet-wide model evidence
+- Every garage detail shows the applicable model review or a pending status. Regression tests remove each wheel in turn across all renderers.
+- Track missing references across the fleet by severity and evidence availability. Prioritize conflicting placements over cosmetic detail regardless of make.
+
 ## V17.4 • Fleet accuracy audit
 - Reviewed all 17 models and added checks for assembled geometry. See [evidence and limitations](ACCURACY_AUDIT.md).
 - Next obtain Ford RS and Escape installation drawings, confirm XC60 battery location and acquire exact Model T and competition drawings. Reconcile service mirrors with VIN-specific originals.

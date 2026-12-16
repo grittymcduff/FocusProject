@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.4
+# Multi-Vehicle Mechanical Explorer v17.5
+
+Open **My garage** and select a vehicle to see **Model checks**. Linked models show release comparisons and unresolved details. Entries without a reviewed match stay pending. The electric workshop checks its own geometry when opened.
 
 [Vehicle accuracy audit](ACCURACY_AUDIT.md) covers all 17 modeled configurations, corrections, reference links and unresolved placements.
 

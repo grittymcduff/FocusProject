@@ -13,6 +13,7 @@ with sync_playwright() as w:
     p.get_by_role('button',name='2024 Toyota Camry').click()
     assert p.input_value('#carQuery')=='2024 Toyota Camry'
     p.click('#carCustom')
+    assert 'Manufacturer data pending' in p.text_content('#garageAudit')
     assert '2024 Toyota Camry' in p.inner_text('#garageName')
     assert p.is_visible('#scanCodes') and not p.is_visible('#garageActions button')
     p.click('#garageBack')

@@ -12,6 +12,7 @@ with sync_playwright() as pw:
     page.click('#garageLaunch')
     page.fill('#carQuery','2018 Honda Civic EX')
     page.click('#carCustom')
+    assert 'Manufacturer data pending' in page.text_content('#garageAudit')
     page.fill('#garageNote','Cold start check')
     page.click('#garageSave')
     page.reload()
@@ -29,6 +30,8 @@ with sync_playwright() as pw:
         page.fill('#carQuery','2017 Chevy Trax')
         page.fill('#carAlias',alias)
         page.locator('#carMatches button').click()
+        assert 'Partial coverage' in page.text_content('#garageAudit')
+        assert page.locator('#garageAudit a').count()>0
         assert 'Cold start check' not in page.inner_text('#garageRecords')
         if alias=='First':
             page.click('#garageBack')

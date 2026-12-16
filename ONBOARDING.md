@@ -1,5 +1,10 @@
 # Vehicle onboarding and evidence review
 
+## Every intake and release
+Apply the same review to every make and powertrain. Confirm exact configuration and market, then compare dimensions, wheel positions, drivetrain layout, component sides, routing and diagnostic anchors with applicable manufacturer references. Record gaps and inferences in the model report. Unlinked entries, including quick picks and VIN results, stay pending. Never borrow evidence from the active viewer or a nearby trim.
+
+After reviewing source or geometry changes, run `node tests/model-audit.cjs --write` to refresh garage reports, then `sh tests/run.sh`. This regenerates reports from local comparisons only. Check separate renderers live and test garage, popular and Ariya workflows in Chromium. New renderers need the same missing-part and evidence checks.
+
 ## 1. Identify the configuration
 
 Use a stable ID for a specific model year, market, engine and driveline. Record trim, emissions package, build range, and the source for any engine code. Keep unknowns explicit. Add a record to `VEHICLES` and map its ID in `ENGINE_IDS`. Check the menu, URL selection and profile switch warning. A shared nameplate alone cannot establish shared parts or control modules.
