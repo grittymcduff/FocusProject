@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.1
+# Multi-Vehicle Mechanical Explorer v10.2
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.2 • Before and after
+
+Open Diagnose → Compare recordings. Load baseline A and follow-up B. Verify the mappings, units, warm filter, closed-loop status and recording conditions. Confirm the files belong together. Each stationary range requires three qualifying samples per log. Source labels come from the files and are unverified. The comparison uses sample averages and cannot establish whether a repair worked.
 
 ## V10.1 • Owner tools
 

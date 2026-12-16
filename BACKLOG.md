@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.2 • Repair comparisons
+- Kept demo and imported sources separate, added per-condition fuel correction changes, invalidated confirmations on changes and guarded late file reads.
+- Next review custom vehicle onboarding, especially how to distinguish a partial catalog match from verified coverage.
+
 ## V10.1 • Owner tools
 - Confirm keyword matches before analysis, preserve follow-up observations in reports, open mapped parts directly, and review saved vehicle costs, cases and reminders.
 - Next evaluate comparison of before and after logs under comparable conditions, prototype better custom vehicle onboarding, and improve guided intake, recall references and dashboard history. Keep coverage honest and diagnostics read-only.

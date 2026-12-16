@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.2 • Before and after recordings
+
+Compare fuel correction at stationary idle and raised RPM. Read source labels and confirm matched conditions. Different sources and insufficient qualifying samples prevent misleading change summaries.
+
 ## V10.1 • Symptom guide and ownership overview
 
 Describe a problem, confirm suggested symptoms and record follow-up observations. Open mapped parts from supported reports. Saved vehicles show service totals, mileage reminders and active cases.
