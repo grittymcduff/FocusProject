@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.7
+# Multi-Vehicle Mechanical Explorer v10.8
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.8 • Scanner import review
+
+Under Diagnose → Interpret codes / CSV, load a CSV or TSV and expand Review import. Inspect recognized and unused headers, units and counts. Speed charts use km/h and coolant and intake temperatures use Celsius. Explicit mph and Fahrenheit inputs are converted. Supported units can appear in parentheses, square brackets or a dedicated row directly below the headers. The separate row must match the column count and contain only recognized unit tokens or blanks. Check your export when a channel is missing. Raw custom-vehicle charts continue to use original values.
 
 ## V10.7 • Report sources
 

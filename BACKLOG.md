@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.8 • Scanner import review
+- Added recognized and unused header lists, per-channel counts, speed plots and explicit unit normalization. Tests include missing cells, bracketed units, unit rows and conflicting labels.
+- Next review manual comparison mappings for potential mismatches between declared units and shared comparison settings.
+
 ## V10.7 • Report sources
 - Added structured origin labels and source filters for saved evidence. Preserved unclassified history and rejected duplicate CSV source headers.
 - Next evaluate scanner workflows for missing units and incomplete export headers, with special attention to comparing a demo against imported logs.

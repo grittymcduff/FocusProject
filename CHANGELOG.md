@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.8 • Scanner import review
+
+Inspect recognized channels, missing readings and unused columns. Reports accept bracketed units and supported separate unit rows. Explicit mph and Fahrenheit channels convert to km/h and Celsius.
+
 ## V10.7 • Filter history by source
 
 New scan reports carry source labels into journals, cases and maintenance. Filter by original source separately from text mentioning simulation. Older records stay unclassified.

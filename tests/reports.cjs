@@ -24,6 +24,16 @@ new Function('assert',[
  assert.equal(readScan(specific,'rs','one').rows.length,6);
  assert.throws(()=>readScan(parseCSV(csv.replace('LTFT','STFT')),'rs'));
  assert.throws(()=>readScan(parseCSV(csv.replace('SYNTHETIC DEMO','Vehicle PCM')),'rs'));
+ const split=readScan(parseCSV('RPM,STFT,LTFT,ECT,Speed,IAT,Unused\\nrpm,%,%,°F,mph,F,\\n900,0,2,194,10,68,3\\n950,,2,194,0,68,4'),'rs');
+ assert.equal(split.rows[0].ect,90);
+ assert.equal(split.rows[0].iat,20);
+ assert.equal(split.rows[0].speed,16.09344);
+ assert.equal(split.rows[0].st,0);
+ assert.equal(split.rows[1].st,undefined);
+ assert.deepEqual(split.ignored,['Unused']);
+ assert(split.channels.some(x=>x.includes('1/2 readings')));
+ assert.throws(()=>readScan(parseCSV('RPM,Speed (mph)\\nrpm,km/h\\n900,20'),'rs'),/Conflicting/);
+ assert.throws(()=>readScan(parseCSV('RPM,STFT [%],STFT (%)\\n900,1,1'),'rs'),/Ambiguous/);
  const partial=readScan(parseCSV(csv.replaceAll('Closed loop','Closed loop (feedback fault)')),'rs');
  assert.deepEqual(explainScan('','',partial).ranked,[]);
  const missing=readScan(parseCSV(csv.replaceAll(',0,Closed loop',',,Closed loop')),'rs');
