@@ -9,7 +9,8 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(os.getenv('EXPLORER_URL','http://localhost:8231/')+'?vehicle=rs&view=transmission')
     p.wait_for_timeout(800)
-    print(errors)
+    assert 'Partial coverage' in p.text_content('#modelAudit')
+    assert 'Bore' in p.text_content('#modelAudit')
     print(p.evaluate("[scope,selected,yaw,pitch,origin,scale,parts.filter(visible).length]"))
     p.locator('#stage').screenshot(path='/tmp/rs-side.png')
     assert p.evaluate("""()=>{

@@ -207,7 +207,7 @@ main.compact>aside{display:none}
 #monitorSource{color:#ffc375;letter-spacing:.08em}
 #monitor[data-live="true"] #monitorSource{color:#60e6bf}
 @media(max-aspect-ratio:1/1){#monitorGrid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(95px,1fr))}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.1 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -823,6 +823,11 @@ function visualProfile(p=vehicleProfile()){
  if(p.family==='trax')return {suv,race,width:2.12,nose:-4.21,tail:5*TRAX_BODY.length/TRAX_BODY.wheelbase-4.21,belt:1.24,roof:2.18,roofHalf:1.67,frontGlass:-1.62,frontRoof:-.54,rearRoof:2.66,rearGlass:3.51,paint:'#c44e25',family:p.family};
  if(p.family==='rogue')return {suv,race,width:2.12,nose:-4.18,tail:5*ROGUE_BODY.length/ROGUE_BODY.wheelbase-4.18,belt:1.38,roof:3.03,roofHalf:1.66,frontGlass:-1.49,frontRoof:-.68,rearRoof:2.72,rearGlass:3.50,paint:'#87939b',family:p.family};
  if(p.family==='xc60')return {suv,race,width:2.20,nose:-4.00,tail:4.04,belt:1.40,roof:2.89,roofHalf:1.73,frontGlass:-1.42,frontRoof:-.59,rearRoof:2.63,rearGlass:3.54,paint:'#d6d9dc',family:p.family};
+ // Ford 2021 Escape brochure p.14. Split added length equally, overhangs illustrative.
+ if(p.family==='escape'){
+  const half=2.5*180.5/106.7;
+  return {suv,race,width:2.15,nose:.035-half,tail:.035+half,belt:1.34,roof:2.96,roofHalf:1.72,frontGlass:-1.44,frontRoof:-.62,rearRoof:2.64,rearGlass:3.48,paint:'#577489'};
+ }
  return {suv,race,width:suv?2.15:race?2.28:2.12,nose:suv?-3.92:-3.85,tail:suv?3.99:3.82,belt:suv?1.34:1.20,roof:suv?2.96:2.55,roofHalf:suv?1.72:1.53,frontGlass:suv?-1.44:-1.48,frontRoof:suv?-.62:-.57,rearRoof:suv?2.64:2.06,rearGlass:suv?3.48:3.38,paint:suv?'#577489':race?'#d6d9dc':'#237eb9'};
 }
 // System views with chassis-mounted plumbing need the same transform as the vehicle.
@@ -1734,6 +1739,73 @@ function presentationBodyAllowed(p){
  if(vehicleProfile().family==='pickup'&&p.g==='bay'&&gfx.flow==='air'&&['Air filter housing','Intake duct'].includes(p.name))return true;
  return !(scope==='vehicle'&&['shell','cabin','bay'].includes(p.g)&&!body)}
 
+// Reviewed reference values are independent of the model catalog. Never
+// derive an expected measurement from the model being inspected.
+function modelAudit(){
+ const profile=vehicleProfile(),arch=engineArchitecture(profile);
+ const checks=[],sources=[],pending=['Exact part dimensions, clearances and hose routing have no CAD comparison.'];
+ const test=(name,ok,kind='Geometry')=>checks.push({name,ok:!!ok,kind});
+ function compare(name,actual,expected,unit=''){
+  test(name+' · model '+actual+unit+' / reference '+expected+unit,actual===expected,'Manufacturer');
+ }
+ const find=n=>parts.find(p=>p.name===n);
+ const pistons=parts.filter(p=>/^Piston \d+ • crown/.test(p.name));
+ test('Generated piston count matches profile ('+pistons.length+')',pistons.length===profile.cylinders);
+ test('Four wheel positions',parts.filter(p=>p.name.endsWith('wheel / tire')).length===4);
+ test('Finite part coordinates',parts.every(p=>p.p.every(Number.isFinite)&&p.e.every(Number.isFinite)));
+ const front=find('Front left wheel / tire'),right=find('Front right wheel / tire'),rear=find('Rear left wheel / tire');
+ if(!fordLayout())test('Front, rear and left/right axle orientation',front?.p[0]<0&&right?.p[0]>0&&front.p[2]<rear?.p[2]);
+ if(profile.id==='rs'){
+  sources.push(['Ford · RS engine specifications',arch.source]);
+  compare('Bore',arch.bore,87.5,' mm');compare('Stroke',arch.stroke,94,' mm');
+  // Two distinct normalizations in this educational engine, not a physical scale.
+  const bores=parts.filter(p=>/^Cylinder \d+ • bore wall/.test(p.name));
+  test('Bore mesh follows nominal diameter scale',bores.length===4&&bores.every(p=>Math.abs(Math.min(...p.m.v.map(([x,y,z])=>Math.hypot(x,z)))/.32*87.5-87.5)<.001));
+  test('Animated travel follows nominal stroke scale',pistons.length===4&&pistons.every(p=>Math.abs(Math.abs(enginePose(p,0,true).d[1]-enginePose(p,180,true).d[1])/.36*94-94)<.001));
+  const box=find('MMT6 manual transaxle'),timing=find('Timing cover'),input=find('Transmission input shaft'),crank=find('Crankshaft • main axis');
+  const group=parts.filter(p=>/^Gear pair|^Transmission (input|output)|^Clutch |^MMT6|^Front differential/.test(p.name));
+  test('Transmission on vehicle left, opposite timing cover',box&&timing&&timing.p[0]>0&&group.length===19&&group.every(p=>p.p[0]<0&&p.e[0]<=0&&p.m.v.every(v=>p.p[0]+v[0]<0)));
+  test('Input shaft meets mounted crankshaft',input&&crank&&[1,2].every(i=>Math.abs(input.p[i]-(rsMount.offset[i]+rsMount.scale*crank.p[i]))<1e-6)&&Math.abs(Math.max(...input.m.v.map(v=>input.p[0]+v[0]))-Math.min(...crank.m.v.map(v=>rsMount.offset[0]+rsMount.scale*(crank.p[0]+v[0]))))<1e-6);
+  pending.push('RS sidedness uses owner feedback. Engine bore and travel use different display scales. Neither establishes OEM mounting coordinates.');
+ }else if(profile.family==='escape'){
+  sources.push(['Ford · US 2021 Escape brochure, pp. 10, 12–15','https://www.auto-brochures.com/makes/Ford/Escape/Ford_US%20Escape_2021.pdf#page=10']);
+  if(profile.id==='escape20-awd'){
+   compare('Engine',profile.engine,'2.0L EcoBoost');compare('Drive',profile.drivetrain,'AWD');
+   test('AWD propeller shaft present',parts.some(p=>p.name.startsWith('Propeller shaft')));
+  }
+  if(['escape20-awd','escape15-fwd','escape15-awd'].includes(profile.id)){
+   compare('Transmission',profile.transmission,'8-speed automatic');
+   test('Automatic transmission mesh present',!!find('8-speed automatic transaxle housing'));
+  }
+  const shape=visualProfile(),base=rear?.p[2]-front?.p[2];
+  const inches=(shape.tail-shape.nose)*106.7/base;
+  compare('Body envelope at 106.7 in wheelbase',Number(inches.toFixed(1)),180.5,' in');
+ }
+ if(profile.id!=='rs'&&!fordLayout()){
+  const box=parts.find(p=>/transaxle housing|sequential gearbox/.test(p.name)),timing=find('Timing cover');
+  if(box&&timing&&box.p[0]*timing.p[0]>0)pending.push('Placement concern · gearbox and timing drive appear on the same side. Verify against the exact powertrain drawing.');
+ }
+ if(!sources.length)pending.push('No reviewed manufacturer comparisons for this configuration.');
+ return {checks,sources,pending};
+}
+function showModelAudit(report){
+ const box=document.createElement('details'),title=document.createElement('summary');
+ const conflicts=report.checks.filter(c=>!c.ok),claims=report.checks.filter(c=>c.kind==='Manufacturer');
+ box.id='modelAudit';box.className='gfxnote';
+ title.textContent='Model checks · '+(conflicts.length?conflicts.length+' discrepancies':report.pending.some(s=>s.startsWith('Placement'))?'Placement needs review':claims.length?'Partial coverage':'Manufacturer data pending');
+ box.append(title);
+ const line=text=>{const p=document.createElement('p');p.textContent=text;box.append(p)};
+ line('Automatic checks after assembly. Unchecked details remain illustrative. Never use this model for service measurements.');
+ for(const kind of ['Manufacturer','Geometry']){
+  const rows=report.checks.filter(c=>c.kind===kind);
+  if(!rows.length)continue;
+  const h=document.createElement('strong');h.textContent=kind==='Geometry'?'Internal consistency':'Manufacturer comparisons';box.append(h);
+  for(const c of rows)line((c.ok?'Matches · ':'Review · ')+c.name);
+ }
+ report.pending.forEach(line);
+ for(const [label,href] of report.sources){const a=document.createElement('a');a.textContent=label;a.href=href;a.target='_blank';a.rel='noopener';box.append(a)}
+ $('visualPanel').before(box);
+}
 function inScope(p){return presentationEligible(p)&&(scope==='vehicle'||scope==='engine'&&engineGroups.includes(p.g)&&!p.vehicle||p.g===scope)}function visible(p){return inScope(p)&&!hidden.has(p.id)&&(!isolated||isolated.has(p.id))&&presentationBodyAllowed(p)&&(!cut||!p.cut||p.id===selected)}
 function frameRoadBay(){
  if(!fordLayout()&&variant!=='rs'&&scope==='vehicle'&&presentation.mode==='bay'){
@@ -3026,6 +3098,14 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
  <p>Do not handle high-voltage components or orange cables. For smoke, unusual heat, damage or an instruction to stop, stop safely, move away and seek emergency assistance.</p>
  <div id="evSave"></div><details class="scanSummary"><summary>Trip energy estimate</summary><label>Starting charge (%)<input id="evSOC" type="number" min="0" max="100" step="any"></label><label>Arrival reserve (%)<input id="evReserve" type="number" min="0" max="100" value="15" step="any"></label><label>Observed efficiency (mi/kWh)<input id="evEfficiency" type="number" min="0" step="any"></label><p id="evEstimate" role="status"></p><small>Simple estimate using the published 87 kWh rating and a user-adjustable reserve. Actual usable energy varies with temperature and battery condition. No battery health inference.</small></details>`;
  const canvas=$('evModel'),ctx=canvas.getContext('2d');
+ const axle=109.3/2;
+ const stations=[[-91.45,29,30],[-85,36,34],[-55,39,36],[-21,61,30],[0,65.4,29],[35,64,29],[63,56,31],[87,41,34],[91.45,32,33]];
+ const dimensions=[2*axle,stations.at(-1)[0]-stations[0][0],Math.max(...stations.map(row=>row[1]))];
+ const matched=dimensions.every((n,i)=>Math.abs(n-[109.3,182.9,65.4][i])<.001);
+ const evReport=el('details','');evReport.id='evAudit';evReport.className='scanSummary';
+ evReport.append(el('summary',matched?'Model checks · Partial coverage':'Model checks · Dimension discrepancy'),
+  el('p','Nissan US brochure · wheelbase, body station length and peak height in inches. Model '+dimensions.map(n=>n.toFixed(1)).join(' / ')+' · reference 109.3 / 182.9 / 65.4. Motor and pack placement remains illustrative.'));
+ $('evSpec').after(evReport);
  let mode=1,frame=0,phase=0;
  const flow=$('evFlow'),pause=$('evPause'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  let paused=motion.matches;
@@ -3064,7 +3144,7 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
    const ring=t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*l/2,y+v*h/2,z+t*w/2]);
    solid(ring(-1),ring(1),color);
   }
-  const axle=109.3/2;
+
   for(const side of [-1,1])for(const x of [-axle,axle]){
    const circle=(r,z)=>Array.from({length:28},(_,i)=>[x+r*Math.cos(i*Math.PI/14),14.59+r*Math.sin(i*Math.PI/14),side*z]);
    solid(circle(14.59,27),circle(14.59,36),'#263545');
@@ -3085,7 +3165,7 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
    }
   }
   const shell=mode===0?'#bf7048':'#83b4d321';
-  const stations=[[-91.45,29,30],[-85,36,34],[-55,39,36],[-21,61,30],[0,65.4,29],[35,64,29],[63,56,31],[87,41,34],[91.45,32,33]];
+
   for(let i=1;i<stations.length;i++){
    const [x,h,w]=stations[i-1],[X,H,W]=stations[i];
    for(const side of [-1,1]){
@@ -3706,7 +3786,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.1';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.2';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -3715,7 +3795,7 @@ if(fordLayout()){
  groups.pcv='Crankcase ventilation';
  for(const b of document.querySelectorAll('[data-group]'))b.textContent=groups[b.dataset.group];
 }
-build();buildEngineDetail();buildPresentation();ui();installGraphics();installPresentation();installMobileNavigation();installSensorOverlay();
+build();buildEngineDetail();buildPresentation();const assemblyReport=modelAudit();ui();installGraphics();installPresentation();showModelAudit(assemblyReport);installMobileNavigation();installSensorOverlay();
 if(fordLayout()&&variant!=='f150-2020')for(const id of ['sensorOverlayToggle','sensorOverlayStatus'])$(id).hidden=true;
 if(variant==='model-t')$('gfxFlow').querySelector('[value=pcv]')?.remove();
 if(genericSelected())document.querySelector('#gfxPanel .gfxnote').textContent='Selected vehicle: idealized four-stroke cycle with cylinder-count-specific phase offsets, not verified manufacturer firing order or valve timing. Flow paths are conceptual connections between modeled components, not OEM routing. GPU-only animation.';
@@ -4863,6 +4943,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["17.2","Automatic model checks","Open Model checks after assembly for manufacturer comparisons, geometry checks and outstanding placement concerns. Updated Escape body proportions using Ford dimensions."],
   ["17.1","Focus RS transmission placement","Locate transmission shows the road RS clutch and gearbox on vehicle left, opposite the timing cover. Axle lengths and gear details remain illustrative."],
   ["17.0","Ford phone dashboard","Install the dashboard from Safari for Focus RS and Escape 2.0L. Review compatible CSV recordings offline with configurable gauges, playback, dim mode and optional screen wake lock."],
   ["16.1","Large OBD-II gauges","Open Live OBD-II and select Large gauges for six readings, unit switching and stale sample protection. The separate experimental iOS companion requires a compatible BLE adapter and a signed build."],
@@ -4920,7 +5001,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.1</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.2</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

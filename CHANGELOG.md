@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.2 • Automatic model checks
+
+Open Model checks after assembly for manufacturer comparisons, geometry checks and outstanding placement concerns. Updated Escape body proportions using Ford dimensions.
+
 ## V17.1 • Focus RS transmission placement
 
 Locate transmission shows the road RS clutch and gearbox on vehicle left, opposite the timing cover. Axle lengths and gear details remain illustrative.

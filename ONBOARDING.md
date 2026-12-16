@@ -40,3 +40,13 @@ For an enhanced read-only channel, record manufacturer documentation for the app
 - Measure load time, memory, frame time and picking latency on named hardware at a recorded viewport, pixel ratio and quality. Compare with the prior release on the same device.
 - Test WebGL2 and Canvas fallback independently. Check offline reload after service worker activation and upgrade with saved synthetic records. Bump the scoped cache version when the app changes.
 - Document evidence gaps and failed checks in BACKLOG.md. Record exact coverage with the release commit.
+
+## Post-assembly checks
+
+Run modelAudit after build, engine detail and presentation transforms. Register an independent applicable manufacturer baseline, including a direct source link and page or section. Compare generated geometry or animated travel wherever possible. Never use the current model value as its own expected result. Label feedback and mechanical consistency separately. Unknowns remain visible. Custom garage entries without a generated model have no geometry to check.
+
+Run sh tests/run.sh before publication. The release gate rejects failed comparisons and new engine profiles with no manufacturer baseline. The explicitly enumerated legacy profiles are pending evidence. Add browser checks for separate renderers and both camera directions. Inspect the result against drawings manually. These checks cannot discover errors outside the registered claims.
+
+- Ford RS engine specification table gives 87.5 mm bore and 94 mm stroke. The model normalizes these independently. Direction is a separate regression based on owner feedback.
+- [2021 US Ford Escape brochure](https://www.auto-brochures.com/makes/Ford/Escape/Ford_US%20Escape_2021.pdf#page=14) pages 10 and 12–15 supply gasoline transmission, 2.0L AWD and the 180.5 in body length at 106.7 in wheelbase. The envelope uses nominal stations, excluding trim. Equal distribution of the correction across overhangs is illustrative.
+- [2023 US Nissan Ariya brochure](https://www.nissanusa.com/content/dam/Nissan/us/vehicle-brochures/2023/2023-nissan-ariya-brochure-en.pdf#page=8) supplies body and axle dimensions. The independent EV renderer checks those stations. No battery or motor installation dimensions inferred.

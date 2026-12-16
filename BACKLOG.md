@@ -1,5 +1,8 @@
 # Workshop development
 
+## V17.2 • Model checks
+- Added automatic comparisons and explicit evidence gaps. Escape length reference corrected. Obtain exact transmission drawings for remaining transverse models including Escape 2.0L. Extend OEM comparisons for the nine legacy profiles identified in tests/model-audit.cjs.
+
 ## V17.1 • RS drivetrain correction
 - Rebuilt road RS transaxle and front axle geometry, independent of the RX. Geometry regression covers side, crank alignment and camera reversal. Audit remaining transverse profiles before relying on placement.
 

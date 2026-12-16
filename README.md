@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v17.1
+# Multi-Vehicle Mechanical Explorer v17.2
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## Model checks
+Expand Model checks in the vehicle controls, or below specifications for the Ariya. These compare selected fields against reviewed reference values offline. A geometry match does not certify OEM fit, routing or service suitability. See [onboarding](ONBOARDING.md).
 
 ## [Focus RS transmission view](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=transmission)
 Vehicle left is negative X. The US driver side is on your right facing the front bumper. The road RS clutch now meets the crank opposite the timing drive. Owner observation and the [cp-e driver side mount listing](https://cp-e.com/products/xflex-ford-focus-st-driver-side-mount) inform orientation. Exact gearbox, axle and differential dimensions are illustrative.

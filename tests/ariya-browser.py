@@ -17,6 +17,7 @@ with sync_playwright() as w:
  p.click("#campaigns > summary")
  assert not p.is_visible('#scanDemo') and p.is_visible('#rawCSV')
  assert p.evaluate("$('garage').scrollWidth<=$('garage').clientWidth")
+ assert 'Partial coverage' in p.text_content('#evAudit')
  frames=set()
  for mode in ['Body','Battery','AWD','Front drive','Rear drive','Brakes']:
   p.locator('#evModes').get_by_text(mode,exact=True).click()
