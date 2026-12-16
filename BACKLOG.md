@@ -1,5 +1,8 @@
 # Workshop development
 
+## V14.0 • Ariya energy visualization
+- Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations.
+
 ## V13.0 • Vehicle research
 - Automatic model-family recall matching, electric gating for Ariya and richer vPIC review. Refresh snapshots with NHTSA recallsByVehicle for each listed year, make and model. Review new campaign text and counts before publishing.
 

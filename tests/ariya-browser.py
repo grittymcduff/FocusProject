@@ -22,6 +22,14 @@ with sync_playwright() as w:
   p.locator('#evModes').get_by_text(mode,exact=True).click()
   frames.add(p.evaluate("$('evModel').toDataURL()"))
  assert len(frames)==6
+ p.select_option("#evFlow","drive")
+ assert p.inner_text("#evPause")=="Play flow"
+ static=p.evaluate("evModel.toDataURL()")
+ p.click("#evPause")
+ p.wait_for_function("s=>evModel.toDataURL()!==s",arg=static)
+ p.select_option("#evFlow","regen")
+ assert p.evaluate("evModel.toDataURL()")!=static
+ assert p.evaluate("$('garage').scrollWidth<=$('garage').clientWidth")
  p.select_option('#evContext',label='DC quick charge')
  p.fill('#evNote','Example charge interruption')
  p.get_by_text('Add to My garage',exact=True).click()

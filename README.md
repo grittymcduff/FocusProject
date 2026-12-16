@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v13.0
+# Multi-Vehicle Mechanical Explorer v14.0
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## Ariya energy visualization
+Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations.
 
 ## US recall research
 Garage profiles show offline NHTSA campaign records for the 1996 and 2020 F-150, 2016 Focus, 2021 Escape, 2017 Trax, 2015 Rogue, 2023 Ariya and 2024 XC60. Each snapshot links to the source API. Always check VIN applicability and repair status separately.

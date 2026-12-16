@@ -196,7 +196,7 @@ main.compact>aside{display:none}
 #evModel{display:block;width:100%;background:radial-gradient(ellipse,#254159,#0c1722);border-radius:12px;margin:10px 0}
 #evStats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#evStats b{font-size:clamp(14px,3vw,21px);padding:9px 6px;background:#112434;color:#90eddb;border-radius:7px}#evStats small{display:block;color:#c1d6ec;font:12px system-ui}#evModes{display:flex;flex-wrap:wrap;gap:4px}#evModes button[aria-pressed=true]{background:#115e73;border-color:#80ebdb}
 #garage:has(#evModel){width:min(880px,96vw)}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v13.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v14.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2948,7 +2948,9 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
  view.innerHTML=`<div id="evStats"><b>87 kWh<small>Lithium-ion</small></b><b>290 kW<small>Dual motor AWD</small></b><b>272 mi<small>EPA range</small></b></div>
  <canvas id="evModel" width="1152" height="552" aria-label="Rotatable illustrative Ariya model. Front axle on the left at zero degrees."></canvas>
  <label>Orbit model<input type="range" id="evOrbit" min="-180" max="180" value="-30"></label>
- <div id="evModes"></div><p id="evCaption" role="status"></p>
+ <div id="evModes"></div>
+ <div><label>Illustrative energy flow<select id="evFlow"><option value="">Off</option><option value="drive">Drive · pack to motors</option><option value="regen">Regeneration · motors to pack</option></select></label>
+ <button id="evPause" hidden>Pause flow</button></div><p id="evCaption" role="status"></p>
  <details class="scanSummary" id="evSpec"><summary>US specifications and equipment</summary>
  <h3>Power and efficiency</h3>
  <p>Two AC synchronous motors · 389 hp combined · 442 lb-ft · Nissan estimated 0–60 mph in 4.8 seconds. EPA city / highway / combined efficiency is 97 / 86 / 92 MPGe. Range depends on conditions.</p>
@@ -2966,7 +2968,27 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
  <p>Do not handle high-voltage components or orange cables. For smoke, unusual heat, damage or an instruction to stop, stop safely, move away and seek emergency assistance.</p>
  <div id="evSave"></div><details class="scanSummary"><summary>Trip energy estimate</summary><label>Starting charge (%)<input id="evSOC" type="number" min="0" max="100" step="any"></label><label>Arrival reserve (%)<input id="evReserve" type="number" min="0" max="100" value="15" step="any"></label><label>Observed efficiency (mi/kWh)<input id="evEfficiency" type="number" min="0" step="any"></label><p id="evEstimate" role="status"></p><small>Simple estimate using the published 87 kWh rating and a user-adjustable reserve. Actual usable energy varies with temperature and battery condition. No battery health inference.</small></details>`;
  const canvas=$('evModel'),ctx=canvas.getContext('2d');
- let mode=1;
+ let mode=1,frame=0,phase=0;
+ const flow=$('evFlow'),pause=$('evPause'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=motion.matches;
+ function stopFlow(){
+  cancelAnimationFrame(frame);flow.value='';pause.hidden=true;
+ }
+ function animate(now){
+  if(!flow.value||paused||!canvas.isConnected||!$('garage').open||canvas.closest('[hidden]'))return;
+  if(!document.hidden&&canvas.getBoundingClientRect().bottom>0&&canvas.getBoundingClientRect().top<innerHeight){
+   const next=Math.floor(now/60)%30;
+   if(next!==phase){phase=next;draw()}
+  }
+  frame=requestAnimationFrame(animate);
+ }
+ function refreshFlow(){
+  cancelAnimationFrame(frame);pause.hidden=!flow.value;
+  pause.textContent=paused?'Play flow':'Pause flow';
+  draw();if(flow.value&&!paused)frame=requestAnimationFrame(animate);
+ }
+ flow.onchange=()=>{mode=1;paused=motion.matches;refreshFlow()};
+ pause.onclick=()=>{paused=!paused;refreshFlow()};
  const descriptions=['Body proportions use published length, height and wheelbase. Surface shapes and track are approximate.','Two motor units drive separate axles. The underfloor pack supplies both. Placements are schematic.','Underfloor lithium-ion battery · 87 kWh. The pack outline illustrates its location only.','Front motor and reduction drive · e-4ORCE coordinates axle torque.','Rear motor and reduction drive · AWD. No axle-specific torque split is assumed.','Wheel and brake locations · regenerative and friction braking can both contribute.'];
  function draw(){
   const angle=+$('evOrbit').value*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),tilt=mode===0?.22:.52;
@@ -3025,10 +3047,23 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
    ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
    ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color===shell?shell:color.length===9?'#b4e2ff28':'#10243740';ctx.stroke();
   }
-  $('evCaption').textContent=descriptions[mode];
+  if(flow.value){
+   const drive=flow.value==='drive';
+   for(const x of [-axle,axle]){
+    const pack=project([0,15,0]),motor=project([x,21,0]);
+    const [a,b]=drive?[pack,motor]:[motor,pack];
+    ctx.save();ctx.translate(a[0],a[1]);ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]));
+    const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    ctx.fillStyle=drive?'#ffe192':'#72ffce';ctx.fillRect(0,-3,length-12,6);
+    ctx.beginPath();ctx.moveTo(length,0);ctx.lineTo(length-23,-14);ctx.lineTo(length-23,14);ctx.fill();
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(phase/30*(length-25),0,9,0,Math.PI*2);ctx.fill();ctx.restore();
+   }
+  }
+  const caption=descriptions[mode]+(flow.value?' Conceptual energy direction only. Actual torque distribution varies. No live readings or cable routing shown.':'');
+  if($('evCaption').textContent!==caption)$('evCaption').textContent=caption;
   [...$('evModes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
  }
- ['Body','AWD','Battery','Front drive','Rear drive','Brakes'].forEach((label,i)=>$('evModes').append(button(label,()=>{mode=i;draw()})));
+ ['Body','AWD','Battery','Front drive','Rear drive','Brakes'].forEach((label,i)=>$('evModes').append(button(label,()=>{stopFlow();mode=i;draw()})));
  $('evOrbit').oninput=draw;draw();
  function review(){
   const i=$('evSymptom').selectedIndex;
@@ -3040,7 +3075,7 @@ function ariyaWorkshop(car,panel,el,button,saveNote){
    'Follow the cluster warning. Stop safely for reduced control or a stop instruction. Preserve the exact message and obtain an EV-qualified assessment.',
    'Note battery charge, temperature and e-Step mode. Reduced regeneration may occur at high charge. If braking feels unsafe, stop safely and seek assistance.',
    'Record road speed and warning text. Compare cold pressures with the door placard. Stop safely for sudden vibration, pressure loss or visible damage.'][i];
-  mode=[2,2,1,1,5,5][i];draw();
+  stopFlow();mode=[2,2,1,1,5,5][i];draw();
  }
  $('evSymptom').onchange=$('evContext').onchange=review;review();
  const result=el('p','');result.setAttribute('role','status');
@@ -3569,7 +3604,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v13.0';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v14.0';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -4677,6 +4712,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["14.0","Ariya energy visualization","Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations."],
   ["13.0","Automatic recall research","Garage profiles match eight US model families to offline NHTSA records. Check open recalls by VIN. VIN review now includes available fuel and electrification fields."],
   ["12.0","Evidence and technician handoffs","Review missing evidence, answer targeted symptom questions and print diagnostic findings, EV observations, follow-up tasks and paired log comparisons."],
   ["11.4","Nissan ARIYA electric workshop","Choose the US 2023 ENGAGE+ e-4ORCE for a rotating EV cutaway, Nissan specifications, EV symptom prompts, energy estimates, journal and raw scanner trends."],
@@ -4728,7 +4764,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V13.0</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V14.0</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

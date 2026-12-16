@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V14.0 • Ariya energy visualization
+
+Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations.
+
 ## V13.0 • Automatic recall research
 
 Garage profiles match eight US model families to offline NHTSA records. Check open recalls by VIN. VIN review now includes available fuel and electrification fields.
