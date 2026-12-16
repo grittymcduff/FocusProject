@@ -1,5 +1,8 @@
 # Workshop development
 
+## V16.1 • Parked OBD monitoring
+- Large browser gauges with unit selection and freshness checks. iOS companion source added. Pending Xcode build, BLE hardware, background suspension, lock screen and CarPlay display validation. EV signals require separate documented coverage.
+
 ## V16.0 • Multi-vehicle workshop planner
 - Open My garage and expand Workshop planner to review open cases and print per-vehicle repair plans. Enter temporary odometer and weekly mileage estimates to project saved reminder thresholds. Custom and electric profiles retain their separate journals.
 

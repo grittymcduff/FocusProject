@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V16.1 • Large OBD-II gauges
+
+Open Live OBD-II and select Large gauges for six readings, unit switching and stale sample protection. The separate experimental iOS companion requires a compatible BLE adapter and a signed build.
+
 ## V16.0 • Multi-vehicle workshop planner
 
 Open My garage and expand Workshop planner to review open cases and print per-vehicle repair plans. Enter temporary odometer and weekly mileage estimates to project saved reminder thresholds. Custom and electric profiles retain their separate journals.

@@ -1,0 +1,54 @@
+name: Workshop
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: 1
+targets:
+  Workshop:
+    type: application
+    platform: iOS
+    sources: [Phone, Shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.focusproject.Workshop
+    info:
+      path: Phone/Info.plist
+      properties:
+        NSBluetoothAlwaysUsageDescription: Connect to your selected diagnostic adapter to read engine data.
+        UIBackgroundModes: [bluetooth-central]
+        NSSupportsLiveActivities: true
+        UILaunchScreen: {}
+    dependencies:
+      - target: Dashboard
+  Dashboard:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.focusproject.Workshop.Dashboard
+      SKIP_INSTALL: YES
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  ReaderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.focusproject.Workshop.Tests
+      GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Workshop
+schemes:
+  Workshop:
+    build:
+      targets:
+        Workshop: all
+        ReaderTests: [test]
+    test:
+      targets: [ReaderTests]

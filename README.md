@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v16.0
+# Multi-Vehicle Mechanical Explorer v16.1
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## Parked engine dashboard
+Open Live OBD-II and select a USB serial scanner in a Web Serial browser, or choose Simulated demo. Open Large gauges. For iPhone see the [CarPlay companion setup](ios/README.md). The browser cannot launch Apple CarPlay.
 
 ## Multi-vehicle workshop planner
 Open My garage and expand Workshop planner to review open cases and print per-vehicle repair plans. Enter temporary odometer and weekly mileage estimates to project saved reminder thresholds. Custom and electric profiles retain their separate journals.
