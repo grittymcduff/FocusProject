@@ -191,7 +191,7 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.6 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.7 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2198,6 +2198,13 @@ function installIssueLibrary(){
 const SERVICE_TYPES=['Maintenance','Repair','Inspection','Diagnostic','Modification','Other'];
 const CHECK_RESULTS=['Not tested','Normal / no fault observed','Abnormal / fault suspected','Inconclusive','Professional service needed'];
 function serviceStorageKey(id){return 'vehicle-service-history-v1:'+id}
+const recordOrigins=Object.freeze({
+ manual:'Manual entry',sample:'Built-in simulation',csv:'Imported CSV',csvDemo:'CSV marked simulated',
+ adapter:'Adapter recording',demo:'Simulated recording',reference:'Code reference'
+});
+function originFields(origin){
+ return typeof origin==='string'&&Object.hasOwn(recordOrigins,origin)?{origin}:{};
+}
 function validateServiceBook(data,id){
  if(!data||data.schema!==1||data.profileId!==id||!Array.isArray(data.entries)||data.entries.length>2000)throw Error('Wrong vehicle, format or record limit.');
  let seen=new Set();return {schema:1,profileId:id,entries:data.entries.map(e=>{
@@ -2207,7 +2214,7 @@ function validateServiceBook(data,id){
  if(!SERVICE_TYPES.includes(e.type)||typeof e.title!=='string'||!e.title.trim()||e.title.length>140||typeof e.notes!=='string'||e.notes.length>6000)throw Error('Invalid entry content');
  let due=e.due??null;if(due!==null&&(!Number.isInteger(due)||due<0||due>10000000||e.mileage!==null&&due<e.mileage))throw Error('Invalid next-due mileage');
  if(e.cents!=null&&(!Number.isSafeInteger(e.cents)||e.cents<0||e.cents>100000000000))throw Error('Invalid cost');
- return {id:e.id,date:e.date,mileage:e.mileage,...(e.cents!=null?{cents:e.cents}:{}),type:e.type,title:e.title.trim(),notes:e.notes,due,issueId:typeof e.issueId==='string'&&Object.hasOwn(ISSUE_LIBRARY,e.issueId)?e.issueId:null};
+ return {id:e.id,date:e.date,mileage:e.mileage,...originFields(e.origin),...(e.cents!=null?{cents:e.cents}:{}),type:e.type,title:e.title.trim(),notes:e.notes,due,issueId:typeof e.issueId==='string'&&Object.hasOwn(ISSUE_LIBRARY,e.issueId)?e.issueId:null};
  })};
 }
 function mergeServiceBooks(base,incoming){
@@ -2236,18 +2243,18 @@ function installServiceHistory(){
  try{storedRaw=localStorage.getItem(serviceStorageKey(variant)+recordSuffix);if(storedRaw)book=validateServiceBook(JSON.parse(storedRaw),variant)}catch(e){storageOK=false;status('Local history could not be read. Stored data is preserved; export/recovery may be needed. '+e.message)}
  function persist(next){if(!storageOK)throw Error('Existing local storage is unavailable; no overwrite attempted.');let key=serviceStorageKey(variant)+recordSuffix;if(localStorage.getItem(key)!==storedRaw)throw Error('History changed in another tab. Export or copy your draft and reload before saving.');let raw=JSON.stringify(next);localStorage.setItem(key,raw);storedRaw=raw;book=next}
  function fieldInt(id){let raw=$(id).value;return raw===''?null:Number(raw)}
- function clearDraft(){editId=null;issueId=null;$('serviceCost').value='';$('serviceDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('serviceMileage').value='';$('serviceDue').value='';$('serviceType').value='Maintenance';$('serviceTitle').value='';$('serviceNotes').value='';$('serviceSave').textContent='Add record'}
+ function clearDraft(){delete $('serviceNotes').dataset.origin;editId=null;issueId=null;$('serviceCost').value='';$('serviceDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('serviceMileage').value='';$('serviceDue').value='';$('serviceType').value='Maintenance';$('serviceTitle').value='';$('serviceNotes').value='';$('serviceSave').textContent='Add record'}
  function draw(){let rows=$('serviceRows');rows.replaceChildren();let q=$('serviceSearch').value.toLowerCase().trim(),current=fieldInt('serviceCurrent');
  const priced=book.entries.filter(e=>e.cents!=null),miles=book.entries.filter(e=>e.mileage!=null);
  const usd=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
  const high=miles.length?Math.max(...miles.map(e=>e.mileage)):null;
  $('serviceTotals').textContent=[book.entries.length+' records',high===null?'No mileage logged':'Highest odometer '+high.toLocaleString()+' mi',priced.length?usd(priced.reduce((total,e)=>total+e.cents,0))+' across '+priced.length+' priced records':'No costs entered'].join(' · ');
- for(let e of [...book.entries].sort((a,b)=>b.date.localeCompare(a.date))){if(q&&!JSON.stringify(e).toLowerCase().includes(q))continue;let card=document.createElement('div');card.className='serviceEntry';let h=document.createElement('strong');h.textContent=e.date+' • '+e.type+' • '+e.title+(e.cents!=null?' · '+usd(e.cents):'');let p=document.createElement('p');p.textContent=(e.mileage===null?'Mileage not recorded':e.mileage.toLocaleString()+' mi')+(e.due===null?'':' · Next due '+e.due.toLocaleString()+' mi'+(Number.isInteger(current)&&current>=0&&current>=e.due?' · Due / past due':''))+'\n'+e.notes;card.append(h,p);let edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editId=e.id;issueId=e.issueId;$('serviceCost').value=e.cents==null?'':(e.cents/100).toFixed(2);$('serviceDate').value=e.date;$('serviceMileage').value=e.mileage??'';$('serviceDue').value=e.due??'';$('serviceType').value=e.type;$('serviceTitle').value=e.title;$('serviceNotes').value=e.notes;$('serviceSave').textContent='Save changes';$('serviceDate').focus()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete this local service entry?'))return;try{persist({...book,entries:book.entries.filter(x=>x.id!==e.id)});if(editId===e.id)clearDraft();draw();status('Entry deleted.')}catch(err){status(err.message)}};card.append(edit,del);rows.append(card)}if(!rows.children.length){let p=document.createElement('p');p.textContent='No matching service records.';rows.append(p)}}
+ for(let e of [...book.entries].sort((a,b)=>b.date.localeCompare(a.date))){if(q&&!JSON.stringify(e).toLowerCase().includes(q))continue;let card=document.createElement('div');card.className='serviceEntry';let h=document.createElement('strong');h.textContent=e.date+' • '+e.type+' • '+e.title+(e.cents!=null?' · '+usd(e.cents):'');let p=document.createElement('p');p.textContent=(e.mileage===null?'Mileage not recorded':e.mileage.toLocaleString()+' mi')+(e.due===null?'':' · Next due '+e.due.toLocaleString()+' mi'+(Number.isInteger(current)&&current>=0&&current>=e.due?' · Due / past due':''))+'\n'+e.notes;card.append(h,p);let edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editId=e.id;issueId=e.issueId;$('serviceNotes').dataset.origin=e.origin||'';$('serviceCost').value=e.cents==null?'':(e.cents/100).toFixed(2);$('serviceDate').value=e.date;$('serviceMileage').value=e.mileage??'';$('serviceDue').value=e.due??'';$('serviceType').value=e.type;$('serviceTitle').value=e.title;$('serviceNotes').value=e.notes;$('serviceSave').textContent='Save changes';$('serviceDate').focus()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(!confirm('Delete this local service entry?'))return;try{persist({...book,entries:book.entries.filter(x=>x.id!==e.id)});if(editId===e.id)clearDraft();draw();status('Entry deleted.')}catch(err){status(err.message)}};card.append(edit,del);rows.append(card)}if(!rows.children.length){let p=document.createElement('p');p.textContent='No matching service records.';rows.append(p)}}
  function show(){if(vehicleActivity.live){alert('Disconnect the adapter or stop the demo before opening the journal.');return false}for(let id of ['wb','v3','liveOBD','issueLibrary']){let x=$(id);if(x)x.hidden=true}main.hidden=true;root.hidden=false;$('serviceProfile').textContent=$('activeVehicle').textContent;draw();window.scrollTo(0,0);return true}
  launch.onclick=show;$('serviceBack').onclick=()=>{root.hidden=true;main.hidden=false;render()};$('serviceCancel').onclick=clearDraft;$('serviceCurrent').oninput=draw;$('serviceSearch').oninput=draw;
  $('serviceSave').onclick=()=>{try{let id=editId||(globalThis.crypto?.randomUUID?.()||'local-'+Date.now()+'-'+Math.random().toString(36).slice(2));const cost=$('serviceCost');
  if(!cost.validity.valid)throw Error('Use a nonnegative amount with at most two decimals.');
- let entry={id,cents:cost.value===''?null:Math.round(Number(cost.value)*100),date:$('serviceDate').value,mileage:fieldInt('serviceMileage'),type:$('serviceType').value,title:$('serviceTitle').value,notes:$('serviceNotes').value,due:fieldInt('serviceDue'),issueId};let next=validateServiceBook({...book,entries:[...book.entries.filter(x=>x.id!==id),entry]},variant);persist(next);clearDraft();draw();status('Saved locally.')}catch(e){status('Not saved: '+e.message)}};
+ let entry={id,...originFields($('serviceNotes').dataset.origin),cents:cost.value===''?null:Math.round(Number(cost.value)*100),date:$('serviceDate').value,mileage:fieldInt('serviceMileage'),type:$('serviceType').value,title:$('serviceTitle').value,notes:$('serviceNotes').value,due:fieldInt('serviceDue'),issueId};let next=validateServiceBook({...book,entries:[...book.entries.filter(x=>x.id!==id),entry]},variant);persist(next);clearDraft();draw();status('Saved locally.')}catch(e){status('Not saved: '+e.message)}};
  $('serviceExport').onclick=()=>{if(!storageOK){status('Existing history could not be read; no backup generated.');return}let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(book,null,2)],{type:'application/json'}));a.href=url;a.download=variant+'-service-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  $('serviceImport').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>15*1024*1024)throw Error('File exceeds 15 MB');let incoming=validateServiceBook(JSON.parse(await file.text()),variant),next=mergeServiceBooks(book,incoming);persist(next);draw();status('Backup merged; no existing entries overwritten.')}catch(err){status('Import failed: '+err.message)}finally{e.target.value=''}};
  openServiceGuide=item=>{if(!show())return;activeGuide=item;$('serviceGuide').hidden=false;$('serviceGuideTitle').textContent='Guided investigation • '+item.title;let steps=$('serviceSteps');steps.replaceChildren();for(let [i,s] of guidedSteps(item).entries()){let row=document.createElement('div'),title=document.createElement('strong'),p=document.createElement('p'),select=document.createElement('select'),note=document.createElement('textarea');title.textContent=(i+1)+'. '+s.title;p.textContent=s.text;select.setAttribute('aria-label','Result for '+s.title);for(let result of CHECK_RESULTS)select.append(new Option(result,result));note.placeholder='Observation / measured value / unit';note.rows=2;note.maxLength=700;row.className='serviceEntry';row.append(title,p,select,note);steps.append(row)}};
@@ -2426,7 +2433,7 @@ function installRawTrends(panel,car,saveNote,el,button){
    const note=origin+' · '+rows.length+' samples · '+(seen.has('garage vehicle id')?'Garage ID matched':'No garage ID. Verify this recording belongs to this vehicle.');
    const chart=scanTrend(rows,el,labels);
    output.replaceChildren(el('p',note),chart,button('Save selected reading to journal',()=>{
-    saveNote('Raw CSV · '+powerChoices[powerFor(car)]+'\n'+note+'\n'+chart.querySelector('p').textContent);
+    saveNote('Raw CSV · '+powerChoices[powerFor(car)]+'\n'+note+'\n'+chart.querySelector('p').textContent,/demo|simulat|synthetic/i.test(origin)?'csvDemo':'csv');
    }));
   }catch(err){if(token===version)output.textContent=err.message}
  };
@@ -2458,7 +2465,7 @@ function basicLookup(car,saveNote,el,button){
   }
   const lines=codes.map(c=>c+' · '+(scanHints[c]||'No verified definition available here.'));
   const text=['Generic reference · '+powerChoices[fuel],...lines,'Verify the module and vehicle application. A code does not identify a failed part.'].join('\n');
-  out.append(el('p',text),button('Save reference to journal',()=>saveNote(text)));
+  out.append(el('p',text),button('Save reference to journal',()=>saveNote(text,'reference')));
  });
  lookup.id='scanExplain';panel.append(label,lookup,out);
 }
@@ -2485,7 +2492,7 @@ function installScanReport(car,initial,saveNote,el,button){
  <button id="scanExplain">Interpret results</button> <button id="scanDemo">Try sample CSV</button> <button id="scanClear">Clear</button>
  <div id="scanResult" role="status"></div>`;
  const codes=$('scanCodes'),symptom=$('scanSymptom'),file=$('scanFile'),out=$('scanResult'),source=$('scanSource');
- let scan=initial||{rows:[],warnings:[],source:'Manual observations'},version=0;
+ let scan=initial||{rows:[],warnings:[],origin:'manual',source:'Manual observations'},version=0;
  source.textContent=scan.source;
  const clear=()=>out.replaceChildren();
  codes.oninput=clear;symptom.onchange=clear;
@@ -2542,7 +2549,7 @@ function installScanReport(car,initial,saveNote,el,button){
     const start=button('Start case',()=>{
      if(vehicleActivity.live)return alert('Disconnect or stop the demo first.');
      if(text.length>15000)return alert('Report too long for a case. Download a copy instead.');
-     $('garage').close();$('casesNav').click();$('v3New').click();
+     $('garage').close();$('casesNav').click();$('v3New').dispatchEvent(new CustomEvent('scanCase',{detail:scan.origin}));
      for(const [id,value] of [['v3Title','Scan · '+title],['v3Symptoms',text]]){
       $(id).value=value;$(id).dispatchEvent(new Event('input'));
      }
@@ -2553,7 +2560,7 @@ function installScanReport(car,initial,saveNote,el,button){
      if(text.length>6000)return alert('Report too long for a service entry. Download a copy instead.');
      if(($('serviceTitle').value||$('serviceNotes').value||$('serviceMileage').value||$('serviceDue').value)&&!confirm('Replace the current unsaved maintenance draft?'))return;
      $('garage').close();$('serviceLaunch').click();$('serviceCancel').click();
-     $('serviceType').value='Diagnostic';$('serviceTitle').value='Scan · '+title;$('serviceNotes').value=text;
+     $('serviceType').value='Diagnostic';$('serviceTitle').value='Scan · '+title;$('serviceNotes').value=text;$('serviceNotes').dataset.origin=scan.origin;
      $('serviceTitle').focus();
     });
     maintain.id='reportService';out.append(maintain);
@@ -2570,7 +2577,7 @@ function installScanReport(car,initial,saveNote,el,button){
     out.append(ranges);
    }
    if(panel.closest('dialog').open)heading.scrollIntoView({block:'start'});
-   if(car.id)out.append(button('Save report to journal',()=>saveNote(text)));
+   if(car.id)out.append(button('Save report to journal',()=>saveNote(text,scan.origin)));
    if(profile){
     const matches=issueEvidence(profile,result.codes,scan.rows);
     for(const key of result.ranked){
@@ -2608,9 +2615,9 @@ function installScanReport(car,initial,saveNote,el,button){
    }
   }catch(e){out.textContent=e.message}
  }
- function load(log){
+ function load(log,sample=false){
   scan=null;clear();
-  try{scan=readScan(log,car.profile,car.id);source.textContent=scan.source;report()}
+  try{scan=readScan(log,car.profile,car.id);if(sample)scan.origin='sample';source.textContent=scan.source;report()}
   catch(e){source.textContent='Import unavailable';out.textContent=e.message}
  }
  file.onchange=async()=>{
@@ -2625,12 +2632,12 @@ function installScanReport(car,initial,saveNote,el,button){
  };
  $('scanExplain').onclick=report;
  $('scanClear').onclick=()=>{
-  version++;story.value='';story.oninput();codes.value='';symptom.value='';file.value='';scan={rows:[],warnings:[],source:'Manual observations'};source.textContent=scan.source;clear();
+  version++;story.value='';story.oninput();codes.value='';symptom.value='';file.value='';scan={rows:[],warnings:[],origin:'manual',source:'Manual observations'};source.textContent=scan.source;clear();
  };
  $('scanDemo').onclick=()=>{
   $('scanClear').click();codes.value='P0171';
   load(parseCSV(['Engine RPM,STFT (%),LTFT (%),Coolant Temp (C),Vehicle Speed (km/h),Fuel Control Status,Data source',
-   ...[780,810,820,1800,2000,2100].map(n=>[n,n<1000?16:-1,5,91,0,'Closed loop','SYNTHETIC DEMO'].join(','))].join('\n')));
+   ...[780,810,820,1800,2000,2100].map(n=>[n,n<1000?16:-1,5,91,0,'Closed loop','SYNTHETIC DEMO'].join(','))].join('\n')),true);
  };
  if(initial)report();
 }
@@ -2784,10 +2791,10 @@ function installGarage(){
    }
   }catch{$('garageMessage').textContent='Cannot read this journal. Existing records have been preserved.'}
  }
- function saveNote(text){
+ function saveNote(text,origin='manual'){
   if(!current?.id||!text.trim())return false;
   try{
-   localStorage.setItem(entryPrefix+current.id+':'+crypto.randomUUID(),JSON.stringify({at:Date.now(),text}));
+   localStorage.setItem(entryPrefix+current.id+':'+crypto.randomUUID(),JSON.stringify({at:Date.now(),text,...originFields(origin)}));
    $('garageMessage').textContent='Saved to this vehicle.';drawOverview(current);return true;
   }catch{$('garageMessage').textContent='Storage unavailable or full. Copy your text before leaving.';return false}
  }
@@ -2800,20 +2807,21 @@ function installGarage(){
  };
  function historyPanel(notes,cases,entries){
   const timeline=[];
-  function add(kind,stamp,title,body){
+  function add(kind,stamp,title,body,source){
+   const origin=originFields(source).origin||'unknown';
    const date=new Date(stamp),valid=Number.isFinite(date.getTime());
    const day=valid?date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0'):'';
    const marked=/\b(?:synthetic|demo|simulated|simulation)\b/i.test(title+' '+body);
-   timeline.push({kind,day,title,body,marked,time:valid?date.getTime():-Infinity});
+   timeline.push({kind,day,title,body,origin,marked,time:valid?date.getTime():-Infinity});
   }
-  for(const n of notes)add('Journal',n.at,n.text.split('\n')[0].slice(0,80),n.text);
+  for(const n of notes)add('Journal',n.at,n.text.split('\n')[0].slice(0,80),n.text,n.origin);
   for(const c of cases){
    const tests=c.tests.map(t=>[t.state,t.name,t.note].filter(Boolean).join(' · '));
-   add('Case',c.updated,c.status+' · '+c.title,[c.vehicle,c.symptoms,c.mods,...tests].filter(Boolean).join('\n'));
+   add('Case',c.updated,c.status+' · '+c.title,[c.vehicle,c.symptoms,c.mods,...tests].filter(Boolean).join('\n'),c.origin);
   }
   for(const e of entries){
    const lines=[e.type,e.mileage==null?'':e.mileage+' mi',e.due==null?'':'Reminder at '+e.due+' mi',e.cents==null?'':'$'+(e.cents/100).toFixed(2)+' USD'];
-   add('Service',e.date+'T00:00:00',e.title,lines.filter(Boolean).join(' · ')+'\n'+e.notes);
+   add('Service',e.date+'T00:00:00',e.title,lines.filter(Boolean).join(' · ')+'\n'+e.notes,e.origin);
   }
   timeline.sort((a,b)=>b.time-a.time);
   const box=el('details',''),search=el('input',''),type=el('select',''),count=el('p',''),rows=el('div','');
@@ -2821,23 +2829,28 @@ function installGarage(){
   search.type='search';search.placeholder='Code, symptom or work performed';
   search.setAttribute('aria-label','Search saved history');type.setAttribute('aria-label','Filter saved history');
   for(const name of ['All records','Journal','Case','Service','Mentions simulation'])type.add(new Option(name,name));
+  const sources=el('select','');
+  sources.id='historyOrigin';sources.setAttribute('aria-label','Filter by original source');
+  sources.add(new Option('All sources',''));
+  const labels={...recordOrigins,unknown:'Source unclassified'};
+  for(const [id,name] of Object.entries(labels))if(timeline.some(r=>r.origin===id))sources.add(new Option(name,id));
   count.setAttribute('role','status');
-  box.append(el('summary','Search vehicle history'),search,type,count,rows,el('small','Case dates show the last update. Simulation labels reflect wording in saved records. Other sources remain unverified.'));
+  box.append(el('summary','Search vehicle history'),search,type,sources,count,rows,el('small','Case dates show the last update. Source labels describe how a record began. Imported labels are unverified. Mentions of simulation search the text only.'));
   function draw(limit=15){
    const q=search.value.toLowerCase().trim();
-   const found=timeline.filter(r=>(type.selectedIndex===0||type.value===r.kind||type.selectedIndex===4&&r.marked)&&
+   const found=timeline.filter(r=>(!sources.value||sources.value===r.origin)&&(type.selectedIndex===0||type.value===r.kind||type.selectedIndex===4&&r.marked)&&
     (r.day+' '+r.title+' '+r.body).toLowerCase().includes(q));
    rows.replaceChildren();
    count.textContent=found.length?'Showing '+Math.min(limit,found.length)+' of '+found.length:'No matching records for this vehicle.';
    for(const r of found.slice(0,limit)){
     const card=el('details','');
-    card.append(el('summary',(r.day||'Undated')+' · '+r.kind+' · '+r.title),el('p',r.body));
-    if(r.marked)card.firstChild.prepend(el('strong','Mentions simulation · '));
+    card.append(el('summary',(r.day||'Undated')+' · '+r.kind+' · '+labels[r.origin]+' · '+r.title),el('p',r.body));
+    if(r.marked&&!['demo','sample','csvDemo'].includes(r.origin))card.firstChild.prepend(el('strong','Mentions simulation · '));
     rows.append(card);
    }
    if(found.length>limit)rows.append(button('Show more',()=>draw(limit+15)));
   }
-  search.oninput=type.onchange=()=>draw();
+  search.oninput=type.onchange=sources.onchange=()=>draw();
   box.ontoggle=()=>{if(box.open)draw()};
   return box;
  }
@@ -3086,7 +3099,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.6';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.7';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -3265,7 +3278,7 @@ function v3Model(load,vacuum,bias,restriction){
  q('v3PCVAll').onclick=()=>{if(!rs())return;leave();hidden.clear();setScope('pcv');explode=.65;q('slider').value=65;ui()};
  // Storage validation and persistence.
  const storageKey=caseStorageKey(variant)+recordSuffix,id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),blank=()=>({id:id(),title:'New diagnostic case',vehicle:variant==='rs'?'':vehicleLabel(),profileId:variant,symptoms:'',mods:'',status:'Open',tests:[],updated:new Date().toISOString()});
- function validate(x){if(!x||typeof x!=='object'||typeof x.title!=='string'||!Array.isArray(x.tests))throw Error('Not a valid case record');let c=blank();assertCaseProfile(x,variant);for(let k of ['title','vehicle','symptoms','mods'])if(typeof x[k]==='string')c[k]=x[k].slice(0,k==='title'?120:k==='vehicle'?250:15000);if(['Open','Testing','Resolved'].includes(x.status))c.status=x.status;c.tests=x.tests.slice(0,200).filter(t=>t&&typeof t.name==='string').map(t=>({name:t.name.slice(0,250),state:['Pending','Pass','Fail','Inconclusive','Completed'].includes(t.state)?t.state:'Pending',note:typeof t.note==='string'?t.note.slice(0,5000):''}));return c}
+ function validate(x){if(!x||typeof x!=='object'||typeof x.title!=='string'||!Array.isArray(x.tests))throw Error('Not a valid case record');let c={...blank(),...originFields(x.origin)};assertCaseProfile(x,variant);for(let k of ['title','vehicle','symptoms','mods'])if(typeof x[k]==='string')c[k]=x[k].slice(0,k==='title'?120:k==='vehicle'?250:15000);if(['Open','Testing','Resolved'].includes(x.status))c.status=x.status;c.tests=x.tests.slice(0,200).filter(t=>t&&typeof t.name==='string').map(t=>({name:t.name.slice(0,250),state:['Pending','Pass','Fail','Inconclusive','Completed'].includes(t.state)?t.state:'Pending',note:typeof t.note==='string'?t.note.slice(0,5000):''}));return c}
  let cases=[],activeId=null;try{let raw=JSON.parse(localStorage.getItem(storageKey)||'null');if(raw&&Array.isArray(raw.cases)){cases=raw.cases.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&Array.isArray(x.tests));activeId=raw.activeId}}catch(e){}
  if(!cases.length)cases=[blank()];if(!cases.some(c=>c.id===activeId))activeId=cases[0].id;
  const current=()=>cases.find(c=>c.id===activeId);
@@ -3278,7 +3291,9 @@ function v3Model(load,vacuum,bias,restriction){
  function progress(){let t=current().tests;q('v3Progress').textContent=t.filter(x=>x.state!=='Pending').length+' of '+t.length+' tests recorded.'}
  function drawTests(){let root=q('v3Tests');root.replaceChildren();current().tests.forEach((t,i)=>{let row=mk('div');row.className='v3test';let bar=mk('div');bar.className='v3bar';let title=mk('input');title.type='text';title.value=t.name;title.setAttribute('aria-label','Test name');title.oninput=()=>{t.name=title.value;save()};let select=mk('select');for(let s of ['Pending','Pass','Fail','Inconclusive','Completed'])select.add(new Option(s,s));select.value=t.state;select.onchange=()=>{t.state=select.value;save();progress()};let del=mk('button','Remove');del.onclick=()=>{current().tests.splice(i,1);save();drawTests()};let note=mk('textarea');note.rows=2;note.placeholder='Readings, conditions, findings';note.value=t.note;note.oninput=()=>{t.note=note.value;save()};bar.append(title,select,del);row.append(bar,note);root.append(row)});progress()}
  for(let [key,el] of [['title','v3Title'],['vehicle','v3Vehicle'],['symptoms','v3Symptoms'],['mods','v3Mods'],['status','v3Status']])q(el).oninput=()=>{current()[key]=q(el).value;save();if(key==='title')q('v3CaseSelect').selectedOptions[0].textContent=q(el).value||'Untitled'};
- q('v3CaseSelect').onchange=()=>{activeId=q('v3CaseSelect').value;save();drawCase()};q('v3New').onclick=()=>{let c=blank();cases.push(c);activeId=c.id;save();drawCase()};q('v3Delete').onclick=()=>{if(!confirm('Delete this local case? Export first if needed.'))return;cases=cases.filter(c=>c.id!==activeId);if(!cases.length)cases=[blank()];activeId=cases[0].id;save();drawCase()};
+ q('v3CaseSelect').onchange=()=>{activeId=q('v3CaseSelect').value;save();drawCase()};function createCase(origin){const c={...blank(),...originFields(origin)};cases.push(c);activeId=c.id;save();drawCase()}
+ q('v3New').onclick=()=>createCase();
+ q('v3New').addEventListener('scanCase',e=>createCase(e.detail));q('v3Delete').onclick=()=>{if(!confirm('Delete this local case? Export first if needed.'))return;cases=cases.filter(c=>c.id!==activeId);if(!cases.length)cases=[blank()];activeId=cases[0].id;save();drawCase()};
  q('v3AddTest').onclick=()=>{current().tests.push({name:'New test',state:'Pending',note:''});save();drawTests()};q('v3Template').onclick=()=>{let c=current();for(let n of profileChecklist(vehicleProfile()))if(!c.tests.some(t=>t.name===n))c.tests.push({name:n,state:'Pending',note:''});save();drawTests()};
  q('v3Export').onclick=()=>{let blob=new Blob([JSON.stringify({schema:2,case:{...current(),profileId:variant}},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=mk('a');a.href=url;a.download=variant+'-case-'+current().id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  q('v3Import').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2*1024*1024)throw Error('Case exceeds 2 MB');let x=JSON.parse(await f.text()),c=validate(x.case||x);cases.push(c);activeId=c.id;save();drawCase()}catch(err){q('v3Saved').textContent='Import failed: '+err.message}e.target.value=''};
@@ -3298,7 +3313,11 @@ function v3Model(load,vacuum,bias,restriction){
   q('v3File'+slot).parentElement.after(explain);
   explain.onclick=()=>{
    if(!logs[slot])return alert('Load log '+slot+' first.');
-   try{garage.inspect(readScan(logs[slot],variant,activeCar?.id))}catch(e){alert(e.message)}
+   try{
+    const scan=readScan(logs[slot],variant,activeCar?.id);
+    if(logs[slot].origin==='Built-in simulation'){scan.origin='sample';scan.source='Built-in simulation'}
+    garage.inspect(scan);
+   }catch(e){alert(e.message)}
   };
  }
  function importLog(text,slot,label,preserve=false,demo=false){let data=parseCSV(text);const origin=comparisonOrigin(data,demo);let tagged=assertLogProfile(data,variant,activeCar?.id);let old=logs[slot],same=preserve&&old&&JSON.stringify(old.headers)===JSON.stringify(data.headers);q('compareConfirmed').checked=false;vehicleActivity.logs=true;logs[slot]={...data,origin,label:label+(tagged?' • profile tag matched':' • untagged, verify manually'),map:same?{...old.map}:Object.fromEntries(Object.entries(patterns).map(([k,p])=>[k,data.headers.findIndex(h=>p.test(h))]))};if(!same)drawMappings();else{let card=q('v3Mappings').querySelector('[data-log-slot="'+slot+'"]');if(card){card.querySelector('h3').textContent='Log '+slot+' — '+logs[slot].label;card.querySelector('p').textContent=data.data.length+' samples • confirm columns'}}analyze()}
@@ -3483,7 +3502,7 @@ function liveWorkshop(){
  const interpret=el('button','Interpret recording');
  interpret.id='liveInterpret';
  q('liveExport').after(interpret);
- interpret.onclick=()=>garage.inspect({source:mode==='demo'?'Synthetic demo recording':'Vehicle PCM recording',warnings:[],rows:rows.map(r=>({...r}))});
+ interpret.onclick=()=>garage.inspect({origin:mode==='demo'?'demo':'adapter',source:mode==='demo'?'Synthetic demo recording':'Vehicle PCM recording',warnings:[],rows:rows.map(r=>({...r}))});
  q('liveExport').after(el('p','Interpret recording explains the readings here. Export CSV saves a copy for later. Reopen it with Interpret codes / CSV or compare two files in Workshop V3.'));
  q('liveExport').onclick=()=>{if(!rows.length)return;
  const columns=[['Time (sec)','time'],['Test marker','marker'],['Engine RPM','rpm'],['STFT (%)','st'],['LTFT (%)','lt'],['Fuel Control Status','loop'],['Coolant Temp (C)','ect'],['Vehicle Speed (km/h)','speed'],['Load Actual (%)','load'],['MAP absolute (kPa)','map'],['BARO absolute (kPa)','baro'],['Fuel Rail Gauge Pressure Actual (kPa)','rail'],['Fuel Rail Absolute Pressure (kPa)','railAbs'],['Commanded EVAP Purge (%)','purge'],['Intake Air Temp (C)','iat'],['Throttle Position (%)','throttle'],['Module Voltage (V)','voltage'],['Commanded SAE Ratio','cmdEq'],['Wide Range O2 SAE Ratio','o2Eq'],['Wide Range O2 SAE Ratio Voltage PID','o2EqV'],['Scan duration (sec)','duration'],['Data source','source'],['Selected vehicle profile','profile']];
@@ -3667,7 +3686,8 @@ function readScan(log,profile,carId=null){
   if(ids.length)ix[key]=ids[0];
  }
  if(!Object.keys(ix).length)throw Error('No recognized channels. Include Engine RPM, STFT (%), LTFT (%), Coolant Temp (C), Vehicle Speed (km/h) or another supported export column.');
- const source=headers.findIndex(h=>/^data source$/i.test(h)),sources=new Set(data.map(r=>r[source]));
+ if(headers.filter(h=>/^data source$/i.test(h.trim())).length>1)throw Error('Duplicate data source columns.');
+ const source=headers.findIndex(h=>/^data source$/i.test(h.trim())),sources=new Set(data.map(r=>r[source]));
  if(sources.size>1)throw Error('Separate different data sources into individual files before comparing.');
  const demo=source>=0&&/demo|simulat|synthetic/i.test(data[0][source]);
  if(carId&&tagged&&!headers.some(h=>h.toLowerCase()==='garage vehicle id'))warnings.push('Only the catalog configuration matched. Verify the individual vehicle.');
@@ -3689,7 +3709,7 @@ function readScan(log,profile,carId=null){
   return row;
  });
  if(invalid)warnings.push(invalid+' invalid readings excluded. Check channel units.');
- return {rows,warnings,source:demo?'Simulated CSV':source>=0?'CSV · '+String(data[0][source]).slice(0,70):'Imported CSV'};
+ return {rows,warnings,origin:demo?'csvDemo':'csv',source:demo?'Simulated CSV':source>=0?'CSV · '+String(data[0][source]).slice(0,70):'Imported CSV'};
 }
 const scanHints={
  ...DTC_HINTS,P0101:'Airflow sensor range or performance',P0105:'Manifold or barometric pressure circuit',
@@ -3779,6 +3799,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["10.7","Filter history by source","New scan reports carry source labels into journals, cases and maintenance. Filter by original source separately from text mentioning simulation. Older records stay unclassified."],
   ["10.6","Search vehicle history","Find saved observations, diagnostic cases and service records together in My garage. Filter by record type or mentions of simulation and expand entries to review the evidence."],
   ["10.5","Recorded values for custom vehicles","Plot numeric CSV channels on electric, diesel, hybrid and other custom entries. Inspect a sample and save it to the journal with source context. Raw charts retain the file’s units without applying gasoline screening."],
   ["10.4","Powertrain-aware garage","Choose a powertrain on custom vehicles. Gasoline screening requires confirmation. Electric entries keep a journal, while unknown, diesel, hybrid and other entries offer generic code references without gasoline-specific checks."],
@@ -3809,7 +3830,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.6</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.7</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.7 • Filter history by source
+
+New scan reports carry source labels into journals, cases and maintenance. Filter by original source separately from text mentioning simulation. Older records stay unclassified.
+
 ## V10.6 • Search vehicle history
 
 Find saved observations, diagnostic cases and service records together in My garage. Filter by record type or mentions of simulation and expand entries to review the evidence.

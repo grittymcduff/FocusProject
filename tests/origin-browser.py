@@ -1,0 +1,45 @@
+"""Verify source tracking on a synthetic garage vehicle."""
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as w:
+    b=w.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--enable-unsafe-swiftshader'])
+    p=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce',service_workers='block')
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.set_default_timeout(45000)
+    uid='01234567-1234-4567-8123-0123456789ab'
+    p.add_init_script("""const testId='%s';localStorage.setItem('explorer-car-v1:'+testId,JSON.stringify({id:testId,name:'Focus RS',profile:'rs',alias:'Test'}))"""%uid)
+    p.goto(os.getenv('EXPLORER_URL','http://127.0.0.1:8152/')+'?vehicle=rs&garage='+uid)
+    def demo():
+        p.click('#diagnoseNav')
+        p.click('#scanLaunch')
+        p.click('#scanDemo')
+    demo()
+    p.get_by_text('Save report to journal',exact=True).click()
+    p.fill('#garageNote','Demo mentioned in a manual note')
+    p.click('#garageSave')
+    p.click('#reportCase')
+    demo()
+    p.click('#reportService')
+    p.click('#serviceSave')
+    p.reload()
+    p.click('#garageLaunch')
+    p.locator('#savedCars .garageRow button').first.click()
+    p.click('#ownerHistory > summary')
+    p.select_option('#historyOrigin','sample')
+    panel=p.locator('#ownerHistory')
+    assert '3 of 3' in panel.inner_text(),panel.inner_text()
+    p.select_option('#historyOrigin','manual')
+    assert '1 of 1' in panel.inner_text() and 'manual note' in panel.inner_text()
+    p.select_option('#historyKind','Mentions simulation')
+    assert '1 of 1' in panel.inner_text()
+    assert p.evaluate("JSON.parse(exportGarage()).entries.filter(([k,v])=>v.includes('sample')).length===3")
+    p.click('#garageClose')
+    p.click('#diagnoseNav')
+    p.click('#compareNav')
+    p.click('#v3Demo')
+    p.click('#interpretA')
+    assert 'Built-in simulation' in p.inner_text('#scanResult')
+    assert not errors,errors
+    print('Sample provenance in cases, service, journal, backup and manual-note isolation passed')
+    b.close()

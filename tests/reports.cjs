@@ -12,6 +12,9 @@ new Function('assert',[
  const csv=[header,...[800,801,810,1800,1900,2000].map(n=>[n,n<1000?16:-1,5,194,0,'Closed loop','SYNTHETIC DEMO','rs'].join(','))].join('\\n');
  const log=parseCSV(csv), scan=readScan(log,'rs');
  assert.equal(scan.rows[0].ect,90);assert.match(scan.source,/Simulated/);
+ assert.equal(scan.origin,'csvDemo');
+ assert.equal(readScan(parseCSV(csv.replaceAll('SYNTHETIC DEMO','Vehicle PCM')),'rs').origin,'csv');
+ assert.throws(()=>readScan({headers:[...log.headers,'Data source'],data:log.data},'rs'),/Duplicate data source/);
  const r=explainScan('P0171 P0171','',scan);
  assert.equal(r.ranked[0],'lean');assert.equal(r.codes.length,1);
  assert.match(r.lines.join(' '),/21.8% at idle/);

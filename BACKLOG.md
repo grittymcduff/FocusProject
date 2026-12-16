@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.7 • Report sources
+- Added structured origin labels and source filters for saved evidence. Preserved unclassified history and rejected duplicate CSV source headers.
+- Next evaluate scanner workflows for missing units and incomplete export headers, with special attention to comparing a demo against imported logs.
+
 ## V10.6 • History review
 - Added per-vehicle history search with expandable journal, case and service records, filters and pagination. No storage migration.
 - Next evaluate structured source tracking for new scan reports so simulation labels can distinguish actual metadata from mentions in free text.
