@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.11 • Mapping review
+- Added ambiguous-match handling, numbered headers, duplicate assignment checks, bank consistency checks and a separate mapping reset for each log.
+- Next check whether incomplete and excluded scanner samples remain visible in comparison summaries, including row counts and actionable reasons.
+
 ## V10.10 • Measurement pairs
 - Added per-log checks for mixture type and fuel rail pressure references. Retain usable readings when a pair is unavailable.
 - Next review the user experience of manual channel mapping, particularly missing channels and duplicate assignments.

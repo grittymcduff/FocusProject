@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.10
+# Multi-Vehicle Mechanical Explorer v10.11
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.11 • Mapping review
+
+In Diagnose → Compare recordings, each log has numbered columns. Choose manually when several headers match one measurement. Duplicate assignments and conflicting bank labels for short- and long-term trim block calculations. A different labeled bank in each log blocks the change summary. Missing bank labels require manual verification. Reset mappings restores automatic selections for one recording and clears comparison confirmation.
 
 ## V10.10 • Matched measurement pairs
 

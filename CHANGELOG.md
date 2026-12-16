@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.11 • Review scanner mappings
+
+Ambiguous columns stay unassigned until selected. Numbered columns, missing-channel guidance and per-log reset controls help resolve duplicate assignments and mismatched fuel-trim banks.
+
 ## V10.10 • Matched measurement pairs
 
 Compare recordings checks mixture type, pressure units and pressure reference before calculating differences. Unmatched pairs show an explanation while independent channels remain available.

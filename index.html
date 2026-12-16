@@ -191,7 +191,7 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.10 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.11 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -3107,7 +3107,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.10';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.11';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -3264,7 +3264,7 @@ function pairedChannels(headers,map){
 function comparisonSettings(log,opt){
  const headers=scannerHeaders(log),summary=[];
  function unit(key,name,allowed,fallback){
-  const header=headers[log.map[key]];
+  const header=headers[log.map[key]]?.replace(/\s*\((?:bank|b)\s*[12]\)$/i,'');
   if(!header)return fallback;
   const suffix=header.match(/\(([^()]*)\)$/)?.[1]??header.match(/(?:^|\s|\d|\b)(%|fraction|percent|mph|km\/h|kph|°?[cf])$/i)?.[1];
   const value=suffix?.trim().toLowerCase().replace(/^°/,'').replace(/^percent$/,'%');
@@ -3315,7 +3315,7 @@ function v3Model(load,vacuum,bias,restriction){
  <label id="compareConsent"><input type="checkbox" id="compareConfirmed"> I verified both logs for the same vehicle, source and operating conditions and checked the displayed units.</label>
  <p id="compareReview" role="status" style="white-space:pre-line"></p></section><div id="v3Table"></div><p id="v3Finding"></p><p class="muted">Arithmetic sample means; count of valid measurements is shown. Positive trim is correction, not necessarily measured lean AFR. Rail error = 100 × (actual − desired)/desired; mixture difference uses same-basis values only. No automatic diagnosis or WOT safety determination.</p></div><div class="v3card" id="v3Charts" hidden><div class="v3bar"><label>Displayed log <select id="v3ChartLog"><option value="A">A</option><option value="B">B</option></select></label><label>Sample cursor <input id="v3Cursor" type="range" min="0" max="1" value="0"><output id="v3CursorVal"></output></label></div><div id="v3CursorData" class="v3result"></div><svg id="v3Plot" viewBox="0 0 900 400" aria-label="Synchronized datalog channels"></svg><p class="muted">Aligned by sample index, not elapsed time. Visual series are downsampled; cursor and averages use full data. The charts show all samples; filters apply to comparison tables.</p></div></div>
  <div data-v3pane="sim" hidden><div class="v3grid"><div class="v3card"><h3>Feedback chain demonstration</h3><label>Normalized engine load <input id="v3SimLoad" type="range" min="0" max="100" value="10"><output id="v3SimLoadV"></output></label><label>Unmodeled airflow / vapor influence <input id="v3SimLeak" type="range" min="0" max="100" value="60"><output id="v3SimLeakV"></output></label><label>Positive oxygen-sensor bias <input id="v3SimBias" type="range" min="0" max="100" value="0"><output id="v3SimBiasV"></output></label><label>Fuel delivery restriction <input id="v3SimFuel" type="range" min="0" max="100" value="0"><output id="v3SimFuelV"></output></label><button id="v3SimReset">Reset sliders</button></div><div class="v3card"><h3>Conceptual signal chain</h3><div id="v3SimOutput"></div><p>Illustrates how an airflow-model discrepancy can dominate at low load, how an O₂ bias changes reported mixture, and how a supply restriction grows with load. These dimensionless values are invented, not expected readings from a Focus RS; the model is not a speed-density ECU simulation.</p></div></div></div>`;
- document.body.append(panel);let style=mk('style');style.textContent=`#v3[hidden],#v3 [hidden]{display:none!important}#v3{max-width:1450px;margin:auto;padding:20px}#v3 h2{font-size:26px;letter-spacing:0;color:#e7edf4;text-transform:none;margin:4px 0}#v3 h3{font-size:17px}#v3 .v3top,.v3nav,.v3bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.v3top{justify-content:space-between}.v3notice{border-left:3px solid #e0b573;padding:12px;background:#252b30;color:#e9cda1}.v3grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v3card{background:#151e28;border:1px solid #344657;border-radius:10px;padding:15px;margin-bottom:14px;min-width:0}.v3card label{display:flex;flex-direction:column;gap:5px;margin:9px 0}.v3bar label{margin:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}.v3card textarea{font:inherit;color:#e7edf4;background:#202b37;border:1px solid #3b4b5d;border-radius:6px;padding:8px;resize:vertical;width:100%}.v3card input:not([type=checkbox]):not([type=range]):not([type=file]),.v3card select{max-width:100%}.v3card input[type=file]{max-width:240px}.v3result{background:#202f3c;border-radius:6px;padding:10px;margin:10px 0;white-space:pre-wrap}.v3row{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #344657;padding:10px 0}.v3row div{min-width:0}.v3row button{flex-shrink:0}.v3test{padding:8px 0;border-bottom:1px solid #344657}.v3test .v3bar{margin-bottom:2px}.v3test input[type=text]{flex:1;min-width:120px}.v3test textarea{margin:4px 0}.v3card svg{width:100%;height:auto;background:#111a24;border-radius:6px}.v3mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}.v3mapping select{width:100%}.v3scroll{overflow-x:auto}#v3 table{border-collapse:collapse;width:100%;font-size:12px}#v3 th,#v3 td{padding:8px;text-align:left;border-bottom:1px solid #344657;white-space:nowrap}.v3value{font-size:20px;color:#83d3fa}.v3pin{cursor:pointer}.v3pin:focus rect,.v3pin:hover rect{stroke:#fff;stroke-width:3}@media(max-width:760px){.v3grid{grid-template-columns:1fr}#v3{padding:10px}.v3mapping{grid-template-columns:1fr}}`;document.head.append(style);
+ document.body.append(panel);let style=mk('style');style.textContent=`#v3[hidden],#v3 [hidden]{display:none!important}#v3{max-width:1450px;margin:auto;padding:20px}#v3 h2{font-size:26px;letter-spacing:0;color:#e7edf4;text-transform:none;margin:4px 0}#v3 h3{font-size:17px}#v3 .v3top,.v3nav,.v3bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.v3top{justify-content:space-between}.v3notice{border-left:3px solid #e0b573;padding:12px;background:#252b30;color:#e9cda1}.v3grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.v3card{background:#151e28;border:1px solid #344657;border-radius:10px;padding:15px;margin-bottom:14px;min-width:0}.v3card label{display:flex;flex-direction:column;gap:5px;margin:9px 0}.v3bar label{margin:0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}.v3card textarea{font:inherit;color:#e7edf4;background:#202b37;border:1px solid #3b4b5d;border-radius:6px;padding:8px;resize:vertical;width:100%}.v3card input:not([type=checkbox]):not([type=range]):not([type=file]),.v3card select{max-width:100%}.v3card input[type=file]{max-width:240px}.v3result{background:#202f3c;border-radius:6px;padding:10px;margin:10px 0;white-space:pre-wrap}.v3row{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #344657;padding:10px 0}.v3row div{min-width:0}.v3row button{flex-shrink:0}.v3test{padding:8px 0;border-bottom:1px solid #344657}.v3test .v3bar{margin-bottom:2px}.v3test input[type=text]{flex:1;min-width:120px}.v3test textarea{margin:4px 0}.v3card svg{width:100%;height:auto;background:#111a24;border-radius:6px}.v3mapping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}.v3mapping select{width:100%}.v3mapping select[aria-invalid=true]{border:2px solid #ff9b83}.mappingStatus{line-height:1.5}.v3scroll{overflow-x:auto}#v3 table{border-collapse:collapse;width:100%;font-size:12px}#v3 th,#v3 td{padding:8px;text-align:left;border-bottom:1px solid #344657;white-space:nowrap}.v3value{font-size:20px;color:#83d3fa}.v3pin{cursor:pointer}.v3pin:focus rect,.v3pin:hover rect{stroke:#fff;stroke-width:3}@media(max-width:760px){.v3grid{grid-template-columns:1fr}#v3{padding:10px}.v3mapping{grid-template-columns:1fr}}`;document.head.append(style);
  let launch=mk('button','Workshop V3');launch.style.borderColor='#e0b573';document.querySelector('.topright').prepend(launch);
  function leave(){panel.hidden=true;wb.hidden=true;$main.hidden=false;render()}
  function open(){panel.hidden=false;wb.hidden=true;$main.hidden=true;drawCase();if(logs.A||logs.B)analyze()}
@@ -3382,8 +3382,66 @@ function v3Model(load,vacuum,bias,restriction){
    }catch(e){alert(e.message)}
   };
  }
- function importLog(text,slot,label,preserve=false,demo=false){let data=parseCSV(text);const origin=comparisonOrigin(data,demo);let tagged=assertLogProfile(data,variant,activeCar?.id);let old=logs[slot],same=preserve&&old&&JSON.stringify(old.headers)===JSON.stringify(data.headers);q('compareConfirmed').checked=false;vehicleActivity.logs=true;logs[slot]={...data,origin,label:label+(tagged?' • profile tag matched':' • untagged, verify manually'),map:same?{...old.map}:Object.fromEntries(Object.entries(patterns).map(([k,p])=>[k,data.headers.findIndex(h=>p.test(h))]))};if(!same)drawMappings();else{let card=q('v3Mappings').querySelector('[data-log-slot="'+slot+'"]');if(card){card.querySelector('h3').textContent='Log '+slot+' — '+logs[slot].label;card.querySelector('p').textContent=data.data.length+' samples • confirm columns'}}analyze()}
- function drawMappings(){let root=q('v3Mappings');root.replaceChildren();for(let slot of ['A','B']){let log=logs[slot];if(!log)continue;let card=mk('div');card.className='v3card';card.dataset.logSlot=slot;card.append(mk('h3','Log '+slot+' — '+log.label),mk('p',log.data.length+' samples • confirm columns'));let g=mk('div');g.className='v3mapping';for(let [key,name] of Object.entries(keys)){let lab=mk('label',name),sel=mk('select');sel.add(new Option('Not mapped','-1'));log.headers.forEach((h,i)=>sel.add(new Option(h,String(i))));sel.value=String(log.map[key]);sel.onchange=()=>{q('compareConfirmed').checked=false;log.map[key]=+sel.value;analyze()};lab.append(sel);g.append(lab)}card.append(g);root.append(card)}}
+ function importLog(text,slot,label,preserve=false,demo=false){let data=parseCSV(text);const origin=comparisonOrigin(data,demo);let tagged=assertLogProfile(data,variant,activeCar?.id);let old=logs[slot],same=preserve&&old&&JSON.stringify(old.headers)===JSON.stringify(data.headers);q('compareConfirmed').checked=false;vehicleActivity.logs=true;logs[slot]={...data,origin,label:label+(tagged?' • profile tag matched':' • untagged, verify manually'),map:same?{...old.map}:autoAssign(data.headers)};if(!same)drawMappings();else{let card=q('v3Mappings').querySelector('[data-log-slot="'+slot+'"]');if(card){card.querySelector('h3').textContent='Log '+slot+' — '+logs[slot].label;card.querySelector('p').textContent=data.data.length+' samples • confirm columns'}}analyze()}
+ function autoAssign(headers){
+  return Object.fromEntries(Object.entries(patterns).map(([key,re])=>{
+   const indices=headers.flatMap((h,i)=>re.test(h)?[i]:[]);
+   return [key,indices.length===1?indices[0]:-1];
+  }));
+ }
+ function mappingCheck(log){
+  const errors=[],invalid=new Set(),used=new Map(),missing=[],ambiguous=[];
+  const required=['rpm','st','lt','speed','ect','loop'];
+  for(const [key,i] of Object.entries(log.map)){
+   if(i<0){
+    if(required.includes(key))missing.push(keys[key]);
+    if(log.headers.filter(h=>patterns[key].test(h)).length>1)ambiguous.push(keys[key]);
+   }else if(used.has(i)){
+    const other=used.get(i);
+    errors.push('Column '+(i+1)+' is assigned to both '+keys[other]+' and '+keys[key]+'. Choose separate columns or unmap one.');
+    invalid.add(other);invalid.add(key);
+   }else used.set(i,key);
+  }
+  const bank=key=>log.headers[log.map[key]]?.match(/(?:bank|b)[ _-]*([1-9]\d*)(?:\D|$)/i)?.[1];
+  if(bank('st')&&bank('lt')&&bank('st')!==bank('lt')){
+   errors.push('STFT and LTFT refer to different banks. Select readings from the same bank.');
+   invalid.add('st');invalid.add('lt');
+  }
+  const warnings=[];
+  if(ambiguous.length)warnings.push('Multiple matches · '+ambiguous.join(', ')+'. Select a column by number.');
+  if(missing.length)warnings.push('Missing for fuel comparison · '+missing.join(', ')+'. Map a matching column or include it in the next export.');
+  if(bank('st')!==bank('lt')&&log.map.st>=0&&log.map.lt>=0)warnings.push('Verify the bank for the unlabeled trim channel.');
+  return {errors,invalid,warnings,bank:bank('st')||bank('lt')};
+ }
+ function drawMappings(){
+  const root=q('v3Mappings');root.replaceChildren();
+  for(const slot of ['A','B']){
+   const log=logs[slot];if(!log)continue;
+   const card=mk('div'),grid=mk('div'),status=mk('p'),reset=mk('button','Reset mappings');
+   card.className='v3card';card.dataset.logSlot=slot;grid.className='v3mapping';
+   status.setAttribute('role','status');status.className='mappingStatus';
+   card.append(mk('h3','Log '+slot+' — '+log.label),mk('p',log.data.length+' samples • confirm columns'),status,reset,grid);
+   root.append(card);
+   function refresh(){
+    const {errors,invalid,warnings}=mappingCheck(log);
+    status.textContent=[...errors,...warnings].join(' ')||'Fuel comparison channels mapped. Confirm the bank, units and operating conditions.';
+    status.style.color=errors.length?'#ffb1a4':warnings.length?'#ffce85':'#9bdded';
+    for(const sel of grid.querySelectorAll('select')){
+     sel.value=String(log.map[sel.dataset.key]);
+     sel.setAttribute('aria-invalid',String(invalid.has(sel.dataset.key)));
+    }
+   }
+   reset.onclick=()=>{log.map=autoAssign(log.headers);q('compareConfirmed').checked=false;refresh();analyze()};
+   for(const [key,name] of Object.entries(keys)){
+    const lab=mk('label',name),sel=mk('select');sel.dataset.key=key;
+    sel.add(new Option('Not mapped','-1'));
+    log.headers.forEach((h,i)=>sel.add(new Option((i+1)+' · '+h,String(i))));
+    sel.onchange=()=>{q('compareConfirmed').checked=false;log.map[key]=+sel.value;refresh();analyze()};
+    lab.append(sel);grid.append(lab);
+   }
+   refresh();
+  }
+ }
  let watchHandle=null,watchSlot=null,watchStamp='',watchBusy=false,watchEpoch=0;function releaseWatch(){watchEpoch++;watchHandle=null;watchSlot=null;watchStamp='';q('v3WatchAuto').checked=false;q('v3WatchAuto').disabled=true;q('v3WatchRefresh').disabled=true;q('v3WatchStop').disabled=true;q('v3WatchSlot').disabled=false;q('v3WatchStatus').textContent='No selected file.'}
  const watchSupported=typeof window.showOpenFilePicker==='function';q('v3WatchPick').disabled=!watchSupported;if(!watchSupported)q('v3WatchStatus').textContent='Saved-file refresh unavailable in this browser; use ordinary CSV import.';
  async function refreshWatch(force=false){if(!watchHandle||watchBusy)return;let epoch=watchEpoch;watchBusy=true;try{let file=await watchHandle.getFile();if(epoch!==watchEpoch)return;if(file.size>20*1024*1024)throw Error('File exceeds 20 MB');let stamp=file.lastModified+':'+file.size;if(!force&&stamp===watchStamp)return;let contents=await file.text();if(epoch!==watchEpoch)return;importLog(contents,watchSlot,file.name+' • saved-file refresh',true);watchStamp=stamp;q('v3WatchStatus').textContent='Log '+watchSlot+' refreshed locally • '+new Date().toLocaleTimeString()+' • '+file.name}catch(e){if(epoch===watchEpoch){q('v3WatchStatus').textContent='Refresh failed; previous log retained where possible: '+e.message;q('v3WatchAuto').checked=false}}finally{watchBusy=false}}
@@ -3402,7 +3460,11 @@ function v3Model(load,vacuum,bias,restriction){
   const log=logs[slot];
   if(!log){results[slot]=null;continue}
   try{
+   const check=mappingCheck(log);
+   if(check.errors.length)throw Error(check.errors.join(' '));
    units[slot]=comparisonSettings(log,opt);
+   units[slot].bank=check.bank;
+   if(check.bank)units[slot].summary+=' · Trim bank '+check.bank;
    results[slot]=v3Analyze(log.data,log.map,units[slot]);
   }catch(err){
    results={A:null,B:null};
@@ -3416,8 +3478,9 @@ function v3Model(load,vacuum,bias,restriction){
  if(!results.A&&!results.B)return;
  q('v3Comparison').hidden=false;q('v3Charts').hidden=false;let root=q('v3Table');root.replaceChildren();let div=mk('div');div.className='v3scroll';let table=mk('table'),h=table.insertRow();for(let col of ['Condition','Log','Rows','STFT % (n)','LTFT % (n)','Combined % (n)','Mixture Δ (n)','Rail error % (n)'])h.append(mk('th',col));for(let j=0;j<5;j++)for(let s of ['A','B'])if(results[s]){let g=results[s].groups[j],r=table.insertRow();for(let v of [g.name,s,g.n,...['st','lt','total','delta','railError'].map(k=>fmt(g[k])+(k==='delta'&&g.deltaN?' '+results[s].mixtureKind:'')+' ('+g[k+'N']+')')])r.insertCell().textContent=v}div.append(table);root.append(div);
  q('compareSources').textContent=['A','B'].map(k=>k+' · '+(logs[k]?logs[k].origin+' · '+units[k].summary:'No recording')).join('\n');
- q('compareConsent').hidden=!logs.A||!logs.B||logs.A.origin!==logs.B.origin||logs.A.origin==='Built-in simulation';
- q('compareReview').textContent=comparisonReview(logs,results,opt,q('compareConfirmed').checked);
+ const differentBanks=units.A?.bank&&units.B?.bank&&units.A.bank!==units.B.bank;
+ q('compareConsent').hidden=differentBanks||!logs.A||!logs.B||logs.A.origin!==logs.B.origin||logs.A.origin==='Built-in simulation';
+ q('compareReview').textContent=differentBanks?'Log A and Log B use different fuel-trim banks. Map both logs to the same bank before comparing.':comparisonReview(logs,results,opt,q('compareConfirmed').checked);
  q('v3Finding').textContent='';
  for(let slot of ['A','B']){let g=results[slot]?.groups;if(g&&g[1].totalN>=3&&g[2].totalN>=3){let diff=g[1].total-g[2].total;q('v3Finding').textContent+=' Log '+slot+': idle − raised-RPM correction '+fmt(diff)+' percentage points. '+(g[1].total>=10&&diff>=8?'Idle-dominant positive correction; check low-load airflow / vapor, sensor and calibration hypotheses. ':'No strong idle-dominant pattern under this heuristic. ')+'Confirm warm closed-loop operation.'}}
  let sel=q('v3ChartLog');for(let op of sel.options)op.disabled=!results[op.value];if(!results[sel.value])sel.value=results.A?'A':'B';let cur=q('v3Cursor');cur.max=results[sel.value].pts.length-1;cur.value=Math.min(+cur.value,+cur.max);drawPlots()}
@@ -3905,6 +3968,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["10.11","Review scanner mappings","Ambiguous columns stay unassigned until selected. Numbered columns, missing-channel guidance and per-log reset controls help resolve duplicate assignments and mismatched fuel-trim banks."],
   ["10.10","Matched measurement pairs","Compare recordings checks mixture type, pressure units and pressure reference before calculating differences. Unmatched pairs show an explanation while independent channels remain available."],
   ["10.9","Unit-aware recording comparisons","Compare logs with different temperature, speed, load and trim units. Each mapped channel lists its units and flags assumptions. Unsupported bracketed units block comparison."],
   ["10.8","Scanner import review","Inspect recognized channels, missing readings and unused columns. Reports accept bracketed units and supported separate unit rows. Explicit mph and Fahrenheit channels convert to km/h and Celsius."],
@@ -3939,7 +4003,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.10</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.11</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>
