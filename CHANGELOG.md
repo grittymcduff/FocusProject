@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.6 • Manufacturer diagram models
+
+Explore selected Nissan engine bay landmarks and Tesla high-voltage paths for 35 quick picks. Open a saved entry to compare its partial model with the linked manufacturer diagram.
+
 ## V17.5 • Model evidence in My garage
 
 Review the latest release checks, sources and open questions for each linked model. Entries without a confirmed configuration show what still needs verification.

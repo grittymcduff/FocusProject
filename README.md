@@ -1,4 +1,7 @@
-# Multi-Vehicle Mechanical Explorer v17.5
+# Multi-Vehicle Mechanical Explorer v17.6
+
+## Quick-pick models
+In My garage enter an exact year and model such as **2022 Nissan Rogue** or **2025 Tesla Model Y**, save the entry and expand Explore. The [363-entry register](FLEET.csv) distinguishes partial assemblies from pending research. These models are separate from the full workshops.
 
 Open **My garage** and select a vehicle to see **Model checks**. Linked models show release comparisons and unresolved details. Entries without a reviewed match stay pending. The electric workshop checks its own geometry when opened.
 

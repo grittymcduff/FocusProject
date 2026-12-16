@@ -1,5 +1,10 @@
 # Vehicle onboarding and evidence review
 
+## Quick-pick reference models
+Run `node tests/fleet.cjs --write` to regenerate [the register](FLEET.csv). Use `python tests/check-fleet-pdfs.py DIRECTORY` with the original PDF filenames to check page identity and visually review changed figures. Run the fleet browser test alongside the other garage tests. Preserve separate figures where manuals show multiple engines. A figure identifies a layout example and does not establish trim availability.
+
+For wiring, track circuit connectivity and physical routing separately. Require build-specific manufacturer diagrams for pins, connectors, splices, grounds and harness branches. Keep unresolved paths hidden and label projected paths approximate. Do not infer circuits from a fuse housing or assign harnesses from adjacent years.
+
 ## Every intake and release
 Apply the same review to every make and powertrain. Confirm exact configuration and market, then compare dimensions, wheel positions, drivetrain layout, component sides, routing and diagnostic anchors with applicable manufacturer references. Record gaps and inferences in the model report. Unlinked entries, including quick picks and VIN results, stay pending. Never borrow evidence from the active viewer or a nearby trim.
 

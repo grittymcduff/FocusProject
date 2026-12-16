@@ -1,0 +1,364 @@
+Vehicle,Assembly,Figure or generation,Engine or layout,Source,Electrical coverage,Unconfirmed
+2026 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ford F-150,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ford F-250,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ford F-350,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Chevrolet Silverado,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ram 1500,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ram 2500,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ram 3500,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Honda CR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Tesla Model Y,Partial EV,2025+ Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2025-Model-Y-Emergency-Response-Guide.pdf#page=26,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2025 Tesla Model Y,Partial EV,2025+ Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2025-Model-Y-Emergency-Response-Guide.pdf#page=26,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2024 Tesla Model Y,Partial EV,2020–24 Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/Model_Y_Emergency_Response_Guide_en.pdf#page=23,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2023 Tesla Model Y,Partial EV,2020–24 Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/Model_Y_Emergency_Response_Guide_en.pdf#page=23,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2022 Tesla Model Y,Partial EV,2020–24 Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/Model_Y_Emergency_Response_Guide_en.pdf#page=23,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2021 Tesla Model Y,Partial EV,2020–24 Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/Model_Y_Emergency_Response_Guide_en.pdf#page=23,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2020 Tesla Model Y,Partial EV,2020–24 Model Y,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/Model_Y_Emergency_Response_Guide_en.pdf#page=23,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2026 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota RAV4,Pending,,,,Pending,Configuration and geometry and wiring
+2026 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2025 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2024 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2023 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2022 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2021 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2020 GMC Sierra,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota Camry,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota Tacoma,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Chevrolet Equinox,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Nissan Rogue,Partial bay,WAA0301X,KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2026/2026-nissan-rogue-owner-manual.pdf#page=20,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2025 Nissan Rogue,Partial bay,WAA0301X,KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2025/2025-nissan-rogue-owner-manual.pdf#page=20,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2024 Nissan Rogue,Partial bay,WAA0301X,KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2024/2024-nissan-rogue-owner-manual.pdf#page=24,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2023 Nissan Rogue,Partial bay,WAA0302X | WAA0301X,PR25DD | KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2023/2023-nissan-rogue-owner-manual.pdf#page=26 | https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2023/2023-nissan-rogue-owner-manual.pdf#page=27,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2022 Nissan Rogue,Partial bay,WAA0302X | WAA0301X,PR25DD | KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2022/2022-nissan-rogue-owner-manual.pdf#page=18 | https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2022/2022-nissan-rogue-owner-manual.pdf#page=19,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2021 Nissan Rogue,Partial bay,WAA0302X | WAA0301X,PR25DD | KR15DDT,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2021/2021-nissan-rogue-owner-manual.pdf#page=24 | https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2021/2021-nissan-rogue-owner-manual.pdf#page=25,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2020 Nissan Rogue,Partial bay,LDI2809,QR25DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2020/2020-nissan-rogue-owner-manual.pdf#page=21,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2026 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Hyundai Tucson,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota Corolla,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Honda Civic,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ford Explorer,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Chevrolet Trax,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Honda Accord,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Kia Sportage,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Subaru Crosstrek,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Hyundai Elantra,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Subaru Forester,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Jeep Wrangler,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford Maverick,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford Maverick,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford Maverick,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford Maverick,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford Maverick,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Subaru Outback,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Ford Transit,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Honda HR-V,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Hyundai Santa Fe,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Chevrolet Traverse,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Jeep Grand Cherokee,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford Bronco,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Kia K4,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Kia K4,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Kia Forte,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Kia Forte,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Kia Forte,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Kia Forte,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Kia Forte,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2026/2026-nissan-sentra-owner-manual.pdf#page=18,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2025 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2025/2025-nissan-sentra-owner-manual.pdf#page=20,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2024 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2024/2024-nissan-sentra-owner-manual.pdf#page=18,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2023 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2023/2023-nissan-sentra-owner-manual.pdf#page=17,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2022 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2022/2022-nissan-sentra-owner-manual.pdf#page=17,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2021 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2021/2021-nissan-sentra-owner-manual.pdf#page=15,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2020 Nissan Sentra,Partial bay,LDI3477,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/sentra/2020/2020-nissan-sentra-owner-manual.pdf#page=37,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2026 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Kia Telluride,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota Tundra,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota 4Runner,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Hyundai Palisade,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Ford Bronco Sport,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Chrysler Pacifica,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Mazda CX-5,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Grand Highlander,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Grand Highlander,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Grand Highlander,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Chevrolet Trailblazer,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Mazda CX-50,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Mazda CX-50,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Mazda CX-50,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Mazda CX-50,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Lexus RX,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Honda Pilot,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Toyota Sienna,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Tesla Model 3,Partial EV,2024+ Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2024-Model-3-Emergency-Response-Guide_en.pdf#page=26,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2025 Tesla Model 3,Partial EV,2024+ Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2024-Model-3-Emergency-Response-Guide_en.pdf#page=26,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2024 Tesla Model 3,Partial EV,2024+ Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2024-Model-3-Emergency-Response-Guide_en.pdf#page=26,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2023 Tesla Model 3,Partial EV,2017–23 Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2017-2023-Model-3-Emergency-Response-Guide_en.pdf#page=24,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2022 Tesla Model 3,Partial EV,2017–23 Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2017-2023-Model-3-Emergency-Response-Guide_en.pdf#page=24,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2021 Tesla Model 3,Partial EV,2017–23 Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2017-2023-Model-3-Emergency-Response-Guide_en.pdf#page=24,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2020 Tesla Model 3,Partial EV,2017–23 Model 3,EV,https://digitalassets.tesla.com/tesla-contents/image/upload/2017-2023-Model-3-Emergency-Response-Guide_en.pdf#page=24,Approximate HV paths,Trim and dimensions and harness routing and pinouts
+2026 Toyota Corolla Cross,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Toyota Corolla Cross,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Toyota Corolla Cross,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Toyota Corolla Cross,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Toyota Corolla Cross,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Volkswagen Tiguan,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2025 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2024 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2023 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2022 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2021 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2020 Kia Sorento,Pending,,,,Pending,Configuration and geometry and wiring
+2026 Nissan Kicks,Partial bay,LDI3800,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2026/2026-nissan-kicks-owner-manual.pdf#page=18,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2025 Nissan Kicks,Partial bay,LDI3800,MR20DD,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2025/2025-nissan-kicks-owner-manual.pdf#page=28,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2024 Nissan Kicks,Partial bay,LDI3471,HR16DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2024/2024-nissan-kicks-owner-manual.pdf#page=18,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2023 Nissan Kicks,Partial bay,LDI3471,HR16DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2023/2023-nissan-kicks-owner-manual.pdf#page=18,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2022 Nissan Kicks,Partial bay,LDI3471,HR16DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2022/2022-nissan-kicks-owner-manual.pdf#page=16,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2021 Nissan Kicks,Partial bay,LDI3471,HR16DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2021/2021-nissan-kicks-owner-manual.pdf#page=20,Fuse housing only,Trim and dimensions and harness routing and pinouts
+2020 Nissan Kicks,Partial bay,LDI3467,HR16DE,https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/kicks/2020/2020-nissan-kicks-owner-manual.pdf#page=16,Fuse housing only,Trim and dimensions and harness routing and pinouts

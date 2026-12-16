@@ -207,7 +207,7 @@ main.compact>aside{display:none}
 #monitorSource{color:#ffc375;letter-spacing:.08em}
 #monitor[data-live="true"] #monitorSource{color:#60e6bf}
 @media(max-aspect-ratio:1/1){#monitorGrid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(95px,1fr))}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.5 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.6 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2885,6 +2885,100 @@ function popularChoices(query){
   return valid.length?[{name,years:valid,rank:i+1}]:[];
  }));
 }
+// Partial assemblies. Drawing coordinates are normalized, never service measurements.
+const bayFigures={
+ LDI2809:['QR25DE',[1,10,19],[2,33,17],[3,65,12],[4,74,43],[5,78,17],[6,91,57]],
+ LDI3467:['HR16DE',[1,11,32],[3,28,27],[5,62,12],[6,70,21],[7,76,45],[8,83,69]],
+ LDI3471:['HR16DE',[1,11,32],[3,28,27],[5,62,12],[6,70,21],[7,76,45],[8,88,30],[9,83,69]],
+ LDI3477:['MR20DD',[1,49,31],[2,64,13],[3,89,44],[4,73,31],[5,75,67],[9,7,48]],
+ LDI3800:['MR20DD',[1,14,34],[3,43,34],[4,66,14],[5,74,36],[6,73,18],[7,87,40],[8,73,69]],
+ WAA0302X:['PR25DD',[1,14,31],[2,36,37],[4,63,15],[5,71,34],[6,84,38],[9,73,69]],
+ WAA0301X:['KR15DDT',[1,14,31],[3,37,39],[4,62,15],[5,70,34],[6,83,38],[7,14,62],[10,72,69]]
+};
+const bayLabels={
+ LDI2809:'CBRTAF',LDI3467:'CBRFTA',LDI3471:'CBRFTFA',LDI3477:'BRFTAC',LDI3800:'CBRTFFA',WAA0302X:'CBRTFA',WAA0301X:'CBRTFIA'
+};
+const bayNames={C:'Engine coolant reservoir',B:'Oil filler',R:'Brake fluid reservoir',T:'Battery',A:'Air cleaner',F:'Fuse housing',I:'Intercooler coolant reservoir'};
+const nissanPages={"2020-kicks": [[16, "LDI3467"]], "2020-rogue": [[21, "LDI2809"]], "2020-sentra": [[37, "LDI3477"]], "2021-kicks": [[20, "LDI3471"]], "2021-rogue": [[24, "WAA0302X"], [25, "WAA0301X"]], "2021-sentra": [[15, "LDI3477"]], "2022-kicks": [[16, "LDI3471"]], "2022-rogue": [[18, "WAA0302X"], [19, "WAA0301X"]], "2022-sentra": [[17, "LDI3477"]], "2023-kicks": [[18, "LDI3471"]], "2023-rogue": [[26, "WAA0302X"], [27, "WAA0301X"]], "2023-sentra": [[17, "LDI3477"]], "2024-kicks": [[18, "LDI3471"]], "2024-rogue": [[24, "WAA0301X"]], "2024-sentra": [[18, "LDI3477"]], "2025-kicks": [[28, "LDI3800"]], "2025-rogue": [[20, "WAA0301X"]], "2025-sentra": [[20, "LDI3477"]], "2026-kicks": [[18, "LDI3800"]], "2026-rogue": [[20, "WAA0301X"]], "2026-sentra": [[18, "LDI3477"]]};
+function fleetReferences(label){
+ const id=label.trim().toLowerCase(),year=+id.slice(0,4),name=id.slice(5);
+ if(!popularChoices('').some(r=>r.name.toLowerCase()===name&&r.years.some(y=>y+' '+name===id)))return [];
+ if(name.startsWith('nissan ')){
+  const m=name.slice(7);
+  return (nissanPages[year+'-'+m]||[]).map(([page,figure])=>({page,figure,title:bayFigures[figure][0],url:'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/'+m+'/'+year+'/'+year+'-nissan-'+m+'-owner-manual.pdf#page='+page}));
+ }
+ if(name!=='tesla model y'&&name!=='tesla model 3')return [];
+ const y=name.endsWith('y'),modern=year>=(y?2025:2024),page=modern?26:y?23:24;
+ const file=y?(modern?'2025-Model-Y-Emergency-Response-Guide':'Model_Y_Emergency_Response_Guide_en'):(modern?'2024-Model-3-Emergency-Response-Guide_en':'2017-2023-Model-3-Emergency-Response-Guide_en');
+ return [{page,modern,title:y?(modern?'2025+ Model Y':'2020–24 Model Y'):(modern?'2024+ Model 3':'2017–23 Model 3'),url:'https://digitalassets.tesla.com/tesla-contents/image/upload/'+file+'.pdf#page='+page}];
+}
+function partialAssembly(ref,dual){
+ const blocks=[],routes=[];
+ function part(name,x,y,w,d,h,color,number=''){
+  blocks.push({name,x,y,w,d,h,color,number});
+ }
+ if(ref.figure){
+  const [, ...points]=bayFigures[ref.figure];
+  points.forEach(([number,x,y],i)=>{
+   const code=bayLabels[ref.figure][i],small='BR'.includes(code);
+   part(bayNames[code],x,y,small?6:code==='F'?9:13,small?6:14,small?4:8,code==='T'?'#528abb':code==='F'?'#9873c5':code==='A'?'#48787a':'#a47c36',number);
+  });
+ }else{
+  const isY=ref.title.endsWith('Y'),half=isY?18:16;
+  for(const x of [17,83])for(const y of [40-half,40+half])part('Wheel',x,y,10,5,7,'#445463');
+  part('Underfloor pack',49,40,44,half*2-4,3,'#316984');
+  part('Rear drive',83,40,10,11,6,'#418778');
+  if(dual)part('Front drive',17,40,10,11,6,'#418778');
+  part('Charge port',94,40+half+1,4,3,4,'#b96931');
+  routes.push([[65,40+half-7],[66,40+half-1],[89,40+half-1],[94,40+half+1]]);
+  routes.push([[27,40],[71,40]]);
+  if(dual)routes.push([[17,40],[17,34],[27,34],[27,40]]);
+ }
+ return {blocks,routes};
+}
+function fleetPanel(refs,el){
+ const panel=el('details','');panel.className='scanSummary';panel.id='fleetModel';
+ const bay=!!refs[0].figure;
+ panel.append(el('summary',bay?'Explore engine bay · Partial model':'Explore EV drive and wiring · Partial model'));
+ const select=el('select','');select.setAttribute('aria-label',bay?'Engine diagram':'Drive layout');
+ (bay?refs.map(r=>r.title):['Rear drive example','Dual motor example']).forEach((v,i)=>select.add(new Option(v,i)));
+ const tilt=el('input','');tilt.type='range';tilt.min=0;tilt.max=55;tilt.value=0;tilt.setAttribute('aria-label','Tilt model');
+ const canvas=el('canvas','');canvas.width=800;canvas.height=560;canvas.style.cssText='width:100%;display:block;background:#101b27;border-radius:8px';
+ const legend=el('div',''),link=el('a','');link.target='_blank';link.rel='noopener';link.style.color='#9edfff';
+ const wire=el('input','');wire.type='checkbox';wire.checked=true;
+ const toggle=el('label','');toggle.append(wire,' Show high-voltage paths');toggle.hidden=bay;
+ panel.append(el('p',bay?'Match the engine code before using the figure. Viewed from the front bumper. Vehicle left is on your right.':'Choose an example for comparison. Front is at left. Orange shows approximate high-voltage paths projected from below.'),select,toggle,canvas,el('span','Tilt view'),tilt,legend,link,
+ el('p','Relative layout only. Heights, dimensions, trim and exact locations are unverified. '+(bay?'Fuse housing locations do not establish circuit connections. ':'Cable bends and depths are illustrative. ')+ 'Low-voltage harnesses, connector pins and circuit assignments remain unverified. Do not use for service or isolation.'));
+ function draw(){
+  const ref=refs[bay?select.selectedIndex:0],{blocks,routes}=partialAssembly(ref,select.selectedIndex===1);
+  link.href=ref.url;link.textContent=(ref.figure?'Nissan · '+ref.figure:'Tesla · '+ref.title+' response guide')+' · PDF page '+ref.page;
+  const c=canvas.getContext('2d'),a=tilt.value*Math.PI/180;
+  c.clearRect(0,0,800,560);
+  const pt=(x,y,h)=>[400+7.6*(x-50),290+6*((y-40)*Math.cos(a)-h*Math.sin(a))];
+  function path(points,color,fill){
+   c.beginPath();points.forEach(([x,y,h=0],i)=>c[i?'lineTo':'moveTo'](...pt(x,y,h)));
+   if(fill){c.closePath();c.fillStyle=color;c.fill()}
+   c.strokeStyle=fill?'#97b4c5':color;c.lineWidth=fill?1.6:6;c.stroke();
+  }
+  legend.replaceChildren();
+  for(const b of blocks){
+   const {x,y,w,d,h,color,number,name}=b,l=x-w/2,r=x+w/2,f=y+d/2,k=y-d/2;
+   path([[l,f],[r,f],[r,f,h],[l,f,h]],'#223347',true);
+   path([[l,k,h],[r,k,h],[r,f,h],[l,f,h]],color,true);
+   if(number){
+    c.fillStyle='white';c.font='bold 22px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(number,...pt(x,y,h));
+    legend.append(el('div',number+' · '+name));
+   }
+  }
+  if(!bay){
+   if(wire.checked)routes.forEach(r=>path(r,'#ff9c46',false));
+   legend.textContent='Blue · Underfloor pack   |   Green · Drive units   |   Amber · Charge port';
+  }
+  canvas.setAttribute('aria-label',legend.innerText);
+ }
+ select.onchange=tilt.oninput=wire.onchange=draw;panel.ontoggle=()=>{if(panel.open)draw()};
+ return panel;
+}
 function garageMatches(query){
  const norm=s=>s.toLowerCase().replace(/chevy\b/g,'chevrolet').replace(/[-.]/g,'').match(/[a-z0-9]+/g)||[];
  const words=norm(query);
@@ -3786,6 +3880,7 @@ function installGarage(){
  }
  function garageEvidence(car,ev){
   $('garageAudit')?.remove();
+  $('fleetModel')?.remove();
   // The active renderer can belong to a different saved vehicle.
   if(ev)return; // The electric workshop builds its own live report.
   const report=car.profile&&Object.hasOwn(releaseAudits,car.profile)?releaseAudits[car.profile]:null;
@@ -3795,9 +3890,16 @@ function installGarage(){
   }
   const box=el('details','');
   box.id='garageAudit';box.className='scanSummary';
+  const refs=fleetReferences(car.name);
+  if(refs.length){
+   box.append(el('summary','Model checks · Partial reference coverage'),
+    el('p','Manufacturer diagram available for selected components only. Confirm the configuration. Full vehicle geometry and wiring remain unverified.'));
+   $('garageName').after(box,fleetPanel(refs,el));
+   return;
+  }
   box.append(el('summary','Model checks · Manufacturer data pending'),
    el('p','No reviewed model for this exact configuration. A VIN result or popular vehicle selection identifies a vehicle but cannot verify component locations.'),
-   el('p','Confirm model year, market, engine or electric drive, transmission and driven wheels before linking a match. Dimensions, component placement and routing remain unverified.'));
+   el('p','Confirm model year, market, engine or electric drive, transmission and driven wheels before linking a match. Dimensions, component placement, wiring and harness routing remain unverified.'));
   $('garageName').after(box);
  }
  function detail(car,initial){
@@ -3922,6 +4024,7 @@ function installGarage(){
   if(/ariya/i.test(query)&&(!/\b(19|20)\d{2}\b/.test(query)||query.includes('2023'))){
    out.replaceChildren(el('p','Confirm the US 87 kWh AWD trim before adding.'),button('Add '+ARIYA,()=>{$('carQuery').value=ARIYA;addCar(null)}));
   }
+  if(quick&&fleetReferences(query).length)out.append(el('p','Includes a partial manufacturer diagram model in My garage.'));
   for(const p of choices)out.append(button((query?'Add ':'Add current vehicle · ')+vehicleLabel(p)+' · '+p.transmission,()=>addCar(p)));
   $('carMessage').textContent='';
  }
@@ -4071,7 +4174,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.5';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.6';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -5228,6 +5331,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["17.6","Manufacturer diagram models","Explore selected Nissan engine bay landmarks and Tesla high-voltage paths for 35 quick picks. Open a saved entry to compare its partial model with the linked manufacturer diagram."],
   ["17.5","Model evidence in My garage","Review the latest release checks, sources and open questions for each linked model. Entries without a confirmed configuration show what still needs verification."],
   ["17.4","Vehicle accuracy review","Model checks now measure finished body meshes, track dimensions and RS forward gear ratios. Revised vehicle-specific layouts and remaining uncertainties appear in the audit."],
   ["17.3","Ford under-hood diagrams","Explore A–H landmarks from Ford diagrams for the Focus RS and six Escape configurations. Escape axle layout is inferred and exact mounts remain unverified."],
@@ -5289,7 +5393,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.5</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.6</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

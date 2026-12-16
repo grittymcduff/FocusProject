@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.6 • Quick-pick research
+- Reviewed 21 Nissan owner manuals and four Tesla response guides. [FLEET.csv](FLEET.csv) tracks 35 partial entries and 328 pending. No complete quick-pick model or verified low-voltage harness yet.
+- Next review the remaining makes in sales group order. Obtain build-specific connector views, wiring diagrams and routing sheets before modeling harnesses. Check each partial layout against dimensions and variant-specific evidence before promotion.
+
 ## V17.5 • Fleet-wide model evidence
 - Every garage detail shows the applicable model review or a pending status. Regression tests remove each wheel in turn across all renderers.
 - Track missing references across the fleet by severity and evidence availability. Prioritize conflicting placements over cosmetic detail regardless of make.
