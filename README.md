@@ -1,6 +1,12 @@
-# Multi-Vehicle Mechanical Explorer v11.3
+# Multi-Vehicle Mechanical Explorer v11.4
 
-Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## 2023 Nissan ARIYA ENGAGE+ e-4ORCE
+
+[Open the US electric workshop](https://grittymcduff.github.io/FocusProject/?vehicle=ariya) directly or choose Nissan in the vehicle selector. Rotate the schematic, compare dual-motor and battery views, review EV symptoms and estimate trip energy. Add the vehicle to My garage for separate records, CSV trends and journal backup. No gasoline screening or direct Nissan module access is provided.
+
+Source · [Nissan US 2023 brochure, PDF pages 8–10](https://www.nissanusa.com/content/dam/Nissan/us/vehicle-brochures/2023/2023-nissan-ariya-brochure-en.pdf#page=8). Rated range and charging figures are estimates. The schematic uses published wheelbase, length and height. Track, component envelopes and body surfaces are illustrative. Verify equipment and ratings on the specific vehicle.
 
 ## V11.3 • Recording integrity
 

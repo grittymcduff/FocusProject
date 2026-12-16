@@ -18,7 +18,8 @@ with sync_playwright() as runtime:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url)
     profiles = page.locator('#variant option').evaluate_all('opts=>opts.map(o=>o.value)')
-    assert len(set(profiles)) == 16
+    assert len(set(profiles)) == 17
+    profiles.remove('ariya')  # Dedicated EV workshop exercised by ariya-browser.py
     assert profiles[profiles.index('f150')+1] == 'f150-2020'
     if os.getenv('TRAX'):
         profiles = ['trax-lt-awd', 'trax-lt-awd']

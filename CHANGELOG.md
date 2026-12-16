@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V11.4 • Nissan ARIYA electric workshop
+
+Choose the US 2023 ENGAGE+ e-4ORCE for a rotating EV cutaway, Nissan specifications, EV symptom prompts, energy estimates, journal and raw scanner trends.
+
 ## V11.3 • Recording integrity and bay views
 
 Compare imported readings to the scanner sample count. New Explorer exports also check row order. Engine bay presets frame the compartment across the catalog.

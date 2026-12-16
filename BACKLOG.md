@@ -1,5 +1,15 @@
 # Workshop development
 
+## Active delivery plan through V16
+
+- V11.4 delivered the US 2023 Nissan ARIYA ENGAGE+ e-4ORCE workshop. Use tests/ariya-browser.py for the EV and the browser matrix for the 16 combustion and hybrid configurations. Preserve the separate EV gates.
+- V12 • Provide adaptive symptom follow-up, evidence ranking and missing evidence, owner dashboard, automatic log findings, before and after assessment and technician-ready printing. Include EV observations without inferring unsupported faults.
+- V13 • Extend automatic onboarding, including VIN and common vehicle selections, with clear diagnostic applicability, sources and recall research. Preserve individual records and verify exact trim before linking.
+- V14 • Expand source-driven geometry, diagnostic visualization and animation. Include Ariya energy paths. Validate interaction, reduced motion and phone layouts.
+- V15 • Extend read-only telemetry with replay, capability verification, safe disconnection and provenance. Document real hardware gaps. Never label simulations as physical validation.
+- V16 • Connect multi-vehicle workshop, service forecasting based on owner or confirmed schedule inputs, repair plans and before/after evidence. Test full journeys, backups and offline upgrades. Stop recurring reviews on completion.
+
+Each release should include Chromium tests, sh tests/run.sh, synchronized README, highlights, changelog, service worker, backlog and a fast-forward publication verified on Pages. Resume from the latest passing commit after interruptions. Record open constraints without inventing manufacturer specifications.
 ## V11.3 • Recording integrity and bay framing
 - Added row order checks and optional independent sample totals. Reframed distant compartment presets after visual review of the catalog.
 - Outstanding work includes obtaining verified underhood references for Trax, Escape and XC60, validating real adapter logs against independent tools and building dedicated meshes for quick picks. Generic bay positions remain illustrative.

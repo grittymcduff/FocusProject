@@ -193,7 +193,10 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v11.3 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+#evModel{display:block;width:100%;background:radial-gradient(ellipse,#254159,#0c1722);border-radius:12px;margin:10px 0}
+#evStats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#evStats b{font-size:clamp(14px,3vw,21px);padding:9px 6px;background:#112434;color:#90eddb;border-radius:7px}#evStats small{display:block;color:#c1d6ec;font:12px system-ui}#evModes{display:flex;flex-wrap:wrap;gap:4px}#evModes button[aria-pressed=true]{background:#115e73;border-color:#80ebdb}
+#garage:has(#evModel){width:min(880px,96vw)}
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v11.4 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2900,6 +2903,127 @@ function restoreGarage(raw,approve){
  }catch(e){for(const key of written)localStorage.removeItem(key);throw e}
  return 'Restored '+written.length+' records. Reload before editing cases or service history.';
 }
+const ARIYA='2023 Nissan ARIYA ENGAGE+ e-4ORCE';
+function ariyaMatch(name){
+ return /^2023nissanariyaengage(?:\+|plus)e4orce(?:awd)?$/.test(String(name).toLowerCase().replace(/[^a-z0-9+]/g,''));
+}
+function ariyaWorkshop(car,panel,el,button,saveNote){
+ const view=el('section','');panel.append(view);
+ view.innerHTML=`<div id="evStats"><b>87 kWh<small>Lithium-ion</small></b><b>290 kW<small>Dual motor AWD</small></b><b>272 mi<small>EPA range</small></b></div>
+ <canvas id="evModel" width="1152" height="552" aria-label="Rotatable illustrative Ariya model. Front axle on the left at zero degrees."></canvas>
+ <label>Orbit model<input type="range" id="evOrbit" min="-180" max="180" value="-30"></label>
+ <div id="evModes"></div><p id="evCaption" role="status"></p>
+ <details class="scanSummary" id="evSpec"><summary>US specifications and equipment</summary>
+ <h3>Power and efficiency</h3>
+ <p>Two AC synchronous motors · 389 hp combined · 442 lb-ft · Nissan estimated 0–60 mph in 4.8 seconds. EPA city / highway / combined efficiency is 97 / 86 / 92 MPGe. Range depends on conditions.</p>
+ <p>ENGAGE+ AWD uses the 87 kWh pack. The separate ENGAGE AWD uses a 63 kWh pack with 205 miles of EPA range.</p>
+ <h3>Charging</h3><p>7.2 kW onboard AC charger · DC quick charging up to 130 kW · battery heater. Nissan estimates about 40 minutes to 80% on a compatible quick charger. Temperature, starting charge and power availability affect charging time.</p>
+ <h3>Chassis</h3><p>Independent front struts and rear multi-link suspension · stabilizer bars at both ends · electric power steering · vented discs front and rear · ABS · electronic parking brake · regenerative braking with e-Step · Eco, Sport and Snow modes.</p>
+ <p>19-inch alloy wheels with aero covers · 235/55R19 all-season tires. Confirm installed sizes and cold inflation on the vehicle placard.</p>
+ <h3>Body and space</h3><p>109.3 in wheelbase · 182.9 in long · 65.4 in high · 85.5 in published overall width · 0.31 drag coefficient · 4,899 lb base curb weight. AWD maximum towing rating 1,500 lb, subject to equipment, loading and owner manual limits.</p>
+ <p>Five seats · 42.3 / 37.0 in front / rear legroom · 57.1 / 55.9 in shoulder room · 22.8 ft³ cargo with rear seats up, 59.7 ft³ folded.</p>
+ <h3>Cabin</h3><p>12.3-inch digital dashboard and 12.3-inch center display · heated front and rear seats · heated steering wheel · dual-zone automatic climate control · LED headlights.</p>
+ <a style="color:#91ddff" href="https://www.nissanusa.com/content/dam/Nissan/us/vehicle-brochures/2023/2023-nissan-ariya-brochure-en.pdf#page=8" target="_blank" rel="noopener noreferrer">Nissan US 2023 ARIYA brochure · trim comparison and specifications</a></details>
+ <h3>EV symptom review</h3><label>What happened?<select id="evSymptom"><option>Charging interrupted or slow</option><option>Range dropped</option><option>Vehicle will not enter READY</option><option>Power limited or EV warning</option><option>Brake or regeneration change</option><option>Vibration or tire warning</option></select></label>
+ <label id="evContextLabel">Charging type<select id="evContext"><option>Unknown</option><option>AC</option><option>DC quick charge</option></select></label>
+ <p id="evPrompt"></p><label>Observed message, conditions or scanner codes<textarea id="evNote" maxlength="2400"></textarea></label>
+ <p>Do not handle high-voltage components or orange cables. For smoke, unusual heat, damage or an instruction to stop, stop safely, move away and seek emergency assistance.</p>
+ <div id="evSave"></div><details class="scanSummary"><summary>Trip energy estimate</summary><label>Starting charge (%)<input id="evSOC" type="number" min="0" max="100" step="any"></label><label>Arrival reserve (%)<input id="evReserve" type="number" min="0" max="100" value="15" step="any"></label><label>Observed efficiency (mi/kWh)<input id="evEfficiency" type="number" min="0" step="any"></label><p id="evEstimate" role="status"></p><small>Simple estimate using the published 87 kWh rating and a user-adjustable reserve. Actual usable energy varies with temperature and battery condition. No battery health inference.</small></details>`;
+ const canvas=$('evModel'),ctx=canvas.getContext('2d');
+ let mode=1;
+ const descriptions=['Body proportions use published length, height and wheelbase. Surface shapes and track are approximate.','Two motor units drive separate axles. The underfloor pack supplies both. Placements are schematic.','Underfloor lithium-ion battery · 87 kWh. The pack outline illustrates its location only.','Front motor and reduction drive · e-4ORCE coordinates axle torque.','Rear motor and reduction drive · AWD. No axle-specific torque split is assumed.','Wheel and brake locations · regenerative and friction braking can both contribute.'];
+ function draw(){
+  const angle=+$('evOrbit').value*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle),tilt=mode===0?.22:.52;
+  const kScale=Math.min(5.35,250/(33*Math.cos(tilt)+(92*Math.abs(s)+37*Math.abs(c))*Math.sin(tilt)));
+  const project=([x,y,z])=>[576+kScale*(c*x-s*z),276-kScale*((y-32.7)*Math.cos(tilt)-(s*x+c*z)*Math.sin(tilt)),(s*x+c*z)*Math.cos(tilt)+y*Math.sin(tilt)];
+  const faces=[];
+  function face(v,color){
+   const pts=v.map(project);faces.push({pts,color,depth:pts.reduce((n,p)=>n+p[2],0)/pts.length});
+  }
+  function solid(a,b,color){
+   face(a,color);face(b,color);
+   a.forEach((v,i)=>{const j=(i+1)%a.length;face([v,a[j],b[j],b[i]],color)});
+  }
+  function block(x,y,z,l,h,w,color){
+   const ring=t=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*l/2,y+v*h/2,z+t*w/2]);
+   solid(ring(-1),ring(1),color);
+  }
+  const axle=109.3/2;
+  for(const side of [-1,1])for(const x of [-axle,axle]){
+   const circle=(r,z)=>Array.from({length:28},(_,i)=>[x+r*Math.cos(i*Math.PI/14),14.59+r*Math.sin(i*Math.PI/14),side*z]);
+   solid(circle(14.59,27),circle(14.59,36),'#263545');
+   face(circle(9.5,36.2),mode===5?'#ffc56b':'#95b3c7');
+   face(circle(8.3,36.5),'#344c63');
+   for(let k=0;k<5;k++){
+    const a=k*2*Math.PI/5;
+    face([[2,0],[9,.14],[9,.52],[3,.7]].map(([r,t])=>[x+r*Math.cos(a+t),14.59+r*Math.sin(a+t),side*36.8]),'#b9ccda');
+   }
+   face(circle(2.6,37),'#668195');
+  }
+  if(mode!==0){
+   block(0,10,0,77,6.8,54,mode===2?'#efab49':'#238b9a');
+   for(const x of [-axle,axle]){
+    block(x,15,0,2,2,60,'#94b7cc');
+    block(x,19,0,19,14,29,mode===(x<0?3:4)?'#efab49':'#498aca');
+    block(x,28,0,15,4,21,'#91acbc');
+   }
+  }
+  const shell=mode===0?'#bf7048':'#83b4d321';
+  const stations=[[-91.45,29,30],[-85,36,34],[-55,39,36],[-21,61,30],[0,65.4,29],[35,64,29],[63,56,31],[87,41,34],[91.45,32,33]];
+  for(let i=1;i<stations.length;i++){
+   const [x,h,w]=stations[i-1],[X,H,W]=stations[i];
+   for(const side of [-1,1]){
+    const A=[x,h,w*side],B=[X,H,W*side],C=[X,Math.min(37,H),35*side],D=[x,Math.min(37,h),35*side];
+    face([A,B,C,D],mode===0?'#233c50':'#619abe22');
+    for(let j=0;j<10;j++){
+     const edge=t=>{const u=x+t*(X-x),dx=Math.abs(Math.abs(u)-axle);return [u,dx<15.6?14.59+Math.sqrt(244-dx*dx):10,35*side]};
+     const top=t=>[x+t*(X-x),D[1]+t*(C[1]-D[1]),35*side];
+     face([top(j/10),top((j+1)/10),edge((j+1)/10),edge(j/10)],shell);
+    }
+   }
+   face([[x,h,w],[X,H,W],[X,H,-W],[x,h,-w]],mode===0&&i>=3?'#23394c':shell);
+  }
+  if(!mode){block(-90,20,0,3,19,64,'#202f3d');block(-91.7,28,0,.6,1.7,61,'#ccfaff');block(90,21,0,3,22,66,shell);block(91.7,30,0,.6,2,64,'#fa615a')}
+  ctx.clearRect(0,0,1152,552);
+  for(const {pts,color} of faces.sort((a,b)=>a.depth-b.depth)){
+   ctx.beginPath();pts.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
+   ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=color===shell?shell:color.length===9?'#b4e2ff28':'#10243740';ctx.stroke();
+  }
+  $('evCaption').textContent=descriptions[mode];
+  [...$('evModes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ }
+ ['Body','AWD','Battery','Front drive','Rear drive','Brakes'].forEach((label,i)=>$('evModes').append(button(label,()=>{mode=i;draw()})));
+ $('evOrbit').oninput=draw;draw();
+ function review(){
+  const i=$('evSymptom').selectedIndex;
+  $('evContextLabel').hidden=i!==0;
+  $('evPrompt').textContent=[
+   ['Record the charger type and any station or vehicle message.','Compare the station rating, current limit and schedule. The 7.2 kW onboard AC rating is a ceiling.','Record starting charge, temperature and station rating. DC power can taper with rising charge. The 130 kW peak is not a sustained target.'][$('evContext').selectedIndex],
+   'Compare similar trips using measured mi/kWh, outside temperature, HVAC use, speed and tire pressures. Estimated miles alone cannot establish degradation.',
+   'Record the exact cluster message, key recognition and whether the charge cable is connected. Request a 12 V battery assessment and EV module scan if unresolved.',
+   'Follow the cluster warning. Stop safely for reduced control or a stop instruction. Preserve the exact message and obtain an EV-qualified assessment.',
+   'Note battery charge, temperature and e-Step mode. Reduced regeneration may occur at high charge. If braking feels unsafe, stop safely and seek assistance.',
+   'Record road speed and warning text. Compare cold pressures with the door placard. Stop safely for sudden vibration, pressure loss or visible damage.'][i];
+  mode=[2,2,1,1,5,5][i];draw();
+ }
+ $('evSymptom').onchange=$('evContext').onchange=review;review();
+ const result=el('p','');result.setAttribute('role','status');
+ if(car.id)$('evSave').append(button('Save EV observation',()=>{
+  const note=$('evNote').value.trim();
+  if(!note){result.textContent='Enter an observation first.';return}
+  const issue=$('evSymptom').value+($('evContextLabel').hidden?'':' · '+$('evContext').value);
+  result.textContent=saveNote(issue+'\n'+note+'\nReview · '+$('evPrompt').textContent)?'Saved to this journal.':'Could not save. Keep a copy.';
+ }),result);
+ else $('evSave').append(el('small','Add to My garage to keep a vehicle journal.'));
+ const inputs=['evSOC','evReserve','evEfficiency'].map($);
+ for(const field of inputs)field.oninput=()=>{
+  const [a,b,e]=inputs.map(v=>v.valueAsNumber);
+  $('evEstimate').textContent=inputs.every(v=>Number.isFinite(v.valueAsNumber)&&v.validity.valid)&&a>b&&e>0?
+   ((a-b)*.87).toFixed(1)+' kWh above reserve · approximately '+Math.floor((a-b)*.87*e)+' miles':'Enter a valid charge above reserve and positive efficiency.';
+ };
+ installRawTrends(panel,car,saveNote,el,button);
+}
+
 function installGarage(){
  const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
  const button=(text,fn)=>{const b=el('button',text);b.onclick=fn;return b};
@@ -3149,7 +3273,8 @@ function installGarage(){
   $('garageStatus').after(panel);
  }
  function detail(car,initial){
-  $('powerField').hidden=!!car.profile||!car.id;
+  const ev=!car.profile&&ariyaMatch(car.name);
+  $('powerField').hidden=ev||!!car.profile||!car.id;
   power.value=powerFor(car);power.disabled=/\bTesla\b/i.test(car.name);
   current=car;
   $('garageList').hidden=true;$('garageDetail').hidden=false;
@@ -3172,6 +3297,20 @@ function installGarage(){
   $('garageJournal').hidden=!car.id;
   const actions=$('garageActions');actions.replaceChildren();
   $('garageStatus').textContent=car.profile?'Catalog match · '+VEHICLES[car.profile].transmission+'. Geometry is illustrative.':'Custom entry · General code guidance is available now. This configuration has no confirmed model. Check back for a more detailed view.';
+  $('vehicleCoverage')?.remove();
+  if(ev){
+   $('garageTitle').textContent='Electric workshop · US';
+   $('garageStatus').textContent='Illustrative 3D · Electric AWD · Owner observations and raw CSV review. No direct EV module connection or high-voltage service instructions.';
+   if(!car.id)actions.append(button('Add to My garage',()=>{
+    const fields=['evNote','evSymptom','evContext','evSOC','evReserve','evEfficiency','evOrbit'];
+    const values=fields.map(id=>$(id).value);
+    $('carQuery').value=ARIYA;addCar(null);
+    fields.forEach((id,i)=>$(id).value=values[i]);$('evSymptom').onchange();$('evSOC').oninput();
+   }));
+   drawOverview(car);
+   const panel=$('garageAnalysis');panel.replaceChildren();ariyaWorkshop(car,panel,el,button,saveNote);
+   dialog.scrollTop=0;return;
+  }
   if(!car.profile&&car.id){
    const options=garageMatches(car.name.split(' ').slice(0,3).join(' ')).filter(p=>compatibleProfile(car,p));
    if(options.length){
@@ -3208,9 +3347,10 @@ function installGarage(){
   }
   try{
    const car={id:crypto.randomUUID(),name,alias:$('carAlias').value.trim(),profile:profile?.id||null};
+   if(!profile&&ariyaMatch(name)){car.name=ARIYA;car.powertrain='electric'}
    const same=Object.keys(localStorage).filter(k=>k.startsWith(garagePrefix)).some(k=>{
     const saved=garageRead(k.slice(garagePrefix.length));
-    return saved&&saved.name.toLowerCase()===name.toLowerCase()&&saved.alias.toLowerCase()===car.alias.toLowerCase();
+    return saved&&saved.name.toLowerCase()===car.name.toLowerCase()&&saved.alias.toLowerCase()===car.alias.toLowerCase();
    });
    if(same&&!confirm('This vehicle and nickname already exist. Add a separate vehicle with its own records?'))return;
    localStorage.setItem(garagePrefix+car.id,JSON.stringify(car));
@@ -3249,6 +3389,9 @@ function installGarage(){
   const choices=query?garageMatches(query):[vehicleProfile()];
   $('carCustom').textContent=quick?'Save '+query+' to My garage':'Save as custom vehicle';
   out.replaceChildren(el('p',choices.length?'Choose only an exact match. Each saved vehicle gets separate records.':quick?'Quick entry · Journal available immediately. No verified trim, 3D model or direct vehicle connection.':'No exact workshop profile selected. Enter a year, make and model to save a custom entry.'));
+  if(/ariya/i.test(query)&&(!/\b(19|20)\d{2}\b/.test(query)||query.includes('2023'))){
+   out.replaceChildren(el('p','Confirm the US 87 kWh AWD trim before adding.'),button('Add '+ARIYA,()=>{$('carQuery').value=ARIYA;addCar(null)}));
+  }
   for(const p of choices)out.append(button((query?'Add ':'Add current vehicle · ')+vehicleLabel(p)+' · '+p.transmission,()=>addCar(p)));
   $('carMessage').textContent='';
  }
@@ -3320,7 +3463,12 @@ function installGarage(){
  quick.id='scanLaunch';
  if(variant!=='model-t')launch.after(quick);
  if(activeCar)$('savedCars').before(button('Current vehicle journal',()=>detail(activeCar)));
- return {inspect,choosePopular(name,year){
+ function ariya(){
+  if(vehicleActivity.live){alert('Disconnect or stop the live session first.');return}
+  if(current?.id&&$('garageNote').value.trim()&&!confirm('Discard this unsaved journal draft?'))return;
+  detail({name:ARIYA,profile:null,powertrain:'electric'});dialog.showModal();
+ }
+ return {inspect,ariya,choosePopular(name,year){
   if(current?.id&&$('garageNote').value.trim()&&!confirm('Discard this unsaved note?'))return;
   $('carQuery').value=year?year+' '+name:name;list();dialog.showModal();
   $('popularModel').value=name;showYears();$('popularModel').focus();
@@ -3349,9 +3497,9 @@ try{
 const requested=new URL(location.href).searchParams.get('vehicle');variant=Object.hasOwn(VEHICLES,requested)?requested:'rs';selection.value=variant;
 const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'));
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
-try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
+try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v11.3';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v11.4';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -4424,6 +4572,11 @@ function explainScan(input,symptom,scan,profile){
 }
 
 const garage=installGarage();
+const evOption=new Option('2023 • ARIYA ENGAGE+ • e-4ORCE AWD • EV','ariya');
+selection.querySelector('optgroup[label="Nissan"]').append(evOption);
+const switchCatalog=selection.onchange;
+selection.onchange=()=>{if(selection.value==='ariya'){selection.value=variant;garage.ariya()}else switchCatalog()};
+if(requested==='ariya')garage.ariya();
 // Release notes are shared with CHANGELOG.md. Keep this data inside the offline shell.
 const explorerHighlights={
  "features":[
@@ -4441,6 +4594,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["11.4","Nissan ARIYA electric workshop","Choose the US 2023 ENGAGE+ e-4ORCE for a rotating EV cutaway, Nissan specifications, EV symptom prompts, energy estimates, journal and raw scanner trends."],
   ["11.3","Recording integrity and bay views","Compare imported readings to the scanner sample count. New Explorer exports also check row order. Engine bay presets frame the compartment across the catalog."],
   ["11.2","Nissan Rogue engine bay guide","Explore ten numbered check locations and an illustrative QR25DE accessory drive in both 2015 Rogue SL models. Review blinking MIL guidance with the Nissan owner manual."],
   ["11.1","Focus RS photo details","Inspect sculpted split spokes, recessed lugs, separated lamp optics, shift boot stitching and intake bands. Smooth finishes reflect side lights in WebGL."],
@@ -4489,7 +4643,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V11.3</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V11.4</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>
@@ -4615,6 +4769,7 @@ function installWorkspace(){
   function add(label,fn){
    results.append(action('result'+results.childElementCount,label,()=>{find.close();fn()}));
   }
+  if(match(ARIYA))add(ARIYA,()=>garage.ariya());
   if($('scanLaunch')&&/^[pcbu][0-3][0-9a-f]{3}$/i.test(q))add('Interpret '+q.toUpperCase(),()=>{
    $('scanLaunch').click();if($('garage').open&&$('scanCodes')){$('scanCodes').value=q.toUpperCase();$('scanExplain').click()}
   });
