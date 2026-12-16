@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.3 • Ford under-hood diagrams
+
+Explore A–H landmarks from Ford diagrams for the Focus RS and six Escape configurations. Escape axle layout is inferred and exact mounts remain unverified.
+
 ## V17.2 • Automatic model checks
 
 Open Model checks after assembly for manufacturer comparisons, geometry checks and outstanding placement concerns. Updated Escape body proportions using Ford dimensions.

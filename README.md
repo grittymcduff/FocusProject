@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v17.2
+# Multi-Vehicle Mechanical Explorer v17.3
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## Ford diagram review
+Open Vehicle presentation and select an A–H callout to highlight the location. The road RS uses Ford E213537. Escape variants use the [2021 Ford manual, pages 335–337](https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34). Positions and sizes are schematic.
 
 ## Model checks
 Expand Model checks in the vehicle controls, or below specifications for the Ariya. These compare selected fields against reviewed reference values offline. A geometry match does not certify OEM fit, routing or service suitability. See [onboarding](ONBOARDING.md).

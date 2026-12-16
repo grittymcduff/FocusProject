@@ -1,5 +1,8 @@
 # Workshop development
 
+## V17.3 • Ford diagram review
+- Checked eight landmarks for each RS and Escape under-hood overview. Corrected Escape transaxle and axle topology. Obtain dimensioned installation drawings before treating shaft or case locations as precise.
+
 ## V17.2 • Model checks
 - Added automatic comparisons and explicit evidence gaps. Escape length reference corrected. Obtain exact transmission drawings for remaining transverse models including Escape 2.0L. Extend OEM comparisons for the nine legacy profiles identified in tests/model-audit.cjs.
 
