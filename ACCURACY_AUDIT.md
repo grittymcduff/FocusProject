@@ -1,0 +1,53 @@
+# V17.4 vehicle accuracy audit
+
+All 17 dedicated configurations were reviewed. Fifteen have at least one comparison with applicable manufacturer material. The Model T and RS RX have historical or secondary evidence only. The 363 garage quick picks identify vehicles and do not supply dedicated geometry.
+
+Open **Model checks** for the current vehicle's comparisons and outstanding questions. On the road RS and Escapes, use **Vehicle presentation** to locate A–H on the model. Left and right refer to a seated occupant facing forward. Vehicle left appears on your right when you stand in front looking back.
+
+## Priority vehicles
+
+### 2016 Focus RS
+
+The gearbox is on vehicle left. The regression checks the housing, clutch, shafts, gear pairs and differential as a group, opposite the timing cover, and checks crank/input alignment. **Placement remains owner-reported.** The [Ford overview E213537][bay] establishes visible landmarks but does not dimension the gearbox. Obtain a matching installation drawing before relying on its precise position.
+
+Added missing brake reservoir and fuse housing. Checked all eight landmarks, bore, stroke, firing sequence and six forward pairs against [Ford transmission data][gear]. The display uses separate bore and stroke scales. The MMT6 visualization simplifies the output shafts and omits reverse. Gear ratios do not establish casing geometry or tooth profiles.
+
+### 2021 Escape 2.0L EcoBoost AWD
+
+Corrected the transaxle to vehicle left, with an intermediate shaft toward vehicle right. This is an **inference** from the [left shaft][lh] and [2.0L right shaft][rh] service illustrations on a third-party mirror. Bearing position, case shape and clearances remain open. Compare the air cleaner on vehicle left and washer fill on vehicle right with [Ford's overview, p. 336][escape]. Checked the assembled length relative to wheelbase against the [US brochure](https://www.auto-brochures.com/makes/Ford/Escape/Ford_US%20Escape_2021.pdf#page=14).
+
+## Remaining configurations
+
+| Vehicle | Evidence and changes | Still unverified |
+| --- | --- | --- |
+| 2021 Escape 1.5L FWD and AWD | [Overview p. 335][escape], [right shaft][rh15]. Revised air cleaner, reservoirs, gearbox and axle arrangement. | Gearbox side inferred, mount geometry and exact driveline paths open. |
+| 2021 Escape HEV FWD, HEV AWD and PHEV FWD | [Overview p. 337][escape], [hybrid shaft][rh25] and [battery drawing][battery]. Separated cooling caps and moved 12 V battery into rear cargo well. | Mirrored service material needs VIN confirmation. Hybrid motor, pack and coolant routing are illustrative. |
+| 1996 F-150 | [Ford guide pp. 185 and 306](https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306). Added manual clutch reservoir and checked battery and filter sides. | Linkage, cab and bed options, mount heights. |
+| 2020 F-150 5.0L | [Overview p. 360](https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37) and [brochure p. 27](https://www.auto-brochures.com/makes/Ford/F-150/Ford_US%20F-150_2020.pdf#page=27). Adjusted washer, coolant and oil landmarks and body proportions. | Selected cab and bed dimensions cannot establish all trim shapes. |
+| 2017 Chevrolet Trax LT AWD | [Manual pp. 243–244](https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25) and [brochure](https://www.auto-brochures.com/makes/Chevrolet/Trax/Chevrolet_US%20Trax_2017.pdf#page=20). Adjusted reservoirs, oil landmarks, fuse housing, shell and track. | Transverse installation inferred, line routing unknown. |
+| 2015 Nissan Rogue SL FWD and AWD | [Nissan specifications](https://usa.nissannews.com/en-US/releases/us-2015-nissan-rogue-press-kit) and [overview 8-6](https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363). Adjusted shell, track and CVT pulley alignment. | Transaxle installation inferred. Pulley sizes and belt travel are illustrative. |
+| 2024 Volvo XC60 B5 AWD and T8 AWD | [B5 dimensions][volsdimensions], [T8 dimensions][volpdimensions], [B5 engine][volsspecifications], [T8 engine][volpspecifications], [B5 fuses][volscompartment], [T8 fuses][volpcompartment]. Revised body, track, oil and fuse locations. Removed unsupported underhood battery representation. | Assumes 17–19 inch track group. Confirm wheel option, engine code and pack layout. Battery shortcut highlights related fuse housing only. |
+| 2023 Nissan Ariya ENGAGE+ e-4ORCE | [US brochure p. 8](https://www.nissanusa.com/content/dam/Nissan/us/vehicle-brochures/2023/2023-nissan-ariya-brochure-en.pdf#page=8) supports dual motors and nominal tire size. [EV overview](https://www.carmanualsonline.info/nissan-ariya-2023-owners-manual/3) supports underfloor layout. | Overview market uncertain. No exact pack contour, cable route or motor coordinates. |
+| 1925 Ford Model T Touring | [Earlier Ford manual](https://www.gutenberg.org/files/46206/46206-h/46206-h.htm) supports general architecture. | No exact-year pass. Body, wheelbase, starting equipment and dimensions open. |
+| Focus RS RX | [Competition reporting](https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/) supports rear cooling. Removed unsupported gearbox supplier attribution. | No team installation drawing. Gearbox side, suspension, fuel system and cockpit open. |
+
+## Verification boundary
+
+Manufacturer comparisons use selected published values and relative positions. Some manuals are hosted by third parties. Geometry checks also catch contradictions such as a mirrored assembly or disconnected axis. Run `sh tests/run.sh` and the Chromium matrix, Ariya, RS placement and bay audit scripts in tests/. Tests exercise encoded expectations and cannot detect an incorrect reference by themselves.
+
+For every vehicle, treat unlisted details as illustrative, including hidden passages, wiring, fluid routing, suspension kinematics, interior surfaces, sensor access and fasteners. Matching overall dimensions does not establish individual overhangs. No physical vehicle inspection or OEM CAD comparison was performed. Use current VIN-specific service information for repairs.
+
+[escape]: https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34
+[battery]: https://www.fordescape4.com/ford_escape_removal_and_installation_battery-2950.html
+[bay]: https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web
+[gear]: https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G1606812&Uid=G1818171&ProcUid=G1818172&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web
+[volsdimensions]: https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-350655bc554de2a7c0a8b097561c9a50-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-e6a7973b2bf222b2c0a8b09757c97ec8-8664b2fa77a7e089c0a8296870d1a409/
+[volpdimensions]: https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-350655bc554de2a7c0a8b097561c9a50-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-e6a7973b2bf222b2c0a8b09757c97ec8-8664b2fa77a7e089c0a8296870d1a409/
+[volsspecifications]: https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/
+[volpspecifications]: https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-cf578f17ce837790c0a8b04a1abf9aaa-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-5c34e51e554e050ec0a8b09759a1bda7-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-6bfdac4b4abcdd12c0a8b08066d6eafa-8664b2fa77a7e089c0a8296870d1a409/
+[volscompartment]: https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/
+[volpcompartment]: https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/
+[lh]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_lh-2397.html
+[rh15]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_1_5l_ecoboost_132kw_180ps_v_i3_y1_-2398.html
+[rh]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_2_0l_ecoboost_177kw_240ps_v_mi4-2399.html
+[rh25]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_2_5l_duratec_v_hybrid_121kw_164ps_bg_-2400.html

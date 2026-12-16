@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.3
+# Multi-Vehicle Mechanical Explorer v17.4
+
+[Vehicle accuracy audit](ACCURACY_AUDIT.md) covers all 17 modeled configurations, corrections, reference links and unresolved placements.
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
 

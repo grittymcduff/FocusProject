@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.4 • Fleet accuracy audit
+- Reviewed all 17 models and added checks for assembled geometry. See [evidence and limitations](ACCURACY_AUDIT.md).
+- Next obtain Ford RS and Escape installation drawings, confirm XC60 battery location and acquire exact Model T and competition drawings. Reconcile service mirrors with VIN-specific originals.
+
 ## V17.3 • Ford diagram review
 - Checked eight landmarks for each RS and Escape under-hood overview. Corrected Escape transaxle and axle topology. Obtain dimensioned installation drawings before treating shaft or case locations as precise.
 
