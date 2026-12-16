@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.12
+# Multi-Vehicle Mechanical Explorer v10.13
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+In Compare, choose **Use report filters** for coolant at least 75°C and fuel status Closed Loop or 2. Verify status codes, mappings and units with your scanner. Stationary screening requires recorded zero speed. These are screening criteria only.
 
 ## V10.12 • Which samples counted?
 

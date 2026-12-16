@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.13 • Consistent screening
+
+Apply report filters in comparisons. Stationary screening requires zero recorded speed. Preview unfiltered readings without diagnostic hints.
+
 ## V10.12 • Explain sample exclusions
 
 See which imported readings count toward stationary fuel correction. Review filter and channel exclusions separately from skipped rows and jump to an example in the chart.

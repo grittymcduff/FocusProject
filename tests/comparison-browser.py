@@ -80,6 +80,7 @@ with sync_playwright() as w:
     p.click('#trimQuality summary')
     quality=p.locator('#trimQuality')
     assert 'Log B · 0 of 4' in quality.inner_text()
+    p.select_option('#v3TrimUnits','1')
     csv='RPM,STFT,LTFT,Speed,ECT,Fuel Control Status,Data source\n'+\
         '800,1,2,0,40,Closed Loop,test\n800,1,2,0,90,,test\n800,1,2,,90,Closed Loop,test\n'+\
         '800,1,2,12,90,Closed Loop,test\n1200,1,2,0,90,Closed Loop,test\n800,,2,0,90,Closed Loop,test\n'+\
@@ -93,6 +94,14 @@ with sync_playwright() as w:
     assert 'Sample 3' in p.inner_text('#v3CursorData') and 'Speed missing' in p.inner_text('#v3CursorData')
     p.uncheck('#v3Warm')
     assert 'Log B · 3 of 8' in quality.inner_text() and 'Preview only' in quality.inner_text()
+    assert 'Preview only' in p.inner_text('#v3Finding')
+    csv='RPM,STFT (%),LTFT (%),Vehicle Speed (km/h),Coolant Temp (C),Fuel Control Status,Data source\n'+\
+        '800,1,2,0,75,2,test\n2000,1,2,0,75,Closed Loop,test\n800,1,2,0.2,90,2,test\n'+\
+        '800,1,2,0,74,2,test\n800,150,2,0,90,2,test\n800,1,2,0,90,1,test'
+    p.set_input_files('#v3FileB',dict(name='filters.csv',mimeType='text/csv',buffer=csv.encode()))
+    p.click('#v3ReportFilters')
+    quality.get_by_text('Log B · 2 of 6 imported samples counted',exact=True).wait_for()
+    assert p.evaluate("text=>obdSummary(readScan(parseCSV(text),'rs').rows).map(g=>g.n)",csv)==[1,1]
     assert not errors,errors
     print('Comparison checks passed')
     b.close()

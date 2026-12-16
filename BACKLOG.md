@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.13 • Consistent screening
+- Unified stationary RPM bands and added report filters to comparisons. Suppress hints during unfiltered previews.
+- Next check how truncated logs affect comparisons and saved reports.
+
 ## V10.12 • Sample review
 - Added counts, exclusion explanations, skipped-row totals and chart navigation for both recording slots.
 - Next evaluate whether diagnostic reports and comparison results use consistent speed and temperature eligibility rules. Preserve clear distinctions between screening and factory limits.
