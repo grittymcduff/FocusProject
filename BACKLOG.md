@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.14 • Partial recordings
+- Warn on short numeric final rows in scanner reports and comparisons. Keep prior readings and independent code evidence.
+- Next check how missing data inside a recording appears in plots.
+
 ## V10.13 • Consistent screening
 - Unified stationary RPM bands and added report filters to comparisons. Suppress hints during unfiltered previews.
 - Next check how truncated logs affect comparisons and saved reports.

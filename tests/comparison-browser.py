@@ -87,6 +87,8 @@ with sync_playwright() as w:
         '800,0,0,0,90,Closed Loop,test\n2000,0,0,0,90,Closed Loop,test\n999,1'
     p.set_input_files('#v3FileB',dict(name='gaps.csv',mimeType='text/csv',buffer=csv.encode()))
     quality.get_by_text('Log B · 2 of 8 imported samples counted',exact=True).wait_for()
+    assert 'Log B · Possible incomplete recording' in review.inner_text()
+    assert p.locator('#compareConsent').is_hidden()
     assert '1 additional row skipped' in quality.inner_text()
     assert 'Fuel-control status missing' in quality.inner_text()
     quality.get_by_text('1 · Speed missing',exact=False).click()
@@ -101,6 +103,7 @@ with sync_playwright() as w:
     p.set_input_files('#v3FileB',dict(name='filters.csv',mimeType='text/csv',buffer=csv.encode()))
     p.click('#v3ReportFilters')
     quality.get_by_text('Log B · 2 of 6 imported samples counted',exact=True).wait_for()
+    assert 'incomplete recording' not in review.inner_text()
     assert p.evaluate("text=>obdSummary(readScan(parseCSV(text),'rs').rows).map(g=>g.n)",csv)==[1,1]
     assert not errors,errors
     print('Comparison checks passed')

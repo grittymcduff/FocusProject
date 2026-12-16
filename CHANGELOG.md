@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.14 • Incomplete recording alerts
+
+A short final numeric row now pauses comparisons and fuel pattern suggestions for that recording. Review earlier readings and reload the finished export.
+
 ## V10.13 • Consistent screening
 
 Apply report filters in comparisons. Stationary screening requires zero recorded speed. Preview unfiltered readings without diagnostic hints.

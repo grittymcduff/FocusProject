@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.13
+# Multi-Vehicle Mechanical Explorer v10.14
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+If a CSV ends with a short numeric row, reload the completed export. Compare pauses differences and Diagnose keeps code and symptom evidence while withholding fuel pattern suggestions. A file that ends cleanly between rows can still be incomplete.
 
 In Compare, choose **Use report filters** for coolant at least 75°C and fuel status Closed Loop or 2. Verify status codes, mappings and units with your scanner. Stationary screening requires recorded zero speed. These are screening criteria only.
 
