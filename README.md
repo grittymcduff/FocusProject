@@ -1,6 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v10.9
+# Multi-Vehicle Mechanical Explorer v10.10
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## V10.10 • Matched measurement pairs
+
+In Diagnose → Compare recordings, each log needs separate actual and commanded columns labeled with the same mixture type (AFR or lambda). Fuel rail pressure errors require the same supported pressure unit (Pa, kPa, MPa, bar or psi) and an explicit matching gauge or absolute reference. A missing or incompatible pair leaves that result blank while other channels remain available. Verify the mappings, sensor identity and operating conditions before interpreting a result. Header checks cannot verify the underlying measurements.
 
 ## V10.9 • Comparison units
 

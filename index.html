@@ -191,7 +191,7 @@ main.compact>aside{display:none}
  #view:fullscreen #stage{height:62svh;min-height:160px}
 }
 @media(max-width:480px){header h1{font-size:0}header h1:after{content:'EXPLORER';font-size:14px;letter-spacing:.09em}#activeVehicle{max-width:29vw}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.9 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v10.10 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -3107,7 +3107,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.9';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v10.10';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -3231,6 +3231,36 @@ function comparisonReview(logs,results,opt,confirmed){
  lines.push('Combined fuel correction uses sample averages. Differences alone cannot confirm a repair.');
  return lines.join('\n');
 }
+function pairedChannels(headers,map){
+ function mixture(h){
+  const afr=/\bafr\b|air[\s/-]*fuel ratio/i.test(h),lambda=/\blambda\b|λ/i.test(h);
+  if(afr===lambda||/\b(?:volt(?:age)?|v|mv|ma|current|error|correction|trim|percent)\b|%/i.test(h))return null;
+  return afr?'AFR':'lambda';
+ }
+ function pressure(h){
+  const units=h.toLowerCase().match(/\b(?:kpa|mpa|pa|bar|psi)(?:g|a)?\b/g)||[];
+  if(units.length!==1||!/(?:\brail\b|\bfrp\b)/i.test(h)||/\b(?:volt(?:age)?|error|delta|differential|relative)\b|%/i.test(h))return null;
+  const [,unit,ref]=units[0].match(/^(kpa|mpa|pa|bar|psi)([ga]?)$/);
+  const gauge=ref==='g'||/\b(?:gauge|gage)\b/i.test(h);
+  const absolute=ref==='a'||/\b(?:absolute|abs)\b/i.test(h);
+  return gauge===absolute?null:unit+' '+(gauge?'gauge':'absolute');
+ }
+ const notes=[];
+ function pair(a,b,name,identify,guide){
+  const left=headers[map[a]],right=headers[map[b]];
+  if(!left&&!right)return null;
+  if(!left||!right||map[a]===map[b]||left===right){
+   notes.push(name+' unavailable. Map two distinct columns.');return null;
+  }
+  const kind=identify(left);
+  if(!kind||kind!==identify(right)){notes.push(name+' unavailable. '+guide);return null}
+  notes.push(name+' · '+kind);
+  return kind;
+ }
+ const mixtureKind=pair('actual','command','Mixture difference',mixture,'Use AFR for both columns or lambda for both.');
+ const railKind=pair('rail','desired','Rail error',pressure,'Use the same pressure units and explicitly label both gauge or both absolute.');
+ return {mixtureKind,railKind,notes};
+}
 function comparisonSettings(log,opt){
  const headers=scannerHeaders(log),summary=[];
  function unit(key,name,allowed,fallback){
@@ -3247,15 +3277,16 @@ function comparisonSettings(log,opt){
   stFactor:trim('st'),ltFactor:trim('lt'),
   speedFactor:unit('speed','Speed',['mph','km/h','kph'],'km/h')==='mph'?1.609344:1,
   loadFraction:unit('load','Load',['%','fraction'],opt.loadFraction?'fraction':'%')==='fraction'};
- return {...settings,summary:summary.join(' · ')};
+ const pairs=pairedChannels(headers,log.map);
+ return {...settings,...pairs,summary:[...summary,...pairs.notes].join(' · ')};
 }
 function v3Analyze(rows,m,opt){
  const read=(r,k)=>{let i=m[k];return i>=0&&r[i]!=null&&r[i]!==''&&Number.isFinite(Number(r[i]))?Number(r[i]):null};
  const pts=rows.map((r,i)=>{let p={i};for(let k of Object.keys(m))p[k]=read(r,k);for(let k of ['st','lt'])if(p[k]!==null)p[k]*=(opt[k+'Factor']??opt.factor);
  if(p.speed!==null)p.speed*=opt.speedFactor??1;
  p.total=p.st!==null&&p.lt!==null?((1+p.st/100)*(1+p.lt/100)-1)*100:null;
- p.delta=p.actual!==null&&p.command!==null?p.actual-p.command:null;
- p.railError=p.rail!==null&&p.desired!==null&&p.desired>0?100*(p.rail-p.desired)/p.desired:null;
+ p.delta=opt.mixtureKind&&p.actual!==null&&p.command!==null?p.actual-p.command:null;
+ p.railError=opt.railKind&&p.rail!==null&&p.desired!==null&&p.desired>0?100*(p.rail-p.desired)/p.desired:null;
  p.warm=p.ect!==null&&(opt.temp==='f'?(p.ect-32)*5/9:p.ect)>=opt.minTemp;
  p.loop=opt.closedValue!==''&&m.loop>=0&&r[m.loop]!=null?String(r[m.loop]).trim().toLowerCase()===opt.closedValue.trim().toLowerCase():null;
  p.stationary=p.speed!==null&&Math.abs(p.speed)<=0.5;
@@ -3263,7 +3294,7 @@ function v3Analyze(rows,m,opt){
  return p});
  const eligible=p=>(!opt.warmOnly||p.warm)&&(!opt.loopOnly||p.loop===true);
  const groups=[['All eligible',p=>true],['Stationary idle candidate',p=>p.rpm!==null&&p.rpm>=500&&p.rpm<=1100&&p.stationary],['Stationary 1500–2500 RPM',p=>p.rpm!==null&&p.rpm>=1500&&p.rpm<=2500&&p.stationary],['Moving light-load candidate',p=>p.speed!==null&&p.speed>0.5&&p.loadPct!==null&&p.loadPct>=0&&p.loadPct<=35],['Moving higher-load candidate',p=>p.speed!==null&&p.speed>0.5&&p.loadPct!==null&&p.loadPct>35]].map(([name,test])=>{let a=pts.filter(p=>eligible(p)&&test(p)),out={name,n:a.length};for(let k of ['st','lt','total','delta','railError']){let v=a.map(p=>p[k]).filter(x=>x!==null&&Number.isFinite(x));out[k]=v.length?v.reduce((s,x)=>s+x,0)/v.length:null;out[k+'N']=v.length;}return out});
- return {pts,groups,eligible:pts.filter(eligible).length};
+ return {pts,groups,mixtureKind:opt.mixtureKind,railKind:opt.railKind,eligible:pts.filter(eligible).length};
 }
 function v3Model(load,vacuum,bias,restriction){
  // Dimensionless teaching model: not an ECU, pressure, mass flow or prediction.
@@ -3364,7 +3395,7 @@ function v3Model(load,vacuum,bias,restriction){
   e.target.value='';q('compareConfirmed').checked=false;analyze();
   q('v3LogMsg').textContent='Import failed. Previous logs remain unchanged. '+err.message;
  }};
- q('v3Demo').onclick=()=>{reads.A++;reads.B++;releaseWatch();q('v3FileA').value=q('v3FileB').value='';let header='RPM,STFT,LTFT,Vehicle Speed,Coolant Temp,Fuel Control Status,Load Actual,Actual Lambda,Commanded Lambda,Fuel Rail Pressure Actual,Fuel Rail Pressure Desired';let demo=(before)=>[header,...Array.from({length:60},(_,i)=>{let stage=Math.floor(i/20),rpm=[800,2000,2200][stage]+(i%3)*10,st=before?(stage===0?5:1):1,lt=before?(stage===0?15:3):2;return[rpm,st,lt,stage===2?35:0,90,'Closed Loop',[.19,.28,.3][stage],1,1,100,100].join(',')})].join('\n');q('v3Temp').value='c';q('v3TrimUnits').value='1';q('v3LoadUnits').value='fraction';q('v3LoopValue').value='Closed Loop';q('v3Warm').checked=true;q('v3LoopOnly').checked=true;importLog(demo(true),'A','Synthetic baseline',false,true);importLog(demo(false),'B','Synthetic comparison',false,true);q('v3LogMsg').textContent='SYNTHETIC DEMO — invented data, not a measured vehicle or repair result.'};
+ q('v3Demo').onclick=()=>{reads.A++;reads.B++;releaseWatch();q('v3FileA').value=q('v3FileB').value='';let header='RPM,STFT,LTFT,Vehicle Speed,Coolant Temp,Fuel Control Status,Load Actual,Actual Lambda,Commanded Lambda,Fuel Rail Pressure Actual gauge (kPa),Fuel Rail Pressure Desired gauge (kPa)';let demo=(before)=>[header,...Array.from({length:60},(_,i)=>{let stage=Math.floor(i/20),rpm=[800,2000,2200][stage]+(i%3)*10,st=before?(stage===0?5:1):1,lt=before?(stage===0?15:3):2;return[rpm,st,lt,stage===2?35:0,90,'Closed Loop',[.19,.28,.3][stage],1,1,100,100].join(',')})].join('\n');q('v3Temp').value='c';q('v3TrimUnits').value='1';q('v3LoadUnits').value='fraction';q('v3LoopValue').value='Closed Loop';q('v3Warm').checked=true;q('v3LoopOnly').checked=true;importLog(demo(true),'A','Synthetic baseline',false,true);importLog(demo(false),'B','Synthetic comparison',false,true);q('v3LogMsg').textContent='SYNTHETIC DEMO — invented data, not a measured vehicle or repair result.'};
  q('v3ClearLogs').onclick=()=>{reads.A++;reads.B++;releaseWatch();vehicleActivity.logs=false;logs={A:null,B:null};results={A:null,B:null};q('v3FileA').value='';q('v3FileB').value='';drawMappings();q('v3Comparison').hidden=true;q('v3Charts').hidden=true;q('v3LogMsg').textContent='Logs cleared.'};
  function analyze(){let opt={factor:+q('v3TrimUnits').value,temp:q('v3Temp').value,minTemp:q('v3MinTemp').valueAsNumber,loadFraction:q('v3LoadUnits').value==='fraction',warmOnly:q('v3Warm').checked,loopOnly:q('v3LoopOnly').checked,closedValue:q('v3LoopValue').value};const units={};
  for(const slot of ['A','B']){
@@ -3383,7 +3414,7 @@ function v3Model(load,vacuum,bias,restriction){
   }
  }
  if(!results.A&&!results.B)return;
- q('v3Comparison').hidden=false;q('v3Charts').hidden=false;let root=q('v3Table');root.replaceChildren();let div=mk('div');div.className='v3scroll';let table=mk('table'),h=table.insertRow();for(let col of ['Condition','Log','Rows','STFT % (n)','LTFT % (n)','Combined % (n)','Mixture Δ (n)','Rail error % (n)'])h.append(mk('th',col));for(let j=0;j<5;j++)for(let s of ['A','B'])if(results[s]){let g=results[s].groups[j],r=table.insertRow();for(let v of [g.name,s,g.n,...['st','lt','total','delta','railError'].map(k=>fmt(g[k])+' ('+g[k+'N']+')')])r.insertCell().textContent=v}div.append(table);root.append(div);
+ q('v3Comparison').hidden=false;q('v3Charts').hidden=false;let root=q('v3Table');root.replaceChildren();let div=mk('div');div.className='v3scroll';let table=mk('table'),h=table.insertRow();for(let col of ['Condition','Log','Rows','STFT % (n)','LTFT % (n)','Combined % (n)','Mixture Δ (n)','Rail error % (n)'])h.append(mk('th',col));for(let j=0;j<5;j++)for(let s of ['A','B'])if(results[s]){let g=results[s].groups[j],r=table.insertRow();for(let v of [g.name,s,g.n,...['st','lt','total','delta','railError'].map(k=>fmt(g[k])+(k==='delta'&&g.deltaN?' '+results[s].mixtureKind:'')+' ('+g[k+'N']+')')])r.insertCell().textContent=v}div.append(table);root.append(div);
  q('compareSources').textContent=['A','B'].map(k=>k+' · '+(logs[k]?logs[k].origin+' · '+units[k].summary:'No recording')).join('\n');
  q('compareConsent').hidden=!logs.A||!logs.B||logs.A.origin!==logs.B.origin||logs.A.origin==='Built-in simulation';
  q('compareReview').textContent=comparisonReview(logs,results,opt,q('compareConfirmed').checked);
@@ -3393,8 +3424,8 @@ function v3Model(load,vacuum,bias,restriction){
  for(let i of ['v3TrimUnits','v3LoadUnits','v3Temp','v3MinTemp','v3Warm','v3LoopOnly','v3LoopValue'])q(i).oninput=()=>{q('compareConfirmed').checked=false;analyze()};
  q('compareConfirmed').onchange=analyze;
  q('v3ChartLog').onchange=()=>{q('v3Cursor').value=0;analyze()};q('v3Cursor').oninput=drawPlots;
- function drawPlots(){let res=results[q('v3ChartLog').value];if(!res)return;let pts=res.pts,idx=Math.min(pts.length-1,+q('v3Cursor').value),p=pts[idx],root=q('v3Plot');root.replaceChildren();q('v3CursorVal').textContent=idx+' / '+(pts.length-1);q('v3CursorData').textContent='Sample '+idx+' • RPM '+fmt(p.rpm,0)+' • STFT '+fmt(p.st)+'% • LTFT '+fmt(p.lt)+'% • Combined '+fmt(p.total)+'%\nLoad '+fmt(p.loadPct)+'% • Actual/command '+fmt(p.actual,3)+' / '+fmt(p.command,3)+' • Rail error '+fmt(p.railError)+'%\nMAP / TIP / BARO (as logged): '+fmt(p.map)+' / '+fmt(p.tip)+' / '+fmt(p.baro)+' • Purge '+fmt(p.purge)+' • Voltage '+fmt(p.voltage);let X=i=>100+780*i/Math.max(1,pts.length-1),stride=Math.max(1,Math.ceil(pts.length/1200)),sample=pts.filter((_,i)=>i%stride===0||i===pts.length-1);
- for(let [j,[key,label,color]] of [['rpm','RPM','#a9bacd'],['total','Combined trim %','#e0b573'],['delta','Actual − command','#62d4bc'],['railError','Rail error %','#d1a4fa']].entries()){let top=10+j*98,bot=top+75,lo=Infinity,hi=-Infinity;for(let t of pts){let v=t[key];if(v!==null&&Number.isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}add(root,'rect',{x:100,y:top,width:780,height:75,fill:'#192733',stroke:'#344657'});add(root,'text',{x:8,y:top+17,fill:color,'font-size':11},label);if(lo===Infinity){add(root,'text',{x:490,y:top+40,fill:'#91a8ba','text-anchor':'middle','font-size':12},'No mapped samples');continue}if(lo===hi){lo--;hi++}let Y=v=>bot-75*(v-lo)/(hi-lo),d='',prev=false;for(let t of sample){let v=t[key];if(v===null||!Number.isFinite(v)){prev=false;continue}d+=(prev?'L':'M')+X(t.i)+' '+Y(v)+' ';prev=true}add(root,'text',{x:94,y:top+10,fill:'#aabbd0','text-anchor':'end','font-size':10},fmt(hi));add(root,'text',{x:94,y:bot,fill:'#aabbd0','text-anchor':'end','font-size':10},fmt(lo));add(root,'path',{d,stroke:color,fill:'none','stroke-width':2});add(root,'line',{x1:X(idx),x2:X(idx),y1:top,y2:bot,stroke:'#fff','stroke-dasharray':'3 3'});if(p[key]!==null)add(root,'circle',{cx:X(idx),cy:Y(p[key]),r:4,fill:color,stroke:'#fff'})}}
+ function drawPlots(){let res=results[q('v3ChartLog').value];if(!res)return;let pts=res.pts,idx=Math.min(pts.length-1,+q('v3Cursor').value),p=pts[idx],root=q('v3Plot');root.replaceChildren();q('v3CursorVal').textContent=idx+' / '+(pts.length-1);q('v3CursorData').textContent='Sample '+idx+' • RPM '+fmt(p.rpm,0)+' • STFT '+fmt(p.st)+'% • LTFT '+fmt(p.lt)+'% • Combined '+fmt(p.total)+'%\nLoad '+fmt(p.loadPct)+'% • '+(res.mixtureKind?res.mixtureKind+' actual/command '+fmt(p.actual,3)+' / '+fmt(p.command,3):'Mixture pair unavailable')+' • Rail error '+(p.railError===null?'unavailable':fmt(p.railError)+'%')+'\nMAP / TIP / BARO (as logged): '+fmt(p.map)+' / '+fmt(p.tip)+' / '+fmt(p.baro)+' • Purge '+fmt(p.purge)+' • Voltage '+fmt(p.voltage);let X=i=>100+780*i/Math.max(1,pts.length-1),stride=Math.max(1,Math.ceil(pts.length/1200)),sample=pts.filter((_,i)=>i%stride===0||i===pts.length-1);
+ for(let [j,[key,label,color]] of [['rpm','RPM','#a9bacd'],['total','Combined trim %','#e0b573'],['delta',res.mixtureKind?res.mixtureKind+' Δ':'Mixture Δ','#62d4bc'],['railError','Rail error %','#d1a4fa']].entries()){let top=10+j*98,bot=top+75,lo=Infinity,hi=-Infinity;for(let t of pts){let v=t[key];if(v!==null&&Number.isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}add(root,'rect',{x:100,y:top,width:780,height:75,fill:'#192733',stroke:'#344657'});add(root,'text',{x:8,y:top+17,fill:color,'font-size':11},label);if(lo===Infinity){add(root,'text',{x:490,y:top+40,fill:'#91a8ba','text-anchor':'middle','font-size':12},'No mapped samples');continue}if(lo===hi){lo--;hi++}let Y=v=>bot-75*(v-lo)/(hi-lo),d='',prev=false;for(let t of sample){let v=t[key];if(v===null||!Number.isFinite(v)){prev=false;continue}d+=(prev?'L':'M')+X(t.i)+' '+Y(v)+' ';prev=true}add(root,'text',{x:94,y:top+10,fill:'#aabbd0','text-anchor':'end','font-size':10},fmt(hi));add(root,'text',{x:94,y:bot,fill:'#aabbd0','text-anchor':'end','font-size':10},fmt(lo));add(root,'path',{d,stroke:color,fill:'none','stroke-width':2});add(root,'line',{x1:X(idx),x2:X(idx),y1:top,y2:bot,stroke:'#fff','stroke-dasharray':'3 3'});if(p[key]!==null)add(root,'circle',{cx:X(idx),cy:Y(p[key]),r:4,fill:color,stroke:'#fff'})}}
  function simulation(){let ids=['v3SimLoad','v3SimLeak','v3SimBias','v3SimFuel'],a=ids.map(i=>+q(i).value/100);ids.forEach((i,j)=>q(i+'V').textContent=Math.round(a[j]*100)+'%');let r=v3Model(...a),root=q('v3SimOutput');root.replaceChildren();for(let [name,val] of [['Modeled air charge (normalized)',fmt(r.base,3)],['Additional air-equivalent influence',fmt(r.unmodeled,3)],['True mixture ratio (pre-feedback)',fmt(r.trueLambda,3)],['Sensor-indicated mixture ratio',fmt(r.reported,3)],['Illustrative feedback demand',fmt(r.feedback)+'%']]){let row=mk('div');row.className='v3row';let value=mk('strong',val);value.className='v3value';row.append(mk('span',name),value);root.append(row)}}
  for(let i of ['v3SimLoad','v3SimLeak','v3SimBias','v3SimFuel'])q(i).oninput=simulation;q('v3SimReset').onclick=()=>{q('v3SimLoad').value=10;for(let i of ['v3SimLeak','v3SimBias','v3SimFuel'])q(i).value=0;simulation()};simulation();drawCase();
 })();
@@ -3874,6 +3905,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["10.10","Matched measurement pairs","Compare recordings checks mixture type, pressure units and pressure reference before calculating differences. Unmatched pairs show an explanation while independent channels remain available."],
   ["10.9","Unit-aware recording comparisons","Compare logs with different temperature, speed, load and trim units. Each mapped channel lists its units and flags assumptions. Unsupported bracketed units block comparison."],
   ["10.8","Scanner import review","Inspect recognized channels, missing readings and unused columns. Reports accept bracketed units and supported separate unit rows. Explicit mph and Fahrenheit channels convert to km/h and Celsius."],
   ["10.7","Filter history by source","New scan reports carry source labels into journals, cases and maintenance. Filter by original source separately from text mentioning simulation. Older records stay unclassified."],
@@ -3907,7 +3939,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.9</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V10.10</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

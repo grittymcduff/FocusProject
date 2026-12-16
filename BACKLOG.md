@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.10 • Measurement pairs
+- Added per-log checks for mixture type and fuel rail pressure references. Retain usable readings when a pair is unavailable.
+- Next review the user experience of manual channel mapping, particularly missing channels and duplicate assignments.
+
 ## V10.9 • Comparison units
 - Tested mixed Fahrenheit and Celsius, mph and km/h, independent trim fractions, and invalid mappings in mobile Chromium. Blocked results clear previous charts.
 - Next review mapped pressure and mixture pairs for incompatible quantities and ambiguous gauge versus absolute references.

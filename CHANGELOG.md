@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.10 • Matched measurement pairs
+
+Compare recordings checks mixture type, pressure units and pressure reference before calculating differences. Unmatched pairs show an explanation while independent channels remain available.
+
 ## V10.9 • Unit-aware recording comparisons
 
 Compare logs with different temperature, speed, load and trim units. Each mapped channel lists its units and flags assumptions. Unsupported bracketed units block comparison.
