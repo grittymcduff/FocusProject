@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V15.0 • Replay integrity and signal coverage
+
+New JSON exports include sample counts. Local replay checks counts, shows gaps and repeated timestamps, and counts available readings per signal. Legacy files remain supported. Adapter behavior requires physical validation.
+
 ## V14.0 • Ariya energy visualization
 
 Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations.

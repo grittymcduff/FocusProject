@@ -1,6 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v14.0
+# Multi-Vehicle Mechanical Explorer v15.0
 
 Explore 16 combustion and hybrid configurations plus a dedicated electric workshop. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+## Replay integrity and signal coverage
+New JSON exports include sample counts. Local replay checks counts, shows gaps and repeated timestamps, and counts available readings per signal. Legacy files remain supported. Adapter behavior requires physical validation.
 
 ## Ariya energy visualization
 Explore drive and regenerative energy direction in the rotating AWD model. Reduced motion defaults to static arrows. Illustrative paths convey direction only, without measured torque or cable locations.
