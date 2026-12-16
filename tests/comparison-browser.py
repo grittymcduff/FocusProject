@@ -116,6 +116,17 @@ with sync_playwright() as w:
     trim=p.locator('#v3Plot [data-channel=total]').get_attribute('d')
     assert rpm.count('M')==2 and trim.count('M')==4
     assert 'L165.65 10 ' in rpm
+    assert p.is_disabled('#gapPrev')
+    p.click('#gapNext')
+    assert p.input_value('#v3Cursor')=='301'
+    assert 'Gap 1 of 2 · Sample 302 · Unavailable combined trim' in p.inner_text('#gapStatus')
+    p.click('#gapNext')
+    assert p.input_value('#v3Cursor')=='600' and p.is_disabled('#gapNext')
+    assert 'Rows skipped' in p.inner_text('#gapStatus')
+    p.click('#gapPrev')
+    assert p.input_value('#v3Cursor')=='301'
+    p.click('#v3Demo')
+    assert p.is_hidden('#gapControls')
     assert not errors,errors
     print('Comparison checks passed')
     b.close()

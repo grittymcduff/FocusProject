@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V10.16 • Inspect chart gaps
+
+Jump between missing readings and skipped rows in Compare. See the affected channels beside the sample cursor.
+
 ## V10.15 • Clearer recording charts
 
 See brief highs and lows in long recordings. Comparison charts break lines at missing readings and skipped rows.

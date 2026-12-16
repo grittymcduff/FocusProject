@@ -1,6 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v10.15
+# Multi-Vehicle Mechanical Explorer v10.16
 
 Explore 16 configurations built from twelve engine architectures. Select a vehicle in the header or open the [Focus RS](https://grittymcduff.github.io/FocusProject/?vehicle=rs). The 3D model is illustrative. Obtain current manufacturer service information for the actual vehicle.
+
+In Compare, use **Previous gap** and **Next gap** to inspect each affected sample position. Multiple missing channels at one position share a stop. Entirely unavailable channels are excluded. Skipped rows are marked at the next imported reading.
 
 Compare charts preserve highs and lows when simplifying long recordings. Dots mark isolated values around gaps. Sample positions use imported row order. A pause between complete rows may be invisible.
 

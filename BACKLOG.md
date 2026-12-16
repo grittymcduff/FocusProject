@@ -1,5 +1,9 @@
 # Workshop development
 
+## V10.16 • Inspect chart gaps
+- Added previous and next controls for interrupted chart channels and skipped rows. Check log replacement and cursor boundaries on mobile.
+- Next review whether garage summaries distinguish simulated readings from vehicle evidence.
+
 ## V10.15 • Recording charts
 - Preserve extrema and show breaks for missing values and skipped rows. Test a 1,201-sample log in mobile Chromium.
 - Next improve chart navigation to inspect individual missing values.
