@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.7 • All vehicles
+
+Search workshops, catalog entries and saved vehicles together. Preview a quick pick without creating a record or open an existing journal.
+
 ## V17.6 • Manufacturer diagram models
 
 Explore selected Nissan engine bay landmarks and Tesla high-voltage paths for 35 quick picks. Open a saved entry to compare its partial model with the linked manufacturer diagram.
@@ -222,7 +226,7 @@ Introduced selectable mechanical assemblies, exploded views, the Focus diagnosti
 
 ## Find your vehicle
 
-Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model.
+Use All vehicles beside the workshop selector to search the catalog and saved vehicles. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model.
 
 ## Navigate the workshop
 

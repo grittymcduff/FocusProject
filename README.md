@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.6
+# Multi-Vehicle Mechanical Explorer v17.7
+
+Use **All vehicles** beside the workshop selector. Search a vehicle or paste a VIN. Select **Review VIN** and then **Decode VIN** to send it to NHTSA. Open a saved match or preview a catalog entry. Custom vehicles stay in this browser. Use the public request link to propose shared additions without personal data.
 
 ## Quick-pick models
 In My garage enter an exact year and model such as **2022 Nissan Rogue** or **2025 Tesla Model Y**, save the entry and expand Explore. The [363-entry register](FLEET.csv) distinguishes partial assemblies from pending research. These models are separate from the full workshops.

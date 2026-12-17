@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.7 • All vehicles
+- Unified catalog and saved-record search. Added optional VIN handoff and reuse of saved matches.
+- Pending shared intake API. Deduplicate requests by configuration and market, protect private records, rate-limit submissions and require evidence review before publication. No server or generation credentials deployed.
+
 ## V17.6 • Quick-pick research
 - Reviewed 21 Nissan owner manuals and four Tesla response guides. [FLEET.csv](FLEET.csv) tracks 35 partial entries and 328 pending. No complete quick-pick model or verified low-voltage harness yet.
 - Next review the remaining makes in sales group order. Obtain build-specific connector views, wiring diagrams and routing sheets before modeling harnesses. Check each partial layout against dimensions and variant-specific evidence before promotion.

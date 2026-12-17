@@ -207,7 +207,20 @@ main.compact>aside{display:none}
 #monitorSource{color:#ffc375;letter-spacing:.08em}
 #monitor[data-live="true"] #monitorSource{color:#60e6bf}
 @media(max-aspect-ratio:1/1){#monitorGrid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(95px,1fr))}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.6 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+#vehicleBar{display:flex;min-width:0;gap:5px;align-items:center;justify-content:center}
+#vehicleBar #variant{flex:1;min-width:0}
+#allVehicles,#libAdd{white-space:nowrap;background:#145578;color:white}
+@media(max-width:900px),(pointer:coarse) and (max-width:1100px){#vehicleBar{grid-row:2;grid-column:1/-1}}
+#vehicleLibrary{color:#e2eef6;background:#17232f;border:1px solid #53768e;border-radius:14px;width:min(620px,94vw);max-height:94dvh;padding:15px}
+#vehicleLibrary::backdrop{background:#081019ba}
+#vehicleLibrary .libHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+#libQuery{width:100%;padding:11px;font-size:16px;margin-bottom:10px}
+#libRows{max-height:52dvh;overflow:auto;overscroll-behavior:contain}
+#libRows section{display:grid;gap:6px;border-top:1px solid #395163;padding:12px 4px;overflow-wrap:anywhere}
+#libRows button{text-align:left;white-space:normal;min-height:42px}
+#vehicleLibrary summary{padding:12px 0;cursor:pointer}
+#libRows strong,#vehicleLibrary a{color:#89daff}
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v17.7 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -3651,7 +3664,7 @@ function installGarage(){
  <p>Decode a US-market vehicle with NHTSA vPIC. Decode sends the VIN to NHTSA. The garage saves only the description you review.</p>
  <label>17-character VIN<input id="carVIN" maxlength="17" autocomplete="off" spellcheck="false"></label><button id="carDecode">Decode VIN</button><p id="vinResult" role="status"></p></details>
  <label>Nickname or identifying note<input id="carAlias" maxlength="60" placeholder="Optional, e.g. blue commuter"></label>
- <div id="carMatches"></div>
+ <div id="existingCars"></div><div id="carMatches"></div>
  <button id="carCustom">Save as custom vehicle</button>
  <p id="carMessage" role="status"></p>
  </section>
@@ -4017,6 +4030,17 @@ function installGarage(){
  function matches(){
   const query=$('carQuery').value.trim(),out=$('carMatches');
   filterPopular(query);
+  const existing=$('existingCars');existing.replaceChildren();
+  if(query){
+   const norm=value=>value.toLowerCase().replace(/\bchevy\b/g,'chevrolet').replace(/[^a-z0-9]/g,'');
+   const id=norm(query);
+   try{
+    for(const k of Object.keys(localStorage))if(k.startsWith(garagePrefix)){
+     const car=garageRead(k.slice(garagePrefix.length));
+     if(car&&id.length>=6&&norm(car.name).startsWith(id))existing.append(button('Open saved · '+identity(car),()=>detail(car)));
+    }
+   }catch{}
+  }
   const quick=popularChoices(query).some(r=>r.years.some(y=>y+' '+r.name===query));
   const choices=query?garageMatches(query):[vehicleProfile()];
   $('carCustom').textContent=quick?'Save '+query+' to My garage':'Save as custom vehicle';
@@ -4143,7 +4167,21 @@ function installGarage(){
   if(current?.id&&$('garageNote').value.trim()&&!confirm('Discard this unsaved journal draft?'))return;
   detail({name:ARIYA,profile:null,powertrain:'electric'});dialog.showModal();
  }
- return {inspect,ariya,choosePopular(name,year){
+ function canOpenLibraryEntry(){
+  if(vehicleActivity.live){alert('Disconnect or stop the live session first.');return false}
+  return !current?.id||!$('garageNote').value.trim()||confirm('Discard this unsaved note?');
+ }
+ return {inspect,ariya,addFromList(name){
+  if(!canOpenLibraryEntry())return;
+  const vin=/^[A-HJ-NPR-Z0-9]{17}$/i.test(name);
+  $('carQuery').value=vin?'':name;$('vinResult').textContent='';$('carVIN').value=vin?name.toUpperCase():'';
+  $('carVIN').closest('details').open=vin;list();dialog.showModal();$(vin?'carVIN':'carQuery').focus();
+ },preview(name){
+  if(!canOpenLibraryEntry())return;
+  detail({name,profile:null});dialog.showModal();
+  $('garageActions').prepend(button('Save to My garage',()=>{$('carQuery').value=name;$('carAlias').value='';addCar(null)}));
+  const model=$('fleetModel');if(model)model.open=true;
+ },choosePopular(name,year){
   if(current?.id&&$('garageNote').value.trim()&&!confirm('Discard this unsaved note?'))return;
   $('carQuery').value=year?year+' '+name:name;list();dialog.showModal();
   $('popularModel').value=name;showYears();$('popularModel').focus();
@@ -4174,7 +4212,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.6';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v17.7';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -5308,6 +5346,74 @@ function explainScan(input,symptom,scan,profile){
  return {codes,lines,ranked:ranked.map(([key])=>key)};
 }
 
+function installVehicleLibrary(){
+ const make=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
+ const wrap=make('div'),launch=make('button','All vehicles');
+ wrap.id='vehicleBar';launch.id='allVehicles';selection.before(wrap);wrap.append(selection,launch);
+ const modal=make('dialog');modal.id='vehicleLibrary';modal.setAttribute('aria-labelledby','libraryTitle');
+ modal.innerHTML='<div class="libHead"><strong id="libraryTitle">All vehicles</strong><button id="libClose">Close</button></div><input id="libQuery" aria-label="Search all vehicles" autocomplete="off" spellcheck="false" placeholder="Year, make, model, nickname or VIN" type="search" autofocus><div class="libHead"><span id="libCount" role="status"></span><button id="libAdd">+ Add vehicle</button></div><div id="libRows"></div><details><summary>Request a shared catalog addition</summary><p>Custom additions appear in this browser. Search existing requests first. To propose a public entry, open a GitHub issue with year, make, model, market and powertrain only. Leave out VINs, nicknames and personal records. Reviewed additions appear for everyone in a future release.</p><a href="https://github.com/grittymcduff/FocusProject/issues?q=is%3Aissue" target="_blank" rel="noopener noreferrer">Search or open a public request ↗</a></details>';
+ document.body.append(modal);
+ const query=$('libQuery'),rows=$('libRows');
+ const key=s=>s.toLowerCase().replace(/\bchevy\b/g,'chevrolet').replace(/\+/g,'plus').replace(/[^a-z0-9]/g,'');
+ let groups;
+ function collect(){
+  const map=new Map();
+  function entry(label){
+   const id=key(label);
+   if(!map.has(id))map.set(id,{label,models:[],saved:[]});
+   return map.get(id);
+  }
+  for(const {name,years} of popularChoices(''))for(const year of years){
+   const label=year+' '+name,row=entry(label);
+   row.quick=label;row.partial=fleetReferences(label).length>0;
+  }
+  const modelRow=p=>entry([p.year,p.manufacturer,p.model].join(' '));
+  for(const p of Object.values(VEHICLES))modelRow(p).models.push(p);
+  const ev=entry(ARIYA);ev.ev=true;
+  try{
+   for(const k of Object.keys(localStorage))if(k.startsWith(garagePrefix)){
+    const car=garageRead(k.slice(garagePrefix.length));
+    if(car)(car.profile?modelRow(VEHICLES[car.profile]):ariyaMatch(car.name)?ev:entry(car.name)).saved.push(car);
+   }
+  }catch{}
+  groups=[...map.values()].sort((a,b)=>Number(!!b.saved.length)-Number(!!a.saved.length)||a.label.slice(5).localeCompare(b.label.slice(5))||b.label.localeCompare(a.label));
+ }
+ function run(fn){modal.close();fn()}
+ function draw(){
+  rows.replaceChildren();
+  const terms=query.value.trim().split(/\s+/).map(key);
+  let count=0;
+  for(const row of groups){
+   const text=key([row.label,...row.models.map(p=>vehicleLabel(p)),...row.saved.map(c=>c.name+' '+(c.alias||''))].join(' '));
+   if(!terms.every(t=>text.includes(t)))continue;
+   count++;
+   const card=make('section');
+   card.append(make('strong',row.label));
+   function action(label,fn){const b=make('button',label);b.onclick=()=>run(fn);card.append(b)}
+   for(const car of row.saved)action('My garage · '+(car.alias||car.name)+' #'+car.id.slice(0,6),()=>garage.openSaved(car));
+   for(const p of row.models)action('Workshop · '+p.engine+' · '+p.drivetrain+' · '+p.transmission,()=>{
+    if(p.id===variant){if(activeCar)garageNavigate(null);return}
+    selection.value=p.id;selection.onchange();
+   });
+   if(row.ev)action('Electric workshop',garage.ariya);
+   if(row.quick&&!row.saved.length)action(row.partial?'Preview partial model':'View entry · Model pending',()=>garage.preview(row.quick));
+   if(!row.quick&&!row.ev&&!row.models.length)card.append(make('small','Custom · This browser only'));
+   rows.append(card);
+  }
+  const vin=/^[A-HJ-NPR-Z0-9]{17}$/i.test(query.value.trim());
+  $('libAdd').textContent=vin?'Review VIN':'+ Add vehicle';
+  $('libCount').textContent=count+' matching entries';
+  if(vin)rows.append(make('p','Review the VIN before choosing whether to send it to NHTSA.'));
+  else if(!count)rows.append(make('p','No match. Add a vehicle to save it on this device.'));
+  rows.scrollTop=0;
+ }
+ launch.onclick=()=>{collect();query.value='';draw();modal.showModal();query.focus()};
+ query.oninput=draw;
+ modal.addEventListener('close',()=>{query.value='';rows.replaceChildren()});
+ $('libClose').onclick=()=>modal.close();
+ $('libAdd').onclick=()=>run(()=>garage.addFromList(query.value.trim()));
+}
+
 const garage=installGarage();
 const evOption=new Option('2023 • ARIYA ENGAGE+ • e-4ORCE AWD • EV','ariya');
 selection.querySelector('optgroup[label="Nissan"]').append(evOption);
@@ -5317,7 +5423,7 @@ if(requested==='ariya')garage.ariya();
 // Release notes are shared with CHANGELOG.md. Keep this data inside the offline shell.
 const explorerHighlights={
  "features":[
-  ["Find your vehicle","Browse 16 configurations across Chevrolet, Ford, Nissan and Volvo. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model."],
+  ["Find your vehicle","Use All vehicles beside the workshop selector to search the catalog and saved vehicles. Search by year, make and model or opt into VIN decoding through NHTSA. Add a custom car for general diagnostic help while you wait for a matching model."],
   ["Navigate the workshop","Choose Explore for the interactive model, Diagnose for codes, issues, cases and comparisons, Live data for supported connections and Maintenance for service records and costs. Search also finds saved vehicles. The last catalog workspace reopens on an unqualified visit."],
   ["Back up records","My garage → Backup and restore downloads garage vehicles, journals, service entries and cases. Restore adds missing records and stops on conflicts. Export live recordings separately."],
   ["Keep a personal garage","Give identical cars different nicknames. Remove or restore individual entries without losing records. Save notes and interpreted reports, export a journal and link a custom entry to a catalog vehicle later. Open a linked car for separate cases and service records."],
@@ -5331,6 +5437,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["17.7","All vehicles","Search workshops, catalog entries and saved vehicles together. Preview a quick pick without creating a record or open an existing journal."],
   ["17.6","Manufacturer diagram models","Explore selected Nissan engine bay landmarks and Tesla high-voltage paths for 35 quick picks. Open a saved entry to compare its partial model with the linked manufacturer diagram."],
   ["17.5","Model evidence in My garage","Review the latest release checks, sources and open questions for each linked model. Entries without a confirmed configuration show what still needs verification."],
   ["17.4","Vehicle accuracy review","Model checks now measure finished body meshes, track dimensions and RS forward gear ratios. Revised vehicle-specific layouts and remaining uncertainties appear in the audit."],
@@ -5393,7 +5500,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.6</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V17.7</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>
@@ -5462,7 +5569,7 @@ function installWorkspace(){
   node.style.borderColor='';node.innerHTML=icon(path)+name;nav.append(node);
  }
  if(!$('liveOBD')){live.disabled=true;live.title='No supported live connection for this configuration'}
- header.querySelector('div').after(selection);header.append(nav);
+ header.querySelector('div').after(selection);header.append(nav);installVehicleLibrary();
  const bar=make('div','');bar.id='workspaceBar';
  const compact=action('compactView','Hide panels',()=>{
   compact.textContent=main.classList.toggle('compact')?'Show panels':'Hide panels';render();
