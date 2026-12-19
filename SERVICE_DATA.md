@@ -1,0 +1,16 @@
+# US service records
+
+Open a saved car in My garage or preview a quick pick under All vehicles. Expand **Recalls, service bulletins, programs & labor**. The selected listing controls the results. Some vehicles have separate hybrid, plug-in or truck series listings. Check each applicable listing. The original smaller offline recall summary remains available separately.
+
+## Evidence and limits
+
+- [NHTSA datasets](https://www.nhtsa.gov/nhtsa-datasets-and-apis) supply public US model-level data. The [manifest](service-data/index.json) records the source URLs, archive member dates, SHA-256 hashes, model names and per-listing counts. Dates are file timestamps, not a guarantee of currency. The index and selected file load on demand with an internet connection. No VIN or garage record is sent by this feature. Hosting requests can reveal the model selected.
+- [Recall files](https://static.nhtsa.gov/odi/ffdd/rcl/RCL.txt) include vehicle campaigns, component, report date, description, risk and remedy. The importer removes a leading redundant label from model names. Campaign 23V131000 was cross-checked against the [Ariya API result](https://api.nhtsa.gov/recalls/recallsByVehicle?make=NISSAN&model=ARIYA&modelYear=2023). Other spelling differences, equipment recalls and unmatched variants can leave gaps. Check [open recalls by VIN](https://www.nhtsa.gov/recalls) and consult the manufacturer.
+- [Manufacturer communications](https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS.txt) cover submissions from 1995. Search document IDs, manufacturer text, component, symptoms or codes. Search SSM or GSB to find mentions. TSM has no dedicated category in these files. Summaries may reference a document without including the instructions. Match production dates, configuration and supersessions with current OEM information.
+- Programs & warranty includes campaign and warranty types plus keyword matches such as customer satisfaction. These may mention unrelated or expired programs. Check [Ford](https://www.ford.com/support/recalls/) or your manufacturer with a VIN for eligibility. An empty result cannot rule out a program.
+- The labor calculator multiplies user-supplied hours and rate. It does not retrieve book times. [Mitchell 1 ProDemand](https://mitchell1.com/prodemand/) is a licensed product. No subscription or data feed is connected.
+- Indexing covers the shipped quick-pick families and supported road workshops. A custom vehicle may require manual lookup. No road-car equivalence is assumed for the competition RX. No Model T coverage is claimed.
+
+## Refresh
+
+Run `python tools/service_data.py /path/to/new-empty-cache` from the repository root. A populated cache replays the same source files. Review the NHTSA download list and dictionary for changed windows or schema before updating. Each listing groups rows by NHTSA identifier and retains component names for communications. Counts across listings can include the same document several times. Review count changes, missing listings and sample campaigns against the model API. Run `sh tests/run.sh` and point `EXPLORER_URL` at the local server for `python tests/service-browser.py`.

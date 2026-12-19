@@ -1,0 +1,3500 @@
+{
+  "sources": {
+    "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_PRE_2010.zip": [
+      [
+        2026,
+        12,
+        18
+      ],
+      "76916f93e8037aca6dce937536da2dba6d7639be57d6aec434b40800afe60553"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "0a19cb3ec61dfe28faa8513e0d5b8432f1298e57a3dc15e642e1ee8f40743807"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_1995-1999.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "28f1f324177c1644977a9f338ed032c4a9bafd1862a4472ad5951ceae4ba2f9c"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2000-2004.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "fb6b5c579d002a310dcac7542f32111d2d6be75ac20cca9413c79f52b0953e6b"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2005-2009.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "f348cf712a304b3828f2d259b377318d6e5dce956bbb8a0b59a2e197cc69a14f"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2010-2014.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "6828b16d1e5a60a942c674de934bc0ee4df113ac94185e3d32daa70ffec3d9a9"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2015-2019.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "bbf4e42af0bd9201db69d0d752e3e2da13b58ecee6ff2227561da98a363e1f4b"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2020-2024.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "1489122021fef85858b58acd66c229eea0aca49c1aa003fdac1f0de5315b996d"
+    ],
+    "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2025-2026.zip": [
+      [
+        2026,
+        12,
+        19
+      ],
+      "f8041c3ca037e6fe47739c0303369a5c070e64c295bf0d4c305550c0427dfbf1"
+    ]
+  },
+  "counts": {
+    "2026FORDF150": [
+      8,
+      77
+    ],
+    "2025FORDF150": [
+      14,
+      185
+    ],
+    "2024FORDF150": [
+      11,
+      318
+    ],
+    "2023FORDF150": [
+      13,
+      401
+    ],
+    "2022FORDF150": [
+      23,
+      496
+    ],
+    "2021FORDF150": [
+      29,
+      661
+    ],
+    "2020FORDF150": [
+      11,
+      248
+    ],
+    "2026FORDF250": [
+      0,
+      0
+    ],
+    "2025FORDF250": [
+      0,
+      0
+    ],
+    "2024FORDF250": [
+      0,
+      0
+    ],
+    "2023FORDF250": [
+      0,
+      0
+    ],
+    "2022FORDF250": [
+      0,
+      0
+    ],
+    "2021FORDF250": [
+      0,
+      0
+    ],
+    "2020FORDF250": [
+      1,
+      0
+    ],
+    "2026FORDF350": [
+      0,
+      0
+    ],
+    "2025FORDF350": [
+      0,
+      0
+    ],
+    "2024FORDF350": [
+      0,
+      0
+    ],
+    "2023FORDF350": [
+      0,
+      0
+    ],
+    "2022FORDF350": [
+      0,
+      0
+    ],
+    "2021FORDF350": [
+      0,
+      0
+    ],
+    "2020FORDF350": [
+      2,
+      0
+    ],
+    "2026CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2025CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2024CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2023CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2022CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2021CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2020CHEVROLETSILVERADO": [
+      0,
+      0
+    ],
+    "2026RAM1500": [
+      9,
+      377
+    ],
+    "2025RAM1500": [
+      9,
+      623
+    ],
+    "2024RAM1500": [
+      7,
+      385
+    ],
+    "2023RAM1500": [
+      12,
+      555
+    ],
+    "2022RAM1500": [
+      17,
+      865
+    ],
+    "2021RAM1500": [
+      15,
+      1134
+    ],
+    "2020RAM1500": [
+      15,
+      1230
+    ],
+    "2026RAM2500": [
+      8,
+      248
+    ],
+    "2025RAM2500": [
+      6,
+      335
+    ],
+    "2024RAM2500": [
+      5,
+      316
+    ],
+    "2023RAM2500": [
+      8,
+      363
+    ],
+    "2022RAM2500": [
+      12,
+      548
+    ],
+    "2021RAM2500": [
+      8,
+      563
+    ],
+    "2020RAM2500": [
+      11,
+      736
+    ],
+    "2026RAM3500": [
+      4,
+      269
+    ],
+    "2025RAM3500": [
+      5,
+      372
+    ],
+    "2024RAM3500": [
+      2,
+      311
+    ],
+    "2023RAM3500": [
+      5,
+      382
+    ],
+    "2022RAM3500": [
+      12,
+      591
+    ],
+    "2021RAM3500": [
+      9,
+      593
+    ],
+    "2020RAM3500": [
+      12,
+      769
+    ],
+    "2026HONDACRV": [
+      0,
+      24
+    ],
+    "2025HONDACRV": [
+      1,
+      54
+    ],
+    "2024HONDACRV": [
+      2,
+      95
+    ],
+    "2023HONDACRV": [
+      3,
+      82
+    ],
+    "2022HONDACRV": [
+      3,
+      63
+    ],
+    "2021HONDACRV": [
+      4,
+      130
+    ],
+    "2020HONDACRV": [
+      7,
+      214
+    ],
+    "2026TESLAMODELY": [
+      8,
+      9
+    ],
+    "2025TESLAMODELY": [
+      3,
+      10
+    ],
+    "2024TESLAMODELY": [
+      5,
+      58
+    ],
+    "2023TESLAMODELY": [
+      17,
+      91
+    ],
+    "2022TESLAMODELY": [
+      20,
+      81
+    ],
+    "2021TESLAMODELY": [
+      23,
+      95
+    ],
+    "2020TESLAMODELY": [
+      24,
+      104
+    ],
+    "2026TOYOTARAV4": [
+      0,
+      0
+    ],
+    "2025TOYOTARAV4": [
+      3,
+      42
+    ],
+    "2024TOYOTARAV4": [
+      3,
+      67
+    ],
+    "2023TOYOTARAV4": [
+      3,
+      122
+    ],
+    "2022TOYOTARAV4": [
+      1,
+      182
+    ],
+    "2021TOYOTARAV4": [
+      1,
+      231
+    ],
+    "2020TOYOTARAV4": [
+      6,
+      306
+    ],
+    "2026GMCSIERRA": [
+      0,
+      0
+    ],
+    "2025GMCSIERRA": [
+      0,
+      0
+    ],
+    "2024GMCSIERRA": [
+      0,
+      0
+    ],
+    "2023GMCSIERRA": [
+      0,
+      0
+    ],
+    "2022GMCSIERRA": [
+      0,
+      0
+    ],
+    "2021GMCSIERRA": [
+      0,
+      0
+    ],
+    "2020GMCSIERRA": [
+      0,
+      0
+    ],
+    "2026TOYOTACAMRY": [
+      0,
+      0
+    ],
+    "2025TOYOTACAMRY": [
+      1,
+      0
+    ],
+    "2024TOYOTACAMRY": [
+      1,
+      75
+    ],
+    "2023TOYOTACAMRY": [
+      2,
+      125
+    ],
+    "2022TOYOTACAMRY": [
+      1,
+      139
+    ],
+    "2021TOYOTACAMRY": [
+      1,
+      184
+    ],
+    "2020TOYOTACAMRY": [
+      3,
+      255
+    ],
+    "2026TOYOTATACOMA": [
+      0,
+      27
+    ],
+    "2025TOYOTATACOMA": [
+      5,
+      40
+    ],
+    "2024TOYOTATACOMA": [
+      5,
+      89
+    ],
+    "2023TOYOTATACOMA": [
+      4,
+      74
+    ],
+    "2022TOYOTATACOMA": [
+      3,
+      123
+    ],
+    "2021TOYOTATACOMA": [
+      0,
+      165
+    ],
+    "2020TOYOTATACOMA": [
+      1,
+      198
+    ],
+    "2026CHEVROLETEQUINOX": [
+      1,
+      196
+    ],
+    "2025CHEVROLETEQUINOX": [
+      0,
+      412
+    ],
+    "2024CHEVROLETEQUINOX": [
+      1,
+      390
+    ],
+    "2023CHEVROLETEQUINOX": [
+      3,
+      481
+    ],
+    "2022CHEVROLETEQUINOX": [
+      5,
+      657
+    ],
+    "2021CHEVROLETEQUINOX": [
+      4,
+      702
+    ],
+    "2020CHEVROLETEQUINOX": [
+      4,
+      856
+    ],
+    "2026NISSANROGUE": [
+      2,
+      8
+    ],
+    "2025NISSANROGUE": [
+      3,
+      19
+    ],
+    "2024NISSANROGUE": [
+      4,
+      33
+    ],
+    "2023NISSANROGUE": [
+      6,
+      115
+    ],
+    "2022NISSANROGUE": [
+      6,
+      105
+    ],
+    "2021NISSANROGUE": [
+      10,
+      236
+    ],
+    "2020NISSANROGUE": [
+      1,
+      123
+    ],
+    "2026HYUNDAITUCSON": [
+      5,
+      23
+    ],
+    "2025HYUNDAITUCSON": [
+      6,
+      50
+    ],
+    "2024HYUNDAITUCSON": [
+      4,
+      53
+    ],
+    "2023HYUNDAITUCSON": [
+      2,
+      62
+    ],
+    "2022HYUNDAITUCSON": [
+      3,
+      105
+    ],
+    "2021HYUNDAITUCSON": [
+      1,
+      92
+    ],
+    "2020HYUNDAITUCSON": [
+      1,
+      109
+    ],
+    "2026TOYOTACOROLLA": [
+      1,
+      26
+    ],
+    "2025TOYOTACOROLLA": [
+      0,
+      40
+    ],
+    "2024TOYOTACOROLLA": [
+      2,
+      79
+    ],
+    "2023TOYOTACOROLLA": [
+      3,
+      124
+    ],
+    "2022TOYOTACOROLLA": [
+      0,
+      109
+    ],
+    "2021TOYOTACOROLLA": [
+      1,
+      171
+    ],
+    "2020TOYOTACOROLLA": [
+      3,
+      202
+    ],
+    "2026HONDACIVIC": [
+      0,
+      30
+    ],
+    "2025HONDACIVIC": [
+      2,
+      91
+    ],
+    "2024HONDACIVIC": [
+      3,
+      98
+    ],
+    "2023HONDACIVIC": [
+      4,
+      95
+    ],
+    "2022HONDACIVIC": [
+      4,
+      121
+    ],
+    "2021HONDACIVIC": [
+      4,
+      79
+    ],
+    "2020HONDACIVIC": [
+      5,
+      166
+    ],
+    "2026FORDEXPLORER": [
+      17,
+      69
+    ],
+    "2025FORDEXPLORER": [
+      21,
+      205
+    ],
+    "2024FORDEXPLORER": [
+      11,
+      114
+    ],
+    "2023FORDEXPLORER": [
+      16,
+      169
+    ],
+    "2022FORDEXPLORER": [
+      25,
+      241
+    ],
+    "2021FORDEXPLORER": [
+      27,
+      300
+    ],
+    "2020FORDEXPLORER": [
+      34,
+      369
+    ],
+    "2026CHEVROLETTRAX": [
+      0,
+      101
+    ],
+    "2025CHEVROLETTRAX": [
+      1,
+      268
+    ],
+    "2024CHEVROLETTRAX": [
+      1,
+      436
+    ],
+    "2022CHEVROLETTRAX": [
+      0,
+      466
+    ],
+    "2021CHEVROLETTRAX": [
+      0,
+      532
+    ],
+    "2020CHEVROLETTRAX": [
+      0,
+      616
+    ],
+    "2026HONDAACCORD": [
+      0,
+      18
+    ],
+    "2025HONDAACCORD": [
+      0,
+      43
+    ],
+    "2024HONDAACCORD": [
+      3,
+      74
+    ],
+    "2023HONDAACCORD": [
+      5,
+      80
+    ],
+    "2022HONDAACCORD": [
+      4,
+      72
+    ],
+    "2021HONDAACCORD": [
+      4,
+      147
+    ],
+    "2020HONDAACCORD": [
+      5,
+      264
+    ],
+    "2026KIASPORTAGE": [
+      1,
+      24
+    ],
+    "2025KIASPORTAGE": [
+      1,
+      16
+    ],
+    "2024KIASPORTAGE": [
+      3,
+      38
+    ],
+    "2023KIASPORTAGE": [
+      6,
+      75
+    ],
+    "2022KIASPORTAGE": [
+      1,
+      52
+    ],
+    "2021KIASPORTAGE": [
+      2,
+      68
+    ],
+    "2020KIASPORTAGE": [
+      2,
+      93
+    ],
+    "2026SUBARUCROSSTREK": [
+      1,
+      80
+    ],
+    "2025SUBARUCROSSTREK": [
+      0,
+      136
+    ],
+    "2024SUBARUCROSSTREK": [
+      2,
+      242
+    ],
+    "2023SUBARUCROSSTREK": [
+      0,
+      221
+    ],
+    "2022SUBARUCROSSTREK": [
+      0,
+      271
+    ],
+    "2021SUBARUCROSSTREK": [
+      1,
+      350
+    ],
+    "2020SUBARUCROSSTREK": [
+      0,
+      421
+    ],
+    "2026HYUNDAIELANTRA": [
+      3,
+      5
+    ],
+    "2025HYUNDAIELANTRA": [
+      0,
+      26
+    ],
+    "2024HYUNDAIELANTRA": [
+      1,
+      29
+    ],
+    "2023HYUNDAIELANTRA": [
+      2,
+      53
+    ],
+    "2022HYUNDAIELANTRA": [
+      5,
+      78
+    ],
+    "2021HYUNDAIELANTRA": [
+      6,
+      83
+    ],
+    "2020HYUNDAIELANTRA": [
+      3,
+      101
+    ],
+    "2026SUBARUFORESTER": [
+      4,
+      99
+    ],
+    "2025SUBARUFORESTER": [
+      3,
+      208
+    ],
+    "2024SUBARUFORESTER": [
+      2,
+      202
+    ],
+    "2023SUBARUFORESTER": [
+      1,
+      279
+    ],
+    "2022SUBARUFORESTER": [
+      1,
+      341
+    ],
+    "2021SUBARUFORESTER": [
+      0,
+      391
+    ],
+    "2020SUBARUFORESTER": [
+      0,
+      501
+    ],
+    "2026JEEPWRANGLER": [
+      3,
+      169
+    ],
+    "2025JEEPWRANGLER": [
+      4,
+      280
+    ],
+    "2024JEEPWRANGLER": [
+      11,
+      445
+    ],
+    "2023JEEPWRANGLER": [
+      14,
+      502
+    ],
+    "2022JEEPWRANGLER": [
+      15,
+      637
+    ],
+    "2021JEEPWRANGLER": [
+      15,
+      1041
+    ],
+    "2020JEEPWRANGLER": [
+      12,
+      1021
+    ],
+    "2026FORDMAVERICK": [
+      7,
+      36
+    ],
+    "2025FORDMAVERICK": [
+      12,
+      89
+    ],
+    "2024FORDMAVERICK": [
+      15,
+      85
+    ],
+    "2023FORDMAVERICK": [
+      21,
+      115
+    ],
+    "2022FORDMAVERICK": [
+      28,
+      160
+    ],
+    "2026SUBARUOUTBACK": [
+      0,
+      85
+    ],
+    "2025SUBARUOUTBACK": [
+      0,
+      183
+    ],
+    "2024SUBARUOUTBACK": [
+      0,
+      265
+    ],
+    "2023SUBARUOUTBACK": [
+      2,
+      357
+    ],
+    "2022SUBARUOUTBACK": [
+      4,
+      425
+    ],
+    "2021SUBARUOUTBACK": [
+      4,
+      508
+    ],
+    "2020SUBARUOUTBACK": [
+      6,
+      640
+    ],
+    "2026FORDTRANSIT": [
+      3,
+      21
+    ],
+    "2025FORDTRANSIT": [
+      5,
+      41
+    ],
+    "2024FORDTRANSIT": [
+      11,
+      91
+    ],
+    "2023FORDTRANSIT": [
+      19,
+      127
+    ],
+    "2022FORDTRANSIT": [
+      16,
+      159
+    ],
+    "2021FORDTRANSIT": [
+      4,
+      137
+    ],
+    "2020FORDTRANSIT": [
+      9,
+      180
+    ],
+    "2026HONDAHRV": [
+      0,
+      28
+    ],
+    "2025HONDAHRV": [
+      1,
+      30
+    ],
+    "2024HONDAHRV": [
+      4,
+      37
+    ],
+    "2023HONDAHRV": [
+      3,
+      26
+    ],
+    "2022HONDAHRV": [
+      3,
+      9
+    ],
+    "2021HONDAHRV": [
+      4,
+      41
+    ],
+    "2020HONDAHRV": [
+      5,
+      98
+    ],
+    "2026HYUNDAISANTAFE": [
+      4,
+      14
+    ],
+    "2025HYUNDAISANTAFE": [
+      5,
+      43
+    ],
+    "2024HYUNDAISANTAFE": [
+      7,
+      42
+    ],
+    "2023HYUNDAISANTAFE": [
+      1,
+      51
+    ],
+    "2022HYUNDAISANTAFE": [
+      5,
+      98
+    ],
+    "2021HYUNDAISANTAFE": [
+      7,
+      104
+    ],
+    "2020HYUNDAISANTAFE": [
+      2,
+      116
+    ],
+    "2026CHEVROLETTRAVERSE": [
+      2,
+      165
+    ],
+    "2025CHEVROLETTRAVERSE": [
+      0,
+      408
+    ],
+    "2024CHEVROLETTRAVERSE": [
+      0,
+      669
+    ],
+    "2023CHEVROLETTRAVERSE": [
+      2,
+      543
+    ],
+    "2022CHEVROLETTRAVERSE": [
+      1,
+      674
+    ],
+    "2021CHEVROLETTRAVERSE": [
+      3,
+      671
+    ],
+    "2020CHEVROLETTRAVERSE": [
+      8,
+      784
+    ],
+    "2026JEEPGRANDCHEROKEE": [
+      6,
+      277
+    ],
+    "2025JEEPGRANDCHEROKEE": [
+      4,
+      407
+    ],
+    "2024JEEPGRANDCHEROKEE": [
+      16,
+      564
+    ],
+    "2023JEEPGRANDCHEROKEE": [
+      21,
+      838
+    ],
+    "2022JEEPGRANDCHEROKEE": [
+      13,
+      602
+    ],
+    "2021JEEPGRANDCHEROKEE": [
+      12,
+      1332
+    ],
+    "2020JEEPGRANDCHEROKEE": [
+      3,
+      539
+    ],
+    "2026FORDBRONCO": [
+      10,
+      41
+    ],
+    "2025FORDBRONCO": [
+      19,
+      113
+    ],
+    "2024FORDBRONCO": [
+      16,
+      145
+    ],
+    "2023FORDBRONCO": [
+      18,
+      225
+    ],
+    "2022FORDBRONCO": [
+      23,
+      289
+    ],
+    "2021FORDBRONCO": [
+      20,
+      333
+    ],
+    "2026KIAK4": [
+      1,
+      7
+    ],
+    "2025KIAK4": [
+      2,
+      19
+    ],
+    "2024KIAFORTE": [
+      0,
+      22
+    ],
+    "2023KIAFORTE": [
+      3,
+      46
+    ],
+    "2022KIAFORTE": [
+      1,
+      39
+    ],
+    "2021KIAFORTE": [
+      2,
+      72
+    ],
+    "2020KIAFORTE": [
+      0,
+      100
+    ],
+    "2026NISSANSENTRA": [
+      1,
+      4
+    ],
+    "2025NISSANSENTRA": [
+      4,
+      8
+    ],
+    "2024NISSANSENTRA": [
+      3,
+      26
+    ],
+    "2023NISSANSENTRA": [
+      1,
+      59
+    ],
+    "2022NISSANSENTRA": [
+      2,
+      99
+    ],
+    "2021NISSANSENTRA": [
+      3,
+      133
+    ],
+    "2020NISSANSENTRA": [
+      4,
+      116
+    ],
+    "2026KIATELLURIDE": [
+      0,
+      1
+    ],
+    "2025KIATELLURIDE": [
+      3,
+      27
+    ],
+    "2024KIATELLURIDE": [
+      5,
+      62
+    ],
+    "2023KIATELLURIDE": [
+      6,
+      74
+    ],
+    "2022KIATELLURIDE": [
+      7,
+      99
+    ],
+    "2021KIATELLURIDE": [
+      5,
+      105
+    ],
+    "2020KIATELLURIDE": [
+      7,
+      155
+    ],
+    "2026TOYOTATUNDRA": [
+      2,
+      30
+    ],
+    "2025TOYOTATUNDRA": [
+      6,
+      55
+    ],
+    "2024TOYOTATUNDRA": [
+      10,
+      150
+    ],
+    "2023TOYOTATUNDRA": [
+      14,
+      185
+    ],
+    "2022TOYOTATUNDRA": [
+      14,
+      236
+    ],
+    "2021TOYOTATUNDRA": [
+      2,
+      135
+    ],
+    "2020TOYOTATUNDRA": [
+      4,
+      159
+    ],
+    "2026TOYOTA4RUNNER": [
+      2,
+      31
+    ],
+    "2025TOYOTA4RUNNER": [
+      1,
+      46
+    ],
+    "2024TOYOTA4RUNNER": [
+      1,
+      57
+    ],
+    "2023TOYOTA4RUNNER": [
+      1,
+      96
+    ],
+    "2022TOYOTA4RUNNER": [
+      3,
+      93
+    ],
+    "2021TOYOTA4RUNNER": [
+      1,
+      128
+    ],
+    "2020TOYOTA4RUNNER": [
+      1,
+      158
+    ],
+    "2026HYUNDAIPALISADE": [
+      3,
+      22
+    ],
+    "2025HYUNDAIPALISADE": [
+      3,
+      37
+    ],
+    "2024HYUNDAIPALISADE": [
+      5,
+      60
+    ],
+    "2023HYUNDAIPALISADE": [
+      5,
+      80
+    ],
+    "2022HYUNDAIPALISADE": [
+      5,
+      93
+    ],
+    "2021HYUNDAIPALISADE": [
+      6,
+      133
+    ],
+    "2020HYUNDAIPALISADE": [
+      5,
+      182
+    ],
+    "2026FORDBRONCOSPORT": [
+      7,
+      36
+    ],
+    "2025FORDBRONCOSPORT": [
+      8,
+      86
+    ],
+    "2024FORDBRONCOSPORT": [
+      9,
+      96
+    ],
+    "2023FORDBRONCOSPORT": [
+      15,
+      121
+    ],
+    "2022FORDBRONCOSPORT": [
+      16,
+      157
+    ],
+    "2021FORDBRONCOSPORT": [
+      17,
+      192
+    ],
+    "2026CHRYSLERPACIFICA": [
+      5,
+      164
+    ],
+    "2025CHRYSLERPACIFICA": [
+      9,
+      218
+    ],
+    "2024CHRYSLERPACIFICA": [
+      11,
+      278
+    ],
+    "2023CHRYSLERPACIFICA": [
+      14,
+      343
+    ],
+    "2022CHRYSLERPACIFICA": [
+      10,
+      554
+    ],
+    "2021CHRYSLERPACIFICA": [
+      7,
+      681
+    ],
+    "2020CHRYSLERPACIFICA": [
+      5,
+      557
+    ],
+    "2026MAZDACX5": [
+      0,
+      91
+    ],
+    "2025MAZDACX5": [
+      0,
+      159
+    ],
+    "2024MAZDACX5": [
+      0,
+      220
+    ],
+    "2023MAZDACX5": [
+      0,
+      294
+    ],
+    "2022MAZDACX5": [
+      0,
+      361
+    ],
+    "2021MAZDACX5": [
+      0,
+      512
+    ],
+    "2020MAZDACX5": [
+      0,
+      456
+    ],
+    "2026TOYOTAGRANDHIGHLANDER": [
+      3,
+      26
+    ],
+    "2025TOYOTAGRANDHIGHLANDER": [
+      3,
+      39
+    ],
+    "2024TOYOTAGRANDHIGHLANDER": [
+      4,
+      128
+    ],
+    "2026CHEVROLETTRAILBLAZER": [
+      1,
+      116
+    ],
+    "2025CHEVROLETTRAILBLAZER": [
+      1,
+      282
+    ],
+    "2024CHEVROLETTRAILBLAZER": [
+      1,
+      429
+    ],
+    "2023CHEVROLETTRAILBLAZER": [
+      0,
+      490
+    ],
+    "2022CHEVROLETTRAILBLAZER": [
+      1,
+      654
+    ],
+    "2021CHEVROLETTRAILBLAZER": [
+      4,
+      760
+    ],
+    "2026MAZDACX50": [
+      0,
+      80
+    ],
+    "2025MAZDACX50": [
+      2,
+      93
+    ],
+    "2024MAZDACX50": [
+      1,
+      202
+    ],
+    "2023MAZDACX50": [
+      2,
+      361
+    ],
+    "2026LEXUSRX": [
+      3,
+      25
+    ],
+    "2025LEXUSRX": [
+      4,
+      42
+    ],
+    "2024LEXUSRX": [
+      4,
+      111
+    ],
+    "2023LEXUSRX": [
+      3,
+      123
+    ],
+    "2022LEXUSRX": [
+      0,
+      36
+    ],
+    "2021LEXUSRX": [
+      1,
+      44
+    ],
+    "2020LEXUSRX": [
+      1,
+      34
+    ],
+    "2026HONDAPILOT": [
+      1,
+      2
+    ],
+    "2025HONDAPILOT": [
+      5,
+      38
+    ],
+    "2024HONDAPILOT": [
+      7,
+      46
+    ],
+    "2023HONDAPILOT": [
+      6,
+      93
+    ],
+    "2022HONDAPILOT": [
+      5,
+      95
+    ],
+    "2021HONDAPILOT": [
+      10,
+      101
+    ],
+    "2020HONDAPILOT": [
+      11,
+      151
+    ],
+    "2026TOYOTASIENNA": [
+      0,
+      0
+    ],
+    "2025TOYOTASIENNA": [
+      0,
+      0
+    ],
+    "2024TOYOTASIENNA": [
+      0,
+      0
+    ],
+    "2023TOYOTASIENNA": [
+      0,
+      0
+    ],
+    "2022TOYOTASIENNA": [
+      2,
+      0
+    ],
+    "2021TOYOTASIENNA": [
+      1,
+      0
+    ],
+    "2020TOYOTASIENNA": [
+      2,
+      153
+    ],
+    "2026TESLAMODEL3": [
+      1,
+      2
+    ],
+    "2025TESLAMODEL3": [
+      3,
+      4
+    ],
+    "2024TESLAMODEL3": [
+      5,
+      58
+    ],
+    "2023TESLAMODEL3": [
+      12,
+      76
+    ],
+    "2022TESLAMODEL3": [
+      18,
+      76
+    ],
+    "2021TESLAMODEL3": [
+      22,
+      85
+    ],
+    "2020TESLAMODEL3": [
+      21,
+      112
+    ],
+    "2026TOYOTACOROLLACROSS": [
+      0,
+      25
+    ],
+    "2025TOYOTACOROLLACROSS": [
+      0,
+      42
+    ],
+    "2024TOYOTACOROLLACROSS": [
+      0,
+      82
+    ],
+    "2023TOYOTACOROLLACROSS": [
+      4,
+      109
+    ],
+    "2022TOYOTACOROLLACROSS": [
+      2,
+      70
+    ],
+    "2026VOLKSWAGENTIGUAN": [
+      0,
+      113
+    ],
+    "2025VOLKSWAGENTIGUAN": [
+      3,
+      162
+    ],
+    "2024VOLKSWAGENTIGUAN": [
+      2,
+      294
+    ],
+    "2023VOLKSWAGENTIGUAN": [
+      2,
+      370
+    ],
+    "2022VOLKSWAGENTIGUAN": [
+      6,
+      484
+    ],
+    "2021VOLKSWAGENTIGUAN": [
+      6,
+      520
+    ],
+    "2020VOLKSWAGENTIGUAN": [
+      4,
+      530
+    ],
+    "2026KIASORENTO": [
+      2,
+      11
+    ],
+    "2025KIASORENTO": [
+      3,
+      36
+    ],
+    "2024KIASORENTO": [
+      2,
+      53
+    ],
+    "2023KIASORENTO": [
+      3,
+      52
+    ],
+    "2022KIASORENTO": [
+      6,
+      86
+    ],
+    "2021KIASORENTO": [
+      4,
+      106
+    ],
+    "2020KIASORENTO": [
+      1,
+      92
+    ],
+    "2026NISSANKICKS": [
+      3,
+      9
+    ],
+    "2025NISSANKICKS": [
+      4,
+      16
+    ],
+    "2024NISSANKICKS": [
+      1,
+      16
+    ],
+    "2023NISSANKICKS": [
+      1,
+      42
+    ],
+    "2022NISSANKICKS": [
+      0,
+      63
+    ],
+    "2021NISSANKICKS": [
+      2,
+      103
+    ],
+    "2020NISSANKICKS": [
+      0,
+      124
+    ],
+    "1996FORDF150": [
+      2,
+      121
+    ],
+    "2015NISSANROGUE": [
+      9,
+      319
+    ],
+    "2016FORDFOCUS": [
+      10,
+      201
+    ],
+    "2017CHEVROLETTRAX": [
+      3,
+      1030
+    ],
+    "2021FORDESCAPE": [
+      20,
+      206
+    ],
+    "2023NISSANARIYA": [
+      4,
+      62
+    ],
+    "2024VOLVOXC60": [
+      2,
+      82
+    ],
+    "2020TOYOTACOROLLAHYBRID": [
+      2,
+      94
+    ],
+    "2020CHEVROLETSILVERADO1500": [
+      12,
+      1562
+    ],
+    "2020GMCSIERRA1500": [
+      12,
+      1546
+    ],
+    "2020CHEVROLETSILVERADO2500": [
+      10,
+      1402
+    ],
+    "2020CHEVROLETSILVERADO3500": [
+      8,
+      949
+    ],
+    "2020GMCSIERRA3500": [
+      8,
+      908
+    ],
+    "2020GMCSIERRA2500": [
+      9,
+      1396
+    ],
+    "2020FORDF250SD": [
+      14,
+      306
+    ],
+    "2020FORDF350SD": [
+      15,
+      309
+    ],
+    "2021TOYOTARAV4PRIME": [
+      4,
+      195
+    ],
+    "2020TOYOTARAV4HYBRID": [
+      5,
+      177
+    ],
+    "2020HONDAACCORDHYBRID": [
+      5,
+      66
+    ],
+    "2020TOYOTACAMRYHYBRID": [
+      2,
+      150
+    ],
+    "2020HONDACRVHYBRID": [
+      5,
+      31
+    ],
+    "2021CHEVROLETSILVERADO1500": [
+      8,
+      1477
+    ],
+    "2021GMCSIERRA1500": [
+      7,
+      1465
+    ],
+    "2021GMCSIERRA2500": [
+      6,
+      1069
+    ],
+    "2021GMCSIERRA3500": [
+      5,
+      845
+    ],
+    "2021CHEVROLETSILVERADO2500": [
+      6,
+      1082
+    ],
+    "2021CHEVROLETSILVERADO3500": [
+      5,
+      890
+    ],
+    "2020CHRYSLERPACIFICAPLUGINHYBRID": [
+      2,
+      166
+    ],
+    "2021FORDF350SD": [
+      14,
+      246
+    ],
+    "2022HYUNDAISANTAFEPLUGINHYBRID": [
+      5,
+      44
+    ],
+    "2022HYUNDAISANTAFEHYBRID": [
+      4,
+      61
+    ],
+    "2021HYUNDAIELANTRAHYBRID": [
+      4,
+      47
+    ],
+    "2022HONDACRVHYBRID": [
+      4,
+      28
+    ],
+    "2022TOYOTASIENNAHYBRID": [
+      5,
+      135
+    ],
+    "2022CHEVROLETSILVERADO3500": [
+      3,
+      906
+    ],
+    "2022GMCSIERRA2500": [
+      3,
+      977
+    ],
+    "2022GMCSIERRA3500": [
+      3,
+      899
+    ],
+    "2022CHEVROLETSILVERADO2500": [
+      3,
+      1056
+    ],
+    "2022FORDF350SD": [
+      17,
+      246
+    ],
+    "2022FORDF250SD": [
+      17,
+      251
+    ],
+    "2021HONDAACCORDHYBRID": [
+      3,
+      46
+    ],
+    "2021FORDF250SD": [
+      12,
+      248
+    ],
+    "2022CHEVROLETSILVERADO1500": [
+      6,
+      1561
+    ],
+    "2022FORDEXPLORERHYBRID": [
+      1,
+      13
+    ],
+    "2020FORDEXPLORERPHEV": [
+      1,
+      3
+    ],
+    "2022FORDEXPLORERPHEV": [
+      1,
+      3
+    ],
+    "2020FORDEXPLORERHYBRID": [
+      1,
+      13
+    ],
+    "2021FORDEXPLORERPHEV": [
+      1,
+      3
+    ],
+    "2021FORDEXPLORERHYBRID": [
+      1,
+      13
+    ],
+    "2022HYUNDAIELANTRAHYBRID": [
+      4,
+      50
+    ],
+    "2022KIASORENTOHYBRID": [
+      4,
+      49
+    ],
+    "2021KIASORENTOHYBRID": [
+      2,
+      59
+    ],
+    "2022KIASORENTOPHEV": [
+      5,
+      50
+    ],
+    "2022TOYOTATUNDRAHYBRID": [
+      8,
+      166
+    ],
+    "2021FORDESCAPEHYBRID": [
+      1,
+      23
+    ],
+    "2023KIASORENTOHYBRID": [
+      2,
+      47
+    ],
+    "2023KIASORENTOPHEV": [
+      2,
+      50
+    ],
+    "2022GMCSIERRA1500": [
+      6,
+      1623
+    ],
+    "2022TOYOTARAV4PRIME": [
+      3,
+      96
+    ],
+    "2022TOYOTARAV4HYBRID": [
+      2,
+      130
+    ],
+    "2023CHEVROLETSILVERADO1500": [
+      3,
+      1300
+    ],
+    "2023GMCSIERRA1500": [
+      3,
+      1280
+    ],
+    "2021HYUNDAISANTAFEHYBRID": [
+      3,
+      47
+    ],
+    "2023HYUNDAISANTAFEPLUGINHYBRID": [
+      2,
+      31
+    ],
+    "2021TOYOTASIENNAHYBRID": [
+      4,
+      181
+    ],
+    "2023HYUNDAISANTAFEHYBRID": [
+      1,
+      43
+    ],
+    "2023FORDF350SD": [
+      15,
+      294
+    ],
+    "2023FORDF250SD": [
+      16,
+      297
+    ],
+    "2023TOYOTACOROLLACROSSHYBRID": [
+      5,
+      85
+    ],
+    "2024GMCSIERRA2500": [
+      4,
+      865
+    ],
+    "2024CHEVROLETSILVERADO3500": [
+      3,
+      830
+    ],
+    "2024GMCSIERRA3500": [
+      3,
+      849
+    ],
+    "2024CHEVROLETSILVERADO2500": [
+      4,
+      865
+    ],
+    "2020SUBARUCROSSTREKHYBRID": [
+      1,
+      153
+    ],
+    "2021SUBARUCROSSTREKHYBRID": [
+      1,
+      154
+    ],
+    "2022SUBARUCROSSTREKHYBRID": [
+      1,
+      155
+    ],
+    "2023TOYOTATUNDRAHYBRID": [
+      9,
+      165
+    ],
+    "2023HONDAACCORDHYBRID": [
+      7,
+      53
+    ],
+    "2023HONDACRVHYBRID": [
+      6,
+      41
+    ],
+    "2023HYUNDAIELANTRAHYBRID": [
+      1,
+      50
+    ],
+    "2023LEXUSRXHYBRID": [
+      2,
+      97
+    ],
+    "2022TOYOTACAMRYHYBRID": [
+      1,
+      114
+    ],
+    "2021LEXUSRXHYBRID": [
+      1,
+      104
+    ],
+    "2020LEXUSRXHYBRID": [
+      1,
+      109
+    ],
+    "2021TOYOTARAV4HYBRID": [
+      1,
+      167
+    ],
+    "2021TOYOTACAMRYHYBRID": [
+      1,
+      132
+    ],
+    "2021HONDACRVHYBRID": [
+      3,
+      47
+    ],
+    "2024CHEVROLETSILVERADOEV": [
+      4,
+      715
+    ],
+    "2023TOYOTACAMRYHYBRID": [
+      2,
+      78
+    ],
+    "2023KIASPORTAGEHYBRID": [
+      1,
+      68
+    ],
+    "2023KIASPORTAGEPHEV": [
+      2,
+      50
+    ],
+    "2024TOYOTACOROLLAHYBRID": [
+      2,
+      73
+    ],
+    "2023TOYOTACOROLLAHYBRID": [
+      2,
+      85
+    ],
+    "2024TOYOTATUNDRAHYBRID": [
+      7,
+      150
+    ],
+    "2024TOYOTACAMRYHYBRID": [
+      1,
+      74
+    ],
+    "2024GMCSIERRAEV": [
+      3,
+      427
+    ],
+    "2024TOYOTAGRANDHIGHLANDERHYBRID": [
+      3,
+      100
+    ],
+    "2024CHEVROLETSILVERADO1500": [
+      2,
+      968
+    ],
+    "2024FORDF250SD": [
+      4,
+      226
+    ],
+    "2024FORDF350SD": [
+      3,
+      224
+    ],
+    "2024HYUNDAISANTAFEHYBRID": [
+      4,
+      28
+    ],
+    "2025KIASORENTOPHEV": [
+      3,
+      20
+    ],
+    "2025CHEVROLETEQUINOXEV": [
+      6,
+      392
+    ],
+    "2025MAZDACX50HYBRID": [
+      5,
+      154
+    ],
+    "2025HONDACIVICHYBRID": [
+      2,
+      16
+    ],
+    "2024HONDACRVHYBRID": [
+      4,
+      26
+    ],
+    "2025HONDACRVHYBRID": [
+      5,
+      19
+    ],
+    "2024LEXUSRXHYBRID": [
+      3,
+      81
+    ],
+    "2025TOYOTACOROLLAHYBRID": [
+      1,
+      39
+    ],
+    "2024TOYOTACOROLLACROSSHYBRID": [
+      3,
+      74
+    ],
+    "2024HONDAACCORDHYBRID": [
+      5,
+      35
+    ],
+    "2024CHEVROLETSILVERADO5500": [
+      2,
+      225
+    ],
+    "2025CHEVROLETSILVERADO6500": [
+      1,
+      226
+    ],
+    "2024CHEVROLETSILVERADO4500": [
+      2,
+      227
+    ],
+    "2023CHEVROLETSILVERADO2500": [
+      1,
+      777
+    ],
+    "2023GMCSIERRA3500": [
+      1,
+      746
+    ],
+    "2023GMCSIERRA2500": [
+      1,
+      773
+    ],
+    "2023CHEVROLETSILVERADO3500": [
+      1,
+      753
+    ],
+    "2024TOYOTATACOMAHYBRID": [
+      4,
+      58
+    ],
+    "2025TOYOTACAMRYHYBRID": [
+      6,
+      66
+    ],
+    "2021CHRYSLERPACIFICAPLUGINHYBRID": [
+      1,
+      169
+    ],
+    "2025CHEVROLETSILVERADOEV": [
+      1,
+      417
+    ],
+    "2025FORDF350SD": [
+      8,
+      131
+    ],
+    "2025FORDF250SD": [
+      9,
+      133
+    ],
+    "2026HYUNDAISANTAFEHYBRID": [
+      3,
+      11
+    ],
+    "2024KIASPORTAGEPHEV": [
+      1,
+      35
+    ],
+    "2025KIASPORTAGEPHEV": [
+      1,
+      17
+    ],
+    "2026CHEVROLETEQUINOXEV": [
+      3,
+      162
+    ],
+    "2025HYUNDAISANTAFEHYBRID": [
+      3,
+      31
+    ],
+    "2025CHRYSLERPACIFICAPLUGINHYBRID": [
+      1,
+      218
+    ],
+    "2025FORDF150HYBRID": [
+      2,
+      0
+    ],
+    "2026FORDF350SD": [
+      7,
+      65
+    ],
+    "2026FORDF250SD": [
+      8,
+      66
+    ],
+    "2026GMCSIERRAEV": [
+      4,
+      174
+    ],
+    "2026CHEVROLETSILVERADOEV": [
+      4,
+      181
+    ],
+    "2024CHEVROLETEQUINOXEV": [
+      1,
+      527
+    ],
+    "2025KIASORENTOHYBRID": [
+      2,
+      30
+    ],
+    "2025TOYOTASIENNAHYBRID": [
+      6,
+      46
+    ],
+    "2024TOYOTASIENNAHYBRID": [
+      4,
+      113
+    ],
+    "2025TOYOTARAV4PLUGINHYBRID": [
+      2,
+      21
+    ],
+    "2026TOYOTACAMRYHYBRID": [
+      3,
+      34
+    ],
+    "2025TOYOTAGRANDHIGHLANDERHYBRID": [
+      2,
+      42
+    ],
+    "2026TOYOTAGRANDHIGHLANDERHYBRID": [
+      4,
+      26
+    ],
+    "2025TOYOTATACOMAHYBRID": [
+      2,
+      40
+    ],
+    "2020CHEVROLETSILVERADO4500": [
+      2,
+      696
+    ],
+    "2020CHEVROLETSILVERADO5500": [
+      2,
+      506
+    ],
+    "2020CHEVROLETSILVERADO6500": [
+      1,
+      18
+    ],
+    "2025HONDAACCORDHYBRID": [
+      3,
+      21
+    ],
+    "2021FORDESCAPEPHEV": [
+      1,
+      2
+    ],
+    "2026CHEVROLETSILVERADO3500": [
+      3,
+      191
+    ],
+    "2026CHEVROLETSILVERADO2500": [
+      2,
+      195
+    ],
+    "2026CHEVROLETSILVERADO1500": [
+      3,
+      232
+    ],
+    "2025GMCSIERRA1500": [
+      1,
+      474
+    ],
+    "2022FORDMAVERICKHYBRID": [
+      2,
+      13
+    ],
+    "2023FORDMAVERICKHYBRID": [
+      1,
+      13
+    ],
+    "2024FORDMAVERICKHYBRID": [
+      1,
+      15
+    ],
+    "2024TOYOTARAV4PRIME": [
+      2,
+      112
+    ],
+    "2025TOYOTATUNDRAHYBRID": [
+      5,
+      51
+    ],
+    "2024GMCSIERRA1500": [
+      1,
+      944
+    ],
+    "2023CHEVROLETSILVERADO4500": [
+      1,
+      432
+    ],
+    "2021CHEVROLETSILVERADO6500": [
+      1,
+      447
+    ],
+    "2022CHEVROLETSILVERADO6500": [
+      1,
+      460
+    ],
+    "2021CHEVROLETSILVERADO5500": [
+      1,
+      451
+    ],
+    "2023CHEVROLETSILVERADO5500": [
+      1,
+      422
+    ],
+    "2021CHEVROLETSILVERADO4500": [
+      1,
+      508
+    ],
+    "2022CHEVROLETSILVERADO4500": [
+      1,
+      501
+    ],
+    "2023CHEVROLETSILVERADO6500": [
+      1,
+      413
+    ],
+    "2024CHEVROLETSILVERADO6500": [
+      1,
+      57
+    ],
+    "2023TOYOTARAV4PRIME": [
+      2,
+      127
+    ],
+    "2025TOYOTARAV4HYBRID": [
+      2,
+      41
+    ],
+    "2024VOLVOXC60PHEV": [
+      1,
+      140
+    ],
+    "2025LEXUSRXHYBRID": [
+      2,
+      47
+    ],
+    "2023TOYOTASIENNAHYBRID": [
+      3,
+      143
+    ],
+    "2025GMCSIERRAEV": [
+      1,
+      391
+    ],
+    "2026TOYOTACOROLLACROSSHYBRID": [
+      1,
+      26
+    ],
+    "2025FORDEXPLORERHYBRID": [
+      2,
+      4
+    ],
+    "2024TOYOTARAV4HYBRID": [
+      2,
+      84
+    ],
+    "2023TOYOTARAV4HYBRID": [
+      1,
+      106
+    ],
+    "2024LEXUSRXPLUGINHYBRID": [
+      1,
+      0
+    ],
+    "2025LEXUSRXPLUGINHYBRID": [
+      1,
+      0
+    ],
+    "2026LEXUSRXPLUGINHYBRID": [
+      1,
+      0
+    ],
+    "2026KIASORENTOHYBRID": [
+      1,
+      18
+    ],
+    "2026KIASPORTAGEHYBRID": [
+      1,
+      16
+    ],
+    "2026KIASORENTOPHEV": [
+      1,
+      15
+    ],
+    "2026KIASPORTAGEPHEV": [
+      1,
+      16
+    ],
+    "2026HYUNDAIPALISADEHYBRID": [
+      3,
+      19
+    ],
+    "2026FORDEXPLORERHYBRID": [
+      1,
+      3
+    ],
+    "2026TOYOTATUNDRAHYBRID": [
+      1,
+      28
+    ],
+    "2026TOYOTARAV4PLUGINHYBRID": [
+      1,
+      32
+    ],
+    "2026HYUNDAITUCSONHYBRID": [
+      5,
+      10
+    ],
+    "2026HYUNDAIELANTRAHYBRID": [
+      2,
+      5
+    ],
+    "2026HYUNDAITUCSONPLUGINHYBRID": [
+      4,
+      8
+    ],
+    "2025SUBARUFORESTERHYBRID": [
+      2,
+      58
+    ],
+    "2026SUBARUFORESTERHYBRID": [
+      2,
+      67
+    ],
+    "2026SUBARUCROSSTREKHYBRID": [
+      2,
+      68
+    ],
+    "2026HONDACRVHYBRID": [
+      2,
+      16
+    ],
+    "2026HONDAACCORDHYBRID": [
+      2,
+      10
+    ],
+    "2026CHRYSLERPACIFICAPLUGINHYBRID": [
+      2,
+      158
+    ],
+    "2025HYUNDAITUCSONHYBRID": [
+      3,
+      31
+    ],
+    "2025HYUNDAITUCSONPLUGINHYBRID": [
+      3,
+      28
+    ],
+    "2025TOYOTACOROLLACROSSHYBRID": [
+      1,
+      43
+    ],
+    "2025CHEVROLETSILVERADO3500": [
+      1,
+      387
+    ],
+    "2025GMCSIERRA3500": [
+      1,
+      374
+    ],
+    "2026GMCSIERRA3500": [
+      2,
+      184
+    ],
+    "2022HONDAACCORDHYBRID": [
+      1,
+      36
+    ],
+    "2026TOYOTASIENNAHYBRID": [
+      1,
+      26
+    ],
+    "2025CHEVROLETSILVERADO2500": [
+      1,
+      429
+    ],
+    "2025GMCSIERRA2500": [
+      1,
+      381
+    ],
+    "2026TOYOTARAV4HYBRID": [
+      1,
+      35
+    ],
+    "2026LEXUSRXHYBRID": [
+      1,
+      28
+    ],
+    "2026GMCSIERRA2500": [
+      1,
+      188
+    ],
+    "2026GMCSIERRA1500": [
+      2,
+      227
+    ],
+    "2024HYUNDAIELANTRAHYBRID": [
+      1,
+      23
+    ],
+    "2025HYUNDAIELANTRAHYBRID": [
+      1,
+      21
+    ],
+    "2023SUBARUCROSSTREKHYBRID": [
+      0,
+      143
+    ],
+    "2021TOYOTACOROLLAHYBRID": [
+      0,
+      96
+    ],
+    "2022HYUNDAITUCSONHYBRID": [
+      0,
+      64
+    ],
+    "2022LEXUSRXHYBRID": [
+      0,
+      78
+    ],
+    "2022TOYOTACOROLLAHYBRID": [
+      0,
+      73
+    ],
+    "2022CHRYSLERPACIFICAPLUGINHYBRID": [
+      0,
+      211
+    ],
+    "2021HYUNDAISANTAFEPLUGINHYBRID": [
+      0,
+      12
+    ],
+    "2023FORDF150HYBRID": [
+      0,
+      22
+    ],
+    "2022FORDF150HYBRID": [
+      0,
+      18
+    ],
+    "2024KIASORENTOHYBRID": [
+      0,
+      27
+    ],
+    "2024KIASORENTOPHEV": [
+      0,
+      29
+    ],
+    "2024KIASPORTAGEHYBRID": [
+      0,
+      60
+    ],
+    "2023CHRYSLERPACIFICAPLUGINHYBRID": [
+      0,
+      210
+    ],
+    "2024CHRYSLERPACIFICAPLUGINHYBRID": [
+      0,
+      240
+    ],
+    "2025TOYOTARAV4PRIME": [
+      0,
+      20
+    ],
+    "2023FORDEXPLORERPHEV": [
+      0,
+      1
+    ],
+    "2024HYUNDAITUCSONHYBRID": [
+      0,
+      29
+    ],
+    "2025CHEVROLETSILVERADO1500": [
+      0,
+      493
+    ],
+    "2024CHEVROLETSILVERADO3500HD": [
+      0,
+      5
+    ],
+    "2024CHEVROLETSILVERADO2500HD": [
+      0,
+      6
+    ],
+    "2024GMCSIERRA2500HD": [
+      0,
+      7
+    ],
+    "2024GMCSIERRA3500HD": [
+      0,
+      5
+    ],
+    "2025KIASPORTAGEHYBRID": [
+      0,
+      25
+    ],
+    "2026TOYOTACOROLLAHYBRID": [
+      0,
+      25
+    ],
+    "2026TOYOTATACOMAHYBRID": [
+      0,
+      25
+    ],
+    "2023HYUNDAITUCSONHYBRID": [
+      0,
+      25
+    ],
+    "2026CHEVROLETSILVERADO4500": [
+      0,
+      63
+    ],
+    "2026CHEVROLETSILVERADO5500": [
+      0,
+      63
+    ],
+    "2026CHEVROLETSILVERADO6500": [
+      0,
+      63
+    ],
+    "2024FORDF150HYBRID": [
+      0,
+      3
+    ],
+    "2022HYUNDAITUCSONPLUGINHYBRID": [
+      0,
+      19
+    ],
+    "2024HYUNDAITUCSONPLUGINHYBRID": [
+      0,
+      16
+    ],
+    "2023HYUNDAITUCSONPLUGINHYBRID": [
+      0,
+      16
+    ],
+    "2025FORDMAVERICKHYBRID": [
+      0,
+      9
+    ],
+    "2025CHEVROLETSILVERADO4500": [
+      0,
+      66
+    ],
+    "2025CHEVROLETSILVERADO5500": [
+      0,
+      66
+    ],
+    "2021KIASORENTOPHEV": [
+      0,
+      5
+    ],
+    "2021FORDF150HYBRID": [
+      0,
+      3
+    ],
+    "2026HONDACIVICHYBRID": [
+      0,
+      15
+    ],
+    "2026MAZDACX50HYBRID": [
+      0,
+      92
+    ],
+    "2023FORDEXPLORERHYBRID": [
+      0,
+      3
+    ],
+    "2026FORDMAVERICKHYBRID": [
+      0,
+      4
+    ],
+    "2026NISSANROGUEPHEV": [
+      0,
+      4
+    ]
+  },
+  "labels": {
+    "2026FORDF150": "2026 Ford F-150",
+    "2025FORDF150": "2025 Ford F-150",
+    "2024FORDF150": "2024 Ford F-150",
+    "2023FORDF150": "2023 Ford F-150",
+    "2022FORDF150": "2022 Ford F-150",
+    "2021FORDF150": "2021 Ford F-150",
+    "2020FORDF150": "2020 Ford F-150",
+    "2026FORDF250": "2026 Ford F-250",
+    "2025FORDF250": "2025 Ford F-250",
+    "2024FORDF250": "2024 Ford F-250",
+    "2023FORDF250": "2023 Ford F-250",
+    "2022FORDF250": "2022 Ford F-250",
+    "2021FORDF250": "2021 Ford F-250",
+    "2020FORDF250": "2020 Ford F-250",
+    "2026FORDF350": "2026 Ford F-350",
+    "2025FORDF350": "2025 Ford F-350",
+    "2024FORDF350": "2024 Ford F-350",
+    "2023FORDF350": "2023 Ford F-350",
+    "2022FORDF350": "2022 Ford F-350",
+    "2021FORDF350": "2021 Ford F-350",
+    "2020FORDF350": "2020 Ford F-350",
+    "2026CHEVROLETSILVERADO": "2026 Chevrolet Silverado",
+    "2025CHEVROLETSILVERADO": "2025 Chevrolet Silverado",
+    "2024CHEVROLETSILVERADO": "2024 Chevrolet Silverado",
+    "2023CHEVROLETSILVERADO": "2023 Chevrolet Silverado",
+    "2022CHEVROLETSILVERADO": "2022 Chevrolet Silverado",
+    "2021CHEVROLETSILVERADO": "2021 Chevrolet Silverado",
+    "2020CHEVROLETSILVERADO": "2020 Chevrolet Silverado",
+    "2026RAM1500": "2026 Ram 1500",
+    "2025RAM1500": "2025 Ram 1500",
+    "2024RAM1500": "2024 Ram 1500",
+    "2023RAM1500": "2023 Ram 1500",
+    "2022RAM1500": "2022 Ram 1500",
+    "2021RAM1500": "2021 Ram 1500",
+    "2020RAM1500": "2020 Ram 1500",
+    "2026RAM2500": "2026 Ram 2500",
+    "2025RAM2500": "2025 Ram 2500",
+    "2024RAM2500": "2024 Ram 2500",
+    "2023RAM2500": "2023 Ram 2500",
+    "2022RAM2500": "2022 Ram 2500",
+    "2021RAM2500": "2021 Ram 2500",
+    "2020RAM2500": "2020 Ram 2500",
+    "2026RAM3500": "2026 Ram 3500",
+    "2025RAM3500": "2025 Ram 3500",
+    "2024RAM3500": "2024 Ram 3500",
+    "2023RAM3500": "2023 Ram 3500",
+    "2022RAM3500": "2022 Ram 3500",
+    "2021RAM3500": "2021 Ram 3500",
+    "2020RAM3500": "2020 Ram 3500",
+    "2026HONDACRV": "2026 Honda CR-V",
+    "2025HONDACRV": "2025 Honda CR-V",
+    "2024HONDACRV": "2024 Honda CR-V",
+    "2023HONDACRV": "2023 Honda CR-V",
+    "2022HONDACRV": "2022 Honda CR-V",
+    "2021HONDACRV": "2021 Honda CR-V",
+    "2020HONDACRV": "2020 Honda CR-V",
+    "2026TESLAMODELY": "2026 Tesla Model Y",
+    "2025TESLAMODELY": "2025 Tesla Model Y",
+    "2024TESLAMODELY": "2024 Tesla Model Y",
+    "2023TESLAMODELY": "2023 Tesla Model Y",
+    "2022TESLAMODELY": "2022 Tesla Model Y",
+    "2021TESLAMODELY": "2021 Tesla Model Y",
+    "2020TESLAMODELY": "2020 Tesla Model Y",
+    "2026TOYOTARAV4": "2026 Toyota RAV4",
+    "2025TOYOTARAV4": "2025 Toyota RAV4",
+    "2024TOYOTARAV4": "2024 Toyota RAV4",
+    "2023TOYOTARAV4": "2023 Toyota RAV4",
+    "2022TOYOTARAV4": "2022 Toyota RAV4",
+    "2021TOYOTARAV4": "2021 Toyota RAV4",
+    "2020TOYOTARAV4": "2020 Toyota RAV4",
+    "2026GMCSIERRA": "2026 GMC Sierra",
+    "2025GMCSIERRA": "2025 GMC Sierra",
+    "2024GMCSIERRA": "2024 GMC Sierra",
+    "2023GMCSIERRA": "2023 GMC Sierra",
+    "2022GMCSIERRA": "2022 GMC Sierra",
+    "2021GMCSIERRA": "2021 GMC Sierra",
+    "2020GMCSIERRA": "2020 GMC Sierra",
+    "2026TOYOTACAMRY": "2026 Toyota Camry",
+    "2025TOYOTACAMRY": "2025 Toyota Camry",
+    "2024TOYOTACAMRY": "2024 Toyota Camry",
+    "2023TOYOTACAMRY": "2023 Toyota Camry",
+    "2022TOYOTACAMRY": "2022 Toyota Camry",
+    "2021TOYOTACAMRY": "2021 Toyota Camry",
+    "2020TOYOTACAMRY": "2020 Toyota Camry",
+    "2026TOYOTATACOMA": "2026 Toyota Tacoma",
+    "2025TOYOTATACOMA": "2025 Toyota Tacoma",
+    "2024TOYOTATACOMA": "2024 Toyota Tacoma",
+    "2023TOYOTATACOMA": "2023 Toyota Tacoma",
+    "2022TOYOTATACOMA": "2022 Toyota Tacoma",
+    "2021TOYOTATACOMA": "2021 Toyota Tacoma",
+    "2020TOYOTATACOMA": "2020 Toyota Tacoma",
+    "2026CHEVROLETEQUINOX": "2026 Chevrolet Equinox",
+    "2025CHEVROLETEQUINOX": "2025 Chevrolet Equinox",
+    "2024CHEVROLETEQUINOX": "2024 Chevrolet Equinox",
+    "2023CHEVROLETEQUINOX": "2023 Chevrolet Equinox",
+    "2022CHEVROLETEQUINOX": "2022 Chevrolet Equinox",
+    "2021CHEVROLETEQUINOX": "2021 Chevrolet Equinox",
+    "2020CHEVROLETEQUINOX": "2020 Chevrolet Equinox",
+    "2026NISSANROGUE": "2026 Nissan Rogue",
+    "2025NISSANROGUE": "2025 Nissan Rogue",
+    "2024NISSANROGUE": "2024 Nissan Rogue",
+    "2023NISSANROGUE": "2023 Nissan Rogue",
+    "2022NISSANROGUE": "2022 Nissan Rogue",
+    "2021NISSANROGUE": "2021 Nissan Rogue",
+    "2020NISSANROGUE": "2020 Nissan Rogue",
+    "2026HYUNDAITUCSON": "2026 Hyundai Tucson",
+    "2025HYUNDAITUCSON": "2025 Hyundai Tucson",
+    "2024HYUNDAITUCSON": "2024 Hyundai Tucson",
+    "2023HYUNDAITUCSON": "2023 Hyundai Tucson",
+    "2022HYUNDAITUCSON": "2022 Hyundai Tucson",
+    "2021HYUNDAITUCSON": "2021 Hyundai Tucson",
+    "2020HYUNDAITUCSON": "2020 Hyundai Tucson",
+    "2026TOYOTACOROLLA": "2026 Toyota Corolla",
+    "2025TOYOTACOROLLA": "2025 Toyota Corolla",
+    "2024TOYOTACOROLLA": "2024 Toyota Corolla",
+    "2023TOYOTACOROLLA": "2023 Toyota Corolla",
+    "2022TOYOTACOROLLA": "2022 Toyota Corolla",
+    "2021TOYOTACOROLLA": "2021 Toyota Corolla",
+    "2020TOYOTACOROLLA": "2020 Toyota Corolla",
+    "2026HONDACIVIC": "2026 Honda Civic",
+    "2025HONDACIVIC": "2025 Honda Civic",
+    "2024HONDACIVIC": "2024 Honda Civic",
+    "2023HONDACIVIC": "2023 Honda Civic",
+    "2022HONDACIVIC": "2022 Honda Civic",
+    "2021HONDACIVIC": "2021 Honda Civic",
+    "2020HONDACIVIC": "2020 Honda Civic",
+    "2026FORDEXPLORER": "2026 Ford Explorer",
+    "2025FORDEXPLORER": "2025 Ford Explorer",
+    "2024FORDEXPLORER": "2024 Ford Explorer",
+    "2023FORDEXPLORER": "2023 Ford Explorer",
+    "2022FORDEXPLORER": "2022 Ford Explorer",
+    "2021FORDEXPLORER": "2021 Ford Explorer",
+    "2020FORDEXPLORER": "2020 Ford Explorer",
+    "2026CHEVROLETTRAX": "2026 Chevrolet Trax",
+    "2025CHEVROLETTRAX": "2025 Chevrolet Trax",
+    "2024CHEVROLETTRAX": "2024 Chevrolet Trax",
+    "2022CHEVROLETTRAX": "2022 Chevrolet Trax",
+    "2021CHEVROLETTRAX": "2021 Chevrolet Trax",
+    "2020CHEVROLETTRAX": "2020 Chevrolet Trax",
+    "2026HONDAACCORD": "2026 Honda Accord",
+    "2025HONDAACCORD": "2025 Honda Accord",
+    "2024HONDAACCORD": "2024 Honda Accord",
+    "2023HONDAACCORD": "2023 Honda Accord",
+    "2022HONDAACCORD": "2022 Honda Accord",
+    "2021HONDAACCORD": "2021 Honda Accord",
+    "2020HONDAACCORD": "2020 Honda Accord",
+    "2026KIASPORTAGE": "2026 Kia Sportage",
+    "2025KIASPORTAGE": "2025 Kia Sportage",
+    "2024KIASPORTAGE": "2024 Kia Sportage",
+    "2023KIASPORTAGE": "2023 Kia Sportage",
+    "2022KIASPORTAGE": "2022 Kia Sportage",
+    "2021KIASPORTAGE": "2021 Kia Sportage",
+    "2020KIASPORTAGE": "2020 Kia Sportage",
+    "2026SUBARUCROSSTREK": "2026 Subaru Crosstrek",
+    "2025SUBARUCROSSTREK": "2025 Subaru Crosstrek",
+    "2024SUBARUCROSSTREK": "2024 Subaru Crosstrek",
+    "2023SUBARUCROSSTREK": "2023 Subaru Crosstrek",
+    "2022SUBARUCROSSTREK": "2022 Subaru Crosstrek",
+    "2021SUBARUCROSSTREK": "2021 Subaru Crosstrek",
+    "2020SUBARUCROSSTREK": "2020 Subaru Crosstrek",
+    "2026HYUNDAIELANTRA": "2026 Hyundai Elantra",
+    "2025HYUNDAIELANTRA": "2025 Hyundai Elantra",
+    "2024HYUNDAIELANTRA": "2024 Hyundai Elantra",
+    "2023HYUNDAIELANTRA": "2023 Hyundai Elantra",
+    "2022HYUNDAIELANTRA": "2022 Hyundai Elantra",
+    "2021HYUNDAIELANTRA": "2021 Hyundai Elantra",
+    "2020HYUNDAIELANTRA": "2020 Hyundai Elantra",
+    "2026SUBARUFORESTER": "2026 Subaru Forester",
+    "2025SUBARUFORESTER": "2025 Subaru Forester",
+    "2024SUBARUFORESTER": "2024 Subaru Forester",
+    "2023SUBARUFORESTER": "2023 Subaru Forester",
+    "2022SUBARUFORESTER": "2022 Subaru Forester",
+    "2021SUBARUFORESTER": "2021 Subaru Forester",
+    "2020SUBARUFORESTER": "2020 Subaru Forester",
+    "2026JEEPWRANGLER": "2026 Jeep Wrangler",
+    "2025JEEPWRANGLER": "2025 Jeep Wrangler",
+    "2024JEEPWRANGLER": "2024 Jeep Wrangler",
+    "2023JEEPWRANGLER": "2023 Jeep Wrangler",
+    "2022JEEPWRANGLER": "2022 Jeep Wrangler",
+    "2021JEEPWRANGLER": "2021 Jeep Wrangler",
+    "2020JEEPWRANGLER": "2020 Jeep Wrangler",
+    "2026FORDMAVERICK": "2026 Ford Maverick",
+    "2025FORDMAVERICK": "2025 Ford Maverick",
+    "2024FORDMAVERICK": "2024 Ford Maverick",
+    "2023FORDMAVERICK": "2023 Ford Maverick",
+    "2022FORDMAVERICK": "2022 Ford Maverick",
+    "2026SUBARUOUTBACK": "2026 Subaru Outback",
+    "2025SUBARUOUTBACK": "2025 Subaru Outback",
+    "2024SUBARUOUTBACK": "2024 Subaru Outback",
+    "2023SUBARUOUTBACK": "2023 Subaru Outback",
+    "2022SUBARUOUTBACK": "2022 Subaru Outback",
+    "2021SUBARUOUTBACK": "2021 Subaru Outback",
+    "2020SUBARUOUTBACK": "2020 Subaru Outback",
+    "2026FORDTRANSIT": "2026 Ford Transit",
+    "2025FORDTRANSIT": "2025 Ford Transit",
+    "2024FORDTRANSIT": "2024 Ford Transit",
+    "2023FORDTRANSIT": "2023 Ford Transit",
+    "2022FORDTRANSIT": "2022 Ford Transit",
+    "2021FORDTRANSIT": "2021 Ford Transit",
+    "2020FORDTRANSIT": "2020 Ford Transit",
+    "2026HONDAHRV": "2026 Honda HR-V",
+    "2025HONDAHRV": "2025 Honda HR-V",
+    "2024HONDAHRV": "2024 Honda HR-V",
+    "2023HONDAHRV": "2023 Honda HR-V",
+    "2022HONDAHRV": "2022 Honda HR-V",
+    "2021HONDAHRV": "2021 Honda HR-V",
+    "2020HONDAHRV": "2020 Honda HR-V",
+    "2026HYUNDAISANTAFE": "2026 Hyundai Santa Fe",
+    "2025HYUNDAISANTAFE": "2025 Hyundai Santa Fe",
+    "2024HYUNDAISANTAFE": "2024 Hyundai Santa Fe",
+    "2023HYUNDAISANTAFE": "2023 Hyundai Santa Fe",
+    "2022HYUNDAISANTAFE": "2022 Hyundai Santa Fe",
+    "2021HYUNDAISANTAFE": "2021 Hyundai Santa Fe",
+    "2020HYUNDAISANTAFE": "2020 Hyundai Santa Fe",
+    "2026CHEVROLETTRAVERSE": "2026 Chevrolet Traverse",
+    "2025CHEVROLETTRAVERSE": "2025 Chevrolet Traverse",
+    "2024CHEVROLETTRAVERSE": "2024 Chevrolet Traverse",
+    "2023CHEVROLETTRAVERSE": "2023 Chevrolet Traverse",
+    "2022CHEVROLETTRAVERSE": "2022 Chevrolet Traverse",
+    "2021CHEVROLETTRAVERSE": "2021 Chevrolet Traverse",
+    "2020CHEVROLETTRAVERSE": "2020 Chevrolet Traverse",
+    "2026JEEPGRANDCHEROKEE": "2026 Jeep Grand Cherokee",
+    "2025JEEPGRANDCHEROKEE": "2025 Jeep Grand Cherokee",
+    "2024JEEPGRANDCHEROKEE": "2024 Jeep Grand Cherokee",
+    "2023JEEPGRANDCHEROKEE": "2023 Jeep Grand Cherokee",
+    "2022JEEPGRANDCHEROKEE": "2022 Jeep Grand Cherokee",
+    "2021JEEPGRANDCHEROKEE": "2021 Jeep Grand Cherokee",
+    "2020JEEPGRANDCHEROKEE": "2020 Jeep Grand Cherokee",
+    "2026FORDBRONCO": "2026 Ford Bronco",
+    "2025FORDBRONCO": "2025 Ford Bronco",
+    "2024FORDBRONCO": "2024 Ford Bronco",
+    "2023FORDBRONCO": "2023 Ford Bronco",
+    "2022FORDBRONCO": "2022 Ford Bronco",
+    "2021FORDBRONCO": "2021 Ford Bronco",
+    "2026KIAK4": "2026 Kia K4",
+    "2025KIAK4": "2025 Kia K4",
+    "2024KIAFORTE": "2024 Kia Forte",
+    "2023KIAFORTE": "2023 Kia Forte",
+    "2022KIAFORTE": "2022 Kia Forte",
+    "2021KIAFORTE": "2021 Kia Forte",
+    "2020KIAFORTE": "2020 Kia Forte",
+    "2026NISSANSENTRA": "2026 Nissan Sentra",
+    "2025NISSANSENTRA": "2025 Nissan Sentra",
+    "2024NISSANSENTRA": "2024 Nissan Sentra",
+    "2023NISSANSENTRA": "2023 Nissan Sentra",
+    "2022NISSANSENTRA": "2022 Nissan Sentra",
+    "2021NISSANSENTRA": "2021 Nissan Sentra",
+    "2020NISSANSENTRA": "2020 Nissan Sentra",
+    "2026KIATELLURIDE": "2026 Kia Telluride",
+    "2025KIATELLURIDE": "2025 Kia Telluride",
+    "2024KIATELLURIDE": "2024 Kia Telluride",
+    "2023KIATELLURIDE": "2023 Kia Telluride",
+    "2022KIATELLURIDE": "2022 Kia Telluride",
+    "2021KIATELLURIDE": "2021 Kia Telluride",
+    "2020KIATELLURIDE": "2020 Kia Telluride",
+    "2026TOYOTATUNDRA": "2026 Toyota Tundra",
+    "2025TOYOTATUNDRA": "2025 Toyota Tundra",
+    "2024TOYOTATUNDRA": "2024 Toyota Tundra",
+    "2023TOYOTATUNDRA": "2023 Toyota Tundra",
+    "2022TOYOTATUNDRA": "2022 Toyota Tundra",
+    "2021TOYOTATUNDRA": "2021 Toyota Tundra",
+    "2020TOYOTATUNDRA": "2020 Toyota Tundra",
+    "2026TOYOTA4RUNNER": "2026 Toyota 4Runner",
+    "2025TOYOTA4RUNNER": "2025 Toyota 4Runner",
+    "2024TOYOTA4RUNNER": "2024 Toyota 4Runner",
+    "2023TOYOTA4RUNNER": "2023 Toyota 4Runner",
+    "2022TOYOTA4RUNNER": "2022 Toyota 4Runner",
+    "2021TOYOTA4RUNNER": "2021 Toyota 4Runner",
+    "2020TOYOTA4RUNNER": "2020 Toyota 4Runner",
+    "2026HYUNDAIPALISADE": "2026 Hyundai Palisade",
+    "2025HYUNDAIPALISADE": "2025 Hyundai Palisade",
+    "2024HYUNDAIPALISADE": "2024 Hyundai Palisade",
+    "2023HYUNDAIPALISADE": "2023 Hyundai Palisade",
+    "2022HYUNDAIPALISADE": "2022 Hyundai Palisade",
+    "2021HYUNDAIPALISADE": "2021 Hyundai Palisade",
+    "2020HYUNDAIPALISADE": "2020 Hyundai Palisade",
+    "2026FORDBRONCOSPORT": "2026 Ford Bronco Sport",
+    "2025FORDBRONCOSPORT": "2025 Ford Bronco Sport",
+    "2024FORDBRONCOSPORT": "2024 Ford Bronco Sport",
+    "2023FORDBRONCOSPORT": "2023 Ford Bronco Sport",
+    "2022FORDBRONCOSPORT": "2022 Ford Bronco Sport",
+    "2021FORDBRONCOSPORT": "2021 Ford Bronco Sport",
+    "2026CHRYSLERPACIFICA": "2026 Chrysler Pacifica",
+    "2025CHRYSLERPACIFICA": "2025 Chrysler Pacifica",
+    "2024CHRYSLERPACIFICA": "2024 Chrysler Pacifica",
+    "2023CHRYSLERPACIFICA": "2023 Chrysler Pacifica",
+    "2022CHRYSLERPACIFICA": "2022 Chrysler Pacifica",
+    "2021CHRYSLERPACIFICA": "2021 Chrysler Pacifica",
+    "2020CHRYSLERPACIFICA": "2020 Chrysler Pacifica",
+    "2026MAZDACX5": "2026 Mazda CX-5",
+    "2025MAZDACX5": "2025 Mazda CX-5",
+    "2024MAZDACX5": "2024 Mazda CX-5",
+    "2023MAZDACX5": "2023 Mazda CX-5",
+    "2022MAZDACX5": "2022 Mazda CX-5",
+    "2021MAZDACX5": "2021 Mazda CX-5",
+    "2020MAZDACX5": "2020 Mazda CX-5",
+    "2026TOYOTAGRANDHIGHLANDER": "2026 Toyota Grand Highlander",
+    "2025TOYOTAGRANDHIGHLANDER": "2025 Toyota Grand Highlander",
+    "2024TOYOTAGRANDHIGHLANDER": "2024 Toyota Grand Highlander",
+    "2026CHEVROLETTRAILBLAZER": "2026 Chevrolet Trailblazer",
+    "2025CHEVROLETTRAILBLAZER": "2025 Chevrolet Trailblazer",
+    "2024CHEVROLETTRAILBLAZER": "2024 Chevrolet Trailblazer",
+    "2023CHEVROLETTRAILBLAZER": "2023 Chevrolet Trailblazer",
+    "2022CHEVROLETTRAILBLAZER": "2022 Chevrolet Trailblazer",
+    "2021CHEVROLETTRAILBLAZER": "2021 Chevrolet Trailblazer",
+    "2026MAZDACX50": "2026 Mazda CX-50",
+    "2025MAZDACX50": "2025 Mazda CX-50",
+    "2024MAZDACX50": "2024 Mazda CX-50",
+    "2023MAZDACX50": "2023 Mazda CX-50",
+    "2026LEXUSRX": "2026 Lexus RX",
+    "2025LEXUSRX": "2025 Lexus RX",
+    "2024LEXUSRX": "2024 Lexus RX",
+    "2023LEXUSRX": "2023 Lexus RX",
+    "2022LEXUSRX": "2022 Lexus RX",
+    "2021LEXUSRX": "2021 Lexus RX",
+    "2020LEXUSRX": "2020 Lexus RX",
+    "2026HONDAPILOT": "2026 Honda Pilot",
+    "2025HONDAPILOT": "2025 Honda Pilot",
+    "2024HONDAPILOT": "2024 Honda Pilot",
+    "2023HONDAPILOT": "2023 Honda Pilot",
+    "2022HONDAPILOT": "2022 Honda Pilot",
+    "2021HONDAPILOT": "2021 Honda Pilot",
+    "2020HONDAPILOT": "2020 Honda Pilot",
+    "2026TOYOTASIENNA": "2026 Toyota Sienna",
+    "2025TOYOTASIENNA": "2025 Toyota Sienna",
+    "2024TOYOTASIENNA": "2024 Toyota Sienna",
+    "2023TOYOTASIENNA": "2023 Toyota Sienna",
+    "2022TOYOTASIENNA": "2022 Toyota Sienna",
+    "2021TOYOTASIENNA": "2021 Toyota Sienna",
+    "2020TOYOTASIENNA": "2020 Toyota Sienna",
+    "2026TESLAMODEL3": "2026 Tesla Model 3",
+    "2025TESLAMODEL3": "2025 Tesla Model 3",
+    "2024TESLAMODEL3": "2024 Tesla Model 3",
+    "2023TESLAMODEL3": "2023 Tesla Model 3",
+    "2022TESLAMODEL3": "2022 Tesla Model 3",
+    "2021TESLAMODEL3": "2021 Tesla Model 3",
+    "2020TESLAMODEL3": "2020 Tesla Model 3",
+    "2026TOYOTACOROLLACROSS": "2026 Toyota Corolla Cross",
+    "2025TOYOTACOROLLACROSS": "2025 Toyota Corolla Cross",
+    "2024TOYOTACOROLLACROSS": "2024 Toyota Corolla Cross",
+    "2023TOYOTACOROLLACROSS": "2023 Toyota Corolla Cross",
+    "2022TOYOTACOROLLACROSS": "2022 Toyota Corolla Cross",
+    "2026VOLKSWAGENTIGUAN": "2026 Volkswagen Tiguan",
+    "2025VOLKSWAGENTIGUAN": "2025 Volkswagen Tiguan",
+    "2024VOLKSWAGENTIGUAN": "2024 Volkswagen Tiguan",
+    "2023VOLKSWAGENTIGUAN": "2023 Volkswagen Tiguan",
+    "2022VOLKSWAGENTIGUAN": "2022 Volkswagen Tiguan",
+    "2021VOLKSWAGENTIGUAN": "2021 Volkswagen Tiguan",
+    "2020VOLKSWAGENTIGUAN": "2020 Volkswagen Tiguan",
+    "2026KIASORENTO": "2026 Kia Sorento",
+    "2025KIASORENTO": "2025 Kia Sorento",
+    "2024KIASORENTO": "2024 Kia Sorento",
+    "2023KIASORENTO": "2023 Kia Sorento",
+    "2022KIASORENTO": "2022 Kia Sorento",
+    "2021KIASORENTO": "2021 Kia Sorento",
+    "2020KIASORENTO": "2020 Kia Sorento",
+    "2026NISSANKICKS": "2026 Nissan Kicks",
+    "2025NISSANKICKS": "2025 Nissan Kicks",
+    "2024NISSANKICKS": "2024 Nissan Kicks",
+    "2023NISSANKICKS": "2023 Nissan Kicks",
+    "2022NISSANKICKS": "2022 Nissan Kicks",
+    "2021NISSANKICKS": "2021 Nissan Kicks",
+    "2020NISSANKICKS": "2020 Nissan Kicks",
+    "1996FORDF150": "1996 Ford F-150",
+    "2015NISSANROGUE": "2015 Nissan Rogue",
+    "2016FORDFOCUS": "2016 Ford Focus",
+    "2017CHEVROLETTRAX": "2017 Chevrolet Trax",
+    "2021FORDESCAPE": "2021 Ford Escape",
+    "2023NISSANARIYA": "2023 Nissan Ariya",
+    "2024VOLVOXC60": "2024 Volvo XC60"
+  },
+  "variants": {
+    "2020TOYOTACOROLLA": {
+      "2020TOYOTACOROLLAHYBRID": "2020 TOYOTA COROLLA HYBRID"
+    },
+    "2020CHEVROLETSILVERADO": {
+      "2020CHEVROLETSILVERADO1500": "2020 CHEVROLET SILVERADO 1500",
+      "2020CHEVROLETSILVERADO2500": "2020 CHEVROLET SILVERADO 2500",
+      "2020CHEVROLETSILVERADO3500": "2020 CHEVROLET SILVERADO 3500",
+      "2020CHEVROLETSILVERADO4500": "2020 CHEVROLET SILVERADO 4500",
+      "2020CHEVROLETSILVERADO5500": "2020 CHEVROLET SILVERADO 5500",
+      "2020CHEVROLETSILVERADO6500": "2020 CHEVROLET SILVERADO 6500"
+    },
+    "2020GMCSIERRA": {
+      "2020GMCSIERRA1500": "2020 GMC SIERRA 1500",
+      "2020GMCSIERRA3500": "2020 GMC SIERRA 3500",
+      "2020GMCSIERRA2500": "2020 GMC SIERRA 2500"
+    },
+    "2020FORDF250": {
+      "2020FORDF250SD": "2020 FORD F-250 SD"
+    },
+    "2020FORDF350": {
+      "2020FORDF350SD": "2020 FORD F-350 SD"
+    },
+    "2021TOYOTARAV4": {
+      "2021TOYOTARAV4PRIME": "2021 TOYOTA RAV4 PRIME",
+      "2021TOYOTARAV4HYBRID": "2021 TOYOTA RAV4 HYBRID"
+    },
+    "2020TOYOTARAV4": {
+      "2020TOYOTARAV4HYBRID": "2020 TOYOTA RAV4 HYBRID"
+    },
+    "2020HONDAACCORD": {
+      "2020HONDAACCORDHYBRID": "2020 HONDA ACCORD HYBRID"
+    },
+    "2020TOYOTACAMRY": {
+      "2020TOYOTACAMRYHYBRID": "2020 TOYOTA CAMRY HYBRID"
+    },
+    "2020HONDACRV": {
+      "2020HONDACRVHYBRID": "2020 HONDA CR-V HYBRID"
+    },
+    "2021CHEVROLETSILVERADO": {
+      "2021CHEVROLETSILVERADO1500": "2021 CHEVROLET SILVERADO 1500",
+      "2021CHEVROLETSILVERADO2500": "2021 CHEVROLET SILVERADO 2500",
+      "2021CHEVROLETSILVERADO3500": "2021 CHEVROLET SILVERADO 3500",
+      "2021CHEVROLETSILVERADO6500": "2021 CHEVROLET SILVERADO 6500",
+      "2021CHEVROLETSILVERADO5500": "2021 CHEVROLET SILVERADO 5500",
+      "2021CHEVROLETSILVERADO4500": "2021 CHEVROLET SILVERADO 4500"
+    },
+    "2021GMCSIERRA": {
+      "2021GMCSIERRA1500": "2021 GMC SIERRA 1500",
+      "2021GMCSIERRA2500": "2021 GMC SIERRA 2500",
+      "2021GMCSIERRA3500": "2021 GMC SIERRA 3500"
+    },
+    "2020CHRYSLERPACIFICA": {
+      "2020CHRYSLERPACIFICAPLUGINHYBRID": "2020 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2021FORDF350": {
+      "2021FORDF350SD": "2021 FORD F-350 SD"
+    },
+    "2022HYUNDAISANTAFE": {
+      "2022HYUNDAISANTAFEPLUGINHYBRID": "2022 HYUNDAI SANTA FE PLUG-IN HYBRID",
+      "2022HYUNDAISANTAFEHYBRID": "2022 HYUNDAI SANTA FE HYBRID"
+    },
+    "2021HYUNDAIELANTRA": {
+      "2021HYUNDAIELANTRAHYBRID": "2021 HYUNDAI ELANTRA HYBRID"
+    },
+    "2022HONDACRV": {
+      "2022HONDACRVHYBRID": "2022 HONDA CR-V HYBRID"
+    },
+    "2022TOYOTASIENNA": {
+      "2022TOYOTASIENNAHYBRID": "2022 TOYOTA SIENNA HYBRID"
+    },
+    "2022CHEVROLETSILVERADO": {
+      "2022CHEVROLETSILVERADO3500": "2022 CHEVROLET SILVERADO 3500",
+      "2022CHEVROLETSILVERADO2500": "2022 CHEVROLET SILVERADO 2500",
+      "2022CHEVROLETSILVERADO1500": "2022 CHEVROLET SILVERADO 1500",
+      "2022CHEVROLETSILVERADO6500": "2022 CHEVROLET SILVERADO 6500",
+      "2022CHEVROLETSILVERADO4500": "2022 CHEVROLET SILVERADO 4500"
+    },
+    "2022GMCSIERRA": {
+      "2022GMCSIERRA2500": "2022 GMC SIERRA 2500",
+      "2022GMCSIERRA3500": "2022 GMC SIERRA 3500",
+      "2022GMCSIERRA1500": "2022 GMC SIERRA 1500"
+    },
+    "2022FORDF350": {
+      "2022FORDF350SD": "2022 FORD F-350 SD"
+    },
+    "2022FORDF250": {
+      "2022FORDF250SD": "2022 FORD F-250 SD"
+    },
+    "2021HONDAACCORD": {
+      "2021HONDAACCORDHYBRID": "2021 HONDA ACCORD HYBRID"
+    },
+    "2021FORDF250": {
+      "2021FORDF250SD": "2021 FORD F-250 SD"
+    },
+    "2022FORDEXPLORER": {
+      "2022FORDEXPLORERHYBRID": "2022 FORD EXPLORER HYBRID",
+      "2022FORDEXPLORERPHEV": "2022 FORD EXPLORER PHEV"
+    },
+    "2020FORDEXPLORER": {
+      "2020FORDEXPLORERPHEV": "2020 FORD EXPLORER PHEV",
+      "2020FORDEXPLORERHYBRID": "2020 FORD EXPLORER HYBRID"
+    },
+    "2021FORDEXPLORER": {
+      "2021FORDEXPLORERPHEV": "2021 FORD EXPLORER PHEV",
+      "2021FORDEXPLORERHYBRID": "2021 FORD EXPLORER HYBRID"
+    },
+    "2022HYUNDAIELANTRA": {
+      "2022HYUNDAIELANTRAHYBRID": "2022 HYUNDAI ELANTRA HYBRID"
+    },
+    "2022KIASORENTO": {
+      "2022KIASORENTOHYBRID": "2022 KIA SORENTO HYBRID",
+      "2022KIASORENTOPHEV": "2022 KIA SORENTO PHEV"
+    },
+    "2021KIASORENTO": {
+      "2021KIASORENTOHYBRID": "2021 KIA SORENTO HYBRID",
+      "2021KIASORENTOPHEV": "2021 KIA SORENTO PHEV"
+    },
+    "2022TOYOTATUNDRA": {
+      "2022TOYOTATUNDRAHYBRID": "2022 TOYOTA TUNDRA HYBRID"
+    },
+    "2021FORDESCAPE": {
+      "2021FORDESCAPEHYBRID": "2021 FORD ESCAPE HYBRID",
+      "2021FORDESCAPEPHEV": "2021 FORD ESCAPE PHEV"
+    },
+    "2023KIASORENTO": {
+      "2023KIASORENTOHYBRID": "2023 KIA SORENTO HYBRID",
+      "2023KIASORENTOPHEV": "2023 KIA SORENTO PHEV"
+    },
+    "2022TOYOTARAV4": {
+      "2022TOYOTARAV4PRIME": "2022 TOYOTA RAV4 PRIME",
+      "2022TOYOTARAV4HYBRID": "2022 TOYOTA RAV4 HYBRID"
+    },
+    "2023CHEVROLETSILVERADO": {
+      "2023CHEVROLETSILVERADO1500": "2023 CHEVROLET SILVERADO 1500",
+      "2023CHEVROLETSILVERADO2500": "2023 CHEVROLET SILVERADO 2500",
+      "2023CHEVROLETSILVERADO3500": "2023 CHEVROLET SILVERADO 3500",
+      "2023CHEVROLETSILVERADO4500": "2023 CHEVROLET SILVERADO 4500",
+      "2023CHEVROLETSILVERADO5500": "2023 CHEVROLET SILVERADO 5500",
+      "2023CHEVROLETSILVERADO6500": "2023 CHEVROLET SILVERADO 6500"
+    },
+    "2023GMCSIERRA": {
+      "2023GMCSIERRA1500": "2023 GMC SIERRA 1500",
+      "2023GMCSIERRA3500": "2023 GMC SIERRA 3500",
+      "2023GMCSIERRA2500": "2023 GMC SIERRA 2500"
+    },
+    "2021HYUNDAISANTAFE": {
+      "2021HYUNDAISANTAFEHYBRID": "2021 HYUNDAI SANTA FE HYBRID",
+      "2021HYUNDAISANTAFEPLUGINHYBRID": "2021 HYUNDAI SANTA FE PLUG-IN HYBRID"
+    },
+    "2023HYUNDAISANTAFE": {
+      "2023HYUNDAISANTAFEPLUGINHYBRID": "2023 HYUNDAI SANTA FE PLUG-IN HYBRID",
+      "2023HYUNDAISANTAFEHYBRID": "2023 HYUNDAI SANTA FE HYBRID"
+    },
+    "2021TOYOTASIENNA": {
+      "2021TOYOTASIENNAHYBRID": "2021 TOYOTA SIENNA HYBRID"
+    },
+    "2023FORDF350": {
+      "2023FORDF350SD": "2023 FORD F-350 SD"
+    },
+    "2023FORDF250": {
+      "2023FORDF250SD": "2023 FORD F-250 SD"
+    },
+    "2023TOYOTACOROLLACROSS": {
+      "2023TOYOTACOROLLACROSSHYBRID": "2023 TOYOTA COROLLA CROSS HYBRID"
+    },
+    "2024GMCSIERRA": {
+      "2024GMCSIERRA2500": "2024 GMC SIERRA 2500",
+      "2024GMCSIERRA3500": "2024 GMC SIERRA 3500",
+      "2024GMCSIERRAEV": "2024 GMC SIERRA EV",
+      "2024GMCSIERRA1500": "2024 GMC SIERRA 1500",
+      "2024GMCSIERRA2500HD": "2024 GMC SIERRA 2500 HD",
+      "2024GMCSIERRA3500HD": "2024 GMC SIERRA 3500 HD"
+    },
+    "2024CHEVROLETSILVERADO": {
+      "2024CHEVROLETSILVERADO3500": "2024 CHEVROLET SILVERADO 3500",
+      "2024CHEVROLETSILVERADO2500": "2024 CHEVROLET SILVERADO 2500",
+      "2024CHEVROLETSILVERADOEV": "2024 CHEVROLET SILVERADO EV",
+      "2024CHEVROLETSILVERADO1500": "2024 CHEVROLET SILVERADO 1500",
+      "2024CHEVROLETSILVERADO5500": "2024 CHEVROLET SILVERADO 5500",
+      "2024CHEVROLETSILVERADO4500": "2024 CHEVROLET SILVERADO 4500",
+      "2024CHEVROLETSILVERADO6500": "2024 CHEVROLET SILVERADO 6500",
+      "2024CHEVROLETSILVERADO3500HD": "2024 CHEVROLET SILVERADO 3500 HD",
+      "2024CHEVROLETSILVERADO2500HD": "2024 CHEVROLET SILVERADO 2500 HD"
+    },
+    "2020SUBARUCROSSTREK": {
+      "2020SUBARUCROSSTREKHYBRID": "2020 SUBARU CROSSTREK HYBRID"
+    },
+    "2021SUBARUCROSSTREK": {
+      "2021SUBARUCROSSTREKHYBRID": "2021 SUBARU CROSSTREK HYBRID"
+    },
+    "2022SUBARUCROSSTREK": {
+      "2022SUBARUCROSSTREKHYBRID": "2022 SUBARU CROSSTREK HYBRID"
+    },
+    "2023TOYOTATUNDRA": {
+      "2023TOYOTATUNDRAHYBRID": "2023 TOYOTA TUNDRA HYBRID"
+    },
+    "2023HONDAACCORD": {
+      "2023HONDAACCORDHYBRID": "2023 HONDA ACCORD HYBRID"
+    },
+    "2023HONDACRV": {
+      "2023HONDACRVHYBRID": "2023 HONDA CR-V HYBRID"
+    },
+    "2023HYUNDAIELANTRA": {
+      "2023HYUNDAIELANTRAHYBRID": "2023 HYUNDAI ELANTRA HYBRID"
+    },
+    "2023LEXUSRX": {
+      "2023LEXUSRXHYBRID": "2023 LEXUS RX HYBRID"
+    },
+    "2022TOYOTACAMRY": {
+      "2022TOYOTACAMRYHYBRID": "2022 TOYOTA CAMRY HYBRID"
+    },
+    "2021LEXUSRX": {
+      "2021LEXUSRXHYBRID": "2021 LEXUS RX HYBRID"
+    },
+    "2020LEXUSRX": {
+      "2020LEXUSRXHYBRID": "2020 LEXUS RX HYBRID"
+    },
+    "2021TOYOTACAMRY": {
+      "2021TOYOTACAMRYHYBRID": "2021 TOYOTA CAMRY HYBRID"
+    },
+    "2021HONDACRV": {
+      "2021HONDACRVHYBRID": "2021 HONDA CR-V HYBRID"
+    },
+    "2023TOYOTACAMRY": {
+      "2023TOYOTACAMRYHYBRID": "2023 TOYOTA CAMRY HYBRID"
+    },
+    "2023KIASPORTAGE": {
+      "2023KIASPORTAGEHYBRID": "2023 KIA SPORTAGE HYBRID",
+      "2023KIASPORTAGEPHEV": "2023 KIA SPORTAGE PHEV"
+    },
+    "2024TOYOTACOROLLA": {
+      "2024TOYOTACOROLLAHYBRID": "2024 TOYOTA COROLLA HYBRID"
+    },
+    "2023TOYOTACOROLLA": {
+      "2023TOYOTACOROLLAHYBRID": "2023 TOYOTA COROLLA HYBRID"
+    },
+    "2024TOYOTATUNDRA": {
+      "2024TOYOTATUNDRAHYBRID": "2024 TOYOTA TUNDRA HYBRID"
+    },
+    "2024TOYOTACAMRY": {
+      "2024TOYOTACAMRYHYBRID": "2024 TOYOTA CAMRY HYBRID"
+    },
+    "2024TOYOTAGRANDHIGHLANDER": {
+      "2024TOYOTAGRANDHIGHLANDERHYBRID": "2024 TOYOTA GRAND HIGHLANDER HYBRID"
+    },
+    "2024FORDF250": {
+      "2024FORDF250SD": "2024 FORD F-250 SD"
+    },
+    "2024FORDF350": {
+      "2024FORDF350SD": "2024 FORD F-350 SD"
+    },
+    "2024HYUNDAISANTAFE": {
+      "2024HYUNDAISANTAFEHYBRID": "2024 HYUNDAI SANTA FE HYBRID"
+    },
+    "2025KIASORENTO": {
+      "2025KIASORENTOPHEV": "2025 KIA SORENTO PHEV",
+      "2025KIASORENTOHYBRID": "2025 KIA SORENTO HYBRID"
+    },
+    "2025CHEVROLETEQUINOX": {
+      "2025CHEVROLETEQUINOXEV": "2025 CHEVROLET EQUINOX EV"
+    },
+    "2025MAZDACX50": {
+      "2025MAZDACX50HYBRID": "2025 MAZDA CX-50 HYBRID"
+    },
+    "2025HONDACIVIC": {
+      "2025HONDACIVICHYBRID": "2025 HONDA CIVIC HYBRID"
+    },
+    "2024HONDACRV": {
+      "2024HONDACRVHYBRID": "2024 HONDA CR-V HYBRID"
+    },
+    "2025HONDACRV": {
+      "2025HONDACRVHYBRID": "2025 HONDA CR-V HYBRID"
+    },
+    "2024LEXUSRX": {
+      "2024LEXUSRXHYBRID": "2024 LEXUS RX HYBRID",
+      "2024LEXUSRXPLUGINHYBRID": "2024 LEXUS RX PLUG-IN HYBRID"
+    },
+    "2025TOYOTACOROLLA": {
+      "2025TOYOTACOROLLAHYBRID": "2025 TOYOTA COROLLA HYBRID"
+    },
+    "2024TOYOTACOROLLACROSS": {
+      "2024TOYOTACOROLLACROSSHYBRID": "2024 TOYOTA COROLLA CROSS HYBRID"
+    },
+    "2024HONDAACCORD": {
+      "2024HONDAACCORDHYBRID": "2024 HONDA ACCORD HYBRID"
+    },
+    "2025CHEVROLETSILVERADO": {
+      "2025CHEVROLETSILVERADO6500": "2025 CHEVROLET SILVERADO 6500",
+      "2025CHEVROLETSILVERADOEV": "2025 CHEVROLET SILVERADO EV",
+      "2025CHEVROLETSILVERADO3500": "2025 CHEVROLET SILVERADO 3500",
+      "2025CHEVROLETSILVERADO2500": "2025 CHEVROLET SILVERADO 2500",
+      "2025CHEVROLETSILVERADO1500": "2025 CHEVROLET SILVERADO 1500",
+      "2025CHEVROLETSILVERADO4500": "2025 CHEVROLET SILVERADO 4500",
+      "2025CHEVROLETSILVERADO5500": "2025 CHEVROLET SILVERADO 5500"
+    },
+    "2024TOYOTATACOMA": {
+      "2024TOYOTATACOMAHYBRID": "2024 TOYOTA TACOMA HYBRID"
+    },
+    "2025TOYOTACAMRY": {
+      "2025TOYOTACAMRYHYBRID": "2025 TOYOTA CAMRY HYBRID"
+    },
+    "2021CHRYSLERPACIFICA": {
+      "2021CHRYSLERPACIFICAPLUGINHYBRID": "2021 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2025FORDF350": {
+      "2025FORDF350SD": "2025 FORD F-350 SD"
+    },
+    "2025FORDF250": {
+      "2025FORDF250SD": "2025 FORD F-250 SD"
+    },
+    "2026HYUNDAISANTAFE": {
+      "2026HYUNDAISANTAFEHYBRID": "2026 HYUNDAI SANTA FE HYBRID"
+    },
+    "2024KIASPORTAGE": {
+      "2024KIASPORTAGEPHEV": "2024 KIA SPORTAGE PHEV",
+      "2024KIASPORTAGEHYBRID": "2024 KIA SPORTAGE HYBRID"
+    },
+    "2025KIASPORTAGE": {
+      "2025KIASPORTAGEPHEV": "2025 KIA SPORTAGE PHEV",
+      "2025KIASPORTAGEHYBRID": "2025 KIA SPORTAGE HYBRID"
+    },
+    "2026CHEVROLETEQUINOX": {
+      "2026CHEVROLETEQUINOXEV": "2026 CHEVROLET EQUINOX EV"
+    },
+    "2025HYUNDAISANTAFE": {
+      "2025HYUNDAISANTAFEHYBRID": "2025 HYUNDAI SANTA FE HYBRID"
+    },
+    "2025CHRYSLERPACIFICA": {
+      "2025CHRYSLERPACIFICAPLUGINHYBRID": "2025 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2025FORDF150": {
+      "2025FORDF150HYBRID": "2025 FORD F-150 HYBRID"
+    },
+    "2026FORDF350": {
+      "2026FORDF350SD": "2026 FORD F-350 SD"
+    },
+    "2026FORDF250": {
+      "2026FORDF250SD": "2026 FORD F-250 SD"
+    },
+    "2026GMCSIERRA": {
+      "2026GMCSIERRAEV": "2026 GMC SIERRA EV",
+      "2026GMCSIERRA3500": "2026 GMC SIERRA 3500",
+      "2026GMCSIERRA2500": "2026 GMC SIERRA 2500",
+      "2026GMCSIERRA1500": "2026 GMC SIERRA 1500"
+    },
+    "2026CHEVROLETSILVERADO": {
+      "2026CHEVROLETSILVERADOEV": "2026 CHEVROLET SILVERADO EV",
+      "2026CHEVROLETSILVERADO3500": "2026 CHEVROLET SILVERADO 3500",
+      "2026CHEVROLETSILVERADO2500": "2026 CHEVROLET SILVERADO 2500",
+      "2026CHEVROLETSILVERADO1500": "2026 CHEVROLET SILVERADO 1500",
+      "2026CHEVROLETSILVERADO4500": "2026 CHEVROLET SILVERADO 4500",
+      "2026CHEVROLETSILVERADO5500": "2026 CHEVROLET SILVERADO 5500",
+      "2026CHEVROLETSILVERADO6500": "2026 CHEVROLET SILVERADO 6500"
+    },
+    "2024CHEVROLETEQUINOX": {
+      "2024CHEVROLETEQUINOXEV": "2024 CHEVROLET EQUINOX EV"
+    },
+    "2025TOYOTASIENNA": {
+      "2025TOYOTASIENNAHYBRID": "2025 TOYOTA SIENNA HYBRID"
+    },
+    "2024TOYOTASIENNA": {
+      "2024TOYOTASIENNAHYBRID": "2024 TOYOTA SIENNA HYBRID"
+    },
+    "2025TOYOTARAV4": {
+      "2025TOYOTARAV4PLUGINHYBRID": "2025 TOYOTA RAV4 PLUG-IN HYBRID",
+      "2025TOYOTARAV4HYBRID": "2025 TOYOTA RAV4 HYBRID",
+      "2025TOYOTARAV4PRIME": "2025 TOYOTA RAV4 PRIME"
+    },
+    "2026TOYOTACAMRY": {
+      "2026TOYOTACAMRYHYBRID": "2026 TOYOTA CAMRY HYBRID"
+    },
+    "2025TOYOTAGRANDHIGHLANDER": {
+      "2025TOYOTAGRANDHIGHLANDERHYBRID": "2025 TOYOTA GRAND HIGHLANDER HYBRID"
+    },
+    "2026TOYOTAGRANDHIGHLANDER": {
+      "2026TOYOTAGRANDHIGHLANDERHYBRID": "2026 TOYOTA GRAND HIGHLANDER HYBRID"
+    },
+    "2025TOYOTATACOMA": {
+      "2025TOYOTATACOMAHYBRID": "2025 TOYOTA TACOMA HYBRID"
+    },
+    "2025HONDAACCORD": {
+      "2025HONDAACCORDHYBRID": "2025 HONDA ACCORD HYBRID"
+    },
+    "2025GMCSIERRA": {
+      "2025GMCSIERRA1500": "2025 GMC SIERRA 1500",
+      "2025GMCSIERRAEV": "2025 GMC SIERRA EV",
+      "2025GMCSIERRA3500": "2025 GMC SIERRA 3500",
+      "2025GMCSIERRA2500": "2025 GMC SIERRA 2500"
+    },
+    "2022FORDMAVERICK": {
+      "2022FORDMAVERICKHYBRID": "2022 FORD MAVERICK HYBRID"
+    },
+    "2023FORDMAVERICK": {
+      "2023FORDMAVERICKHYBRID": "2023 FORD MAVERICK HYBRID"
+    },
+    "2024FORDMAVERICK": {
+      "2024FORDMAVERICKHYBRID": "2024 FORD MAVERICK HYBRID"
+    },
+    "2024TOYOTARAV4": {
+      "2024TOYOTARAV4PRIME": "2024 TOYOTA RAV4 PRIME",
+      "2024TOYOTARAV4HYBRID": "2024 TOYOTA RAV4 HYBRID"
+    },
+    "2025TOYOTATUNDRA": {
+      "2025TOYOTATUNDRAHYBRID": "2025 TOYOTA TUNDRA HYBRID"
+    },
+    "2023TOYOTARAV4": {
+      "2023TOYOTARAV4PRIME": "2023 TOYOTA RAV4 PRIME",
+      "2023TOYOTARAV4HYBRID": "2023 TOYOTA RAV4 HYBRID"
+    },
+    "2024VOLVOXC60": {
+      "2024VOLVOXC60PHEV": "2024 VOLVO XC60PHEV"
+    },
+    "2025LEXUSRX": {
+      "2025LEXUSRXHYBRID": "2025 LEXUS RX HYBRID",
+      "2025LEXUSRXPLUGINHYBRID": "2025 LEXUS RX PLUG-IN HYBRID"
+    },
+    "2023TOYOTASIENNA": {
+      "2023TOYOTASIENNAHYBRID": "2023 TOYOTA SIENNA HYBRID"
+    },
+    "2026TOYOTACOROLLACROSS": {
+      "2026TOYOTACOROLLACROSSHYBRID": "2026 TOYOTA COROLLA CROSS HYBRID"
+    },
+    "2025FORDEXPLORER": {
+      "2025FORDEXPLORERHYBRID": "2025 FORD EXPLORER HYBRID"
+    },
+    "2026LEXUSRX": {
+      "2026LEXUSRXPLUGINHYBRID": "2026 LEXUS RX PLUG-IN HYBRID",
+      "2026LEXUSRXHYBRID": "2026 LEXUS RX HYBRID"
+    },
+    "2026KIASORENTO": {
+      "2026KIASORENTOHYBRID": "2026 KIA SORENTO HYBRID",
+      "2026KIASORENTOPHEV": "2026 KIA SORENTO PHEV"
+    },
+    "2026KIASPORTAGE": {
+      "2026KIASPORTAGEHYBRID": "2026 KIA SPORTAGE HYBRID",
+      "2026KIASPORTAGEPHEV": "2026 KIA SPORTAGE PHEV"
+    },
+    "2026HYUNDAIPALISADE": {
+      "2026HYUNDAIPALISADEHYBRID": "2026 HYUNDAI PALISADE HYBRID"
+    },
+    "2026FORDEXPLORER": {
+      "2026FORDEXPLORERHYBRID": "2026 FORD EXPLORER HYBRID"
+    },
+    "2026TOYOTATUNDRA": {
+      "2026TOYOTATUNDRAHYBRID": "2026 TOYOTA TUNDRA HYBRID"
+    },
+    "2026TOYOTARAV4": {
+      "2026TOYOTARAV4PLUGINHYBRID": "2026 TOYOTA RAV4 PLUG-IN HYBRID",
+      "2026TOYOTARAV4HYBRID": "2026 TOYOTA RAV4 HYBRID"
+    },
+    "2026HYUNDAITUCSON": {
+      "2026HYUNDAITUCSONHYBRID": "2026 HYUNDAI TUCSON HYBRID",
+      "2026HYUNDAITUCSONPLUGINHYBRID": "2026 HYUNDAI TUCSON PLUG-IN HYBRID"
+    },
+    "2026HYUNDAIELANTRA": {
+      "2026HYUNDAIELANTRAHYBRID": "2026 HYUNDAI ELANTRA HYBRID"
+    },
+    "2025SUBARUFORESTER": {
+      "2025SUBARUFORESTERHYBRID": "2025 SUBARU FORESTER HYBRID"
+    },
+    "2026SUBARUFORESTER": {
+      "2026SUBARUFORESTERHYBRID": "2026 SUBARU FORESTER HYBRID"
+    },
+    "2026SUBARUCROSSTREK": {
+      "2026SUBARUCROSSTREKHYBRID": "2026 SUBARU CROSSTREK HYBRID"
+    },
+    "2026HONDACRV": {
+      "2026HONDACRVHYBRID": "2026 HONDA CR-V HYBRID"
+    },
+    "2026HONDAACCORD": {
+      "2026HONDAACCORDHYBRID": "2026 HONDA ACCORD HYBRID"
+    },
+    "2026CHRYSLERPACIFICA": {
+      "2026CHRYSLERPACIFICAPLUGINHYBRID": "2026 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2025HYUNDAITUCSON": {
+      "2025HYUNDAITUCSONHYBRID": "2025 HYUNDAI TUCSON HYBRID",
+      "2025HYUNDAITUCSONPLUGINHYBRID": "2025 HYUNDAI TUCSON PLUG-IN HYBRID"
+    },
+    "2025TOYOTACOROLLACROSS": {
+      "2025TOYOTACOROLLACROSSHYBRID": "2025 TOYOTA COROLLA CROSS HYBRID"
+    },
+    "2022HONDAACCORD": {
+      "2022HONDAACCORDHYBRID": "2022 HONDA ACCORD HYBRID"
+    },
+    "2026TOYOTASIENNA": {
+      "2026TOYOTASIENNAHYBRID": "2026 TOYOTA SIENNA HYBRID"
+    },
+    "2024HYUNDAIELANTRA": {
+      "2024HYUNDAIELANTRAHYBRID": "2024 HYUNDAI ELANTRA HYBRID"
+    },
+    "2025HYUNDAIELANTRA": {
+      "2025HYUNDAIELANTRAHYBRID": "2025 HYUNDAI ELANTRA HYBRID"
+    },
+    "2023SUBARUCROSSTREK": {
+      "2023SUBARUCROSSTREKHYBRID": "2023 SUBARU CROSSTREK HYBRID"
+    },
+    "2021TOYOTACOROLLA": {
+      "2021TOYOTACOROLLAHYBRID": "2021 TOYOTA COROLLA HYBRID"
+    },
+    "2022HYUNDAITUCSON": {
+      "2022HYUNDAITUCSONHYBRID": "2022 HYUNDAI TUCSON HYBRID",
+      "2022HYUNDAITUCSONPLUGINHYBRID": "2022 HYUNDAI TUCSON PLUG-IN HYBRID"
+    },
+    "2022LEXUSRX": {
+      "2022LEXUSRXHYBRID": "2022 LEXUS RX HYBRID"
+    },
+    "2022TOYOTACOROLLA": {
+      "2022TOYOTACOROLLAHYBRID": "2022 TOYOTA COROLLA HYBRID"
+    },
+    "2022CHRYSLERPACIFICA": {
+      "2022CHRYSLERPACIFICAPLUGINHYBRID": "2022 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2023FORDF150": {
+      "2023FORDF150HYBRID": "2023 FORD F-150 HYBRID"
+    },
+    "2022FORDF150": {
+      "2022FORDF150HYBRID": "2022 FORD F-150 HYBRID"
+    },
+    "2024KIASORENTO": {
+      "2024KIASORENTOHYBRID": "2024 KIA SORENTO HYBRID",
+      "2024KIASORENTOPHEV": "2024 KIA SORENTO PHEV"
+    },
+    "2023CHRYSLERPACIFICA": {
+      "2023CHRYSLERPACIFICAPLUGINHYBRID": "2023 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2024CHRYSLERPACIFICA": {
+      "2024CHRYSLERPACIFICAPLUGINHYBRID": "2024 CHRYSLER PACIFICA PLUG-IN HYBRID"
+    },
+    "2023FORDEXPLORER": {
+      "2023FORDEXPLORERPHEV": "2023 FORD EXPLORER PHEV",
+      "2023FORDEXPLORERHYBRID": "2023 FORD EXPLORER HYBRID"
+    },
+    "2024HYUNDAITUCSON": {
+      "2024HYUNDAITUCSONHYBRID": "2024 HYUNDAI TUCSON HYBRID",
+      "2024HYUNDAITUCSONPLUGINHYBRID": "2024 HYUNDAI TUCSON PLUG-IN HYBRID"
+    },
+    "2026TOYOTACOROLLA": {
+      "2026TOYOTACOROLLAHYBRID": "2026 TOYOTA COROLLA HYBRID"
+    },
+    "2026TOYOTATACOMA": {
+      "2026TOYOTATACOMAHYBRID": "2026 TOYOTA TACOMA HYBRID"
+    },
+    "2023HYUNDAITUCSON": {
+      "2023HYUNDAITUCSONHYBRID": "2023 HYUNDAI TUCSON HYBRID",
+      "2023HYUNDAITUCSONPLUGINHYBRID": "2023 HYUNDAI TUCSON PLUG-IN HYBRID"
+    },
+    "2024FORDF150": {
+      "2024FORDF150HYBRID": "2024 FORD F-150 HYBRID"
+    },
+    "2025FORDMAVERICK": {
+      "2025FORDMAVERICKHYBRID": "2025 FORD MAVERICK HYBRID"
+    },
+    "2021FORDF150": {
+      "2021FORDF150HYBRID": "2021 FORD F-150 HYBRID"
+    },
+    "2026HONDACIVIC": {
+      "2026HONDACIVICHYBRID": "2026 HONDA CIVIC HYBRID"
+    },
+    "2026MAZDACX50": {
+      "2026MAZDACX50HYBRID": "2026 MAZDA CX-50 HYBRID"
+    },
+    "2026FORDMAVERICK": {
+      "2026FORDMAVERICKHYBRID": "2026 FORD MAVERICK HYBRID"
+    },
+    "2026NISSANROGUE": {
+      "2026NISSANROGUEPHEV": "2026 NISSAN ROGUE PHEV"
+    }
+  }
+}

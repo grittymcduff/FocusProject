@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.8 • US service records
+- Added the NHTSA vehicle recall and manufacturer communication index, explicit variant selection and manual labor estimates. See [refresh instructions](SERVICE_DATA.md).
+- Outstanding work includes manufacturer-specific program eligibility, full document access, recurring source refresh and a licensed labor integration. Confirm TSM terminology before claiming coverage.
+
 ## V17.7 • All vehicles
 - Unified catalog and saved-record search. Added optional VIN handoff and reuse of saved matches.
 - Pending shared intake API. Deduplicate requests by configuration and market, protect private records, rate-limit submissions and require evidence review before publication. No server or generation credentials deployed.

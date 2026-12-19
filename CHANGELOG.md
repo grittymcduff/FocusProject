@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.8 • Service records and labor
+
+Search US recall and manufacturer communication summaries in My garage. Filter program mentions, check VIN eligibility with the manufacturer and calculate labor from your own quote.
+
 ## V17.7 • All vehicles
 
 Search workshops, catalog entries and saved vehicles together. Preview a quick pick without creating a record or open an existing journal.

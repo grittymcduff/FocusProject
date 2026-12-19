@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.7
+# Multi-Vehicle Mechanical Explorer v17.8
+
+[US service records](SERVICE_DATA.md) are available in My garage and quick-pick previews. Search NHTSA communications, compare recall listings, check program mentions and calculate labor from a shop quote.
 
 Use **All vehicles** beside the workshop selector. Search a vehicle or paste a VIN. Select **Review VIN** and then **Decode VIN** to send it to NHTSA. Open a saved match or preview a catalog entry. Custom vehicles stay in this browser. Use the public request link to propose shared additions without personal data.
 
