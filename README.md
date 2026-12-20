@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.9
+# Multi-Vehicle Mechanical Explorer v17.10
+
+**Owner forums, Reddit & reported fixes** offers external vehicle searches and an optional code-only Stack Exchange lookup. Record your own retest outcome in a saved vehicle to find it again by code.
 
 Use **Diagnose → Interpret codes / CSV** or open a garage record. Enter DTCs or choose **TopScan / TopGuru report** and confirm the vehicle. [Matching and cost limitations](SERVICE_DATA.md) apply.
 

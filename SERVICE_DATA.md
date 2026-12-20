@@ -1,5 +1,10 @@
 # US service records
 
+## Owner discussions
+Search links use the displayed vehicle terms and code only when opened. Enter public terms for a custom vehicle. Automated Reddit and manufacturer-forum ingestion is not enabled. See [Reddit developer access](https://support.reddithelp.com/hc/en-us/articles/14945211791892-Reddit-Developer-Interfaces).
+
+Find mechanic discussions calls the [Stack Exchange search API](https://api.stackexchange.com/docs/advanced-search) with the selected code. The browser checks returned titles, tags and question bodies for the code and ranks vehicle word matches. Up to eight links appear with author attribution and accepted-answer links when available. These leads may concern other configurations. Accepted answers reflect the question author's choice. Owner follow-ups remain personal observations stored locally in the vehicle journal.
+
 ## Code correlation
 The report importer reads CSV columns or XML elements and attributes named Code, DTC, Fault Code and common equivalents. It looks for five-character codes and ignores subcodes when searching. The report stays in the browser. Confirm the selected vehicle and check module, status and suffixes in the original. Fixtures are synthetic. Vendor-specific layouts may need manual transcription. Use the separate scanner CSV control for sampled readings.
 

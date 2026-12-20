@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.10 • Owner evidence
+- Added opt-in mechanic Q&A results, public forum and Reddit searches and vehicle-specific repair follow-ups.
+- Reddit API and individual forum ingestion remain pending access review. An accepted answer does not establish a verified repair. No automatic publication of journal contents.
+
 ## V17.9 • Automatic diagnostic correlation
 - Cross-reference codes and structured report fields with the selected NHTSA listing. Retrieve prior quotes by code and vehicle.
 - Obtain consented, redacted original TopGuru reports to validate export variants. Extend component vocabulary and OEM applicability checks. Licensed costs remain unavailable.

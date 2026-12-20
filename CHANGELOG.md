@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.10 • Owner reports and follow-up
+
+Search Reddit and forums by vehicle and code. Request mechanic discussions or save a retest outcome in the vehicle journal. Community findings remain separate from official data.
+
 ## V17.9 • Automatic diagnostic correlation
 
 Type a trouble code or import a structured TopScan CSV or XML report. Compare exact mentions and topic leads with US service records, check prior costs and calculate a repair subtotal from shop quotes.
