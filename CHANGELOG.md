@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.9 • Automatic diagnostic correlation
+
+Type a trouble code or import a structured TopScan CSV or XML report. Compare exact mentions and topic leads with US service records, check prior costs and calculate a repair subtotal from shop quotes.
+
 ## V17.8 • Service records and labor
 
 Search US recall and manufacturer communication summaries in My garage. Filter program mentions, check VIN eligibility with the manufacturer and calculate labor from your own quote.

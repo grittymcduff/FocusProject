@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.8
+# Multi-Vehicle Mechanical Explorer v17.9
+
+Use **Diagnose → Interpret codes / CSV** or open a garage record. Enter DTCs or choose **TopScan / TopGuru report** and confirm the vehicle. [Matching and cost limitations](SERVICE_DATA.md) apply.
 
 [US service records](SERVICE_DATA.md) are available in My garage and quick-pick previews. Search NHTSA communications, compare recall listings, check program mentions and calculate labor from a shop quote.
 

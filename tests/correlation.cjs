@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const html=fs.readFileSync(__dirname+'/../index.html','utf8');
+const [codes,rank]=new Function(html.slice(html.indexOf('function diagnosticCodes('),html.indexOf('function installGarage('))+'return [diagnosticCodes,relatedRecords]')();
+assert.deepEqual(codes('p0301:00 P0301 P03010 AP0301 B0222'),['P0301','B0222']);
+const row={part:'',kind:'Communications',summary:'P0301:00 and campaign 21S38',number:'test',date:'20200601',id:'1'};
+const rows=[{...row,summary:'P03010'}, {...row,summary:'Engine misfire'},row,{...row,kind:'Recalls',summary:'',number:'21S38'}];
+assert.deepEqual(rank(rows,['P0301']).map(m=>m.score),[2,1,1]);
+assert.equal(rank([{...row,summary:'Focus ST P0301'}],['P0301'],{id:'rs'})[0].score,0);
+assert.equal(rank([{...row,summary:'P0301 on 2.5L'}],['P0301'],{family:'escape',engine:'2.0L EcoBoost'})[0].score,0);
+assert.equal(rank(rows,['U3333']).length,0);
+console.log('Code boundaries, relevance tiers, campaign links and configuration conflicts passed');

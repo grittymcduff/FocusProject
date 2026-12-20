@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.9 • Automatic diagnostic correlation
+- Cross-reference codes and structured report fields with the selected NHTSA listing. Retrieve prior quotes by code and vehicle.
+- Obtain consented, redacted original TopGuru reports to validate export variants. Extend component vocabulary and OEM applicability checks. Licensed costs remain unavailable.
+
 ## V17.8 • US service records
 - Added the NHTSA vehicle recall and manufacturer communication index, explicit variant selection and manual labor estimates. See [refresh instructions](SERVICE_DATA.md).
 - Outstanding work includes manufacturer-specific program eligibility, full document access, recurring source refresh and a licensed labor integration. Confirm TSM terminology before claiming coverage.

@@ -1,5 +1,10 @@
 # US service records
 
+## Code correlation
+The report importer reads CSV columns or XML elements and attributes named Code, DTC, Fault Code and common equivalents. It looks for five-character codes and ignores subcodes when searching. The report stays in the browser. Confirm the selected vehicle and check module, status and suffixes in the original. Fixtures are synthetic. Vendor-specific layouts may need manual transcription. Use the separate scanner CSV control for sampled readings.
+
+Matches include explicit code mentions, linked recall numbers and selected component keywords. Only a few Focus and Escape configuration conflicts are screened. A bulletin may describe a different engine or trim. No recall match cannot rule out a VIN campaign. Saved quotes in a garage journal and historical service costs are shown on overlapping codes. The subtotal uses your shop inputs only. Quotes and codes never establish a required repair.
+
 Open a saved car in My garage or preview a quick pick under All vehicles. Expand **Recalls, service bulletins, programs & labor**. The selected listing controls the results. Some vehicles have separate hybrid, plug-in or truck series listings. Check each applicable listing. The original smaller offline recall summary remains available separately.
 
 ## Evidence and limits
