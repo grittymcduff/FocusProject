@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.12 • Garage workspace and local diagnostic resume
+- Converted the garage to an in-page workspace. Added vehicle-specific diagnostic checkpoints, simulation guards, stale-write detection and restart tests.
+- Future work includes portable checkpoints, larger recording storage and explicit recovery of competing edits. Keep original files and export important reports.
+
 ## V17.11 • Diagnose workspace
 - Replaced the modal launcher with a persistent workspace, ranked issues and mobile inline suggestions. Reuse the current report when returning from Explore or another tool.
 - Unsaved reports are session-only. Changing vehicles, replacing the garage analysis or reloading can clear them.

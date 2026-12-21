@@ -1,6 +1,11 @@
-# Multi-Vehicle Mechanical Explorer v17.11
+# Multi-Vehicle Mechanical Explorer v17.12
 
-**Diagnose** opens an in-page workspace. Enter codes or interpret a report to rank related issues by supporting observations. Switch to Explore, then back to Diagnose to resume the report. The form stays in memory for the current vehicle until replaced or reloaded.
+**Diagnose** opens an in-page workspace. Enter codes or interpret a report to rank related issues by supporting observations. Switch to Explore, then back to Diagnose to resume the report. **My garage** is a full tab. Choose a saved vehicle to resume its latest diagnostic inputs and report. Catalog sessions and individual garage IDs are stored separately.
+
+## Diagnostic autosave
+Changes are kept in local browser storage. Simulations do not replace real checkpoints. Standard diagnostic recordings up to 3,000 samples and 160,000 serialized characters can reopen interactively if space permits. Larger recordings retain report text. Raw trend imports retain a reading summary. Keep source files for reimport. Service record matches are recalculated and may require a connection or another variant selection. **Reset diagnostics** removes the current checkpoint without deleting journals or cases.
+
+Check the save status for storage errors or competing tabs. Clearing site data also clears checkpoints. Autosaves are outside the garage backup. Save important reports to the journal and export it separately.
 
 **Owner forums, Reddit & reported fixes** offers external vehicle searches and an optional code-only Stack Exchange lookup. Record your own retest outcome in a saved vehicle to find it again by code.
 

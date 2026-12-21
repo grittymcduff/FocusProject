@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.12 • Garage tab and diagnostic autosave
+
+Resume the latest diagnostic form and report for each vehicle on this device. Simulations stay separate. Keep original recordings and export important results.
+
 ## V17.11 • Diagnose workspace
 
 Open Diagnose to enter codes, see ranked suggestions and switch between the model and your report without a pop-up.

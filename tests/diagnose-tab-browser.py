@@ -28,6 +28,6 @@ with sync_playwright() as w:
  p.click('#diagnoseNav')
  assert p.input_value('#scanCodes')=='P0301 P0171'
  p.click('#garageLaunch')
- assert p.locator('#garage:modal').count()
+ assert p.is_visible('#garage') and not p.locator(':modal').count()
  assert not errors,errors
  print('Diagnose tab, ranking, report persistence and navigation passed')
