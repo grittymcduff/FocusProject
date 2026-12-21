@@ -1,5 +1,9 @@
 # Workshop development
 
+## V17.11 • Diagnose workspace
+- Replaced the modal launcher with a persistent workspace, ranked issues and mobile inline suggestions. Reuse the current report when returning from Explore or another tool.
+- Unsaved reports are session-only. Changing vehicles, replacing the garage analysis or reloading can clear them.
+
 ## V17.10 • Owner evidence
 - Added opt-in mechanic Q&A results, public forum and Reddit searches and vehicle-specific repair follow-ups.
 - Reddit API and individual forum ingestion remain pending access review. An accepted answer does not establish a verified repair. No automatic publication of journal contents.

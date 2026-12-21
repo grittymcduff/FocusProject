@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V17.11 • Diagnose workspace
+
+Open Diagnose to enter codes, see ranked suggestions and switch between the model and your report without a pop-up.
+
 ## V17.10 • Owner reports and follow-up
 
 Search Reddit and forums by vehicle and code. Request mechanic discussions or save a retest outcome in the vehicle journal. Community findings remain separate from official data.

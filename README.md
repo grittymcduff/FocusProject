@@ -1,4 +1,6 @@
-# Multi-Vehicle Mechanical Explorer v17.10
+# Multi-Vehicle Mechanical Explorer v17.11
+
+**Diagnose** opens an in-page workspace. Enter codes or interpret a report to rank related issues by supporting observations. Switch to Explore, then back to Diagnose to resume the report. The form stays in memory for the current vehicle until replaced or reloaded.
 
 **Owner forums, Reddit & reported fixes** offers external vehicle searches and an optional code-only Stack Exchange lookup. Record your own retest outcome in a saved vehicle to find it again by code.
 
