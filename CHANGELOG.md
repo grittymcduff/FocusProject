@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V18.0 • Engine references and photo comparison
+
+Compare local photos with models, inspect revised Focus RS and Escape 2.0L bays, locate F-150 and Trax service points, trace intake paths from underboost findings, and explore six CX-5 model years. Geometry and motion remain illustrative.
+
 ## V17.12 • Garage tab and diagnostic autosave
 
 Resume the latest diagnostic form and report for each vehicle on this device. Simulations stay separate. Keep original recordings and export important results.

@@ -1,4 +1,12 @@
-# Multi-Vehicle Mechanical Explorer v17.12
+# Multi-Vehicle Mechanical Explorer v18.0
+
+## V18 engine inspection
+
+Choose **Explore → Compare photo**. Load a local JPEG, PNG or WebP (15 MB maximum), then choose **Frame engine bay**. Use the model controls to match your camera angle. Adjust the overlay with the opacity, size, offset and rotation sliders. On a phone, switch between Controls and Model. Close the comparison panel to hide the image or choose **Remove photo** to discard it. Images stay in memory and are reduced to a maximum of 1,920 pixels on the longest side. They are excluded from exports and autosaves.
+
+Use **Vehicle presentation** to select a manual landmark on supported models. Open **Model checks** for sources and unresolved positions. For a turbo engine, try **Diagnose → Common issues → P0299**, explore related components and choose **Trace intake path**. Animated dots require WebGL 2. The connections illustrate component order. Only applicable service information can establish actual routing and repairs.
+
+[Accuracy review](ACCURACY_AUDIT.md) · [Quick-pick coverage](FLEET.csv) · [Onboarding](ONBOARDING.md)
 
 **Diagnose** opens an in-page workspace. Enter codes or interpret a report to rank related issues by supporting observations. Switch to Explore, then back to Diagnose to resume the report. **My garage** is a full tab. Choose a saved vehicle to resume its latest diagnostic inputs and report. Catalog sessions and individual garage IDs are stored separately.
 

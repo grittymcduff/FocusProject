@@ -15,7 +15,7 @@ with sync_playwright() as w:
             break
         p.click('#fleetModel summary')
         panel=p.locator('#fleetModel')
-        img=lambda:panel.locator('canvas').evaluate('c=>c.toDataURL()')
+        img=lambda:panel.locator('canvas:not(.refImage)').evaluate('c=>c.toDataURL()')
         before=img()
         panel.locator('select').select_option(index=1)
         assert before!=img()
@@ -31,7 +31,7 @@ with sync_playwright() as w:
             panel.locator('input[type=checkbox]').uncheck()
             assert before!=img()
         before=img()
-        panel.locator('input[type=range]').press('End')
+        panel.locator(':scope > input[type=range]').press('End')
         assert before!=img()
         p.click('#garageBack')
     assert not errors,errors

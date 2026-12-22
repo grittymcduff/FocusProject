@@ -61,3 +61,11 @@ All 16 combustion configurations use the moving crown detail and an alignment ch
 ### Mazda CX-5 partial layouts
 
 Reviewed the US manual Engine Compartment Overview for 2020–25. Each year links to its HTML page in FLEET.csv. Eight source PNGs are fingerprinted in tests/mazda-sources.sha256. The G, turbo G and diesel drawings label eight access points. The drawings establish approximate relative locations only. Local numbering is for the explorer. The 2020 G illustration groups two displacements. A manual listing does not establish sales or fitment in a market. Compare engine codes and actual equipment. No 2026 carryover assumed.
+
+### F-150 and Trax review
+
+- 1996 F-150 4.9L, Ford owner guide PDF p. 306. Compared the manual-transmission example with the clutch reservoir, battery, dipstick, oil filler, power steering and air cleaner. The revised duct follows the visible bend only.
+- 2020 F-150 5.0L, Ford E251845, printed p. 360. The picker uses A–G. Revised the upper intake turn, bellows and front coolant reservoir. Its cap and molded sections are estimates.
+- 2017 Trax 1.4L, Chevrolet pp. 243–244. The picker uses 1–10, omitting 3 because the guide describes the cooling fan as out of view. The auxiliary fuse block is separate from the main block. Actual circuits, fasteners, cap positions and hose bends require further review.
+
+Manual illustrations were consulted for reference. No third-party pictures were bundled. Existing source links and unverified items above still apply.

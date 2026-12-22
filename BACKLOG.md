@@ -1,5 +1,10 @@
 # Workshop development
 
+## V18.0 • Engine inspection and comparison
+- Added revised Focus RS, Escape 2.0L, F-150 and Trax bay details, service selectors, a local photo overlay, intake tracing, procedural grain, assembly checks and moving details. Added six partial CX-5 entries.
+- All 363 quick picks screened for references. 41 partial examples, 322 pending. Use FLEET.csv as the current register. No quick pick has a complete VIN-specific digital model.
+- Remaining work includes exact installation drawings for the RS and Escape gearboxes, verified connector endpoints and harness paths, calibrated multi-view geometry and interference checks. Seek matched references for the remaining years, including 2026 Mazda CX-5. Check representative devices for frame time and memory. No physical fitment or manufacturer CAD validation has been completed.
+
 ## V17.12 • Garage workspace and local diagnostic resume
 - Converted the garage to an in-page workspace. Added vehicle-specific diagnostic checkpoints, simulation guards, stale-write detection and restart tests.
 - Future work includes portable checkpoints, larger recording storage and explicit recovery of competing edits. Keep original files and export important reports.

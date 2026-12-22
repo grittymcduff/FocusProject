@@ -1,5 +1,8 @@
 # Vehicle onboarding and evidence review
 
+## V18 release checks
+Confirm the market, manual revision, year, engine and transmission. Record the figure, view direction and unresolved areas in ACCURACY_AUDIT.md. Use independent landmark order checks, then inspect the rendered installation. Never infer a year range from appearance alone. Regenerate garage checks with `node tests/model-audit.cjs --write` after review. Run `sh tests/run.sh`, then run the reference and intake browser tests against EXPLORER_URL. Use `python tests/mazda-sources.py` for the separate HTML source check. Review changed drawings visually before updating any fingerprints.
+
 ## Quick-pick reference models
 Run `node tests/fleet.cjs --write` to regenerate [the register](FLEET.csv). Use `python tests/check-fleet-pdfs.py DIRECTORY` with the original PDF filenames to check page identity and visually review changed figures. Run the fleet browser test alongside the other garage tests. Preserve separate figures where manuals show multiple engines. A figure identifies a layout example and does not establish trim availability.
 
