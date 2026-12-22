@@ -1,5 +1,9 @@
 # Workshop development
 
+## V18.3 • Cooling review
+- Separated road RS and competition RX on the canvas, reconciled technical and bay anchors, excluded two schematic-only RS parts from installed views and added regression tests for variant leakage.
+- Obtain VIN-specific cooling pack, thermostat and pump drawings. Remaining work includes confirming hose topology and fan counts, checking the RS intake and exhaust orientation, proving fuel and EVAP locations, reconciling RX placeholder engine bay details, and reviewing every unpaired technical and appearance mesh. The Escape and other partial cooling assemblies lack complete fan and hose models.
+
 ## V18.2 • Default technical wireframe
 - Added the vehicle shell to the main camera and retained the separate part locator. Tested click-through picking, orbit, zoom, toggling and selection in WebGL and the Canvas fallback. Cached the wireframe between camera changes.
 - Placement confidence follows the underlying models. The closed shell does not simulate moving body panels.

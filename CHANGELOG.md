@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V18.3 • Road and competition cooling layouts
+
+Distinguish the road Focus RS from the RS RX racer, reconcile technical and bay positions, and withhold unsupported fuel and EVAP locations.
+
 ## V18.2 • Main model wireframe
 
 Rotate the vehicle outline with the working model and select components in place. Toggle the outline off to return to a close-up.

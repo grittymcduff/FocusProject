@@ -7,6 +7,19 @@ for(const id of Object.keys(VEHICLES)){
  variant=id;build();buildEngineDetail();buildPresentation();
  const report=modelAudit();
  reports[id]=report;
+ const radiator=parts.find(p=>p.name==='Radiator core');
+ radiator.p[2]*=-1;
+ assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Radiator on')),id+' missed reversed cooling');
+ radiator.p[2]*=-1;
+ if(id==='rs'){
+  const tank=parts.find(p=>p.name==='Expansion tank');
+  const z=tank.p[2];tank.p[2]+=1;
+  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Expansion tank aligned')));
+  tank.p[2]=z;
+  parts.push({...radiator,name:'Long coolant pipe A'});
+  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Long coolant pipes')));
+  parts.pop();
+ }
  assert(report.sources.every(([label,url])=>label&&url.startsWith('https://')),id+' missing source link');
  for(const side of ['Front left','Front right','Rear left','Rear right']){
  const wheelIndex=parts.findIndex(p=>p.name===side+' wheel / tire');

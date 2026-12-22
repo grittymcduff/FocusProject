@@ -1,4 +1,16 @@
-# V17.4 vehicle accuracy audit
+# Vehicle accuracy audit
+
+## V18.3 • What the Focus cooling view establishes
+
+The 26-piece scene with two long pipes is the 2.0L RX racer. The road 2.3L RS has 24 modeled pieces. These counts include blades. [Competition reporting](https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/) explicitly describes the radiator moving to the back. It cannot establish pipe runs, endpoints or fan hardware. The [Ford road-car overview][bay] identifies the coolant reservoir at A and air filter at G. It does not dimension either mounting or establish detailed cooling pack geometry. The front radiator on the road model was already present.
+
+**What went wrong.** The installed locator test compared transformations of each individual mesh. Independent representations of the same component could disagree and both pass. Engine-local copies of the RS tank and airbox sat at different depths from their under-hood counterparts. On the Trax both appeared on the wrong side. The low-pressure pump and charcoal canister were deliberately offset for a teaching schematic, then unintentionally presented as installed parts.
+
+**Corrections and limits.** Technical meshes now share the bay placement for 12 airboxes, 10 reservoirs and the road RS cap. This covers the road RS, six Escapes, Trax and two Rogues, plus only the airbox on the two XC60s. A shared anchor does not independently verify the anchor. The Volvo coolant access lid is not treated as the reservoir. The road RS pump and canister are schematic only. Revised line shapes illustrate connections and do not establish port locations, bend radii or collision clearance.
+
+**Regression scope.** All 16 combustion configurations check the expected radiator end. Tests compare installed vertices for paired components and screen for rear-reaching cooling parts outside the RX. The checks target the current catalog. Add independent exceptions when onboarding vehicles with rear or distributed cooling. The Ariya and partial garage layouts have separate representations. The scope excludes CAD comparison, physical measurement, circuit continuity, component completeness and service access.
+
+## Earlier V17.4 review
 
 All 17 dedicated configurations were reviewed. Fifteen have at least one comparison with applicable manufacturer material. The Model T and RS RX have historical or secondary evidence only. The 363 garage quick picks identify vehicles and do not supply dedicated geometry.
 

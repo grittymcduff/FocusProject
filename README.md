@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v18.2
+# Multi-Vehicle Mechanical Explorer v18.3
+
+## V18.3 • Focus cooling and installed locations
+
+Open the [road RS cooling view](https://grittymcduff.github.io/FocusProject/?vehicle=rs&view=cooling) or the [RX competition view](https://grittymcduff.github.io/FocusProject/?vehicle=rx&view=cooling). The counts refer to modeled pieces, including individual fan blades. They cannot establish completeness. Read the [placement review](ACCURACY_AUDIT.md) before relying on locations.
 
 ## V18.2 • Main model wireframe
 

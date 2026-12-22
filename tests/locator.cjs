@@ -5,6 +5,20 @@ new Function('assert',section('const palette=','function drawCanvas(')+section('
 for(const id of Object.keys(VEHICLES)){
  variant=id;build();buildEngineDetail();buildPresentation();
  const {edges,wheels}=locationShell();
+ const find=n=>parts.find(p=>p.name===n);
+ if(id!=='rx')for(const p of parts.filter(p=>p.g==='cool')){
+  assert(installedVertices(p).every(v=>v[2]<0),id+' misplaced cooling component '+p.name);
+ }
+ for(const p of parts.filter(p=>p.bayTwin)){
+  const actual=installedVertices(p),expected=installedVertices(find(p.bayTwin));
+  assert.equal(actual.length,expected.length);
+  assert(actual.every((v,i)=>Math.hypot(...sub(v,expected[i]))<1e-7),id+' bay mismatch '+p.name);
+ }
+ if(id==='rs'||id==='escape20-awd'||id==='trax-lt-awd'){
+  const x=name=>installedVertices(find(name)).reduce((n,v)=>n+v[0],0);
+  const side=id==='trax-lt-awd'?-1:1;
+  assert(x('Air filter housing')*side<0&&x('Expansion tank')*side>0,id+' wrong side');
+ }
  assert(edges.length>100,id);assert.equal(wheels.length,8);
  assert([...edges,...wheels].flat(2).every(Number.isFinite));
  for(const p of parts){
