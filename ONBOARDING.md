@@ -1,5 +1,12 @@
 # Vehicle onboarding and evidence review
 
+## V19 component review for every change
+
+1. Inventory every configuration through VEHICLES, popularChoices or a dedicated renderer adapter in tests/component-audit.cjs. Include alternate layouts, wiring and hidden parts. Leave absent geometry pending.
+2. Obtain matching manufacturer figures and actual photos independently. Check market, model year, powertrain, trim, view direction and scale. Compare mounted parts in neutral pose. Record only visible facts and stable source links in partEvidence or the partial layout data. Flag disagreements and missing views. Keep unsupported routes illustrative. Never propagate evidence by similar name across configurations.
+3. Run node tests/component-audit.cjs before regeneration. Review changed vertices, names and sources, remove stale evidence, document discrepancies and update expected counts. Run node tests/component-audit.cjs --write and inspect the CSV diff. A fingerprint tracks change, not truth. Dedicated renderers need explicit inventory maintenance.
+4. Run sh tests/run.sh and EXPLORER_URL=http://localhost:8519/ python tests/component-browser.py with the app served at that address. A stale inventory fails the regression suite. Human source comparison remains required.
+
 ## V18 release checks
 Confirm the market, manual revision, year, engine and transmission. Record the figure, view direction and unresolved areas in ACCURACY_AUDIT.md. Use independent landmark order checks, then inspect the rendered installation. Never infer a year range from appearance alone. Regenerate garage checks with `node tests/model-audit.cjs --write` after review. Run `sh tests/run.sh`, then run the reference and intake browser tests against EXPLORER_URL. Use `python tests/mazda-sources.py` for the separate HTML source check. Review changed drawings visually before updating any fingerprints.
 

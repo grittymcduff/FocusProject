@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v18.3
+# Multi-Vehicle Mechanical Explorer v19.0
+
+## V19.0 • Component evidence
+
+Select a model part to see diagram and photo support separately. Model checks links to the [online inventory](COMPONENT_AUDIT.csv). [Scope and limitations](ACCURACY_AUDIT.md) apply even when all automated checks pass.
 
 ## V18.3 • Focus cooling and installed locations
 

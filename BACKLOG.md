@@ -1,5 +1,13 @@
 # Workshop development
 
+## V19 follow-up
+
+- Obtain matching service drawings and installed photos for road RS and Escape cooling, transaxle, electrical connectors and harness runs, then work through the unverified CSV rows. Keep RX evidence separate.
+- Extend collision tests to body cross-sections and check hose endpoints. Replace Ariya drawing inventory with per-object geometry records.
+- Resolve engine and drivetrain options for the 322 pending quick picks before modeling. Review partial diagrams against exact vehicle photos.
+
+V19.0 shipped the component inventory, source labels and two geometry fixes. The 14 Node suites and Chromium checks for evidence, Focus views, cooling, Ford landmarks, locator, main wireframe, partial fleet and Ariya passed locally.
+
 ## V18.3 • Cooling review
 - Separated road RS and competition RX on the canvas, reconciled technical and bay anchors, excluded two schematic-only RS parts from installed views and added regression tests for variant leakage.
 - Obtain VIN-specific cooling pack, thermostat and pump drawings. Remaining work includes confirming hose topology and fan counts, checking the RS intake and exhaust orientation, proving fuel and EVAP locations, reconciling RX placeholder engine bay details, and reviewing every unpaired technical and appearance mesh. The Escape and other partial cooling assemblies lack complete fan and hose models.

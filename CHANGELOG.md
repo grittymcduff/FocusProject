@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.0 • Component evidence
+
+Select a part to see diagram and photo evidence separately. Download the audit from Model checks. The RS RX intercooler now fits within the body length.
+
 ## V18.3 • Road and competition cooling layouts
 
 Distinguish the road Focus RS from the RS RX racer, reconcile technical and bay positions, and withhold unsupported fuel and EVAP locations.

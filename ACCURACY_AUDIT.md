@@ -1,5 +1,15 @@
 # Vehicle accuracy audit
 
+## V19.0 evidence inventory
+
+The [CSV](COMPONENT_AUDIT.csv) inventories 12,407 generated elements across 16 detailed configurations, including alternate geometry and repeated hardware. The separate Ariya canvas has 48 logical elements with a shared drawing fingerprint. The 363 quick picks include 41 with partial layouts (548 block and route records including alternatives) and 322 without geometry. These groups can overlap in vehicle identity. No row establishes full installed accuracy.
+
+102 detailed bay landmarks reference manufacturer illustrations, including Ford E213537, Escape pp. 335–337, the truck and Trax manuals and Rogue 8-6. The 268 partial bay callouts retain figure identifiers. A landmark means the manual shows the item, with location comparisons restricted to the checks listed in the app. It does not establish hidden routing, orientation, geometry or fastener placement. Technical service schematics remain outstanding. Other source types in earlier reports retain their limited scope.
+
+15 road RS details have visual references from the [2016 gallery](https://www.edmunds.com/ford/focus-rs/2016/pictures/). See individual image links in the CSV. Side and front-quarter photos show door handles following the beltline. The model sampled height at the wheel arches instead of the handles. Sampling each handle center reduces the excessive vertical step. The regression limit is in model units, not a Ford dimension. Photos from other trims and model years, including Ariya Platinum+, do not confirm these models.
+
+On RX the front cooler, 17 fin banks and two pipe ends extended past the shell. Recessed the assembly as an internal consistency correction. The length check uses neutral installed vertices and excludes shell, legacy shell and schematic-only geometry. It cannot detect lateral or vertical collisions. No harness, line or HV path is cleared for service. No component has both an exact installation schematic and photographic confirmation in this inventory.
+
 ## V18.3 • What the Focus cooling view establishes
 
 The 26-piece scene with two long pipes is the 2.0L RX racer. The road 2.3L RS has 24 modeled pieces. These counts include blades. [Competition reporting](https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/) explicitly describes the radiator moving to the back. It cannot establish pipe runs, endpoints or fan hardware. The [Ford road-car overview][bay] identifies the coolant reservoir at A and air filter at G. It does not dimension either mounting or establish detailed cooling pack geometry. The front radiator on the road model was already present.
