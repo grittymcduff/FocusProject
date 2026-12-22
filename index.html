@@ -3024,6 +3024,10 @@ function popularChoices(query){
 }
 // Partial assemblies. Drawing coordinates are normalized, never service measurements.
 const bayFigures={
+ // Mazda 07030300 · normalized from the three drawings, numbers are explorer keys.
+ mazdaG:['G',[1,16,41],[2,37,34],[3,44,29],[4,64,13],[5,73,23],[6,85,29],[7,36,64],[8,56,64]],
+ mazdaT:['T',[1,23,40],[2,44,32],[3,50,30],[4,66,13],[5,74,24],[6,85,28],[7,62,43],[8,52,59]],
+ mazdaD:['D',[1,16,41],[2,39,32],[3,44,29],[4,64,13],[5,73,23],[6,85,29],[7,36,64],[8,56,64]],
  LDI2809:['QR25DE',[1,10,19],[2,33,17],[3,65,12],[4,74,43],[5,78,17],[6,91,57]],
  LDI3467:['HR16DE',[1,11,32],[3,28,27],[5,62,12],[6,70,21],[7,76,45],[8,83,69]],
  LDI3471:['HR16DE',[1,11,32],[3,28,27],[5,62,12],[6,70,21],[7,76,45],[8,88,30],[9,83,69]],
@@ -3032,14 +3036,23 @@ const bayFigures={
  WAA0302X:['PR25DD',[1,14,31],[2,36,37],[4,63,15],[5,71,34],[6,84,38],[9,73,69]],
  WAA0301X:['KR15DDT',[1,14,31],[3,37,39],[4,62,15],[5,70,34],[6,83,38],[7,14,62],[10,72,69]]
 };
-const bayLabels={
+const bayLabels={mazdaG:'WDBRTFKC',mazdaT:'WDBRTFKC',mazdaD:'WDBRTFKC',
  LDI2809:'CBRTAF',LDI3467:'CBRFTA',LDI3471:'CBRFTFA',LDI3477:'BRFTAC',LDI3800:'CBRTFFA',WAA0302X:'CBRTFA',WAA0301X:'CBRTFIA'
 };
-const bayNames={C:'Engine coolant reservoir',B:'Oil filler',R:'Brake fluid reservoir',T:'Battery',A:'Air cleaner',F:'Fuse housing',I:'Intercooler coolant reservoir'};
+const bayNames={W:'Washer reservoir',D:'Oil dipstick',K:'Cooling system cap',C:'Engine coolant reservoir',B:'Oil filler',R:'Brake fluid reservoir',T:'Battery',A:'Air cleaner',F:'Fuse housing',I:'Intercooler coolant reservoir'};
 const nissanPages={"2020-kicks": [[16, "LDI3467"]], "2020-rogue": [[21, "LDI2809"]], "2020-sentra": [[37, "LDI3477"]], "2021-kicks": [[20, "LDI3471"]], "2021-rogue": [[24, "WAA0302X"], [25, "WAA0301X"]], "2021-sentra": [[15, "LDI3477"]], "2022-kicks": [[16, "LDI3471"]], "2022-rogue": [[18, "WAA0302X"], [19, "WAA0301X"]], "2022-sentra": [[17, "LDI3477"]], "2023-kicks": [[18, "LDI3471"]], "2023-rogue": [[26, "WAA0302X"], [27, "WAA0301X"]], "2023-sentra": [[17, "LDI3477"]], "2024-kicks": [[18, "LDI3471"]], "2024-rogue": [[24, "WAA0301X"]], "2024-sentra": [[18, "LDI3477"]], "2025-kicks": [[28, "LDI3800"]], "2025-rogue": [[20, "WAA0301X"]], "2025-sentra": [[20, "LDI3477"]], "2026-kicks": [[18, "LDI3800"]], "2026-rogue": [[20, "WAA0301X"]], "2026-sentra": [[18, "LDI3477"]]};
 function fleetReferences(label){
  const id=label.trim().toLowerCase(),year=+id.slice(0,4),name=id.slice(5);
  if(!popularChoices('').some(r=>r.name.toLowerCase()===name&&r.years.some(y=>y+' '+name===id)))return [];
+ if(name==='mazda cx-5'&&year>=2020&&year<=2025){
+  const url='https://www.mazdausa.com/static/manuals/'+year+'/cx-5/contents/07030300.html';
+  const gas='07030300-kfusa01-'+(year===2020?'005':'006');
+  return [
+   {title:year===2020?'SKYACTIV-G 2.0 / 2.5':'SKYACTIV-G 2.5',figure:gas,layout:'mazdaG',url},
+   {title:'SKYACTIV-G 2.5T',figure:gas,layout:'mazdaT',url},
+   ...(year<=2021?[{title:'SKYACTIV-D 2.2',figure:'07030300-kfusash-001',layout:'mazdaD',url}]:[])
+  ];
+ }
  if(name.startsWith('nissan ')){
   const m=name.slice(7);
   return (nissanPages[year+'-'+m]||[]).map(([page,figure])=>({page,figure,title:bayFigures[figure][0],url:'https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/'+m+'/'+year+'/'+year+'-nissan-'+m+'-owner-manual.pdf#page='+page}));
@@ -3055,9 +3068,9 @@ function partialAssembly(ref,dual){
   blocks.push({name,x,y,w,d,h,color,number});
  }
  if(ref.figure){
-  const [, ...points]=bayFigures[ref.figure];
+  const key=ref.layout||ref.figure,[, ...points]=bayFigures[key];
   points.forEach(([number,x,y],i)=>{
-   const code=bayLabels[ref.figure][i],small='BR'.includes(code);
+   const code=bayLabels[key][i],small='BRDK'.includes(code);
    part(bayNames[code],x,y,small?6:code==='F'?9:13,small?6:14,small?4:8,code==='T'?'#528abb':code==='F'?'#9873c5':code==='A'?'#48787a':'#a47c36',number);
   });
  }else{
@@ -3088,7 +3101,7 @@ function fleetPanel(refs,el){
  el('p','Relative layout only. Heights, dimensions, trim and exact locations are unverified. '+(bay?'Fuse housing locations do not establish circuit connections. ':'Cable bends and depths are illustrative. ')+ 'Low-voltage harnesses, connector pins and circuit assignments remain unverified. Do not use for service or isolation.'));
  function draw(){
   const ref=refs[bay?select.selectedIndex:0],{blocks,routes}=partialAssembly(ref,select.selectedIndex===1);
-  link.href=ref.url;link.textContent=(ref.figure?'Nissan · '+ref.figure:'Tesla · '+ref.title+' response guide')+' · PDF page '+ref.page;
+  link.href=ref.url;link.textContent=ref.layout?'Mazda · Engine compartment overview · '+ref.title+' (local numbering)':(ref.figure?'Nissan · '+ref.figure:'Tesla · '+ref.title+' response guide')+' · PDF page '+ref.page;
   const c=canvas.getContext('2d'),a=tilt.value*Math.PI/180;
   c.clearRect(0,0,800,560);
   const pt=(x,y,h)=>[400+7.6*(x-50),290+6*((y-40)*Math.cos(a)-h*Math.sin(a))];
@@ -3101,7 +3114,16 @@ function fleetPanel(refs,el){
   for(const b of blocks){
    const {x,y,w,d,h,color,number,name}=b,l=x-w/2,r=x+w/2,f=y+d/2,k=y-d/2;
    path([[l,f],[r,f],[r,f,h],[l,f,h]],'#223347',true);
-   path([[l,k,h],[r,k,h],[r,f,h],[l,f,h]],color,true);
+   const top=c.createLinearGradient(...pt(l,k,h),...pt(r,f,h));
+   top.addColorStop(0,color);top.addColorStop(1,'#192d40');
+   path([[l,k,h],[r,k,h],[r,f,h],[l,f,h]],top,true);
+   if(/Battery|Underfloor|Air cleaner|Fuse housing/.test(name)){
+    for(let j=1;j<=4;j++){
+     const y0=k+j*d/5;
+     c.beginPath();c.moveTo(...pt(l+w*.08,y0,h));c.lineTo(...pt(r-w*.08,y0,h));
+     c.strokeStyle='#ffffff36';c.lineWidth=2;c.stroke();
+    }
+   }
    if(number){
     c.fillStyle='white';c.font='bold 22px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(number,...pt(x,y,h));
     legend.append(el('div',number+' · '+name));

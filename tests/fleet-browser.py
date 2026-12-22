@@ -7,7 +7,7 @@ with sync_playwright() as w:
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.goto(os.getenv('EXPLORER_URL','http://127.0.0.1:8457/'))
     p.click('#garageLaunch')
-    for name in ['2022 Nissan Rogue','2025 Tesla Model Y','2024 Toyota Camry']:
+    for name in ['2022 Nissan Rogue','2025 Tesla Model Y','2024 Mazda CX-5','2024 Toyota Camry']:
         p.fill('#carQuery',name)
         p.click('#carCustom')
         if 'Camry' in name:
@@ -23,6 +23,9 @@ with sync_playwright() as w:
         if 'Rogue' in name:
             assert 'WAA0301X' in panel.inner_text()
             assert '#page=19' in panel.locator('a').get_attribute('href')
+        elif 'Mazda' in name:
+            assert 'SKYACTIV-G 2.5T' in panel.inner_text()
+            assert '2024/cx-5' in panel.locator('a').get_attribute('href')
         else:
             before=img()
             panel.locator('input[type=checkbox]').uncheck()

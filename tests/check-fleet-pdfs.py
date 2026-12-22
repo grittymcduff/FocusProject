@@ -11,6 +11,8 @@ with (Path(__file__).resolve().parents[1] / 'FLEET.csv').open() as stream:
         if not row['Source']:
             continue
         for link, figure in zip(row['Source'].split(' | '),row['Figure or generation'].split(' | '),strict=True):
+            if link.endswith('.html'):
+                continue  # Mazda HTML figures are checked separately.
             url, page = link.split('#page=')
             if link in pages:
                 continue
