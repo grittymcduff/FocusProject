@@ -60,7 +60,7 @@ for(let id of Object.keys(VEHICLES)){
  variant=id;build();const original=parts.length;buildPresentation();const p=vehicleProfile(),v=parts.filter(x=>x.presentation),m=triangulateModel(parts);
  check(parts.every(x=>x.name.trim()&&x.description.trim()&&groups[x.g]),"named parts with descriptions");
  check(parts.every((x,i)=>x.id===i),'IDs');check(m.out.every(Number.isFinite),'finite mesh');check(m.out.length===m.total*7,'mesh stride');
- if(!fordLayout(p)){check(v.filter(x=>x.name.includes("clamp band")).length===(p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
+ if(!fordLayout(p)){check(v.filter(x=>x.name.includes("clamp band")).length===(id==="escape20-awd"?8:p.turbo?6:4),"hose clamps");check(v.filter(x=>x.name.startsWith("Loom spur")).length===4,"loom branches");
  check(v.filter(x=>x.name.endsWith("CV bellows")).length===(p.drivetrain==="AWD"?8:4),"driven axle boots");}else{
  check(parts.some(x=>x.name==='Rear axle housing'),'rear axle');
  if(id==='model-t'){

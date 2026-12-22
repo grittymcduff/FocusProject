@@ -51,3 +51,9 @@ For every vehicle, treat unlisted details as illustrative, including hidden pass
 [rh15]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_1_5l_ecoboost_132kw_180ps_v_i3_y1_-2398.html
 [rh]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_2_0l_ecoboost_177kw_240ps_v_mi4-2399.html
 [rh25]: https://www.fordescape4.com/ford_escape_removal_and_installation_front_halfshaft_rh_2_5l_duratec_v_hybrid_121kw_164ps_bg_-2400.html
+
+## V18 engine review
+
+Rechecked the [Focus RS diagram E213537][bay] and [Escape 2.0L diagram, printed page 336][escape]. These front-facing illustrations support relative landmark order, the RS honeycomb and tank rib pattern and the Escape shared access pocket and round tank. Cover outlines, finish, rib counts and tube paths are artistic estimates. Strut tower tops were intersecting the reservoirs in the old bay view. Their revised positions are provisional. The new clearance test only screens cap centers against tower centers in plan view.
+
+All 16 combustion configurations use the moving crown detail and an alignment check. RS gear pairs illustrate constant mesh at input speed with independent free gears and no simulated selection or torque. The simplified case, chain, teeth and valve events cannot establish interference or service timing. The Ariya follows the separate electric checks. No physical inspection, CAD registration or electrical continuity verification was performed.
