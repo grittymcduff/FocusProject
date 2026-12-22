@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V18.2 • Main model wireframe
+
+Rotate the vehicle outline with the working model and select components in place. Toggle the outline off to return to a close-up.
+
 ## V18.1 • Vehicle X-ray for selected parts
 
 Select a component to see its approximate installed location inside a rotatable wireframe. Expand the locator for a closer view.

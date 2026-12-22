@@ -21,7 +21,8 @@ with sync_playwright() as runtime:
         page.locator('#guideTopics summary').first.click()
         page.click('#guideStart')
         page.wait_for_function('!raf')
-        assert page.is_visible('#guideScene canvas')
+        assert page.is_visible('#guideScene #gpuCanvas' if page.evaluate('!!gfxActive()') else '#guideScene #c')
+        assert not page.is_visible('#vehicleWire')
         if os.getenv('SCREEN_DIR'):
             page.screenshot(path=os.path.join(os.environ['SCREEN_DIR'],profile+'-guide.png'))
         page.click('#guideTools button')

@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v18.1
+# Multi-Vehicle Mechanical Explorer v18.2
+
+## V18.2 • Main model wireframe
+
+The technical model starts with **Wireframe on** and **Explode** at zero. Drag the model to orbit the vehicle and select components through the outline. The amber ring marks the selection. Zoom toward the selected part or assembly. Use the bottom-right toggle to reframe the assembly without the vehicle, then toggle again for vehicle context. The switch resets zoom and pan and keeps the selection and rotation. It starts on again after a reload.
+
+The shell represents approximate installed positions with panels closed. Moving the explosion slider separates parts from their installed locations. Use zero for placement comparisons. Showroom, engine bay, translucent X-ray and guided presentations retain their own views.
 
 ## V18.1 • Vehicle X-ray
 Select a component in **Parts**. The amber shape marks its approximate installed position. A ring helps locate small pieces. Choose **Expand** or **Vehicle X-ray** on the main model, then drag the wireframe or use Side, Top, Front or 3/4. Front and top presets label the sides from the perspective of a seated occupant. Close the view or press Escape to resume. Tap the small X-ray heading to collapse the preview.

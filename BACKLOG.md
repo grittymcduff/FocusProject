@@ -1,5 +1,9 @@
 # Workshop development
 
+## V18.2 • Default technical wireframe
+- Added the vehicle shell to the main camera and retained the separate part locator. Tested click-through picking, orbit, zoom, toggling and selection in WebGL and the Canvas fallback. Cached the wireframe between camera changes.
+- Placement confidence follows the underlying models. The closed shell does not simulate moving body panels.
+
 ## V18.1 • Parts locator
 - Added the collapsible and expanded wireframe locator. All 16 full part lists have assembly-coordinate regressions. Desktop and phone tests cover selection, changing views, restoration and reset.
 - Extend to electric and partial diagrams when component meshes and installation references are available. Continue checking real mounting positions against sources independently of the projection tests.
