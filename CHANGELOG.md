@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V18.1 • Vehicle X-ray for selected parts
+
+Select a component to see its approximate installed location inside a rotatable wireframe. Expand the locator for a closer view.
+
 ## V18.0 • Engine references and photo comparison
 
 Compare local photos with models, inspect revised Focus RS and Escape 2.0L bays, locate F-150 and Trax service points, trace intake paths from underboost findings, and explore six CX-5 model years. Geometry and motion remain illustrative.

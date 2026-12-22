@@ -1,5 +1,9 @@
 # Workshop development
 
+## V18.1 • Parts locator
+- Added the collapsible and expanded wireframe locator. All 16 full part lists have assembly-coordinate regressions. Desktop and phone tests cover selection, changing views, restoration and reset.
+- Extend to electric and partial diagrams when component meshes and installation references are available. Continue checking real mounting positions against sources independently of the projection tests.
+
 ## V18.0 • Engine inspection and comparison
 - Added revised Focus RS, Escape 2.0L, F-150 and Trax bay details, service selectors, a local photo overlay, intake tracing, procedural grain, assembly checks and moving details. Added six partial CX-5 entries.
 - All 363 quick picks screened for references. 41 partial examples, 322 pending. Use FLEET.csv as the current register. No quick pick has a complete VIN-specific digital model.

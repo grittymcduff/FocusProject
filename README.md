@@ -1,4 +1,9 @@
-# Multi-Vehicle Mechanical Explorer v18.0
+# Multi-Vehicle Mechanical Explorer v18.1
+
+## V18.1 • Vehicle X-ray
+Select a component in **Parts**. The amber shape marks its approximate installed position. A ring helps locate small pieces. Choose **Expand** or **Vehicle X-ray** on the main model, then drag the wireframe or use Side, Top, Front or 3/4. Front and top presets label the sides from the perspective of a seated occupant. Close the view or press Escape to resume. Tap the small X-ray heading to collapse the preview.
+
+This view uses the 16 full component models with closed panels and zero explosion. Existing mounting estimates and source limitations apply. The separate EV and partial garage diagrams have no equivalent component meshes.
 
 ## V18 engine inspection
 

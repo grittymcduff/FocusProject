@@ -270,7 +270,27 @@ body:has(>#garage.garagePage[open])>:is(main,#wb,#v3,#issueLibrary,#liveOBD,#ser
  .refFrame{position:relative;overflow:hidden}.emptyFrame:has(.refImage:not([hidden])){aspect-ratio:4/3}
  #stage canvas.refImage,.refFrame canvas.refImage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;z-index:3}
  canvas.refImage[hidden],.referenceViewer [hidden]{display:none!important}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v18.0 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+#locatorDock.folded #partLocator>:not(.locatorHead){display:none}
+#partLocator #wireFold{border:0;background:none;color:#c7ecff;font-weight:bold;padding:2px}
+#stage #wireFold{display:none}
+#stage .locatorHead{justify-content:flex-end}
+#wireQuick{position:absolute;right:8px;top:8px;z-index:4;background:#142c40;border-color:#5d9fbe;font-size:12px;color:#bbeaff}
+#stage:has(#wireQuick:not([hidden])) #overlay{max-width:calc(100% - 124px)}
+#locatorDock{position:sticky;top:0;z-index:4;background:#151e28}
+#partLocator{background:radial-gradient(ellipse at center,#19364a,#0d1925);border:1px solid #36596f;border-radius:9px;padding:7px;margin:5px 0 9px;color:#d0eaf9;font-size:12px}
+#partLocator:not([hidden]){display:flex;flex-direction:column}
+#partLocator button,#locatePart{padding:5px 7px;font-size:12px}
+#locatePart{margin-bottom:9px;color:#97ddff}
+.locatorHead,.wireViews{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.wireViews button{flex:1}
+#partLocator #wireMap{width:100%;height:clamp(105px,16vh,170px);touch-action:none}
+#wireName{color:#ffbe60;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 6px}
+#partLocator small{color:#a5c1d4;margin-top:5px}
+#stage>#partLocator{position:absolute;inset:0;z-index:6;margin:0;padding:12px;font-size:14px}
+#stage>#partLocator #wireMap{flex:1;min-height:0}
+#stage .wireViews{max-width:365px}
+@media(max-height:600px){#locatorDock{position:static}}
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v18.1 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="52"><span id="pct">52%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2231,7 +2251,14 @@ function frameRoadBay(){
  }
 }
 function engineScale(){if(fordLayout())return variant==='f150-2020'?.343:variant==='f150'?.285:.36;return genericSelected()?transverseMount(vehicleProfile()).scale:variant==='rs'?rsMount.scale:.56}
-function pos(p){let q=add(p.p,mul(p.e,explode));if(mountedEngine(p)&&fordLayout())return add(mul(visualRotate(q,0,Math.PI/2),engineScale()),[0,.4,variant==='f150'?-2.151:-2.115]);if(mountedEngine(p))q=add(mul(q,engineScale()),genericSelected()?transverseMount(vehicleProfile()).offset:variant==='rs'?rsMount.offset:[-.48,.2,-2.25]);return q}function vertex(p,v){let a=visualRotation(p),q=visualRotate(v,a.a,a.b);return add(pos(p),mountedEngine(p)?mul(q,engineScale()):q)}
+function pos(p){return partPosition(p,add(p.p,mul(p.e,explode)),mountedEngine(p))}
+function partPosition(p,q,mounted){
+ if(!mounted)return q;
+ if(fordLayout())return add(mul(visualRotate(q,0,Math.PI/2),engineScale()),[0,.4,variant==='f150'?-2.151:-2.115]);
+ const offset=genericSelected()?transverseMount(vehicleProfile()).offset:variant==='rs'?rsMount.offset:[-.48,.2,-2.25];
+ return add(mul(q,engineScale()),offset);
+}
+function vertex(p,v){let a=visualRotation(p),q=visualRotate(v,a.a,a.b);return add(pos(p),mountedEngine(p)?mul(q,engineScale()):q)}
 function rotate(v){let [x,y,z]=v,c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);let xx=c*x-s*z,zz=s*x+c*z;return [xx,a*y-b*zz,b*y+a*zz]}let W=0,H=0,scale=1,origin=[0,0,0];function project(v){let t=rotate(sub(v,origin));return [W*.5+pan[0]+t[0]*scale,H*.5+pan[1]-t[1]*scale,t[2]]}function shade(hex,k){let v=parseInt(hex.slice(1),16);return `rgb(${[v>>16&255,v>>8&255,v&255].map(x=>Math.min(255,Math.round(x*k))).join(',')})`}
 function drawCanvas(){raf=0;let r=C.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;if(W<2||H<2)return;if(C.width!==Math.round(W*dpr)||C.height!==Math.round(H*dpr)){C.width=Math.round(W*dpr);C.height=Math.round(H*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);let list=parts.filter(visible),frame=parts.filter(p=>inScope(p)&&presentationBodyAllowed(p)&&(!isolated?.roadLayout||isolated.has(p.id)));if(!frame.length)return;let range=[[Infinity,Infinity,Infinity],[-Infinity,-Infinity,-Infinity]];for(let p of frame){for(let v of p.m.v){let q=vertex(p,v);for(let i=0;i<3;i++){range[0][i]=Math.min(range[0][i],q[i]);range[1][i]=Math.max(range[1][i],q[i])}}}origin=mul(add(range[0],range[1]),.5);let min=[Infinity,Infinity],max=[-Infinity,-Infinity];for(let p of frame){for(let v of p.m.v){let q=rotate(sub(vertex(p,v),origin));for(let i=0;i<2;i++){min[i]=Math.min(min[i],q[i]);max[i]=Math.max(max[i],q[i])}}}scale=Math.max(1,Math.min((W-50)/Math.max(.2,max[0]-min[0]),(H-45)/Math.max(.2,max[1]-min[1])))*zoom*.91;frameRoadBay();let faces=[];for(let p of list){let vs=p.m.v.map(v=>project(vertex(p,v)));for(let f of p.m.f){let vv=f.map(i=>vs[i]),a=sub(vv[1],vv[0]),b=sub(vv[2],vv[0]),n=unit(cross(a,b));let light=.68+.32*Math.abs(dot(n,unit([-.4,-.55,.72])));faces.push({p:p.id,v:vv,z:vv.reduce((s,v)=>s+v[2],0)/vv.length,col:shade(visualColor(p),light),selected:p.id===selected,ghost:presentationGhost(p)})}}faces.sort((a,b)=>a.z-b.z);hits=faces;for(let f of faces){ctx.beginPath();ctx.moveTo(f.v[0][0],f.v[0][1]);for(let v of f.v.slice(1))ctx.lineTo(v[0],v[1]);ctx.closePath();ctx.globalAlpha=f.ghost?.22:1;ctx.fillStyle=f.selected?'#75d3fb':f.col;ctx.fill();ctx.strokeStyle=f.selected?'#d2f5ff':'#111a2470';ctx.lineWidth=f.selected?.8:.32;ctx.stroke();ctx.globalAlpha=1}if(labels&&selected!==null){let p=parts[selected];if(p&&visible(p)){let q=project(pos(p)),x=Math.max(8,Math.min(W-185,q[0]+18)),y=Math.max(25,Math.min(H-22,q[1]-25));ctx.strokeStyle='#8ee1ff';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x,y);ctx.stroke();ctx.font='12px system-ui';let name=p.name,limit=Math.min(230,W-20);while(ctx.measureText(name).width>limit-16&&name.length>3)name=name.slice(0,-1);if(name!==p.name)name+='…';let w=ctx.measureText(name).width+14;x=Math.max(6,Math.min(W-w-6,x));ctx.fillStyle='#102330ee';ctx.fillRect(x,y-16,w,23);ctx.fillStyle='#a9e8ff';ctx.fillText(name,x+7,y)}}paintSensorOverlay(p=>project(pos(p)),visible);$('overlay').textContent=isolated?.roadLayout&&yaw===0&&pitch===Math.PI/2?'↑ Front · Vehicle left = US driver side · Illustrative':`${groups[scope]} · ${list.length} visible / ${frame.length} modeled`;}
 
@@ -2502,6 +2529,139 @@ function referenceViewer(target,standalone=false){
  panel.append(upload,status,controls);
  return panel;
 }
+// Closed, assembled coordinates independent of the interactive scope and exploded pose.
+function installedVertices(p){
+ const center=partPosition(p,p.p,!p.vehicle),k=p.vehicle?1:engineScale();
+ const turn=!p.vehicle&&fordLayout()?Math.PI/2:0;
+ return p.m.v.map(v=>add(center,mul(visualRotate(v,p.bank||0,turn),k)));
+}
+function locationShell(){
+ const edges=[],wheels=[];
+ for(const p of parts){
+  const tire=p.name.endsWith('wheel / tire');
+  if(!tire&&!(p.g==='shell'&&p.presentation))continue;
+  const vertices=installedVertices(p);
+  const span=[0,1,2].map(i=>Math.max(...vertices.map(v=>v[i]))-Math.min(...vertices.map(v=>v[i])));
+  if(tire){
+   const r=span[1]/2,side=Math.sign(p.p[0]);
+   for(const radius of [r,r*.63]){
+    const ring=Array.from({length:41},(_,i)=>add(p.p,[side*span[0]/2,radius*Math.cos(i*Math.PI/20),radius*Math.sin(i*Math.PI/20)]));
+    wheels.push(ring);
+   }
+   continue;
+  }
+  if(Math.max(...span)<.58||/grille|slat|undertray|floor|liner|underbody|louver|wiper|trim|seam|crease/i.test(p.name))continue;
+  // Keep panel boundaries and sharp folds. Shared tessellation edges would obscure the part.
+  const map=new Map();
+  for(const f of p.m.f){
+   const a=vertices[f[0]],normal=unit(cross(sub(vertices[f[1]],a),sub(vertices[f[2]],a)));
+   f.forEach((i,k)=>{
+    const j=f[(k+1)%f.length],key=Math.min(i,j)*vertices.length+Math.max(i,j);
+    if(!map.has(key))map.set(key,{a:vertices[i],b:vertices[j],normal});
+    else if(Math.abs(dot(normal,map.get(key).normal))>.58)map.get(key).smooth=true;
+   });
+  }
+  for(const e of map.values())if(!e.smooth)edges.push([e.a,e.b]);
+ }
+ return {edges,wheels};
+}
+function installLocator(){
+ const dock=document.createElement('div'),box=document.createElement('section');
+ dock.id='locatorDock';box.id='partLocator';box.hidden=true;
+ $('parts').before(dock);dock.append(box);
+ box.innerHTML='<div class="locatorHead"><button id="wireFold" aria-expanded="true">Vehicle X-ray ▾</button><button id="wireExpand">Expand</button></div><canvas id="wireMap" aria-label="Installed part location. Drag to rotate."></canvas><div id="wireName"></div><div class="wireViews"><button>3/4</button><button>Side</button><button>Top</button><button>Front</button></div><small>Approximate location · drag to rotate</small>';
+ const canvas=$('wireMap'),ctx=canvas.getContext('2d'),expand=$('wireExpand');
+ const fold=$('wireFold');
+ fold.onclick=()=>{
+  const folded=dock.classList.toggle('folded');
+  fold.textContent=folded?'Vehicle X-ray ▸':'Vehicle X-ray ▾';
+  fold.setAttribute('aria-expanded',String(!folded));
+ };
+ const shortcut=document.createElement('button');
+ shortcut.id='locatePart';shortcut.textContent='Locate in vehicle';$('partinfo').after(shortcut);
+ const quick=document.createElement('button');
+ quick.id='wireQuick';quick.textContent='Vehicle X-ray';$('stage').append(quick);
+ let returnTab='parts',model,layout,focus,geometry,large=false,angle=-.97,tilt=.34,drag=null,raf=0;
+ function draw(){
+  raf=0;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h||!focus)return;
+  const d=Math.min(2,devicePixelRatio||1);
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.scale(d,d);
+  const c=Math.cos(angle),s=Math.sin(angle),u=Math.cos(tilt),t=Math.sin(tilt);
+  const flat=([x,y,z])=>[c*x-s*z,t*(s*x+c*z)-u*y,u*(s*x+c*z)+t*y];
+  const lines=layout.edges.map(e=>e.map(flat)),rings=layout.wheels.map(e=>e.map(flat));
+  const vs=geometry.map(flat),all=[...lines.flat(),...rings.flat(),...vs];
+  let l=Infinity,r=-Infinity,b=-Infinity,a=Infinity;
+  for(const [x,y] of all){l=Math.min(l,x);r=Math.max(r,x);a=Math.min(a,y);b=Math.max(b,y)}
+  const scale=Math.min((w-26)/(r-l),(h-34)/(b-a));
+  const screen=([x,y])=>[w/2+(x-(l+r)/2)*scale,h/2+(y-(a+b)/2)*scale];
+  function stroke(paths,color,width){
+   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+   for(const path of paths){ctx.moveTo(...screen(path[0]));for(let j=1;j<path.length;j++)ctx.lineTo(...screen(path[j]))}
+   ctx.stroke();
+  }
+  stroke(lines.filter(e=>e[0][2]+e[1][2]<0),'#47718b',large?.85:.55);
+  stroke(lines.filter(e=>e[0][2]+e[1][2]>=0),'#85bdd7',large?1.2:.8);
+  stroke(rings,'#89bad2',large?1.45:1);
+  const pts=vs.map(screen);
+  ctx.fillStyle='#ffae42';ctx.strokeStyle='#ffd48a';ctx.lineWidth=.65;
+  for(const f of focus.m.f){
+   ctx.beginPath();ctx.moveTo(...pts[f[0]]);for(let i=1;i<f.length;i++)ctx.lineTo(...pts[f[i]]);
+   ctx.closePath();ctx.fill();ctx.stroke();
+  }
+  const [x,y]=screen(mul(vs.reduce(add),1/vs.length));
+  ctx.beginPath();ctx.arc(x,y,large?13:7,0,2*Math.PI);
+  ctx.strokeStyle='#241b10';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#ffbd55';ctx.lineWidth=1.7;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,y,2.6,0,2*Math.PI);ctx.fill();
+  if(large&&Math.abs(s)<.1){
+   ctx.fillStyle='#a4cde1';ctx.font='11px system-ui';ctx.textAlign='center';
+   const labels=c<0?['Vehicle right','Vehicle left']:['Vehicle left','Vehicle right'];
+   labels.forEach((label,i)=>ctx.fillText(label,w*(i?.81:.19),h-5));
+  }
+  const front=screen(flat([0,0,-4]));
+  const left=front[0]<w/2;
+  ctx.fillStyle='#b3d9ed';ctx.font='bold 10px system-ui';ctx.textAlign=Math.abs(s)<.1?'center':left?'left':'right';
+  ctx.fillText(Math.abs(s)<.1&&tilt<.1?(c<0?'FRONT VIEW':'REAR VIEW'):'FRONT',Math.abs(s)<.1?w/2:left?7:w-7,front[1]<h/2?12:h-5);
+ }
+ function redraw(){if(!raf)raf=requestAnimationFrame(draw)}
+ function size(on){
+  if(on&&!large)returnTab=document.querySelector('main').dataset.mobileTab||'model';
+  large=on;drag=null;quick.hidden=on||!focus;
+  (on?$('stage'):dock).append(box);
+  expand.textContent=on?'Close X-ray':'Expand';
+  if(mobileQuery.matches)document.querySelector('#mobileNav [data-mobile-tab="'+(on?'model':returnTab)+'"]').click();
+  expand.focus({preventScroll:true});redraw();render();
+ }
+ expand.onclick=()=>size(!large);quick.onclick=shortcut.onclick=()=>size(true);
+ $('mobileNav').addEventListener('click',e=>{
+  const tab=e.target.closest('[data-mobile-tab]')?.dataset.mobileTab;
+  if(large&&tab&&tab!=='model'){large=false;dock.append(box);expand.textContent='Expand';quick.hidden=false}
+ });
+ box.querySelectorAll('.wireViews button').forEach((btn,i)=>btn.onclick=()=>{
+  [angle,tilt]=[[-.97,.34],[-Math.PI/2,0],[Math.PI,Math.PI/2],[Math.PI,0]][i];redraw();
+ });
+ canvas.onpointerdown=e=>{if(e.isPrimary){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}};
+ canvas.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return;
+  angle+=(e.clientX-drag[0])*.012;tilt=Math.min(Math.PI/2,Math.max(-Math.PI/2,tilt+(e.clientY-drag[1])*.012));
+  drag=[e.clientX,e.clientY];redraw();
+ };
+ canvas.onlostpointercapture=()=>drag=null;
+ new ResizeObserver(redraw).observe(canvas);
+ document.addEventListener('keydown',e=>{if(large&&e.key==='Escape'&&!document.querySelector('dialog[open]'))size(false)});
+ function sync(){
+  const p=parts[selected];
+  if(large&&(!p||model!==parts)){large=false;dock.append(box);expand.textContent='Expand'}
+  quick.hidden=large||!p;shortcut.hidden=box.hidden=!p;
+  if(!p){focus=null;return}
+  if(model!==parts){layout=locationShell();model=parts}
+  if(focus!==p){
+   focus=p;geometry=installedVertices(p);$('wireName').textContent=p.name;redraw();
+  }
+ }
+ dock.refresh=sync;sync();
+}
 function installPresentation(){
  const root=document.createElement('details');root.id='visualPanel';root.open=true;root.innerHTML='<summary>Vehicle presentation · illustrative model</summary><div class="gfxbar"><button id="visShow">Showroom</button><button id="visTech">Technical</button><button id="visXray">X-ray</button><button id="visCabin">Cabin</button><button id="visBay">Engine bay</button><button id="visUnder">Underbody</button><label>Mesh <select id="visMesh"><option value="detail">Sculpted preview</option><option value="legacy">Original schematic</option></select></label><label>Paint <select id="visPaint"><option value="">Profile default</option><option value="#237eb9">Blue</option><option value="#d6d9dc">White</option><option value="#2e3439">Charcoal</option><option value="#a83a37">Red</option><option value="#84919d">Silver</option></select></label></div><div class="gfxbar"><button id="visHood">Hood</button><button id="visHatch">Hatch</button><button id="visLeft">Left front door</button><button id="visRight">Right front door</button><button id="visRearLeft">Left rear door</button><button id="visRearRight">Right rear door</button></div><p class="gfxnote">Original curved surfaces and material approximations; photos and measurements needed for exact shape. Door/hood/hatch articulation is schematic. Cabin is an orbit view, not a driving simulation. No real vehicle controls are actuated.</p>';
  $('gfxPanel').after(root);let spec=document.createElement('p');spec.className='gfxnote';spec.textContent=architectureText(engineArchitecture())+' '+referenceScope(ENGINE_IDS[variant])+' '+referenceDimensions(vehicleProfile());let source=document.createElement('a');source.textContent=' Engine reference';source.href=engineArchitecture().source;source.target='_blank';source.rel='noopener';spec.append(source);root.append(spec);
@@ -2611,6 +2771,7 @@ function refreshGfx(){
 }
 function gfxDraw(t){
  raf=0;
+ if($('partLocator')?.parentElement===$('stage')){gfx.last=0;return}
  // Keep the guide's interactive canvas active, but skip work behind modal panels.
  if(document.querySelector('dialog[open]')&&!C.closest('dialog')){gfx.last=0;return}
  if(!gfxActive()){drawCanvas();return}
@@ -2644,7 +2805,7 @@ function installGraphics(){
 }
 function render(){if(!raf)raf=requestAnimationFrame(gfxDraw)}function matches(p){let q=$('search').value.toLowerCase().trim();return inScope(p)&&(!q||p.name.toLowerCase().includes(q)||groups[p.g].toLowerCase().includes(q))}let partListKey='';function ui(){document.querySelectorAll('[data-group]').forEach(b=>{b.classList.toggle('active',b.dataset.group===scope);b.hidden=!['vehicle','engine'].includes(b.dataset.group)&&!parts.some(p=>p.g===b.dataset.group);if(genericSelected()&&!fordLayout()&&b.dataset.group==='pcv')b.textContent='Crankcase ventilation / EVAP'});let list=parts.filter(matches),key=variant+'|'+list.map(p=>p.id).join(',');$('count').textContent=`(${list.length})`;if(key!==partListKey){partListKey=key;let fragment=document.createDocumentFragment();for(let p of list){let row=document.createElement('div');row.className='item'+(p.id===selected?' sel':'');row.dataset.partId=p.id;let check=document.createElement('input');check.type='checkbox';check.checked=!hidden.has(p.id);check.title='Show or hide part';check.setAttribute('aria-label','Visibility of '+p.name);check.onchange=e=>{if(e.target.checked)hidden.delete(p.id);else {hidden.add(p.id);history.push(p.id)}ui();render()};let sw=document.createElement('span');sw.className='swatch';sw.style.background=visualColor(p);let name=document.createElement('span');name.className='partname';name.textContent=p.name;name.tabIndex=0;name.setAttribute('role','button');
  name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p.id)}};
- row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?((p.g==='bay'&&fordLandmarks().includes(p.name)?'Ford diagram landmark · position approximate. ':p.roadDrive?'Owner-reported side · geometry estimated. ':p.g==='bay'||p.engineDetail?'Estimated geometry · dimensions unverified. ':'')+p.description):(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':p.id==='f150-2020'?'2020 Ford sales brochure.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();render()}
+ row.append(check,sw,name);row.onclick=e=>{if(e.target!==check)select(p.id)};fragment.append(row)}$('parts').replaceChildren(fragment)}for(let row of $('parts').children){let p=parts[+row.dataset.partId];row.classList.toggle('sel',p.id===selected);row.firstElementChild.checked=!hidden.has(p.id);row.querySelector('.swatch').style.background=visualColor(p)}let p=parts[selected];$('crumb').textContent=groups[scope].toUpperCase()+(p?' / '+groups[p.g].toUpperCase():'');$('partinfo').innerHTML='';let h=document.createElement('h3');h.textContent=p?p.name:groups[scope];let d=document.createElement('p');d.textContent=p?((p.g==='bay'&&fordLandmarks().includes(p.name)?'Ford diagram landmark · position approximate. ':p.roadDrive?'Owner-reported side · geometry estimated. ':p.g==='bay'||p.engineDetail?'Estimated geometry · dimensions unverified. ':'')+p.description):(fordLayout()?vehicleLabel()+'. Select a component to explore this illustrative assembly.':info[scope]||'Select any component in the view or in the assembly list. Drag to rotate and move the explosion slider to separate layers.');$('partinfo').append(h,d);if(p){let s=document.createElement('p');s.className='muted';s.textContent=`Component ${p.id+1} · ${groups[p.g]} · conceptual peel layer ${p.layer}`;$('partinfo').append(s)}$('hide').disabled=!p;$('isolate').disabled=!p;$('drill').disabled=!p||scope===p.g;$('restore').disabled=!isolated;$('undo').disabled=!history.length;$('shell').textContent='Body: '+(body?'on':'off');$('cut').textContent='Cutaway: '+(cut?'on':'off');$('labels').textContent='Labels: '+(labels?'on':'off');$('pct').textContent=Math.round(explode*100)+'%';$('facts').innerHTML=variant==='rx'?'RS RX rallycross<br>2.0 L turbo inline-four<br>Approx. 600 hp (reported)<br>Sadev 6-speed sequential • AWD<br>Rear radiator • front intercooler<br>Race internals: not verified':'Road-going Focus RS<br>2.3 L EcoBoost inline-four<br>350 hp (US rating)<br>MMT6 6-speed manual • AWD<br>Front radiator<br>Geometry remains schematic';$('sources').innerHTML=variant==='rx'?'<a href="https://dsportmag.com/the-scene/the-focus-rs-will-compete-in-fia-world-rallycross/" target="_blank" rel="noopener">RX powertrain & chassis specifications</a><br><a href="https://arstechnica.com/cars/2016/09/ford-focus-rs-not-extreme-enough-meet-the-focus-rs-rx/" target="_blank" rel="noopener">RX development & radiator location</a><br><a href="https://www.youtube.com/watch?v=jy5uVgmLx-4" target="_blank" rel="noopener">Ford Performance: Project RX</a>':'<a href="https://www.manualslib.com/manual/1255898/Ford-Focus-Rs-2016.html" target="_blank" rel="noopener">Focus RS technical training</a><br><a href="https://www.fordpartscatalog.com/v-2016-ford-focus--rs--2-3l-l4-gas/engine--engine-parts" target="_blank" rel="noopener">Road RS engine parts catalog</a><br><a href="https://www.fordpartsgiant.com/parts-list/2016-ford-focus-all_wheel_drive_rs/engine/cylinder_head.html" target="_blank" rel="noopener">Road RS cylinder head diagram</a>';if(genericSelected()){let p=vehicleProfile();$('facts').textContent=vehicleLabel(p)+' | '+p.transmission+' | '+p.cylinders+' cylinders | '+(p.turbo?'Turbocharged':'Naturally aspirated')+' | Educational geometry, not OEM CAD.';if(p.hybrid)$('facts').textContent+=p.mildHybrid?' 48-V system: educational only.':' HIGH VOLTAGE: educational only. No service or probing.';$('sources').innerHTML='<a href="'+p.reference+'" target="_blank" rel="noopener">'+p.manufacturer+' configuration reference</a><p>Profile reference. Component geometry and routing are illustrative. No OEM service specifications or enhanced PID data.</p>';if(!p.turbo&&scope==='turbo')scope='engine';if(fordLayout(p))$('sources').lastElementChild.textContent=p.diagnosticProtocol+'. '+(p.id==='model-t'?'Earlier Ford manual for system principles.':p.id==='f150-2020'?'2020 Ford sales brochure.':'1996 guide for equipment and service point locations.')+' Geometry and routing are illustrative.';if(scope==='pcv'&&selected===null&&!fordLayout(p)){let d=$('partinfo').querySelector('p');if(d)d.textContent='Representative crankcase ventilation and EVAP components; exact routing not verified.'}}syncPresentation();$("locatorDock")?.refresh();render()}
 function select(id){selected=id;const label=$('guidePart');if(label)label.textContent=parts[id]?.name||'Select a part';ui()}function setScope(s){if(gfx.motion&&!['engine','bottom','top','timing'].includes(s)){gfx.motion=false;refreshGfx()}presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[.66,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=.52;$('slider').value=52;yaw=.66;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
 
 
@@ -5019,7 +5180,7 @@ const requestedCar=garageRead(new URL(location.href).searchParams.get('garage'))
 const activeCar=requestedCar?.profile===variant?requestedCar:null;
 try{if(requested!=='ariya')localStorage.setItem(lastWorkspace,JSON.stringify({vehicle:variant,garage:activeCar?.id}))}catch{}
 const recordSuffix=activeCar?':garage:'+activeCar.id:'';
-function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v18.0';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v18.1';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);location.href=url.href};
@@ -5028,7 +5189,7 @@ if(fordLayout()){
  groups.pcv='Crankcase ventilation';
  for(const b of document.querySelectorAll('[data-group]'))b.textContent=groups[b.dataset.group];
 }
-build();buildEngineDetail();buildPresentation();const assemblyReport=modelAudit();ui();installGraphics();installPresentation();showModelAudit(assemblyReport);installMobileNavigation();installSensorOverlay();
+build();buildEngineDetail();buildPresentation();const assemblyReport=modelAudit();ui();installGraphics();installPresentation();showModelAudit(assemblyReport);installMobileNavigation();installSensorOverlay();installLocator();
 if(fordLayout()&&variant!=='f150-2020')for(const id of ['sensorOverlayToggle','sensorOverlayStatus'])$(id).hidden=true;
 if(variant==='model-t')$('gfxFlow').querySelector('[value=pcv]')?.remove();
 if(genericSelected())document.querySelector('#gfxPanel .gfxnote').textContent='Selected vehicle: idealized four-stroke cycle with cylinder-count-specific phase offsets, not verified manufacturer firing order or valve timing. Flow paths are conceptual connections between modeled components, not OEM routing. GPU-only animation.';
@@ -6244,6 +6405,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["18.1","Vehicle X-ray for selected parts","Select a component to see its approximate installed location inside a rotatable wireframe. Expand the locator for a closer view."],
   ["18.0","Engine references and photo comparison","Compare local photos with models, inspect revised Focus RS and Escape 2.0L bays, locate F-150 and Trax service points, trace intake paths from underboost findings, and explore six CX-5 model years. Geometry and motion remain illustrative."],
   ["17.12","Garage tab and diagnostic autosave","Resume the latest diagnostic form and report for each vehicle on this device. Simulations stay separate. Keep original recordings and export important results."],
   ["17.11","Diagnose workspace","Open Diagnose to enter codes, see ranked suggestions and switch between the model and your report without a pop-up."],
@@ -6313,7 +6475,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V18.0</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V18.1</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>
