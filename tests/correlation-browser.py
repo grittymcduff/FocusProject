@@ -43,6 +43,15 @@ with sync_playwright() as w:
  assert '$320.00' in result.inner_text()
  assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
  assert 'History' not in p.inner_text('#scannerLabels')
+ for header,tag,warning in [
+  ('Selected vehicle profile','rs','different selected vehicle profile'),
+  ('Garage vehicle ID','other','another garage entry'),
+  ('Explorer export samples','2','sample count or order mismatch'),
+  ('Explorer sample number','3','sample count or order mismatch')]:
+  upload('conflict.csv',f'DTC,{header}\nP0301,{tag}')
+  p.get_by_text(warning,exact=False).wait_for()
+  assert p.input_value('#scanCodes')=='P0087'
+  assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
  upload('demo.csv','Data_Source,DTC\nSynthetic,P0301')
  p.get_by_text('Simulation report excluded',exact=False).wait_for()
  assert p.input_value('#scanCodes')=='P0087'

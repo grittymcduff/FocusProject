@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.17 applies Explorer identity and sample integrity checks to CSV fault reports across garage vehicles. Next review explicit vehicle identity fields in XML reports. Untagged imports still rely on user confirmation.
+
 V19.16 separates cooling placement from wireframe visibility and checks the competition return and supply joins. Next review unverified XC60 access lid versus coolant hose representation. Avoid inferring a reservoir from the service opening.
 
 V19.15 corrects cap order in all three 2021 Escape hybrid configurations and adds a neutral-pose cap footprint check. Next audit coolant hose endpoints and flag unmodeled interfaces without assuming port positions.

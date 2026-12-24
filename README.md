@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.16
+# Multi-Vehicle Mechanical Explorer v19.17
+
+## V19.17 • Fault-code CSV checks
+
+My Garage checks Selected vehicle profile and Garage vehicle ID on every row when provided. Explorer export samples and Explorer sample number must match the file length and row sequence when present. A mismatch leaves the previous codes and scanner labels in place. Untagged reports still require manual confirmation. Matching tags cannot authenticate the vehicle or detect omissions before export.
 
 ## V19.16 • Cooling views
 

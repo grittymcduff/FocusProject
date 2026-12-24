@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.17 • Scanner report safeguards
+
+Fault-code CSV imports check Explorer vehicle tags and sample counts and order when present. Rejected files leave existing codes and module labels intact.
+
 ## V19.16 • Cooling view alignment
 
 Hiding the wireframe keeps cooling parts installed. The competition Focus schematic now joins the long pipes to the rear radiator and engine hoses.
