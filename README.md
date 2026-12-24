@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.26
+# Multi-Vehicle Mechanical Explorer v20.0
+
+## V20.0 • Dealership Pilot Edition
+
+Open Pilot for a multi-make service desk. Personal orders share My Garage on this origin. Use de-identified examples, verify each vehicle, and export a backup before clearing storage. Scanner comparisons and reference reviews are observations only.
 
 ## V19.26 • Raw recording recovery
 

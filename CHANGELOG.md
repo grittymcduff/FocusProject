@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V20.0 • Dealership Pilot Edition
+
+Open Pilot to manage multi-make intake, work orders, inspections, scanner checks and outcomes. Personal records stay in this browser.
+
 ## V19.26 • Keep raw trends on failed imports
 
 A rejected recording leaves the previous chart, selected sample and source warning in place. Clear recording dismisses both the chart and import warning.

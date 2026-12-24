@@ -1,0 +1,1042 @@
+{
+ "rs": {
+  "id": "rs",
+  "manufacturer": "Ford",
+  "model": "Focus RS",
+  "year": 2016,
+  "engine": "2.3L EcoBoost",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "6-speed manual",
+  "drivetrain": "AWD",
+  "family": "focus",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": null,
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · Under Hood Overview E213537 · G (shared bay landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Expansion tank cap",
+    "Ford · Under Hood Overview E213537 · A (shared bay landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Rear aerodynamic spoiler",
+    "Rear roof spoiler · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_edetail_oem_1_500.jpg"
+   ],
+   [
+    "High stop lamp",
+    "Lamp beneath spoiler · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_edetail_oem_1_500.jpg"
+   ],
+   [
+    "Front door handle left",
+    "Front handle below window · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_s_oem_1_500.jpg"
+   ],
+   [
+    "Rear door handle left",
+    "Rear handle below window · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_s_oem_1_500.jpg"
+   ],
+   [
+    "Mirror housing left",
+    "Door mirror · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_s_oem_1_500.jpg"
+   ],
+   [
+    "Wraparound tail lamp left",
+    "Wraparound tail lamp · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_rq_oem_1_500.jpg"
+   ],
+   [
+    "Tailpipe bore left",
+    "Left exhaust outlet · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_rq_oem_1_500.jpg"
+   ],
+   [
+    "Front door handle right",
+    "Front handle below window · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_fq_oem_1_500.jpg"
+   ],
+   [
+    "Rear door handle right",
+    "Rear handle below window · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_fq_oem_1_500.jpg"
+   ],
+   [
+    "Mirror housing right",
+    "Door mirror · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_fq_oem_1_500.jpg"
+   ],
+   [
+    "Vertical running light right",
+    "Vertical lower light · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_fq_oem_1_500.jpg"
+   ],
+   [
+    "Swept headlamp right",
+    "Swept headlamp · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_fq_oem_1_500.jpg"
+   ],
+   [
+    "Tailpipe bore right",
+    "Right exhaust outlet · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_rq_oem_1_500.jpg"
+   ],
+   [
+    "Steering wheel rim",
+    "Left-hand steering · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_d_oem_1_500.jpg"
+   ],
+   [
+    "Gear shift knob",
+    "Manual shifter · appearance only (Edmunds)",
+    "https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_shf_oem_1_500.jpg"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · Under Hood Overview E213537 · C (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · Under Hood Overview E213537 · B (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Reservoir cap",
+    "Ford · Under Hood Overview E213537 · A (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · Under Hood Overview E213537 · H (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · Under Hood Overview E213537 · D (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Engine compartment fuse box",
+    "Ford · Under Hood Overview E213537 · F (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Representative battery enclosure",
+    "Ford · Under Hood Overview E213537 · E (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · Under Hood Overview E213537 · G (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web"
+   ]
+  ],
+  "name": "2016 • Ford • Focus RS • 2.3L EcoBoost • AWD"
+ },
+ "rx": {
+  "id": "rx",
+  "manufacturer": "Ford",
+  "model": "Focus RS RX",
+  "year": 2016,
+  "engine": "2.0L turbo",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "6-speed sequential",
+  "drivetrain": "AWD",
+  "family": "focus",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": null,
+  "landmarks": [],
+  "name": "2016 • Ford • Focus RS RX • 2.0L turbo • AWD"
+ },
+ "model-t": {
+  "id": "model-t",
+  "manufacturer": "Ford",
+  "model": "Model T Touring",
+  "year": 1925,
+  "engine": "2.9L side-valve I4",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "2-speed planetary",
+  "drivetrain": "RWD",
+  "family": "touring",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "Mechanical inspection only",
+  "reference": "https://www.gutenberg.org/files/46206/46206-h/46206-h.htm",
+  "landmarks": [],
+  "name": "1925 • Ford • Model T Touring • 2.9L side-valve I4 • RWD"
+ },
+ "f150": {
+  "id": "f150",
+  "manufacturer": "Ford",
+  "model": "F-150 Regular Cab • 8 ft box",
+  "year": 1996,
+  "engine": "4.9L EFI inline-six",
+  "cylinders": 6,
+  "turbo": false,
+  "transmission": "5-speed manual",
+  "drivetrain": "RWD",
+  "family": "pickup",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "External reports only",
+  "reference": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306",
+  "landmarks": [
+   [
+    "Battery",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 1 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Air filter housing",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 8 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Radiator overflow bottle",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 9 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Washer reservoir",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 10 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Power steering reservoir",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 7 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Engine oil filler marker",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 2 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Dipstick marker",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 6 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Clutch fluid reservoir",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 4 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Radiator pressure cap",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 3 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford 1996 owner guide · 4.9L, PDF p. 306 · 5 (landmark only)",
+    "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/96f12og1e.pdf#page=306"
+   ]
+  ],
+  "name": "1996 • Ford • F-150 Regular Cab • 8 ft box • 4.9L EFI inline-six • RWD"
+ },
+ "f150-2020": {
+  "id": "f150-2020",
+  "manufacturer": "Ford",
+  "model": "F-150 Regular Cab • 8 ft box",
+  "year": 2020,
+  "engine": "5.0L Ti-VCT V8",
+  "cylinders": 8,
+  "turbo": false,
+  "transmission": "10-speed automatic",
+  "drivetrain": "RWD",
+  "family": "pickup",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://www.auto-brochures.com/makes/Ford/F-150/Ford_US%20F-150_2020.pdf",
+  "landmarks": [
+   [
+    "Battery",
+    "Ford 2020 owner manual p. 360 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Air filter housing",
+    "Ford 2020 owner manual p. 360 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Washer reservoir",
+    "Ford 2020 owner manual p. 360 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Coolant bottle cap",
+    "Ford 2020 owner manual p. 360 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Engine oil filler marker",
+    "Ford 2020 owner manual p. 360 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Dipstick marker",
+    "Ford 2020 owner manual p. 360 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford 2020 owner manual p. 360 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-f-150-2020-owners-manual/37"
+   ]
+  ],
+  "name": "2020 • Ford • F-150 Regular Cab • 8 ft box • 5.0L Ti-VCT V8 • RWD"
+ },
+ "escape15-fwd": {
+  "id": "escape15-fwd",
+  "manufacturer": "Ford",
+  "model": "Escape",
+  "year": 2021,
+  "engine": "1.5L EcoBoost",
+  "cylinders": 3,
+  "turbo": true,
+  "transmission": "8-speed automatic",
+  "drivetrain": "FWD",
+  "family": "escape",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 335 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Representative battery enclosure",
+    "Ford · 2021 Escape manual p. 335 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 335 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Reservoir cap",
+    "Ford · 2021 Escape manual p. 335 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 335 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 335 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 335 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Engine compartment fuse box",
+    "Ford · 2021 Escape manual p. 335 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 335 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ]
+  ],
+  "name": "2021 • Ford • Escape • 1.5L EcoBoost • FWD"
+ },
+ "escape15-awd": {
+  "id": "escape15-awd",
+  "manufacturer": "Ford",
+  "model": "Escape",
+  "year": 2021,
+  "engine": "1.5L EcoBoost",
+  "cylinders": 3,
+  "turbo": true,
+  "transmission": "8-speed automatic",
+  "drivetrain": "AWD",
+  "family": "escape",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 335 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Representative battery enclosure",
+    "Ford · 2021 Escape manual p. 335 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 335 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Reservoir cap",
+    "Ford · 2021 Escape manual p. 335 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 335 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 335 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 335 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Engine compartment fuse box",
+    "Ford · 2021 Escape manual p. 335 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 335 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#337"
+   ]
+  ],
+  "name": "2021 • Ford • Escape • 1.5L EcoBoost • AWD"
+ },
+ "escape20-awd": {
+  "id": "escape20-awd",
+  "manufacturer": "Ford",
+  "model": "Escape",
+  "year": 2021,
+  "engine": "2.0L EcoBoost",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "8-speed automatic",
+  "drivetrain": "AWD",
+  "family": "escape",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 336 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Representative battery enclosure",
+    "Ford · 2021 Escape manual p. 336 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 336 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Reservoir cap",
+    "Ford · 2021 Escape manual p. 336 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 336 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 336 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 336 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Engine compartment fuse box",
+    "Ford · 2021 Escape manual p. 336 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 336 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338"
+   ]
+  ],
+  "name": "2021 • Ford • Escape • 2.0L EcoBoost • AWD"
+ },
+ "escape-hev-fwd": {
+  "id": "escape-hev-fwd",
+  "manufacturer": "Ford",
+  "model": "Escape Hybrid",
+  "year": 2021,
+  "engine": "2.5L Atkinson-cycle HEV",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "eCVT",
+  "drivetrain": "FWD",
+  "family": "escape",
+  "hybrid": true,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Low temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "High temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 337 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 337 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 337 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Power distribution box",
+    "Ford · 2021 Escape manual p. 337 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ]
+  ],
+  "name": "2021 • Ford • Escape Hybrid • 2.5L Atkinson-cycle HEV • FWD"
+ },
+ "escape-hev-awd": {
+  "id": "escape-hev-awd",
+  "manufacturer": "Ford",
+  "model": "Escape Hybrid",
+  "year": 2021,
+  "engine": "2.5L Atkinson-cycle HEV",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "eCVT",
+  "drivetrain": "AWD",
+  "family": "escape",
+  "hybrid": true,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Low temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "High temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 337 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 337 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 337 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Power distribution box",
+    "Ford · 2021 Escape manual p. 337 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ]
+  ],
+  "name": "2021 • Ford • Escape Hybrid • 2.5L Atkinson-cycle HEV • AWD"
+ },
+ "escape-phev-fwd": {
+  "id": "escape-phev-fwd",
+  "manufacturer": "Ford",
+  "model": "Escape Plug-in Hybrid",
+  "year": 2021,
+  "engine": "2.5L Atkinson-cycle PHEV",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "eCVT",
+  "drivetrain": "FWD",
+  "family": "escape",
+  "hybrid": true,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": true,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://media.ford.com/content/dam/fordmedia/North%20America/US/product/2021/escape/2021-Escape-Order-Guide.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (shared bay landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Washer filler cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · A (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Low temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · B (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "High temperature coolant cap",
+    "Ford · 2021 Escape manual p. 337 (mirror) · C (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Ford · 2021 Escape manual p. 337 (mirror) · D (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Dipstick pull loop",
+    "Ford · 2021 Escape manual p. 337 (mirror) · E (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Brake fluid reservoir",
+    "Ford · 2021 Escape manual p. 337 (mirror) · F (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Power distribution box",
+    "Ford · 2021 Escape manual p. 337 (mirror) · G (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Ford · 2021 Escape manual p. 337 (mirror) · H (landmark only)",
+    "https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339"
+   ]
+  ],
+  "name": "2021 • Ford • Escape Plug-in Hybrid • 2.5L Atkinson-cycle PHEV • FWD"
+ },
+ "trax-lt-awd": {
+  "id": "trax-lt-awd",
+  "manufacturer": "Chevrolet",
+  "model": "Trax LT",
+  "year": 2017,
+  "engine": "1.4L ECOTEC Turbo",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "6-speed automatic",
+  "drivetrain": "AWD",
+  "family": "trax",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://www.auto-brochures.com/makes/Chevrolet/Trax/Chevrolet_US%20Trax_2017.pdf",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 1 (shared bay landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Expansion tank",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 5 (shared bay landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Representative fuse-box cover",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 10 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax surge tank",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 5 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax brake fluid reservoir",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 6 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax washer filler",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 9 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax auxiliary fuse block",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 7 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax surge tank pressure cap",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 5 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Trax dipstick marker",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 2 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Representative battery enclosure",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 8 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 4 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Chevrolet owner manual pp. 243–244 (mirror) · 1 (landmark only)",
+    "https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25"
+   ]
+  ],
+  "name": "2017 • Chevrolet • Trax LT • 1.4L ECOTEC Turbo • AWD"
+ },
+ "rogue-sl-fwd": {
+  "id": "rogue-sl-fwd",
+  "manufacturer": "Nissan",
+  "model": "Rogue SL",
+  "year": 2015,
+  "engine": "2.5L QR25DE",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "Xtronic CVT",
+  "drivetrain": "FWD",
+  "family": "rogue",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Nissan · engine compartment 8-6 · 5 (shared bay landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Expansion tank",
+    "Nissan · engine compartment 8-6 · 1 (shared bay landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Representative fuse-box cover",
+    "Nissan · engine compartment 8-6 · 6 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue accessory drive belt",
+    "Nissan · engine compartment 8-6 · 9 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue coolant reservoir",
+    "Nissan · engine compartment 8-6 · 1 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue washer lid",
+    "Nissan · engine compartment 8-6 · 10 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue brake fluid reservoir",
+    "Nissan · engine compartment 8-6 · 3 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue battery top",
+    "Nissan · engine compartment 8-6 · 4 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Nissan · engine compartment 8-6 · 5 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue radiator cap",
+    "Nissan · engine compartment 8-6 · 7 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Nissan · engine compartment 8-6 · 2 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue dipstick loop",
+    "Nissan · engine compartment 8-6 · 8 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ]
+  ],
+  "name": "2015 • Nissan • Rogue SL • 2.5L QR25DE • FWD"
+ },
+ "rogue-sl-awd": {
+  "id": "rogue-sl-awd",
+  "manufacturer": "Nissan",
+  "model": "Rogue SL",
+  "year": 2015,
+  "engine": "2.5L QR25DE",
+  "cylinders": 4,
+  "turbo": false,
+  "transmission": "Xtronic CVT",
+  "drivetrain": "AWD",
+  "family": "rogue",
+  "hybrid": false,
+  "mildHybrid": false,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://usa.nissannews.com/en-US/releases/2015-nissan-rogue-specifications",
+  "landmarks": [
+   [
+    "Air filter housing",
+    "Nissan · engine compartment 8-6 · 5 (shared bay landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Expansion tank",
+    "Nissan · engine compartment 8-6 · 1 (shared bay landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Representative fuse-box cover",
+    "Nissan · engine compartment 8-6 · 6 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue accessory drive belt",
+    "Nissan · engine compartment 8-6 · 9 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue coolant reservoir",
+    "Nissan · engine compartment 8-6 · 1 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue washer lid",
+    "Nissan · engine compartment 8-6 · 10 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue brake fluid reservoir",
+    "Nissan · engine compartment 8-6 · 3 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue battery top",
+    "Nissan · engine compartment 8-6 · 4 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Airbox outer casing (illustrative)",
+    "Nissan · engine compartment 8-6 · 5 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue radiator cap",
+    "Nissan · engine compartment 8-6 · 7 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Nissan · engine compartment 8-6 · 2 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ],
+   [
+    "Rogue dipstick loop",
+    "Nissan · engine compartment 8-6 · 8 (landmark only)",
+    "https://www.nissanusa.com/content/dam/Nissan/us/manuals-and-guides/rogue/2015/2015-Nissan-Rogue-owner-manual.pdf#page=363"
+   ]
+  ],
+  "name": "2015 • Nissan • Rogue SL • 2.5L QR25DE • AWD"
+ },
+ "xc60-b5-awd": {
+  "id": "xc60-b5-awd",
+  "manufacturer": "Volvo",
+  "model": "XC60 B5",
+  "year": 2024,
+  "engine": "2.0L turbo mild hybrid",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "8-speed automatic",
+  "drivetrain": "AWD",
+  "family": "xc60",
+  "hybrid": true,
+  "mildHybrid": true,
+  "electricRear": false,
+  "plugIn": false,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024",
+  "landmarks": [
+   [
+    "Representative fuse-box cover",
+    "Volvo · fuse box · vehicle left (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/"
+   ],
+   [
+    "Engine bay fuse housing",
+    "Volvo · fuse box · vehicle left (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Volvo · oil filler illustration · vehicle right (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-8449e761e2020ba0c0a8b0603431cd70-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-f18fa250de85282dc0a8b05f77756588-8664b2fa77a7e089c0a8296870d1a409/734168e9ce044b4ac0a8b04a22ce50be-f18fa250de85282dc0a8b05f77756588-8664b2fa77a7e089c0a8296870d1a409/"
+   ]
+  ],
+  "name": "2024 • Volvo • XC60 B5 • 2.0L turbo mild hybrid • AWD"
+ },
+ "xc60-t8-awd": {
+  "id": "xc60-t8-awd",
+  "manufacturer": "Volvo",
+  "model": "XC60 Recharge T8",
+  "year": 2024,
+  "engine": "2.0L turbo plug-in hybrid",
+  "cylinders": 4,
+  "turbo": true,
+  "transmission": "8-speed automatic",
+  "drivetrain": "AWD",
+  "family": "xc60",
+  "hybrid": true,
+  "mildHybrid": false,
+  "electricRear": true,
+  "plugIn": true,
+  "geometry": "educational schematic",
+  "diagnosticProtocol": "generic SAE Mode 01, experimental",
+  "reference": "https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&baseModel=XC60&make=Volvo&path=1&srchtyp=ymm&year1=2024&year2=2024",
+  "landmarks": [
+   [
+    "Representative fuse-box cover",
+    "Volvo · fuse box · vehicle left (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/"
+   ],
+   [
+    "Engine bay fuse housing",
+    "Volvo · fuse box · vehicle left (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-0026761ece0f9fbdc0a8b04a61e1bcdc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-973c843bce12c3d1c0a8b04a03f02662-8664b2fa77a7e089c0a8296870d1a409/0ed816eed33d98cac0a8cc377bc12bc7-973c843bce12c3d1c0a8b04a03f02662-64550fea065f0dc7ac1b660b0d1c7b09/"
+   ],
+   [
+    "Oil filler cap appearance",
+    "Volvo · oil filler illustration · vehicle right (landmark only)",
+    "https://www.volvocars.com/us/support/car/xc60-recharge-plug-in-hybrid/2024/article/47d2c97fd33effd3c0a8cc3718c999b7-e1fce96acdfd4ac1c0a8b04a2efd5bbc-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-8449e761e2020ba0c0a8b0603431cd70-8664b2fa77a7e089c0a8296870d1a409/47d2c97fd33effd3c0a8cc3718c999b7-f18fa250de85282dc0a8b05f77756588-8664b2fa77a7e089c0a8296870d1a409/734168e9ce044b4ac0a8b04a22ce50be-f18fa250de85282dc0a8b05f77756588-8664b2fa77a7e089c0a8296870d1a409/"
+   ]
+  ],
+  "name": "2024 • Volvo • XC60 Recharge T8 • 2.0L turbo plug-in hybrid • AWD"
+ }
+}
