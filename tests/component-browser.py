@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     page.select_option('#fordLocations', index=1, force=True)
     evidence = page.locator('#partEvidence')
     assert 'E213537 · A' in evidence.text_content()
-    assert 'Photo · Unverified' in evidence.text_content()
+    assert 'Uploaded IZMO EN view' in evidence.text_content() and 'Installation unverified' in evidence.text_content()
     page.evaluate("document.getElementById('visShow').click();select(parts.find(p=>p.name==='Rear aerodynamic spoiler').id)")
     assert 'edetail_oem' in evidence.locator('a').get_attribute('href')
     assert 'Diagram · Unverified' in evidence.text_content()

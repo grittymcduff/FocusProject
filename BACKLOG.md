@@ -1,5 +1,7 @@
 # Workshop development
 
+V20.2 corrected hybrid Escape filler placement and screened the inventory for missing diagram and image evidence. Next obtain powertrain-matched Escape EcoBoost photos and VIN-specific suspension installation drawings for RS and Escape. Full fleet physical verification remains open.
+
 V20.1 reproduced the complete-vehicle screenshot on the road Focus RS. Rebuilt transverse suspension connections and front heat exchanger detail, corrected the Escape base height envelope and added low-angle and side-view regression coverage. Next obtain variant-specific rear suspension diagrams, confirm tower coordinates and check wheel travel and interferences. No OEM clearance claims.
 
 V20 pilot adds isolated practice, paired scanner worksheets and extra diagram ordering checks for the RS and Escape 2.0. Pending physical adapter trials, source-matched photos, exact placement and harnesses, full fleet research, licensed labor and service material, independent shop outcomes and hosted security review. No compatibility claims.

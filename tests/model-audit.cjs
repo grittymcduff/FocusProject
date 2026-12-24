@@ -18,6 +18,13 @@ for(const id of Object.keys(VEHICLES)){
   }
  }
  if(vehicleProfile().family==='escape'&&vehicleProfile().hybrid){
+  const oil=parts.find(p=>p.name==='Oil filler cap appearance');
+  const dip=parts.find(p=>p.name==='Dipstick pull loop');
+  const swap=()=>{[oil.p[0],dip.p[0]]=[dip.p[0],oil.p[0]]};
+  swap();
+  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Hybrid filler D')));
+  assert(!partEvidence(dip,modelAudit()).photoURL);
+  swap();
   const cap=parts.find(p=>p.name==='High temperature coolant cap');
   const z=cap.p[2];cap.p[2]=-1;
   const bad=modelAudit().checks.filter(c=>!c.ok);

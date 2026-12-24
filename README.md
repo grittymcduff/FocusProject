@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v20.1
+# Multi-Vehicle Mechanical Explorer v20.2
+
+## V20.2 • Placement evidence
+
+See [review notes](ACCURACY_AUDIT.md) and filter [the component register](COMPONENT_AUDIT.csv) by Review status. No installation has service approval.
 
 ## V20.1 • Chassis inspection
 

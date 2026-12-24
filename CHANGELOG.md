@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V20.2 • Placement evidence review
+
+Compare visible RS and Escape Hybrid landmarks, see missing sources and review unresolved installation evidence across the fleet.
+
 ## V20.1 • Assembled chassis review
 
 Connected suspension mounts, seats and wheel carriers in the transverse models. Updated the Escape height envelope and separated the front cooling layers on the road RS and turbo Escapes. Positions remain schematic.

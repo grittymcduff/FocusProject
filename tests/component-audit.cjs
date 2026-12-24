@@ -5,12 +5,12 @@ function section(a,b){
  assert(start>=0&&end>start,a);
  return src.slice(start,end);
 }
-const rows=[['Vehicle','Assembly','Index','Part','Diagram scope','Diagram URL','Photo scope','Photo URL','Limit','Geometry SHA256']];
+const rows=[['Vehicle','Assembly','Index','Part','Diagram scope','Diagram URL','Photo scope','Photo URL','Limit','Geometry SHA256','Review status']];
 function record(vehicle,group,index,name,geometry,e={}){
  assert(name&&group&&vehicle);
  for(const url of [e.diagramURL,e.photoURL])if(url)assert.equal(new URL(url).protocol,'https:');
  const digest=geometry?crypto.createHash('sha256').update(JSON.stringify(geometry)).digest('hex'):'';
- rows.push([vehicle,group,index,name,e.diagram||'Unverified',e.diagramURL||'',e.photo||'Unverified',e.photoURL||'',e.limit||'Placement and routing unverified',digest]);
+ rows.push([vehicle,group,index,name,e.diagram||'Unverified',e.diagramURL||'',e.photo||'Unverified',e.photoURL||'',e.limit||'Placement and routing unverified',digest,group==='Pending'?'No model':e.diagramURL&&e.photoURL?'Both references, installation unverified':e.diagramURL?'Missing photo':e.photoURL?'Missing diagram':'Missing diagram and photo']);
 }
 new Function('record','assert',section('const palette=','function drawCanvas(')+section('function installedVertices(','function installLocator(')+section('function triangulateModel(','function gpuEngine(')+`
 for(const id of Object.keys(VEHICLES)){
@@ -45,7 +45,7 @@ for(const id of Object.keys(VEHICLES)){
   const height=end=>parts.find(p=>p.name===end+' door handle '+side).p[1];
   assert(Math.abs(height('Front')-height('Rear'))<.10,'Handle slope across doors');
  }
- assert.equal(photos,id==='rs'?15:0,id+' photos');
+ assert.equal(photos,id==='rs'?21:id.startsWith('escape-hev-')?8:0,id+' photos');
  const shared=id==='rs'?2:profile.family==='rogue'?2:profile.family==='trax'?3:profile.family==='escape'?1:0;
  assert.equal(diagrams,shared+(profile.family==='xc60'?3:0)+fordLandmarks(profile).length+servicePoints(profile).filter(Boolean).length+(profile.family==='rogue'?roguePoints().length:0),id+' diagram links');
 }
