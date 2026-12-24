@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.14 checked the two 2024 XC60 oil and fuse illustrations and exposed aligned bay landmarks on technical parts. Next audit coolant reservoir versus cap distinctions across the Ford and Chevrolet views. Preserve unverified routing flags.
+
 V19.13 shows component evidence within finding groups and the 3D diagnostic picker. Next prioritize comparing the most frequently linked unverified components against exact manufacturer figures and installed photos. Do not infer position from a diagnostic association.
 
 V19.12 adds a guide-only Focus RS practice scan with interactive evidence, conflicting code and printable reports. Next test workshop navigation and source visibility across mobile screens and improve the transition from a real scan to component evidence.

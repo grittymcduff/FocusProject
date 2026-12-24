@@ -28,6 +28,17 @@ for(const id of Object.keys(VEHICLES)){
    assert(vertices.every(v=>v[2]>=front-.01&&v[2]<=rear+.01),id+' beyond body length '+p.name);
   if(e.photoURL)photos++;
   if(e.diagramURL)diagrams++;
+  if(e.diagramURL&&p.bayTwin){
+   const bay=parts.find(b=>b.g==='bay'&&b.name===p.bayTwin);
+   assert.equal(e.diagramURL,partEvidence(bay,report).diagramURL);
+   assert.match(e.diagram,/shared bay landmark/);
+   assert(!partEvidence(p,{...report,checks:[]}).diagramURL);
+  }
+  if(profile.family==='xc60'&&e.diagramURL){
+   assert.match(e.diagramURL,/volvocars.com/);
+   assert.equal(e.diagramURL.includes('recharge-plug-in-hybrid'),!!profile.electricRear);
+   assert(!partEvidence(p,{...report,checks:[]}).diagramURL);
+  }
   record(id,p.g,p.id+1,p.name,[vertices.map(v=>v.map(n=>+n.toFixed(6))),p.m.f],e);
  }
  if(id==='rs')for(const side of ['left','right']){
@@ -35,7 +46,8 @@ for(const id of Object.keys(VEHICLES)){
   assert(Math.abs(height('Front')-height('Rear'))<.10,'Handle slope across doors');
  }
  assert.equal(photos,id==='rs'?15:0,id+' photos');
- assert.equal(diagrams,fordLandmarks(profile).length+servicePoints(profile).filter(Boolean).length+(profile.family==='rogue'?roguePoints().length:0),id+' diagram links');
+ const shared=id==='rs'?2:profile.family==='rogue'?2:['escape','trax'].includes(profile.family)?1:0;
+ assert.equal(diagrams,shared+(profile.family==='xc60'?3:0)+fordLandmarks(profile).length+servicePoints(profile).filter(Boolean).length+(profile.family==='rogue'?roguePoints().length:0),id+' diagram links');
 }
 `)(record,assert);
 const [choices,lookup,build]=new Function(section('const popularUS=','function garageMatches(')+'return [popularChoices,fleetReferences,partialAssembly]')();

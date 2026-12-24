@@ -19,4 +19,15 @@ with sync_playwright() as pw:
         page.locator('#modelAudit a[download]').evaluate('a=>a.click()')
     assert result.value.path().read_bytes() == open('COMPONENT_AUDIT.csv','rb').read()
     print('Diagram, photo, evidence reset and CSV passed')
+    page.evaluate("select(parts.find(p=>p.name==='Air filter housing'&&p.bayTwin).id)")
+    assert 'E213537 · G (shared bay landmark only)' in evidence.text_content()
+    for model in ['xc60-b5-awd','xc60-t8-awd']:
+        page.goto(os.getenv('EXPLORER_URL','http://localhost:8519/')+'?vehicle='+model+'&view=bay')
+        for part,side in [('Oil filler cap appearance','right'),('Engine bay fuse housing','left'),('Representative fuse-box cover','left')]:
+            page.evaluate("name=>select(parts.find(p=>p.name===name&&p.g==='bay').id)",part)
+            assert 'vehicle '+side in evidence.text_content()
+            href=evidence.locator('a').get_attribute('href')
+            assert 'volvocars.com' in href and ('recharge-plug-in-hybrid' in href)==('t8' in model)
+            assert 'Photo · Unverified' in evidence.text_content()
+    print('Shared Focus landmark and both XC60 source sets passed')
     browser.close()

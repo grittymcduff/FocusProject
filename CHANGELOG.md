@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.14 • Diagram links across views
+
+See Volvo oil filler and fuse box locations. Aligned technical parts now show their shared bay landmarks where a diagram is available.
+
 ## V19.13 • Placement evidence by finding
 
 Review diagram landmarks, photo details and missing references before opening the model or while exploring highlighted parts.

@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.13
+# Multi-Vehicle Mechanical Explorer v19.14
+
+## V19.14 • Shared diagram landmarks
+
+Placement cards now link to the appropriate Volvo US oil and fuse illustrations for both XC60 configurations. Some technical pieces share a bay landmark. Their links require a passing alignment check and do not establish separate measurements or verified geometry.
 
 ## V19.13 • Check placement before using the model
 

@@ -310,7 +310,7 @@ body:has(>#garage.garagePage[open])>:is(main,#wb,#v3,#issueLibrary,#liveOBD,#ser
 #stage>#partLocator #wireMap{flex:1;min-height:0}
 #stage .wireViews{max-width:365px}
 @media(max-height:600px){#locatorDock{position:static}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v19.13 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v19.14 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -2121,9 +2121,14 @@ function partEvidence(p,report){
  const profile=vehicleProfile(),id=profile.id;
  const ford=fordLandmarks(profile);
  const names=ford.length?ford:profile.family==='rogue'?roguePoints():servicePoints(profile);
- const i=p.g==='bay'?names.indexOf(p.name):-1;
- const source=i<0?null:report.sources.find(([label])=>/Under Hood Overview|2021 Escape manual|Chevrolet owner manual|Ford 2020 owner manual|Ford 1996 owner guide|Nissan · engine compartment/.test(label));
- const mark=ford.length||id==='f150-2020'?String.fromCharCode(65+i):i+1;
+ const twin=p.bayTwin&&report.checks.some(c=>c.ok&&c.name===p.name+' aligned with '+p.bayTwin);
+ const i=names.indexOf(twin?p.bayTwin:p.g==='bay'?p.name:null);
+ const volvo=profile.family==='xc60'&&p.g==='bay'&&report.checks.some(c=>c.ok&&c.name==='Oil filler vehicle right and fuse panel left');
+ const oil=volvo&&p.name==='Oil filler cap appearance'&&p.p[0]>0;
+ const fuse=volvo&&['Representative fuse-box cover','Engine bay fuse housing'].includes(p.name)&&p.p[0]<0;
+ const source=oil||fuse?report.sources.find(([label])=>label===(oil?'Volvo · oil filler illustration':'Volvo · fuse box')):
+  i<0||!names[i]?null:report.sources.find(([label])=>/Under Hood Overview|2021 Escape manual|Chevrolet owner manual|Ford 2020 owner manual|Ford 1996 owner guide|Nissan · engine compartment/.test(label));
+ const mark=oil?'vehicle right':fuse?'vehicle left':ford.length||id==='f150-2020'?String.fromCharCode(65+i):i+1;
  const photo=id==='rs'&&p.presentation?({
   'Front door handle left':['s','Front handle below window'],
   'Rear door handle left':['s','Rear handle below window'],
@@ -2142,7 +2147,7 @@ function partEvidence(p,report){
   'Gear shift knob':['shf','Manual shifter']
  })[p.name]:null;
  return {
-  diagram:source?source[0]+' · '+mark+' (landmark only)':'Unverified',
+  diagram:source?source[0]+' · '+mark+(twin?' (shared bay landmark only)':' (landmark only)'):'Unverified',
   diagramURL:source?.[1]||'',
   photo:photo?photo[1]+' · appearance only (Edmunds)':'Unverified',
   photoURL:photo?'https://media.ed.edmunds-media.com/ford/focus-rs/2016/oem/2016_ford_focus-rs_4dr-hatchback_base_'+photo[0]+'_oem_1_500.jpg':'',
@@ -2379,7 +2384,7 @@ function showModelAudit(report,garage=false){
  box.append(title);
  if(!garage){
   const records=parts.map(p=>partEvidence(p,report)),summary=document.createElement('p');
-  summary.textContent=records.length+' model elements · '+records.filter(e=>e.diagramURL).length+' diagram landmarks · '+records.filter(e=>e.photoURL).length+' photo details. Exact fit unverified. Select a part for evidence.';
+  summary.textContent=records.length+' model elements · '+records.filter(e=>e.diagramURL).length+' elements with diagram links · '+records.filter(e=>e.photoURL).length+' photo details. Exact fit unverified. Select a part for evidence.';
   box.append(summary);
  }
  const download=document.createElement('a');download.href='COMPONENT_AUDIT.csv';download.download='COMPONENT_AUDIT.csv';download.textContent='All vehicle evidence (CSV, online)';download.style.color='#9edfff';box.append(download);
@@ -5784,7 +5789,7 @@ function editorProblem(){
 function editorStorageEvent(key){
  return key===null||!!activeCar&&(key===garagePrefix+activeCar.id||key===removedPrefix+activeCar.id);
 }
-function refreshVehicleTitle(){$('activeVehicle').textContent=(missingGarage?'Garage link unavailable · ':'')+(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v19.13';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(missingGarage?'Garage link unavailable · ':'')+(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v19.14';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);if(scope==='cool'&&variant==='rx'&&next==='rs')url.searchParams.set('view','cooling');location.href=url.href};
@@ -7092,6 +7097,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["19.14","Diagram links across views","See Volvo oil filler and fuse box locations. Aligned technical parts now show their shared bay landmarks where a diagram is available."],
   ["19.13","Placement evidence by finding","Review diagram landmarks, photo details and missing references before opening the model or while exploring highlighted parts."],
   ["19.12","Interactive workshop demo","Open How to use and choose Workshop demo to inspect a synthetic Focus RS scan, challenge a code and preview both reports."],
   ["19.11","Protect workshop records","Maintenance and case editors pause saving when a garage vehicle changes or disappears. Invalid garage links stay separate from shared records."],
@@ -7178,7 +7184,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V19.13</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V19.14</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

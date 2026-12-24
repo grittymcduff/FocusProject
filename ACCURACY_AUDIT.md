@@ -1,5 +1,11 @@
 # Vehicle accuracy audit
 
+## V19.14 • Engine compartment references
+
+Reviewed Volvo US 2024 XC60 and XC60 Recharge Refilling engine oil and Fuse box in the engine compartment illustrations. Both pairs use the same respective images. Seen from in front of the car, the filler is on the viewer’s left (vehicle right) and the fuse housing on the viewer’s right (vehicle left). Both model layouts already match this side check. Six model elements now expose those links, counting the fuse cover and housing separately. See the exact source URLs in COMPONENT_AUDIT.csv. The fuse box image does not identify a battery location.
+
+Thirteen additional technical elements share existing diagram references after alignment checks. They cover the road Focus RS airbox and reservoir cap, six Escape airboxes, Trax airbox and two Rogue airboxes and tanks. These are repeated views of existing landmarks. No routing, part dimensions, connector locations or photographic matches were added. All 19 updated rows retain their geometry fingerprints.
+
 ## V19.0 evidence inventory
 
 The [CSV](COMPONENT_AUDIT.csv) inventories 12,407 generated elements across 16 detailed configurations, including alternate geometry and repeated hardware. The separate Ariya canvas has 48 logical elements with a shared drawing fingerprint. The 363 quick picks include 41 with partial layouts (548 block and route records including alternatives) and 322 without geometry. These groups can overlap in vehicle identity. No row establishes full installed accuracy.
