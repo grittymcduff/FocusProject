@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.2
+# Multi-Vehicle Mechanical Explorer v19.3
+
+## V19.3 • Demonstrating a scan
+
+Open Diagnose, then Try sample CSV. The built-in example uses synthetic data. During simulation, the scan form pauses code-linked service research, estimates and scanner uploads. Try the trend controls or technician preview. Explicitly saved demo reports remain labeled as simulations. Use a disposable garage entry for demonstrations because ordinary manual notes remain real records.
+
+Reopen the vehicle to resume its saved diagnostic checkpoint. Clear exits the simulation with a blank form. Further edits can replace the previous checkpoint. Unmarked third-party files cannot be authenticated.
 
 ## V19.2 • Scanner context
 

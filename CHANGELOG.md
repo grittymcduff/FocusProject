@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.3 • Simulation isolation
+
+Demo sessions clear scanner context and pause real vehicle research, estimates and imports. Reopen the vehicle to resume the saved checkpoint.
+
 ## V19.2 • Scanner context
 
 Review reported module and status alongside imported codes. Scan interpretation reports retain those labels.

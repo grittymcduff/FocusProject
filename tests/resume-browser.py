@@ -55,6 +55,9 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
  p.click('#diagnoseNav')
  assert p.input_value('#scanCodes')=='P0299'
  p.click('#scanDemo')
+ p.click('#scanClear')
+ assert p.is_enabled('#topScanReport') and p.is_enabled('#scanFile')
+ assert not p.input_value('#scanCodes')
  p.reload()
  p.click('#diagnoseNav')
  assert p.input_value('#scanCodes')=='P0299'
