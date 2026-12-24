@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.12 • Interactive workshop demo
+
+Open How to use and choose Workshop demo to inspect a synthetic Focus RS scan, challenge a code and preview both reports.
+
 ## V19.11 • Protect workshop records
 
 Maintenance and case editors pause saving when a garage vehicle changes or disappears. Invalid garage links stay separate from shared records.

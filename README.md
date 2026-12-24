@@ -1,4 +1,14 @@
-# Multi-Vehicle Mechanical Explorer v19.11
+# Multi-Vehicle Mechanical Explorer v19.12
+
+## V19.12 • Dealership demo without a scanner
+
+Choose **How to use · Demo → Workshop demo · Focus RS**. This starts a fictional road Focus RS case regardless of your current vehicle.
+
+1. Move the chart slider from the first to the sixth sample. Compare short-term correction at idle and at higher engine speed.
+2. Choose Next and add P0174. Show why the scanner code is preserved but excluded from the suggested checks. Remove it to compare.
+3. Choose Next and preview the technician report. Switch to Vehicle owner to review the explanation and cautions. Close the preview and choose Finish.
+
+The walkthrough uses six synthetic readings with the regular scan parser and screening logic. It does not connect to a vehicle, prove adapter compatibility or save a case. Use a clean browser profile when presenting to avoid exposing personal information elsewhere in the app.
 
 ## V19.11 • Workshop identity checks
 

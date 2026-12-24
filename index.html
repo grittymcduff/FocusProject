@@ -55,6 +55,12 @@ main[hidden],main [hidden]{display:none!important}
 #guide::backdrop{background:#020912cc}
 #guide [hidden]{display:none!important}
 #guide button{min-height:43px}
+#shopDemoStart{background:#135776;border-color:#60cbef;margin-top:6px}
+#shopDemo .trend canvas,#shopDemo .trend input,#shopDemo select{position:static;display:block;width:100%;max-width:100%;min-height:38px}
+#shopDemo .trend canvas{height:auto}
+#shopDemo .trend p{white-space:pre-line}
+#shopDemo .demoFlag{color:#ffcf83;font-size:14px}
+#shopDemo{overflow-wrap:anywhere}
 #guide :focus-visible,#howTo:focus-visible{outline:3px solid #faca72;outline-offset:2px}
 .guideTop,.guideNav,#guideTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
 .guideTop{position:sticky;top:0;background:#182634;border-bottom:1px solid #344858;padding:10px 16px;z-index:5}
@@ -298,7 +304,7 @@ body:has(>#garage.garagePage[open])>:is(main,#wb,#v3,#issueLibrary,#liveOBD,#ser
 #stage>#partLocator #wireMap{flex:1;min-height:0}
 #stage .wireViews{max-width:365px}
 @media(max-height:600px){#locatorDock{position:static}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v19.11 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v19.12 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -4118,8 +4124,7 @@ function installScanReport(car,initial,saveNote,el,button){
  };
  $('scanDemo').onclick=()=>{
   $('scanClear').onclick();
-  load(parseCSV(['Engine RPM,STFT (%),LTFT (%),Coolant Temp (C),Vehicle Speed (km/h),Fuel Control Status,Data source',
-   ...[780,810,820,1800,2000,2100].map(n=>[n,n<1000?16:-1,5,91,0,'Closed loop','SYNTHETIC DEMO'].join(','))].join('\n')),true);
+  load(workshopSample(),true);
  };
  if(initial)report();
 }
@@ -5742,7 +5747,7 @@ function editorProblem(){
 function editorStorageEvent(key){
  return key===null||!!activeCar&&(key===garagePrefix+activeCar.id||key===removedPrefix+activeCar.id);
 }
-function refreshVehicleTitle(){$('activeVehicle').textContent=(missingGarage?'Garage link unavailable · ':'')+(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v19.11';}
+function refreshVehicleTitle(){$('activeVehicle').textContent=(missingGarage?'Garage link unavailable · ':'')+(activeCar?'My garage · '+(activeCar.alias||activeCar.id.slice(0,6))+' · ':'')+vehicleLabel()+' • v19.12';}
 refreshVehicleTitle();
 const vehicleActivity={wb:false,logs:false,live:false,recording:false};
 selection.onchange=()=>{let next=selection.value;if(next===variant)return;if(vehicleActivity.live){alert('Disconnect the adapter or stop the live demo before switching vehicles.');selection.value=variant;return}if((vehicleActivity.wb||vehicleActivity.logs||vehicleActivity.recording)&&!confirm('Switch vehicle? Export live recordings and retain original CSV files first. In-memory logs will be unloaded; saved cases are retained.')){selection.value=variant;return}let url=new URL(location.href);url.searchParams.delete('garage');url.searchParams.set('vehicle',next);if(scope==='cool'&&variant==='rx'&&next==='rs')url.searchParams.set('view','cooling');location.href=url.href};
@@ -6585,6 +6590,8 @@ installIssueLibrary();
 installServiceHistory();
 
 // Install last so opening help never triggers a workspace's navigation handlers.
+function workshopSample(){return parseCSV(['Engine RPM,STFT (%),LTFT (%),Coolant Temp (C),Vehicle Speed (km/h),Fuel Control Status,Data source',
+   ...[780,810,820,1800,2000,2100].map(n=>[n,n<1000?16:-1,5,91,0,'Closed loop','SYNTHETIC DEMO'].join(','))].join('\n'))}
 function installGuide(){
  const launch=document.createElement('button');
  launch.id='howTo';launch.textContent='How to use · Demo';launch.setAttribute('aria-haspopup','dialog');
@@ -6600,11 +6607,19 @@ function installGuide(){
     <h2>Explore your vehicle in five steps</h2>
     <p>Open the hood, take the engine apart on screen and trace a symptom to a part. No scanner required. Your current view returns when you leave the demo.</p>
     <button id="guideStart">Start guided demo →</button>
+    <button id="shopDemoStart">Workshop demo · Focus RS</button>
    </div>
    <h3>What would you like to do?</h3>
    <div id="guideTopics"></div>
    <p class="guideNote">Models and motion are illustrative. Confirm fitment and use current manufacturer service information. Work only while safely parked.</p>
   </div>
+  <section id="shopDemo" hidden aria-labelledby="shopDemoTitle">
+   <strong class="demoFlag">SIMULATION · No adapter or vehicle data</strong>
+   <p id="shopVehicle"></p>
+   <h2 tabindex="-1" id="shopDemoTitle"></h2>
+   <div id="shopContent"></div>
+   <div class="guideNav"><button id="shopExit">Guide index</button><button id="shopBack">Back</button><button id="shopNext">Next →</button></div>
+  </section>
   <div id="guideTour" hidden>
    <div aria-live="polite" aria-atomic="true"><small id="guideCount"></small><h2 id="guideStep"></h2><p id="guidePrompt"></p></div>
    <div id="guideScene"></div>
@@ -6717,7 +6732,48 @@ function installGuide(){
  $('guideNext').onclick=()=>index===pages.length-1?dialog.close():step(index+1);
  $('guidePrev').onclick=()=>step(index-1);
  $('guideClose').onclick=()=>dialog.close();
- dialog.onclose=()=>{restore();launch.focus({preventScroll:true})};
+ let page=0,conflict=false;
+ function endWorkshop(){
+  $('shopDemo').hidden=true;$('shopContent').replaceChildren();
+  if(!snapshot)$('guideHome').hidden=false;
+ }
+ function workshopPage(n){
+  page=n;
+  const profile=VEHICLES.rs,scan=readScan(workshopSample(),'rs');
+  const result=explainScan(conflict?'P0171 P0174':'P0171','',scan,profile);
+  const make=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node};
+  const content=$('shopContent'),heading=$('shopDemoTitle');
+  $('guideHome').hidden=true;$('shopDemo').hidden=false;
+  $('shopVehicle').textContent=vehicleLabel(profile)+' · Practice case only';
+  heading.textContent=(n+1)+' / 3 · '+['Review the scan','Check the evidence','Explain the findings'][n];
+  content.replaceChildren();
+  if(n===0){
+   content.append(make('p','A driver reports a warning light. This fictional scan contains P0171 and six synthetic samples. Move the slider to compare fuel correction at idle and higher engine speed.'));
+   const chart=scanTrend(scan.rows,make),channel=chart.querySelector('select');
+   channel.id='shopChannel';channel.value='st';channel.onchange();
+   content.append(chart,make('p','The simulation runs in this guide. It does not change your vehicle selection, saved cases or diagnostic drafts.'));
+  }else if(n===1){
+   const toggle=make('button',conflict?'Remove P0174':'Add conflicting code P0174');
+   toggle.id='shopConflict';toggle.onclick=()=>{conflict=!conflict;workshopPage(1);$('shopConflict').focus()};
+   content.append(toggle);
+   for(const line of result.lines.filter(line=>/^(P017[14] ·|Combined correction|Extra fuel|First suggested|P0171 .*—)/.test(line))){
+    const p=make('p',line);if(line.startsWith('P0174'))p.className='demoFlag';content.append(p);
+   }
+   content.append(make('p','P0174 refers to bank 2. Try adding it to see how the selected profile limits suggested checks. The values here are examples, not Ford service limits.'));
+  }else{
+   const owner='In this example the computer adds more fuel at idle. Extra air entering the engine is one possible cause. Ask what testing would confirm the cause before approving a repair.';
+   const print=make('button','Preview technician and owner reports');
+   print.id='shopReport';print.onclick=()=>technicianReport(vehicleLabel(profile),result.lines.join('\n'),{demo:true,owner});
+   content.append(make('p',owner),make('p','Switch the report audience in the preview. Both versions retain the supporting details and simulation warning.'),print);
+  }
+  $('shopBack').disabled=n===0;$('shopNext').textContent=n===2?'Finish':'Next →';
+  dialog.scrollTop=0;heading.focus({preventScroll:true});
+ }
+ $('shopDemoStart').onclick=()=>{conflict=false;workshopPage(0)};
+ $('shopBack').onclick=()=>workshopPage(Math.max(0,page-1));
+ $('shopExit').onclick=()=>{endWorkshop();$('shopDemoStart').focus()};
+ $('shopNext').onclick=()=>page===2?$('shopExit').click():workshopPage(page+1);
+ dialog.onclose=()=>{endWorkshop();restore();launch.focus({preventScroll:true})};
  launch.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
 }
 installGuide();
@@ -6999,6 +7055,7 @@ const explorerHighlights={
   ["Use the workshop on the go","Use Model, Parts, Details and Controls on small screens. The guided demo restores your view when you leave. The cached app can reopen offline after installation. VIN decoding and external references need internet access."]
  ],
  "releases":[
+  ["19.12","Interactive workshop demo","Open How to use and choose Workshop demo to inspect a synthetic Focus RS scan, challenge a code and preview both reports."],
   ["19.11","Protect workshop records","Maintenance and case editors pause saving when a garage vehicle changes or disappears. Invalid garage links stay separate from shared records."],
   ["19.10","Configuration-specific checkpoints","Separate saved readings by powertrain and catalog profile. Stale garage tabs pause diagnostic saves after a vehicle changes."],
   ["19.9","Work order evidence","Attach saved reports and observations to a work order. Review the source before saving. Simulations stay separate."],
@@ -7083,7 +7140,7 @@ function installHighlights(){
  $('howTo').before(launch);
  const dialog=document.createElement('dialog');
  dialog.id='highlights';dialog.setAttribute('aria-labelledby','highlightsTitle');
- dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V19.11</strong><button autofocus id="highlightsClose">Close</button></div>
+ dialog.innerHTML=`<div class="guideTop"><strong id="highlightsTitle">What’s new · V19.12</strong><button autofocus id="highlightsClose">Close</button></div>
  <div class="guideBody">
   <section class="guideIntro"><small>MECHANICAL EXPLORER</small><h2>See the engine in motion</h2>
   <p>Use the button beside Sensor labels to stop or restart the engine. For a closer look, open Graphics & motion and move the crank angle slider.</p>

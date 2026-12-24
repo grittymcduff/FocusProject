@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.12 adds a guide-only Focus RS practice scan with interactive evidence, conflicting code and printable reports. Next test workshop navigation and source visibility across mobile screens and improve the transition from a real scan to component evidence.
+
 V19.11 guards case and maintenance writes against removed or reconfigured garage vehicles. Missing links use separate editor storage. Next prioritize an accessible dealership walkthrough with unmistakable simulation and source labels.
 
 V19.10 separates diagnostic checkpoints by saved vehicle, profile and powertrain. Stale Garage writes and mismatched evidence attachments are guarded. Next audit configuration changes in standalone service and case editors and improve the dealership walkthrough.
