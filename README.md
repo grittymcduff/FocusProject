@@ -1,10 +1,16 @@
-# Multi-Vehicle Mechanical Explorer v19.7
+# Multi-Vehicle Mechanical Explorer v19.8
+
+## V19.8 • Recover a technician note
+
+Check the status beneath the journal text after typing. Reopen the saved vehicle on the same browser and expand Recover draft to review, resume or discard a note. Multiple drafts can coexist. Review the selected order and its current progress before saving a recovered update.
+
+Drafts are local and visible to anyone using the same browser profile. They stay outside journal exports, garage backups and service totals until saved. Clearing the text deletes its active draft. Storage failures or clearing browser data can prevent recovery. Simultaneous writes are not transactional.
 
 ## V19.7 • Vehicle work orders
 
 Open a saved vehicle in My garage. Enter the concern in Vehicle journal, expand Work orders and select Save work order update. Save note still creates a standalone journal entry. To continue later, use the work order count on the vehicle overview, check the selected order, enter the new findings and choose a progress status. Each save adds a dated journal entry. Printing includes the selected order’s saved updates in chronological order.
 
-Work orders use local browser storage and are included in garage backups. Save before leaving and back up before clearing browser data. Draft text is temporary. An already changed order blocks stale updates, but simultaneous writers are not transactionally synchronized. These manual notes do not establish authorization, payment or verified repair. Use a separate disposable garage for demonstrations.
+Work orders use local browser storage and are included in garage backups. Save before leaving and back up before clearing browser data. An already changed order blocks stale updates, but simultaneous writers are not transactionally synchronized. These manual notes do not establish authorization, payment or verified repair. Use a separate disposable garage for demonstrations.
 
 ## V19.6 • Dealership walkthrough
 

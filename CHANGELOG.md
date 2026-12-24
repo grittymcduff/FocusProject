@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.8 • Recover journal and work order drafts
+
+Resume unsaved notes on the same browser. Separate drafts are available for review after reopening a vehicle.
+
 ## V19.7 • Vehicle work orders
 
 Group journal updates by order, track progress and print the saved history for a technician or owner.
