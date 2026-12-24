@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.18 adds XML profile and garage safeguards plus CSV and XML VIN conflict checks and masked confirmation. Next check nested scanner metadata and document supported report formats. No stored VIN or automatic VIN match.
+
 V19.17 applies Explorer identity and sample integrity checks to CSV fault reports across garage vehicles. Next review explicit vehicle identity fields in XML reports. Untagged imports still rely on user confirmation.
 
 V19.16 separates cooling placement from wireframe visibility and checks the competition return and supply joins. Next review unverified XC60 access lid versus coolant hose representation. Avoid inferring a reservoir from the service opening.

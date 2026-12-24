@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.18 • Check the vehicle before importing
+
+XML reports now check Explorer garage and profile tags. CSV and XML imports flag conflicting VINs and show a VIN ending for manual comparison when available.
+
 ## V19.17 • Scanner report safeguards
 
 Fault-code CSV imports check Explorer vehicle tags and sample counts and order when present. Rejected files leave existing codes and module labels intact.

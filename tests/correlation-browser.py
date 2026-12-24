@@ -6,7 +6,8 @@ with sync_playwright() as w:
  p.set_default_timeout(15000)
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.on('dialog',lambda d:d.accept())
+ prompts=[]
+ p.on('dialog',lambda d:(prompts.append(d.message),d.accept()))
  url=os.getenv('EXPLORER_URL','http://127.0.0.1:8478/')
  p.goto(url+'?vehicle=escape20-awd')
  p.click('#garageLaunch')
@@ -52,6 +53,19 @@ with sync_playwright() as w:
   p.get_by_text(warning,exact=False).wait_for()
   assert p.input_value('#scanCodes')=='P0087'
   assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
+ count=len(prompts)
+ for name,body,warning in [
+  ('profile.xml','<report SelectedVehicleProfile="rs"><DTC>P0301</DTC></report>','different vehicle profile'),
+  ('garage.xml','<report xmlns:x="urn:test"><DTC>P0301</DTC><x:garage_vehicle_id>other</x:garage_vehicle_id></report>','different garage entry'),
+  ('vin.xml','<report vin="ABC"><DTC>P0301</DTC><VIN>DEF</VIN></report>','Conflicting VIN fields.'),
+  ('vin.csv','VIN,DTC\nABC,P0301\nDEF,P0302','Conflicting VIN fields.')]:
+  upload(name,body)
+  p.get_by_text(warning,exact=False).wait_for()
+  assert len(prompts)==count and p.input_value('#scanCodes')=='P0087'
+  assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
+ upload('single.xml','<report selectedVehicleProfile="escape20-awd" vin="1ABCDEFGH12345678"><fault code="P0087" module="PCM" status="Stored"/></report>')
+ p.get_by_text('Report codes imported locally.',exact=False).wait_for()
+ assert 'ending 345678' in prompts[-1] and '1ABCDEFGH' not in prompts[-1]
  upload('demo.csv','Data_Source,DTC\nSynthetic,P0301')
  p.get_by_text('Simulation report excluded',exact=False).wait_for()
  assert p.input_value('#scanCodes')=='P0087'

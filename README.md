@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.17
+# Multi-Vehicle Mechanical Explorer v19.18
+
+## V19.18 • Scanner identity review
+
+XML leaf elements and attributes matching SelectedVehicleProfile or GarageVehicleID must agree with the open entry. CSV and XML check explicit VIN, VehicleVIN and VehicleIdentificationNumber fields for conflicting nonempty values. The confirmation shows only the last six characters of a VIN in standard format. Compare the full original report with the vehicle. Garage descriptions do not authenticate VINs. Proprietary or missing fields may go undetected.
 
 ## V19.17 • Fault-code CSV checks
 
