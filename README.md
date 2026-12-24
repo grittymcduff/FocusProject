@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.10
+# Multi-Vehicle Mechanical Explorer v19.11
+
+## V19.11 • Workshop identity checks
+
+When a saved garage vehicle changes profile, powertrain or name, or becomes unavailable, its open case and maintenance editors pause writes. A nickname change alone is allowed. Copy maintenance draft text and export unsaved cases before leaving. Case recovery copies depend on local storage availability.
+
+Opening an unavailable garage link keeps these editors separate from shared catalog records. Open My garage and select the intended vehicle or explicitly return to shared catalog records. Verify the vehicle again before entering readings. These browser-side checks cannot synchronize simultaneous writers across devices.
 
 ## V19.10 • Changing vehicle configuration
 

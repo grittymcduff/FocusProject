@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.11 • Protect workshop records
+
+Maintenance and case editors pause saving when a garage vehicle changes or disappears. Invalid garage links stay separate from shared records.
+
 ## V19.10 • Configuration-specific checkpoints
 
 Separate saved readings by powertrain and catalog profile. Stale garage tabs pause diagnostic saves after a vehicle changes.

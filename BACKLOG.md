@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.11 guards case and maintenance writes against removed or reconfigured garage vehicles. Missing links use separate editor storage. Next prioritize an accessible dealership walkthrough with unmistakable simulation and source labels.
+
 V19.10 separates diagnostic checkpoints by saved vehicle, profile and powertrain. Stale Garage writes and mismatched evidence attachments are guarded. Next audit configuration changes in standalone service and case editors and improve the dealership walkthrough.
 
 V19.9 links a saved journal snapshot to each work order update. Next review stale configuration handling on recovered notes and reports, then make the dealership walkthrough easier to find.
