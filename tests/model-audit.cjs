@@ -7,6 +7,14 @@ for(const id of Object.keys(VEHICLES)){
  variant=id;build();buildEngineDetail();buildPresentation();
  const report=modelAudit();
  reports[id]=report;
+ if(vehicleProfile().family==='escape'&&vehicleProfile().hybrid){
+  const cap=parts.find(p=>p.name==='High temperature coolant cap');
+  const z=cap.p[2];cap.p[2]=-1;
+  const bad=modelAudit().checks.filter(c=>!c.ok);
+  assert(bad.some(c=>c.name.startsWith('High temperature cap C')));
+  assert(bad.some(c=>c.name.startsWith('Coolant cap centers')));
+  cap.p[2]=z;
+ }
  const radiator=parts.find(p=>p.name==='Radiator core');
  radiator.p[2]*=-1;
  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Radiator on')),id+' missed reversed cooling');

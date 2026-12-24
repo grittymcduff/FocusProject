@@ -1,5 +1,13 @@
 # Vehicle accuracy audit
 
+## V19.15 • Coolant reservoir review
+
+The [2021 Escape manual, printed p. 337](https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339) shows low-temperature cap B behind high-temperature cap C in the front view. Previously C was behind B and outside the modeled shell footprint. Corrected both caps and adjusted the shared illustrative tank envelope for HEV FWD, HEV AWD and PHEV FWD. Dimensions, internal separation and hose ports are unresolved. The paired technical shell follows the bay shell.
+
+The [Trax manual, printed pp. 243–244](https://www.carmanualsonline.info/chevrolet-trax-2017-1-g-owners-manual/25) lists both the engine coolant surge tank and pressure cap at item 5. Added the reference to the shell and aligned technical representation. This does not verify the mesh dimensions.
+
+The neutral model check compares cap centers with the horizontal bounding rectangle of the associated tank and checks that they are above its center. It covers the road RS, six Escapes, 2020 F-150, Trax and two Rogues. This internal check cannot prove surface contact, fit or plumbing. The historical F-150 radiator pressure cap and the Volvo coolant access lid are not treated as reservoir caps.
+
 ## V19.14 • Engine compartment references
 
 Reviewed Volvo US 2024 XC60 and XC60 Recharge Refilling engine oil and Fuse box in the engine compartment illustrations. Both pairs use the same respective images. Seen from in front of the car, the filler is on the viewer’s left (vehicle right) and the fuse housing on the viewer’s right (vehicle left). Both model layouts already match this side check. Six model elements now expose those links, counting the fuse cover and housing separately. See the exact source URLs in COMPONENT_AUDIT.csv. The fuse box image does not identify a battery location.

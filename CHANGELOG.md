@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.15 • Coolant cap placement
+
+Corrected the Escape hybrid cap layout, added reservoir footprint checks and linked the Trax surge tank to Chevrolet callout 5.
+
 ## V19.14 • Diagram links across views
 
 See Volvo oil filler and fuse box locations. Aligned technical parts now show their shared bay landmarks where a diagram is available.

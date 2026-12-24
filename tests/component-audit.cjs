@@ -46,7 +46,7 @@ for(const id of Object.keys(VEHICLES)){
   assert(Math.abs(height('Front')-height('Rear'))<.10,'Handle slope across doors');
  }
  assert.equal(photos,id==='rs'?15:0,id+' photos');
- const shared=id==='rs'?2:profile.family==='rogue'?2:['escape','trax'].includes(profile.family)?1:0;
+ const shared=id==='rs'?2:profile.family==='rogue'?2:profile.family==='trax'?3:profile.family==='escape'?1:0;
  assert.equal(diagrams,shared+(profile.family==='xc60'?3:0)+fordLandmarks(profile).length+servicePoints(profile).filter(Boolean).length+(profile.family==='rogue'?roguePoints().length:0),id+' diagram links');
 }
 `)(record,assert);

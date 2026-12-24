@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.14
+# Multi-Vehicle Mechanical Explorer v19.15
+
+## V19.15 • Coolant landmarks
+
+The 2021 Escape hybrid layouts show cap C ahead of cap B as viewed from the bumper. Chevrolet Trax item 5 now links to both the pressure cap and the tank. The model does not establish which coolant to use or where to fill it. Verify the exact vehicle manual before service. Never open a hot cooling system.
 
 ## V19.14 • Shared diagram landmarks
 

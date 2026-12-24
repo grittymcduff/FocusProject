@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.15 corrects cap order in all three 2021 Escape hybrid configurations and adds a neutral-pose cap footprint check. Next audit coolant hose endpoints and flag unmodeled interfaces without assuming port positions.
+
 V19.14 checked the two 2024 XC60 oil and fuse illustrations and exposed aligned bay landmarks on technical parts. Next audit coolant reservoir versus cap distinctions across the Ford and Chevrolet views. Preserve unverified routing flags.
 
 V19.13 shows component evidence within finding groups and the 3D diagnostic picker. Next prioritize comparing the most frequently linked unverified components against exact manufacturer figures and installed photos. Do not infer position from a diagnostic association.
