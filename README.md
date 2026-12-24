@@ -1,4 +1,13 @@
-# Multi-Vehicle Mechanical Explorer v19.5
+# Multi-Vehicle Mechanical Explorer v19.6
+
+## V19.6 • Dealership walkthrough
+
+1. Select the road Focus RS in a disposable browser profile. Open Diagnose and choose Try sample CSV. Point out the simulation label and six synthetic readings.
+2. Open Technician report. Verify the vehicle, review the source and inspect the supporting evidence. The preparation time is separate from the recording date. Garage identifiers distinguish saved entries and do not confirm a VIN.
+3. Switch Report audience to Vehicle owner. The summary keeps the technical findings and warnings below it. Add a question in the preview, then use Print / save PDF. Preview notes are temporary and the audience selector only changes the print document. Review all included identifiers and notes before sharing.
+4. Close the preview and clear the sample. For an EV raw chart, select a channel and sample, then choose Print selected reading. The reading alone cannot establish battery health.
+
+The walkthrough demonstrates software behavior. Physical scanner compatibility and diagnostic performance require separate validation.
 
 ## V19.5 • Screening practice files
 

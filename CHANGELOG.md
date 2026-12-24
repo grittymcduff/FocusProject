@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.6 • Owner and technician reports
+
+Change the report audience in the print preview. Owner summaries retain supporting details and cautions. Print individual raw chart readings.
+
 ## V19.5 • Simulation source checks
 
 Marked practice code reports leave vehicle codes unchanged. Raw charts identify simulated readings and exclude them from vehicle totals.
