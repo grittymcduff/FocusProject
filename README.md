@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.20
+# Multi-Vehicle Mechanical Explorer v19.21
+
+## V19.21 • Shared fault statuses
+
+Use one code and one status per CSV row or XML fault record. Multiple codes sharing a nonempty status or conflicting status fields prompt review. Affected codes remain visible but cannot drive ranked checks. A historical code repeated with only unknown status also stays on hold. Symptoms and separate readings are assessed independently.
 
 ## V19.20 • Module context
 

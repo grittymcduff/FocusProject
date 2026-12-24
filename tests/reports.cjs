@@ -60,6 +60,9 @@ new Function('assert',[
  assert.deepEqual(triage(['History','Active']).ranked,['misfire']);
  assert.match(triage(['Pending']).lines.join(' '),/Verify recurrence/);
  assert.match(triage(['Permanent']).lines.join(' '),/repair history/);
+ assert.deepEqual(triage(['History','unknown']).ranked,[]);
+ assert.deepEqual(triage(['ambiguous']).ranked,[]);
+ assert.deepEqual(triage(['ambiguous'],'lean').ranked,['lean']);
  assert.deepEqual(triage(['Stored']).ranked,['misfire']);
  const manual={id:'rs',cylinders:4,transmission:'6-speed manual',turbo:true};
  for(const code of ['P0174','P0175','P0430','P0305','P0312','P0700']){

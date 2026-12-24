@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.21 holds shared and conflicting fault statuses out of rankings across garage vehicles. Next verify status warnings throughout saved work orders and customer handoffs.
+
 V19.20 keeps module context within XML branches and distinguishes fault status from module status. Next review reports with multiple codes sharing a record and ambiguous status labels.
 
 V19.19 checks wrapped XML identity and source labels and adds report format help. Next review module and status inheritance in nested fault records without guessing across sibling modules.

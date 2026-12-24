@@ -34,6 +34,17 @@ with sync_playwright() as w:
  assert 'TCM · Status History' in p.inner_text('#scanResult')
  assert 'Mixed status labels' in p.inner_text('#scanResult')
  assert 'Mixed status labels' in p.inner_text('#scannerLabels')
+ for filename,body,codes in [
+  ('shared.csv','Module,DTC,Status\nPCM,P0301 P0171,History','P0301 P0171'),
+  ('conflict.xml','<report><fault code="P0302" status="History"><Status>Active</Status></fault></report>','P0302'),
+  ('columns.csv','DTC,Code,Status\nP0303,P0171,Active','P0303 P0171'),
+  ('shared.xml','<report><fault status="Stored"><Code>P0304</Code><Code>P0171</Code></fault></report>','P0304 P0171')]:
+  upload(filename,body)
+  p.wait_for_function("codes=>document.getElementById('scanCodes').value===codes",arg=codes)
+  p.click('#scanExplain')
+  assert p.inner_text('#scannerLabels').count('Shared or conflicting status')==len(codes.split())
+  if filename=="conflict.xml": assert "ambiguous (History / Active)" in p.inner_text("#scannerLabels")
+  assert not p.locator('#scanResult').get_by_text('Highlight related parts in 3D').count()
  upload('old.csv','Module,Code,Status\nPCM,P0301,History')
  p.wait_for_function("document.getElementById('scanCodes').value==='P0301'")
  p.click('#scanExplain')

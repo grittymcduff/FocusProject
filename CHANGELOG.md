@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.21 • Review ambiguous fault labels
+
+Shared or conflicting scanner statuses pause code-based ranking. Check each fault in the original report. Independent symptoms still contribute to screening.
+
 ## V19.20 • Module-aware XML fault review
 
 Faults can inherit the nearest named module. Status stays with the fault record, so module health labels cannot mark a fault inactive.
