@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.22
+# Multi-Vehicle Mechanical Explorer v19.23
+
+## V19.23 • Service code handoffs
+
+In My Garage, enter service codes or import a supported report. Choose Service code report for a technician or owner copy. Saved vehicles can attach the code report to a work order. EV observations remain separate. Generic reference journal saves also preserve imported labels and status warnings. This does not establish module compatibility or provide a live connection.
 
 ## V19.22 • Scanner status on handoffs
 

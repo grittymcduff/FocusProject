@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.23 separates EV service code reports from observations and retains generic scanner labels in journal attachments. Next check imported evidence after manual edits and resume across workflows.
+
 V19.22 carries scanner status holds through new journal reports, work order attachments and both print audiences. Next check direct service-reference handoffs for vehicles without a gasoline scan panel.
 
 V19.21 holds shared and conflicting fault statuses out of rankings across garage vehicles. Next verify status warnings throughout saved work orders and customer handoffs.

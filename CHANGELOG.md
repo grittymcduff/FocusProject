@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.23 • Service code handoffs
+
+EV service codes have their own report and work order attachment. Generic reference saves now retain imported module labels and scanner cautions.
+
 ## V19.22 • Fault cautions on handoffs
 
 New scan reports and work orders flag codes excluded from ranking at the top of owner and technician printouts. The caution stays with the original evidence.
