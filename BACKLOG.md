@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.26 protects raw chart selection and provenance on failed replacement. Added rejection tests for both comparison slots. Next validate watched file changes and interrupted reads.
+
 V19.25 validates replacement readings before clearing results and protects full checkpoints from summary fallback. Next audit raw trend uploads and comparisons for equivalent safeguards.
 
 V19.24 keeps scanner status holds on retained codes during manual edits and labels added codes separately. Next review recording replacement failures and checkpoint recovery with large CSV files.

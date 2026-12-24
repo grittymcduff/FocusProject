@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.25
+# Multi-Vehicle Mechanical Explorer v19.26
+
+## V19.26 • Raw recording recovery
+
+A rejected raw CSV leaves the previous trend and selected reading available for review. Print and journal actions still refer to that recording. Clear recording removes the chart and warning. A rejected comparison file leaves both logs in place and requires renewed comparison confirmation.
 
 ## V19.25 • Recording replacements
 

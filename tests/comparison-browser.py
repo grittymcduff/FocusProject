@@ -23,6 +23,13 @@ with sync_playwright() as w:
     assert 'Confirm that' in review.inner_text()
     p.check('#compareConfirmed')
     assert '0.0 percentage points' in review.inner_text()
+    for slot in 'AB':
+        p.set_input_files('#v3File'+slot,dict(name='other.csv',mimeType='text/csv',buffer=b'RPM,Selected vehicle profile\n900,ariya'))
+        p.get_by_text('Previous logs remain unchanged.',exact=False).wait_for()
+        assert not p.is_checked('#compareConfirmed')
+        p.check('#compareConfirmed')
+        assert '0.0 percentage points' in review.inner_text()
+        p.evaluate("document.getElementById('v3LogMsg').textContent=''")
     p.uncheck('#v3Warm')
     assert not p.is_checked('#compareConfirmed')
     p.check('#compareConfirmed')

@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.26 • Keep raw trends on failed imports
+
+A rejected recording leaves the previous chart, selected sample and source warning in place. Clear recording dismisses both the chart and import warning.
+
 ## V19.25 • Recording replacement safeguards
 
 Rejected files keep the current readings and report. If a new recording cannot fit, the previous full checkpoint survives and the app warns you to export the new results.

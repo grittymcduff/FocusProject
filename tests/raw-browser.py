@@ -13,7 +13,7 @@ with sync_playwright() as w:
     assert not p.is_visible('#scanDemo')
     def upload(csv,expected):
         p.set_input_files('#rawCSV',dict(name='sample.csv',mimeType='text/csv',buffer=csv.encode()))
-        p.wait_for_function("v=>document.getElementById('rawTrends').textContent.includes(v)",arg=expected)
+        p.wait_for_function("v=>['rawTrends','rawImportStatus'].some(id=>document.getElementById(id).textContent.includes(v))",arg=expected)
     upload('Data source,Charge (%),Power (kW)\nDemo,62,0.0002\nDemo,61,\nDemo,60,-8','3 samples')
     assert 'Simulation · Excluded' in p.inner_text('#rawTrends')
     p.select_option('#trendChannel',label='Power (kW)')
@@ -28,7 +28,10 @@ with sync_playwright() as w:
     p.get_by_text('Save selected reading to journal',exact=True).click()
     assert 'Power (kW) · -8' in p.text_content('#garageRecords')
     upload('Garage vehicle ID,Power\nother,10','another garage')
-    assert not p.is_visible('.trend')
+    assert 'previous recording' in p.inner_text('#rawImportStatus')
+    assert 'Power (kW) · -8' in p.inner_text('.trend')
+    assert 'Simulation · Excluded' in p.inner_text('#rawTrends')
+    assert not p.input_value('#rawCSV')
     upload('Data source,Power\nDemo,3\nReal,4','Separate different')
     upload('Source,Power\nsample,10','Simulation · Excluded')
     upload('Origin,Data source,Power\nDemo,PCM,10','Duplicate data source')
@@ -37,7 +40,9 @@ with sync_playwright() as w:
     upload('"Charge, estimate";Power\n10;1\n;\n12;2','3 samples')
     p.locator('.trend input').press('ArrowRight')
     assert 'Missing' in p.inner_text('.trend')
+    assert p.is_hidden('#rawImportStatus')
+    upload('Power,Power\n1,2','unique')
     p.locator('#garage').get_by_text('Clear recording',exact=True).click()
-    assert not p.inner_text('#rawTrends') and not errors,errors
+    assert p.is_hidden('#rawImportStatus') and not p.inner_text('#rawTrends') and not errors,errors
     b.close()
     print('EV CSV chart, missing data, journal, source checks and clear passed')
