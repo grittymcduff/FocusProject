@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.21
+# Multi-Vehicle Mechanical Explorer v19.22
+
+## V19.22 • Scanner status on handoffs
+
+Owner and technician previews and printouts list codes held out of ranking due to scanner status. New journal reports retain this list and copy it into attached work order updates. Order printouts combine cautions from all updates as historical evidence. Check current status independently. Older records remain unchanged and may show cautions only in the report body.
 
 ## V19.21 • Shared fault statuses
 

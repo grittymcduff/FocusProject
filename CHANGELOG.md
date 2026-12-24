@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.22 • Fault cautions on handoffs
+
+New scan reports and work orders flag codes excluded from ranking at the top of owner and technician printouts. The caution stays with the original evidence.
+
 ## V19.21 • Review ambiguous fault labels
 
 Shared or conflicting scanner statuses pause code-based ranking. Check each fault in the original report. Independent symptoms still contribute to screening.

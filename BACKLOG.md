@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.22 carries scanner status holds through new journal reports, work order attachments and both print audiences. Next check direct service-reference handoffs for vehicles without a gasoline scan panel.
+
 V19.21 holds shared and conflicting fault statuses out of rankings across garage vehicles. Next verify status warnings throughout saved work orders and customer handoffs.
 
 V19.20 keeps module context within XML branches and distinguishes fault status from module status. Next review reports with multiple codes sharing a record and ambiguous status labels.
