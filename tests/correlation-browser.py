@@ -43,6 +43,14 @@ with sync_playwright() as w:
  assert '$320.00' in result.inner_text()
  assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
  assert 'History' not in p.inner_text('#scannerLabels')
+ upload('demo.csv','Data_Source,DTC\nSynthetic,P0301')
+ p.get_by_text('Simulation report excluded',exact=False).wait_for()
+ assert p.input_value('#scanCodes')=='P0087'
+ upload('mixed.csv','Source,DTC\nPCM,P0301\nDemo,P0303')
+ p.get_by_text('Separate different data sources',exact=False).wait_for()
+ upload('demo.xml','<report origin="sample"><fault code="P0302"/></report>')
+ p.get_by_text('Simulation report excluded',exact=False).wait_for()
+ assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
  upload('bad.xml','<report><DTC>P0300')
  p.get_by_text('Malformed XML',exact=False).wait_for()
  assert p.input_value('#scanCodes')=='P0087'

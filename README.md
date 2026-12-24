@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.4
+# Multi-Vehicle Mechanical Explorer v19.5
+
+## V19.5 • Screening practice files
+
+Code-only CSV and XML imports reject recognized simulation labels before replacing vehicle codes. Raw recording charts can show practice readings. Explicitly saved simulated readings remain labeled and excluded from vehicle totals.
+
+Source fields include Data source, DataSource, Recording source, Report source, Source and Origin. CSV files containing several source columns or different source values require separate exports. XML checks attributes and leaf elements. Detection depends on English labels such as demo, simulated, synthetic or sample. It cannot authenticate an unmarked file or determine whether a scanner was physically connected. Keep the original export and verify its vehicle, module and recording date.
 
 ## V19.4 • Reading scanner status
 

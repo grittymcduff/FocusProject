@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.5 • Simulation source checks
+
+Marked practice code reports leave vehicle codes unchanged. Raw charts identify simulated readings and exclude them from vehicle totals.
+
 ## V19.4 • Scanner fault status
 
 History-only codes remain in scan reports without driving ranked checks or parts highlights. Review mixed and pending labels by module.

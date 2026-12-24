@@ -15,6 +15,7 @@ new Function('assert',[
  assert.equal(scan.origin,'csvDemo');
  assert.equal(readScan(parseCSV(csv.replaceAll('SYNTHETIC DEMO','Vehicle PCM')),'rs').origin,'csv');
  assert.throws(()=>readScan({headers:[...log.headers,'Data source'],data:log.data},'rs'),/Duplicate data source/);
+ assert.equal(readScan(parseCSV(csv.replace('Data source','Data_Source').replaceAll('SYNTHETIC DEMO','Sample')),'rs').origin,'csvDemo');
  const cut=readScan(parseCSV(csv+'\\n850,1'),'rs');
  assert.equal(cut.rows.length,6);
  assert.match(cut.warnings[0],/2 of 8 columns/);

@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.5 checks marked simulation sources in code reports and raw EV charts. Added CSV and XML rejection tests and source alias coverage. Next prioritize technician and owner handoffs with vehicle identity, missing evidence and a reproducible demonstration.
+
 V19.4 stores structured status labels on new code imports. History-only codes remain searchable without triggering scan ranking or part highlights. Next check provenance in code-only and raw EV imports. Verify scanner-specific vocabularies before extending mappings.
 
 V19.3 isolates built-in, adapter-demo and marked simulated CSV interpretations from scanner labels, pending imports, code-linked research and quotes. Clearing the simulation leaves the previous checkpoint intact until new input. Next review status-aware triage and synthetic provenance on raw and code-only imports, including EV workflows.
