@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.6
+# Multi-Vehicle Mechanical Explorer v19.7
+
+## V19.7 • Vehicle work orders
+
+Open a saved vehicle in My garage. Enter the concern in Vehicle journal, expand Work orders and select Save work order update. Save note still creates a standalone journal entry. To continue later, use the work order count on the vehicle overview, check the selected order, enter the new findings and choose a progress status. Each save adds a dated journal entry. Printing includes the selected order’s saved updates in chronological order.
+
+Work orders use local browser storage and are included in garage backups. Save before leaving and back up before clearing browser data. Draft text is temporary. An already changed order blocks stale updates, but simultaneous writers are not transactionally synchronized. These manual notes do not establish authorization, payment or verified repair. Use a separate disposable garage for demonstrations.
 
 ## V19.6 • Dealership walkthrough
 

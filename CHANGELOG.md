@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.7 • Vehicle work orders
+
+Group journal updates by order, track progress and print the saved history for a technician or owner.
+
 ## V19.6 • Owner and technician reports
 
 Change the report audience in the print preview. Owner summaries retain supporting details and cautions. Print individual raw chart readings.

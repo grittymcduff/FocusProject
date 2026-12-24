@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.7 adds manual work orders for every saved vehicle, journal-backed revisions, status counts, stale-update checks and printable history. Next prioritize draft recovery for unsaved technician notes and a safe link from completed scan reports to work orders. Preserve simulation boundaries.
+
 V19.6 adds audience selection to scan, generic reference, Ariya observation and raw reading print previews. Next review work order continuity, technician notes and demo labeling on saved comparison reports. Keep print-only notes separate from persistent vehicle records.
 
 V19.5 checks marked simulation sources in code reports and raw EV charts. Added CSV and XML rejection tests and source alias coverage. Next prioritize technician and owner handoffs with vehicle identity, missing evidence and a reproducible demonstration.
