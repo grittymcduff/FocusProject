@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.9 links a saved journal snapshot to each work order update. Next review stale configuration handling on recovered notes and reports, then make the dealership walkthrough easier to find.
+
 V19.8 saves separate local drafts for vehicle journal and work order notes. Next add an explicit path from diagnostic evidence to a work order while keeping simulations separate. Review draft handling when changing vehicle configuration.
 
 V19.7 adds manual work orders for every saved vehicle, journal-backed revisions, status counts, stale-update checks and printable history. Next prioritize draft recovery for unsaved technician notes and a safe link from completed scan reports to work orders. Preserve simulation boundaries.

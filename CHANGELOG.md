@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.9 • Work order evidence
+
+Attach saved reports and observations to a work order. Review the source before saving. Simulations stay separate.
+
 ## V19.8 • Recover journal and work order drafts
 
 Resume unsaved notes on the same browser. Separate drafts are available for review after reopening a vehicle.

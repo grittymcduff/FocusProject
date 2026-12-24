@@ -1,4 +1,12 @@
-# Multi-Vehicle Mechanical Explorer v19.8
+# Multi-Vehicle Mechanical Explorer v19.9
+
+## V19.9 • Attach evidence to a work order
+
+For a saved vehicle, interpret a scan and choose Save report and prepare work order. This immediately saves a journal copy. Select a new or existing order, enter the concern or next step in Vehicle journal, review the attachment and save the update. Only that final action adds it to the order.
+
+You can also select a previously saved journal entry, including an EV observation or raw reading. Each update can include one entry from the same vehicle. It preserves the source entry ID, save time, label and text in the order history and backups. Review private details before printing. Marked simulations and other work orders are excluded. Manually entered text and unmarked files still require verification.
+
+Draft recovery retains the selection when there is accompanying note text. An attachment alone is not a draft. The saved source stays in the journal if you leave before updating the order.
 
 ## V19.8 • Recover a technician note
 
