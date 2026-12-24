@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.13 shows component evidence within finding groups and the 3D diagnostic picker. Next prioritize comparing the most frequently linked unverified components against exact manufacturer figures and installed photos. Do not infer position from a diagnostic association.
+
 V19.12 adds a guide-only Focus RS practice scan with interactive evidence, conflicting code and printable reports. Next test workshop navigation and source visibility across mobile screens and improve the transition from a real scan to component evidence.
 
 V19.11 guards case and maintenance writes against removed or reconfigured garage vehicles. Missing links use separate editor storage. Next prioritize an accessible dealership walkthrough with unmistakable simulation and source labels.

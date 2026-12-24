@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.12
+# Multi-Vehicle Mechanical Explorer v19.13
+
+## V19.13 • Check placement before using the model
+
+After interpreting a scan on the active model, open Explore by finding and expand Placement evidence. The count includes related model elements with a linked diagram landmark or visible photo detail. It does not measure diagnostic certainty or verified fit. For manual codes, the same review is available under Common issues.
+
+In the 3D view expand the named part below the related component picker. Selecting another target updates its diagram, photo and limitations. Schematic-only elements have no confirmed installed location. Consult current service information for the exact vehicle before work.
 
 ## V19.12 • Dealership demo without a scanner
 

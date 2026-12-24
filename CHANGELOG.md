@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.13 • Placement evidence by finding
+
+Review diagram landmarks, photo details and missing references before opening the model or while exploring highlighted parts.
+
 ## V19.12 • Interactive workshop demo
 
 Open How to use and choose Workshop demo to inspect a synthetic Focus RS scan, challenge a code and preview both reports.
