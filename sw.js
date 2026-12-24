@@ -1,4 +1,4 @@
-const CACHE='focus-explorer-v19.23';
+const CACHE='focus-explorer-v19.24';
 const files=['index.html','dashboard.html','dashboard-csv.js','dashboard.webmanifest','dial-180.png','dial-192.png','dial-512.png'];
 const base=new URL('./',self.location.href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files.map(file=>new Request(new URL(file,base),{cache:'reload'})))).then(()=>self.skipWaiting())));

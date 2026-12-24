@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.23
+# Multi-Vehicle Mechanical Explorer v19.24
+
+## V19.24 • Editing imported codes
+
+Adding or reordering codes retains the imported module and status of codes still in the field. Removing a code drops its associated labels. Retyping it later counts as manual entry. Reimport the original report to recover removed labels. A new confirmed import replaces the code set.
 
 ## V19.23 • Service code handoffs
 

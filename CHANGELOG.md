@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.24 • Keep scanner cautions when editing
+
+Adding a manual code keeps the scanner labels for unchanged codes. Removing a code drops its labels. Reports distinguish manual additions from imported evidence.
+
 ## V19.23 • Service code handoffs
 
 EV service codes have their own report and work order attachment. Generic reference saves now retain imported module labels and scanner cautions.
