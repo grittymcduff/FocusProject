@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.16 • Cooling view alignment
+
+Hiding the wireframe keeps cooling parts installed. The competition Focus schematic now joins the long pipes to the rear radiator and engine hoses.
+
 ## V19.15 • Coolant cap placement
 
 Corrected the Escape hybrid cap layout, added reservoir footprint checks and linked the Trax surge tank to Chevrolet callout 5.

@@ -1,5 +1,11 @@
 # Vehicle accuracy audit
 
+## V19.16 • Cooling continuity
+
+Previously both RX pipe centerlines ended below the rear core and apart from the modeled engine hoses. Two swept meshes now meet the corresponding hose ends and reach the front face of the modeled rear core. The neutral-pose check measures the centers of the terminal mesh rings and compares them with the installed hose ends and radiator bounding box. A mutation test displaces each terminal independently.
+
+The secondary competition reference supports the rear location only. No race-team plumbing drawing was obtained. Endpoints, underbody clearance, fittings, hose bends and flow direction remain illustrative. The road RS geometry is unchanged. Cooling view coordinates now remain installed with or without the wireframe. This change does not verify routing on other vehicles.
+
 ## V19.15 • Coolant reservoir review
 
 The [2021 Escape manual, printed p. 337](https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#339) shows low-temperature cap B behind high-temperature cap C in the front view. Previously C was behind B and outside the modeled shell footprint. Corrected both caps and adjusted the shared illustrative tank envelope for HEV FWD, HEV AWD and PHEV FWD. Dimensions, internal separation and hose ports are unresolved. The paired technical shell follows the bay shell.

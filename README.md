@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.15
+# Multi-Vehicle Mechanical Explorer v19.16
+
+## V19.16 • Cooling views
+
+The cooling group keeps engine components in installed coordinates when hiding the vehicle wireframe. Set Explode to zero when comparing positions. The competition Focus RS RX shows an illustrative rear cooling layout. Select the road RS for front cooling.
 
 ## V19.15 • Coolant landmarks
 

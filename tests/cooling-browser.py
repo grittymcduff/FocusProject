@@ -17,6 +17,15 @@ with sync_playwright() as pw:
   assert p.evaluate('parts.filter(visible).length')==count
   assert p.evaluate("parts.filter(visible).filter(p=>p.name.startsWith('Long coolant pipe')).length")==count-24
   assert p.is_visible('#layoutNotice')
+  positions="parts.filter(visible).map(p=>pos(p))"
+  before=p.evaluate(positions)
+  for enabled in [False,True]:
+   p.click('#wireToggle')
+   p.wait_for_function('!raf')
+   assert p.evaluate('mainWire')==enabled
+   assert p.evaluate(positions)==before
+  if key=='rx':
+   assert p.evaluate("assemblyReport.checks.some(c=>c.ok&&c.name.startsWith('Competition pipe ends'))")
   p.locator('#stage').screenshot(path='/tmp/'+key+'183.png')
   print(key,p.inner_text('#layoutNotice'),flush=True)
   if key=='rx':

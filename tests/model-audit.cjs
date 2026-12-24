@@ -7,6 +7,16 @@ for(const id of Object.keys(VEHICLES)){
  variant=id;build();buildEngineDetail();buildPresentation();
  const report=modelAudit();
  reports[id]=report;
+ if(id==='rx'){
+  for(const [name] of rxPipePairs()){
+   const pipe=parts.find(p=>p.name===name);
+   for(const vertex of [pipe.m.v[0],pipe.m.v.at(-1)]){
+    vertex[1]-=18;
+    assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Competition pipe ends')));
+    vertex[1]+=18;
+   }
+  }
+ }
  if(vehicleProfile().family==='escape'&&vehicleProfile().hybrid){
   const cap=parts.find(p=>p.name==='High temperature coolant cap');
   const z=cap.p[2];cap.p[2]=-1;
