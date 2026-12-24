@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.25 validates replacement readings before clearing results and protects full checkpoints from summary fallback. Next audit raw trend uploads and comparisons for equivalent safeguards.
+
 V19.24 keeps scanner status holds on retained codes during manual edits and labels added codes separately. Next review recording replacement failures and checkpoint recovery with large CSV files.
 
 V19.23 separates EV service code reports from observations and retains generic scanner labels in journal attachments. Next check imported evidence after manual edits and resume across workflows.

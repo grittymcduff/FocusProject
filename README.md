@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.24
+# Multi-Vehicle Mechanical Explorer v19.25
+
+## V19.25 • Recording replacements
+
+Rejected CSV or TSV files leave the current recording and original sample count in place. If a replacement would reduce a full checkpoint to summary only, the previous checkpoint remains. New results are then session-only. Download them and keep the source file before leaving. Explicit Clear and Reset still clear data as labeled.
 
 ## V19.24 • Editing imported codes
 

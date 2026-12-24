@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.25 • Recording replacement safeguards
+
+Rejected files keep the current readings and report. If a new recording cannot fit, the previous full checkpoint survives and the app warns you to export the new results.
+
 ## V19.24 • Keep scanner cautions when editing
 
 Adding a manual code keeps the scanner labels for unchanged codes. Removing a code drops its labels. Reports distinguish manual additions from imported evidence.
