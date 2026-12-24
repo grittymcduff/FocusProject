@@ -1,5 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id),desk=$('desk'),team=location.pathname.startsWith('/team/');
+const practice=!team&&new URLSearchParams(location.search).get('practice')==='1';
+const sandbox={cars:[],entries:[]};
 const stages=['Open','Investigating','Awaiting follow-up','Closed'];
 const vehicleKey='explorer-car-v1:',entryKey='explorer-entry-v1:',removed='explorer-removed-v1:';
 const uuid=()=>crypto.randomUUID(),date=t=>new Date(t).toLocaleString();
@@ -65,7 +67,7 @@ function localState(){
  return {cars,entries};
 }
 async function read(){
- const data=team?await api('state'):localState();
+ const data=practice?sandbox:team?await api('state'):localState();
  cars=data.cars;entries=data.entries.sort((a,b)=>b.at-a.at);
 }
 function orders(){
@@ -101,7 +103,8 @@ async function write(payload){
  if(saving)throw Error('A save is already in progress.');
  saving=true;
  try{
-  if(team)await api('write',payload);
+  if(practice){if(payload.entry)sandbox.entries.push(payload.entry);else sandbox.cars.push(payload.car)}
+  else if(team)await api('write',payload);
   else if(navigator.locks)await navigator.locks.request('pilot-orders',()=>saveLocal(payload));
   else saveLocal(payload);
   dirty=false;await read();
@@ -140,10 +143,11 @@ async function board(){
  const roster=fold('Vehicles · '+cars.length);
  for(const c of cars)roster.append(box('bar',el('span',label(c),'grow'),...(user?.role==='reviewer'?[]:[btn('New order',()=>intake(c))]),...garageLinks(c)));
  desk.append(roster,metrics(all),el('p','Use de-identified pilot records. Verify vehicle, evidence and permissions before service. Views are presentation choices.','muted'));
- if(!team)desk.append(link('My Garage • VIN lookup and backups','index.html#pilot-intake'));
+ if(!team&&!practice)desk.append(box('bar',link('My Garage • VIN lookup and backups','index.html#pilot-intake'),link('Try a practice order','pilot.html?practice=1')));
+ if(practice)desk.prepend(el('p','SIMULATION · Practice changes disappear on reload. No garage access.','notice'));
 }
 function garageLinks(c){
- if(team)return [];
+ if(team||practice)return [];
  const url='index.html?garage='+encodeURIComponent(c.id)+(c.profile?'&vehicle='+encodeURIComponent(c.profile):'');
  return [link('Garage & diagnostics',url+'#pilot-record'),...(c.profile?[link('3D workshop',url)]:[])];
 }
@@ -186,10 +190,10 @@ function intake(selected){
   await append({car,id:uuid(),rev:0},'Open',{concern,ro,tech:val('tech'),mileage:val('mileage'),units:val('units'),next:val('next')},r);
  }
 }
-const captions={concern:'Concern',ro:'Reference',tech:'Technician',mileage:'Odometer',next:'Next step',note:'Update',owner:'Owner explanation',finding:'Inspection',area:'Area',observed:'Observation',code:'Code',module:'Module',when:'Capture time',frame:'Freeze frame',adapter:'Adapter / firmware',platform:'Vehicle market / browser / OS',reference:'Independent tool or source',check:'Scanner review',difference:'Comparison notes',outcome:'Review',before:'Baseline minutes',after:'Pilot minutes',result:'Confirmed outcome',source:'Evidence source',verification:'Reference review'};
+const captions={concern:'Concern',ro:'Reference',tech:'Technician',mileage:'Odometer',next:'Next step',note:'Update',owner:'Owner explanation',finding:'Inspection',area:'Area',observed:'Observation',code:'Code',module:'Module',when:'Capture time',frame:'Freeze frame',adapter:'Adapter / firmware',platform:'Vehicle market / browser / OS',reference:'Independent tool or source',check:'Scanner review',difference:'Comparison notes',paired:'Paired tool observations',outcome:'Review',before:'Baseline minutes',after:'Pilot minutes',result:'Confirmed outcome',source:'Evidence source',verification:'Reference review'};
 async function append(o,stage,data,attachment){
  const workOrder={id:o.id,rev:o.rev+1,stage};
- const lines=['Work order #'+o.id.slice(0,8)+' · '+stage+' · Update '+workOrder.rev];
+ const lines=[(practice?'SIMULATION · ':'')+'Work order #'+o.id.slice(0,8)+' · '+stage+' · Update '+workOrder.rev];
  for(const [k,v] of Object.entries(data)){
   if(captions[k]&&v)lines.push(captions[k]+' · '+v+(k==='mileage'?' '+data.units:''));
  }
@@ -219,13 +223,65 @@ async function photo(file){
  if(data.length>500000)throw Error('Use a smaller inspection image.');
  return data;
 }
+// A paired worksheet is not a protocol decoder. The operator aligns measurements.
+function comparePairs(text){
+ const {headers,data}=parseCSV(text,true);
+ const expected=['Sample','Channel','Unit','Scanner','Reference','Source'];
+ if(headers.join('|')!==expected.join('|')||data.length>1000)throw Error('Use the six template columns in order with 1–1000 rows.');
+ const groups=new Map(),seen=new Set();
+ for(const [sample,channel,unit,a,b,source] of data){
+  if(source!==(practice?'Simulation':'Observed'))throw Error('Check the source. Practice accepts Simulation and regular orders require Observed.');
+  if(!/^\d{1,8}$/.test(sample)||!channel||channel.length>48||!unit||unit.length>16)throw Error('Check sample, channel and unit.');
+  const row=JSON.stringify([Number(sample),channel.toLowerCase()]);
+  if(seen.has(row))throw Error('Duplicate sample and channel.');
+  seen.add(row);
+  const g=groups.get(channel)||{unit,n:0,gaps:0,total:0,max:0};
+  if(g.unit!==unit)throw Error('Separate channels with different units.');
+  groups.set(channel,g);
+  if(groups.size>12)throw Error('Compare up to 12 channels at a time.');
+  if([a,b].some(v=>v!==''&&!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(v)))throw Error('Use decimal readings or leave gaps blank.');
+  if(!a||!b){g.gaps++;continue}
+  const delta=Math.abs(Number(a)-Number(b));
+  if(!Number.isFinite(g.total+delta))throw Error('Invalid reading range.');
+  g.n++;g.total+=delta;g.max=Math.max(g.max,delta);
+ }
+ const fmt=v=>Number(v.toPrecision(5));
+ return [...groups].map(([name,g])=>name+' ('+g.unit+') · '+g.n+' pairs · '+g.gaps+' gaps'+(g.n?' · mean absolute difference '+fmt(g.total/g.n)+' · maximum '+fmt(g.max):' · no comparison')).join('\n');
+}
+function comparisonFields(form){
+ const upload=field('Paired CSV worksheet (optional)','pairs','file');
+ const help=fold('Worksheet format',el('p','Align simultaneous readings from both tools in the same unit and confirm vehicle identity first. Keep the six columns in this order. Use whole sample numbers. Leave missing measurements blank. Up to 1,000 rows.'),
+  el('pre','Sample,Channel,Unit,Scanner,Reference,Source'),el('p','Required Source for this workspace · '+(practice?'Simulation':'Observed')+'. The label is supplied by you and cannot verify a physical connection.'));
+ const output=el('pre','','muted');
+ form.append(help,upload,output);
+ const input=upload.lastChild;
+ input.accept='.csv,.tsv';let token=0;
+ input.onchange=async()=>{
+  const seq=++token,file=input.files[0];
+  output.textContent='';input.dataset.summary='';input.setCustomValidity('');
+  if(!file)return;
+  input.setCustomValidity('Wait for the comparison.');
+  try{
+   if(file.size>500000)throw Error('Use a worksheet under 500 KB.');
+   const data=await file.text();
+   if(seq!==token||!input.isConnected)return;
+   const summary=comparePairs(data);
+   input.dataset.summary=summary;input.setCustomValidity('');
+   output.textContent=summary+'\nNo pass threshold inferred. Record the independent review below.';
+  }catch(e){
+   if(seq!==token)return;
+   input.setCustomValidity(e.message);output.textContent=e.message;
+  }
+ };
+}
+
 function order(o){
  const {info:i,car:c}=o;
  const heading=el('h1',i.ro||'Order #'+o.id.slice(0,8));
  const actions=box('bar',btn('← Service desk',board),...garageLinks(c));
  const history=el('section'),left=box(''),right=box('');
  const caution=[...new Set(o.rows.flatMap(r=>r.workOrder.held||[]))];
- reset(actions,heading,el('h2',label(c)),box('bar',el('span',o.stage,'badge'),el('small',(i.tech||'Unassigned')+' · '+o.rev+' updates')),
+ reset(actions,heading,el('h2',label(c)),box('bar',el('span',o.stage,'badge'),el('small',(i.tech||'Unassigned')+' · '+o.rev+(o.rev===1?' update':' updates'))),
   el('p',i.concern||o.rows.at(-1).text.split('\n')[1]||'See history'),box('columns',left,right));
  if(caution.length)left.append(el('p','Verify scanner status before ranking · '+caution.join(', '),'notice'));
  const preview=el('div');
@@ -237,7 +293,7 @@ function order(o){
  }
  history.children[1].open=true;
  function report(owner){
-  const paper=$('paper');paper.replaceChildren(el('h2',owner?'Vehicle owner summary':'Technician handoff'),el('p',label(c)),el('p',(i.ro||o.id.slice(0,8))+' · '+o.stage+' · '+date(o.at)));
+  const paper=$('paper');paper.replaceChildren(el('strong',practice?'SIMULATION • Fictional training data':'Saved evidence • Verify before use'),el('h2',owner?'Vehicle owner summary':'Technician handoff'),el('p',label(c)),el('p',(i.ro||o.id.slice(0,8))+' · '+o.stage+' · '+date(o.at)));
   if(caution.length)paper.append(el('p','Confirm current scanner status · '+caution.join(', ')));
   if(owner){
    paper.append(el('p','Reported concern · '+(i.concern||'See service advisor')));
@@ -294,6 +350,7 @@ function order(o){
     form.lastChild.id='interpret';
     form.oninput=()=>{changed=true;$('interpret').textContent=frame()};break;
    case 'Scanner comparison':
+    comparisonFields(form);
     form.append(el('p','Record an actual read-only comparison. A match applies only to this session. Never clear codes or write settings.','notice'),f('adapter'),f('platform'),f('reference'),f('check',['Not tested','Unavailable','Mismatch','Observed agreement']),f('difference','textarea'));
     break;
    case 'Reference check':
@@ -319,6 +376,7 @@ function order(o){
   const data={activity:previous};
   for(const input of form.querySelectorAll('input,textarea,select')){
    if(!input.checkValidity())throw Error('Check '+input.parentNode.firstChild.textContent);
+   if(input.id==='pairs'){if(input.dataset.summary)data.paired=input.dataset.summary;continue}
    if(input.id!=='photo'&&input.id!=='attach')data[input.id]=val(input.id);
   }
   const fields={'Progress':['note'],'Inspection':['area','observed'],'Freeze frame':['code','module','when','source'],'Scanner comparison':['adapter','platform','reference','difference'],'Reference check':['area','source','observed'],'Pilot review':['result','reference']};
@@ -382,14 +440,20 @@ function metrics(all){
   el('p','Latest review per order. Self-reported observations only. Review misses and misleading suggestions individually.'),
   el('p',pairs.length?pairs.length+' paired observations · mean baseline minus pilot time '+(delta/pairs.length).toFixed(1)+' minutes':'No paired observations.'));
  for(const k of ['Consistent','Missed finding','Misleading suggestion','Inconclusive'])panel.append(el('p',k+' · '+reviews.filter(o=>o.info.outcome===k).length));
- panel.append(btn('Export anonymous metrics',()=>download('pilot-metrics.json',JSON.stringify(reviews.map(({info:i})=>({outcome:i.outcome,baselineMinutes:i.before,pilotMinutes:i.after})),null,2))));
+ if(!practice)panel.append(btn('Export anonymous metrics',()=>download('pilot-metrics.json',JSON.stringify(reviews.map(({info:i})=>({outcome:i.outcome,baselineMinutes:i.before,pilotMinutes:i.after})),null,2))));
  return panel;
 }
 async function init(){
  const response=await fetch('pilot-data.json');
  if(!response.ok)throw Error('Unable to open the vehicle reference index. Reload when connected.');
  profiles=await response.json();
- if(team){
+ if(practice){
+  $('mode').textContent='SIMULATION • No live readings • Unsaved practice session';
+  $('mode').className='notice';
+  const car={id:uuid(),name:profiles.rs.name,profile:'rs',alias:'Training'};
+  sandbox.cars.push(car);
+  sandbox.entries.push({id:uuid(),car:car.id,at:Date.now(),workOrder:{id:uuid(),rev:1,stage:'Open'},pilot:{ro:'DEMO-01',concern:'Rough idle after cold start',next:'Review scanner evidence'},text:'SIMULATION · Fictional P0171 report. Verify the conditions before suggesting a cause.'});
+ }else if(team){
   $('home').hidden=true;
   $('mode').textContent='Shared pilot database · Use de-identified cases only.';
   user=await api('session');

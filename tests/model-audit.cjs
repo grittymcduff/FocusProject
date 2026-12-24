@@ -64,6 +64,15 @@ for(const id of Object.keys(VEHICLES)){
   assert(modelAudit().checks.some(c=>!c.ok&&c.kind==='Manufacturer'),id+' missed reversed air filter');
   air.p[0]*=-1;
  }
+ if(id==='rs'||id==='escape20-awd'){
+  const battery=parts.find(p=>p.g==='bay'&&p.name==='Representative battery enclosure');
+  const [x,y,z]=battery.p;
+  battery.p[2]=-1;
+  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Brake reservoir behind')),id);
+  battery.p[2]=z;battery.p[0]=1.8;
+  assert(modelAudit().checks.some(c=>!c.ok&&c.name.includes('service landmark order')),id);
+  battery.p[0]=x;
+ }
  if(id==='rs'){
   const gear=parts.find(p=>p.name==='Gear pair 1 • input');
   gear.m.v[0][1]=3;

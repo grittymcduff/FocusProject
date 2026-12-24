@@ -78,7 +78,7 @@ def desk():
 
 @APP.get('/team/<path:file>')
 def assets(file):
-    if file not in ['pilot.js','pilot-data.json'] and not re.fullmatch(r'service-data/[A-Za-z0-9_-]+\.json', file):
+    if file not in ['pilot.js','pilot-data.json','dashboard-csv.js'] and not re.fullmatch(r'service-data/[A-Za-z0-9_-]+\.json', file):
         abort(404)
     return send_from_directory(ROOT, file)
 

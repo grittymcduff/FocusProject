@@ -1,5 +1,11 @@
 # Vehicle accuracy audit
 
+## V20 • Two engine bay checks
+
+Reviewed the callouts and orientation of [Ford Focus RS E213537](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web) and [2021 Escape 2.0L EcoBoost p. 336, manual mirror](https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338). No drawings redistributed. From the front, left to right, the modeled service points through the fuse box should follow A H B C D E F on the RS and A B C D E F G on the Escape. For both, the brake reservoir, battery, fuse box and filter appear in that order from rear to front. The assembled models passed these relative ordering checks. Tests deliberately displace the battery to check detection.
+
+The diagrams establish relative layout only. No new measured coordinates, confirmed depth, physical inspection, complete assembly photos or routing authority. The Escape document is a third-party mirror. These checks cannot be applied to unmatched years, the competition RX or other powertrains. Pilot reviews stay separate from the published component register.
+
 ## V19.16 • Cooling continuity
 
 Previously both RX pipe centerlines ended below the rear core and apart from the modeled engine hoses. Two swept meshes now meet the corresponding hose ends and reach the front face of the modeled rear core. The neutral-pose check measures the centers of the terminal mesh rings and compares them with the installed hose ends and radiator bounding box. A mutation test displaces each terminal independently.

@@ -33,3 +33,18 @@ SQLite defaults to ~/.mechanical-explorer/pilot.sqlite. PILOT_DB can specify a p
 ## Maintenance
 
 Regenerate the reference index with `python tools/pilot-data.py` after reviewing changes to the vehicle definitions or component register. Run `sh tests/run.sh`, the Chromium suite `EXPLORER_URL=http://localhost:8541/ python tests/pilot-browser.py` against a local server, and `python tests/pilot-team.py` with Flask and Playwright installed. The team test uses a temporary database and disposable credentials.
+
+## Practice and paired comparisons
+
+Open [isolated practice](https://grittymcduff.github.io/FocusProject/pilot.html?practice=1) and select Open order. Add Progress, include a separate owner explanation, save and preview both audiences. The fixture has no access to the garage through the pilot workflow, uses an in-memory list, labels reports SIMULATION and resets on reload. Use the separate How to use demo to examine P0171 and the conflicting bank code. No live data is required.
+
+Scanner comparison accepts a manually aligned worksheet. Do not rename raw scanner exports as worksheets. Pair only the same vehicle, channel, sample time and units. Use Simulation in practice or Observed for actual measurements. Source is a user declaration. The worksheet is processed locally. Only the summary and entered notes are saved. Mean and maximum absolute differences are descriptive. There is no automatic equipment approval. Sample for practice
+
+```csv
+Sample,Channel,Unit,Scanner,Reference,Source
+1,Speed,km/h,0,0,Simulation
+2,Speed,km/h,12,11,Simulation
+3,Speed,km/h,,16,Simulation
+```
+
+Expected result is two pairs, one gap, mean absolute difference 0.5 km/h and maximum 1 km/h. The original worksheet is not retained. No adapter compatibility is inferred.
