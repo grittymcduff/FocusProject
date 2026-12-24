@@ -1,5 +1,18 @@
 # Workshop development
 
+## Dealership and home use • December 24
+
+V19.1 adds configuration checks to Garage scan interpretation and linked research. Unsupported bank, cylinder, turbo and transmission combinations stay in the original input and report. A warning describes a model limitation, never proof a scanner is wrong. Coolant signal faults now have independent guidance.
+
+Next builds, in priority order
+
+- Audit module and status preservation in TopScan imports and downstream summaries. Prevent stale cross-vehicle data and mixed demo evidence in real reports.
+- Apply compatibility checks consistently to live, replay and manual diagnostic paths. Require evidence for new bank layouts. Test EV, classic, hybrid, unknown and all catalog vehicles.
+- Provide a clearly isolated demo case with a reproducible technician and owner walkthrough. Keep sample records out of service history.
+- Improve work order continuity, review of freeze frames and customer handoffs. Verify mobile and desktop operation after reload.
+- Continue exact OEM and installed-photo comparisons, especially cooling, transmission and harnesses. Keep unverified claims out of repair instructions.
+- Track outstanding physical adapter and technician validation. No dealership authorization or hardware compatibility implied.
+
 ## V19 follow-up
 
 - Obtain matching service drawings and installed photos for road RS and Escape cooling, transaxle, electrical connectors and harness runs, then work through the unverified CSV rows. Keep RX evidence separate.

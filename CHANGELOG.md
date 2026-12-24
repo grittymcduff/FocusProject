@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.1 • Scan configuration checks
+
+Conflicting codes remain visible and are held out of suggested checks and quote matching. Coolant signal faults now have separate guidance.
+
 ## V19.0 • Component evidence
 
 Select a part to see diagram and photo evidence separately. Download the audit from Model checks. The RS RX intercooler now fits within the body length.

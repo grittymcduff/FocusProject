@@ -53,6 +53,15 @@ new Function('assert',[
  assert.match(explainScan('','',missing).lines.join(' '),/Insufficient/);
  assert.throws(()=>explainScan('PZZZZ','',scan));
  assert.match(explainScan('P1234','',partial).lines.join(' '),/No verified/);
+ const manual={id:'rs',cylinders:4,transmission:'6-speed manual',turbo:true};
+ for(const code of ['P0174','P0175','P0430','P0305','P0312','P0700']){
+  const conflict=explainScan(code,'',partial,manual);
+  assert.deepEqual(conflict.ranked,[]);
+  assert(conflict.lines.some(line=>line.includes(code)&&line.includes('Excluded')));
+ }
+ assert.deepEqual(explainScan('P0174 P0301','',partial,manual).ranked,['misfire']);
+ assert.deepEqual(explainScan('P0174','',partial,{id:'f150-2020'}).ranked,['lean']);
+ assert.deepEqual(explainScan('P0117','',partial,manual).ranked,['temperatureSignal']);
  assert.match(explainScan('P0308','',partial,{cylinders:4}).lines.join(' '),/exceeds/);
  `].join('\n'))(assert);
 console.log('CSV identity, units, screening, missing data and generic DTC tests passed');
