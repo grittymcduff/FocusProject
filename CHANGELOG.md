@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.10 • Configuration-specific checkpoints
+
+Separate saved readings by powertrain and catalog profile. Stale garage tabs pause diagnostic saves after a vehicle changes.
+
 ## V19.9 • Work order evidence
 
 Attach saved reports and observations to a work order. Review the source before saving. Simulations stay separate.

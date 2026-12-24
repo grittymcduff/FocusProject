@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.9
+# Multi-Vehicle Mechanical Explorer v19.10
+
+## V19.10 • Changing vehicle configuration
+
+Saved Garage diagnostics use separate checkpoints for each powertrain and catalog profile. Returning to the same configuration can restore its prior checkpoint. Matching older checkpoints continue to work in place. If another tab changes or removes the vehicle, reopen My garage before saving. Checkpoints are browser-local and do not replace original scanner exports.
+
+Journal history remains with the vehicle. New entries tagged for a different configuration are excluded from the attachment picker. Verify older entries without configuration labels manually. A recovered draft tagged for another configuration remains readable for review. Reopen its original configuration to resume it. Check the active note before saving when changing the powertrain in the same tab.
 
 ## V19.9 • Attach evidence to a work order
 
