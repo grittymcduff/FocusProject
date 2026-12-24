@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.18
+# Multi-Vehicle Mechanical Explorer v19.19
+
+## V19.19 • Scanner metadata
+
+Upload one CSV with headers or XML report (4 MB maximum). Use explicit DTC or Code fields. XML source and vehicle tags support direct text, value or content attributes, or one plain Value, Text or Name child. Field, Property, Entry, Item and Meta containers may identify a tag by name or key. Ambiguous values or unsupported nested structures in recognized tags stop import. Check the original report for unrecognized vendor fields and module status. This is format support, not scanner certification.
 
 ## V19.18 • Scanner identity review
 

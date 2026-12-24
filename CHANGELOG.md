@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.19 • Nested scanner labels
+
+XML imports check wrapped vehicle and simulation labels before replacing codes. Open Report format help in My Garage to review supported fields.
+
 ## V19.18 • Check the vehicle before importing
 
 XML reports now check Explorer garage and profile tags. CSV and XML imports flag conflicting VINs and show a VIN ending for manual comparison when available.

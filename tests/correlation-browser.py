@@ -13,6 +13,9 @@ with sync_playwright() as w:
  p.click('#garageLaunch')
  p.click('#carMatches button')
  p.fill('#scanCodes','p0087')
+ p.get_by_text('Report format help',exact=True).click()
+ p.get_by_text('Use one vehicle per file.',exact=False).wait_for()
+ p.get_by_text('Report format help',exact=True).click()
  result=p.locator('#correlations')
  result.get_by_text('Topic only · P0087 → fuel pump',exact=False).first.wait_for()
  assert '21S38' in result.text_content()
@@ -55,6 +58,12 @@ with sync_playwright() as w:
   assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
  count=len(prompts)
  for name,body,warning in [
+  ('type.xml','<report><Source type="Demo"/><DTC>P0301</DTC></report>','Simulation report excluded'),
+  ('wrapped.xml','<report><ReportSource><Value>Demo</Value></ReportSource><DTC>P0301</DTC></report>','Simulation report excluded'),
+  ('named.xml','<report><field name="RecordingSource" value="Synthetic"/><DTC>P0301</DTC></report>','Simulation report excluded'),
+  ('mixed.xml','<report vin="ABC"><VIN><Value>DEF</Value></VIN><DTC>P0301</DTC></report>','Conflicting VIN fields.'),
+  ('ambiguous.xml','<report><Source value="PCM">Demo</Source><DTC>P0301</DTC></report>','Ambiguous report metadata'),
+  ('nested.xml','<report><Source><Unknown>Demo</Unknown></Source><DTC>P0301</DTC></report>','Unsupported nested report metadata'),
   ('profile.xml','<report SelectedVehicleProfile="rs"><DTC>P0301</DTC></report>','different vehicle profile'),
   ('garage.xml','<report xmlns:x="urn:test"><DTC>P0301</DTC><x:garage_vehicle_id>other</x:garage_vehicle_id></report>','different garage entry'),
   ('vin.xml','<report vin="ABC"><DTC>P0301</DTC><VIN>DEF</VIN></report>','Conflicting VIN fields.'),
@@ -63,7 +72,7 @@ with sync_playwright() as w:
   p.get_by_text(warning,exact=False).wait_for()
   assert len(prompts)==count and p.input_value('#scanCodes')=='P0087'
   assert 'PCM · Status Stored' in p.inner_text('#scannerLabels')
- upload('single.xml','<report selectedVehicleProfile="escape20-awd" vin="1ABCDEFGH12345678"><fault code="P0087" module="PCM" status="Stored"/></report>')
+ upload('single.xml','<report ><selectedVehicleProfile><Value>escape20-awd</Value></selectedVehicleProfile><field key="VIN" value="1ABCDEFGH12345678"/><fault code="P0087" module="PCM" status="Stored"/></report>')
  p.get_by_text('Report codes imported locally.',exact=False).wait_for()
  assert 'ending 345678' in prompts[-1] and '1ABCDEFGH' not in prompts[-1]
  upload('demo.csv','Data_Source,DTC\nSynthetic,P0301')
