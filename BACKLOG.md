@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.4 stores structured status labels on new code imports. History-only codes remain searchable without triggering scan ranking or part highlights. Next check provenance in code-only and raw EV imports. Verify scanner-specific vocabularies before extending mappings.
+
 V19.3 isolates built-in, adapter-demo and marked simulated CSV interpretations from scanner labels, pending imports, code-linked research and quotes. Clearing the simulation leaves the previous checkpoint intact until new input. Next review status-aware triage and synthetic provenance on raw and code-only imports, including EV workflows.
 
 V19.2 retains distinct scanner module and status labels in the local checkpoint and interpreted scan reports. Next audit synthetic data isolation and status-aware triage. Keep original exports for subcodes, freeze frames and unsupported layouts.

@@ -49,6 +49,7 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
         assert not p.inner_text('#scannerLabels')
     else:
         assert 'PCM · Status Pending' in p.inner_text('#scanResult')
+        assert 'Verify recurrence' in p.inner_text('#scanResult')
         p.fill('#scanCodes','P0302')
         assert not p.inner_text('#scannerLabels')
     p.click('#garageBack')

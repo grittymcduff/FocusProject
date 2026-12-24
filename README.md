@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.3
+# Multi-Vehicle Mechanical Explorer v19.4
+
+## V19.4 • Reading scanner status
+
+New CSV and XML imports display status guidance alongside the original module labels. In scan interpretation, a code with only recognized historical or inactive labels contributes no ranked checks or related parts. Independent symptom and recording evidence still applies. Service references remain searchable. Pending, permanent, mixed and unfamiliar labels require confirmation from the original scanner. Neither the labels nor the screening order establishes a current fault.
+
+Status matching uses exact English phrases, ignoring case. Numeric bit fields and vendor-specific meanings are not decoded. Reimport older reports to use structured labels. Replacing the code field manually clears imported context.
 
 ## V19.3 • Demonstrating a scan
 

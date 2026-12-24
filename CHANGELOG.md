@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.4 • Scanner fault status
+
+History-only codes remain in scan reports without driving ranked checks or parts highlights. Review mixed and pending labels by module.
+
 ## V19.3 • Simulation isolation
 
 Demo sessions clear scanner context and pause real vehicle research, estimates and imports. Reopen the vehicle to resume the saved checkpoint.
