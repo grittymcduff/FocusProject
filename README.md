@@ -2,6 +2,8 @@
 
 ## V20.0 • Dealership Pilot Edition
 
+[Pilot setup and workflow](PILOT.md)
+
 Open Pilot for a multi-make service desk. Personal orders share My Garage on this origin. Use de-identified examples, verify each vehicle, and export a backup before clearing storage. Scanner comparisons and reference reviews are observations only.
 
 ## V19.26 • Raw recording recovery

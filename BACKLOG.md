@@ -1,5 +1,7 @@
 # Workshop development
 
+V20 team pilot provides isolated loopback accounts, append-only revisions, database backup and reader permissions. Shared hosting and real customer use require separate security and operational review.
+
 V20.0 personal service desk adds multi-make intake, order history, inspection photos, manual freeze frames, reference and scanner comparisons, owner handoffs and paired evaluation. Chromium exercised Ariya and Focus plus garage linkage. Hardware and OEM certification remain open.
 
 V19.26 protects raw chart selection and provenance on failed replacement. Added rejection tests for both comparison slots. Next validate watched file changes and interrupted reads.

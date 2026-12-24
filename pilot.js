@@ -36,7 +36,7 @@ function required(id){
  if(!val(id)||!$(id).checkValidity()){$(id).focus();throw Error('Check '+$(id).parentElement.firstChild.textContent)}
  return val(id);
 }
-function reset(...nodes){desk.replaceChildren(...nodes);window.scrollTo(0,0);dirty=false;notify()}
+function reset(...nodes){$("paper").replaceChildren();desk.replaceChildren(...nodes);window.scrollTo(0,0);dirty=false;notify()}
 function leave(){return !dirty||confirm('Discard unsaved changes on this page?')}
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 desk.oninput=e=>{if(e.target.closest('[data-edit]'))dirty=true};
@@ -115,7 +115,7 @@ async function board(){
  await read();
  const all=orders(),list=el('div'),stats=box('stats'),toolbar=box('bar');
  const title=el('h1','Service desk','grow');
- reset(box('bar',title,btn('Refresh',board),btn('+ New intake',()=>intake(),'primary')),
+ reset(box('bar',title,btn('Refresh',board),...(user?.role==='reviewer'?[]:[btn('+ New intake',()=>intake(),'primary')])),
   el('p',cars.length+' vehicles · '+all.filter(o=>o.stage!=='Closed').length+' active orders · All makes','muted'),stats,toolbar,list);
  const find=field('Find an order','search','search',search);
  find.className='grow';find.lastChild.placeholder='Vehicle, order, concern or technician';
@@ -138,7 +138,7 @@ async function board(){
  find.lastChild.oninput=e=>{search=e.target.value;draw()};
  roles.lastChild.onchange=e=>{view=e.target.value;draw()};draw();
  const roster=fold('Vehicles · '+cars.length);
- for(const c of cars)roster.append(box('bar',el('span',label(c),'grow'),btn('New order',()=>intake(c)),...garageLinks(c)));
+ for(const c of cars)roster.append(box('bar',el('span',label(c),'grow'),...(user?.role==='reviewer'?[]:[btn('New order',()=>intake(c))]),...garageLinks(c)));
  desk.append(roster,metrics(all),el('p','Use de-identified pilot records. Verify vehicle, evidence and permissions before service. Views are presentation choices.','muted'));
  if(!team)desk.append(link('My Garage • VIN lookup and backups','index.html#pilot-intake'));
 }
@@ -255,6 +255,7 @@ function order(o){
  const reports=el('section');reports.append(el('h2','Saved reports'),box('bar',btn('Owner preview',()=>report(true)),btn('Technician preview',()=>report(false))),preview);
  right.append(reports,resources(c),history);
  if(view==='Advisor')report(true);
+ if(user?.role==='reviewer'){left.append(el('p','Read-only history.','notice'));report(false);return}
  if(o.conflict){left.append(el('p','Conflicting revisions. Review the full history before further changes.','notice'));return}
  const editor=edit(el('h2','Record an update'));
  left.append(editor);
@@ -278,9 +279,10 @@ function order(o){
    }
    case 'Inspection':
     form.append(f('area'),f('finding',['Not checked','Observed','Needs review','No issue observed']),f('observed','textarea'),field('Optional image under 8 MB','photo','file'),el('small','Use an authorized, de-identified image. Resized JPEG copies are stored with the order.'),box('',''),f('owner','textarea'));
+    $('photo').parentElement.nextElementSibling.nextElementSibling.id='imagePreview';
     $('photo').accept='image/jpeg,image/png,image/webp';
     $('photo').onchange=async e=>{
-     const n=e.target.nextElementSibling||e.target.parentElement.nextElementSibling.nextElementSibling;
+     const n=$('imagePreview');
      n.replaceChildren();const file=e.target.files[0];
      if(file)await run(async()=>{const uri=await photo(file);if(e.target.files[0]===file)n.append(image(uri))});
     };break;
