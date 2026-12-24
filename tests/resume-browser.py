@@ -19,7 +19,12 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
     p.fill('#carAlias',nickname)
     p.click('#carMatches button')
     p.fill('#story',nickname+' observation')
-    p.fill('#scanCodes',code)
+    if nickname=='One':
+        p.once('dialog',lambda d:d.accept())
+        p.set_input_files('#topScanReport',{'name':'fault.csv','mimeType':'text/csv','buffer':b'ECU,Code,Fault Status\nPCM,P0301,Pending'})
+        p.locator('#scannerLabels').wait_for()
+    else:
+        p.fill('#scanCodes',code)
     p.click('#scanExplain')
     if nickname=='Two':
         p.set_input_files('#scanFile',{'name':'sample.csv','mimeType':'text/csv','buffer':b'Engine RPM,STFT (%),LTFT (%)\n800,4,2\n900,5,3\n1000,2,1'})
@@ -41,6 +46,11 @@ with tempfile.TemporaryDirectory() as profile,sync_playwright() as pw:
     assert 'What the readings suggest' in p.inner_text('#scanResult')
     if nickname=='Two':
         assert '3 samples' in p.inner_text('#scanResult')
+        assert not p.inner_text('#scannerLabels')
+    else:
+        assert 'PCM · Status Pending' in p.inner_text('#scanResult')
+        p.fill('#scanCodes','P0302')
+        assert not p.inner_text('#scannerLabels')
     p.click('#garageBack')
  p.click('#diagnoseNav')
  assert p.input_value('#scanCodes')=='P0299'

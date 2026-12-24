@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.2 • Scanner context
+
+Review reported module and status alongside imported codes. Scan interpretation reports retain those labels.
+
 ## V19.1 • Scan configuration checks
 
 Conflicting codes remain visible and are held out of suggested checks and quote matching. Coolant signal faults now have separate guidance.

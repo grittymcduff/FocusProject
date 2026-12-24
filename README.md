@@ -1,4 +1,10 @@
-# Multi-Vehicle Mechanical Explorer v19.1
+# Multi-Vehicle Mechanical Explorer v19.2
+
+## V19.2 • Scanner context
+
+In Diagnose, upload a TopScan CSV or XML report and confirm the vehicle. Review each module and status before interpreting. CSV uses a single code column alongside Module, ECU or System and Status, DTC Status or Fault Status. XML supports attributes or direct fields on the same record. Missing and ambiguous labels show as unknown. Nested parent metadata is not inferred. Repeated identical combinations collapse.
+
+Labels survive local diagnostic resume and appear in interpreted scan reports. Editing codes detaches labels. Ranking and research still use five-character codes and cannot establish active status. Keep the original export for subcodes, timestamps, manufacturer detail and freeze frames.
 
 ## V19.0 • Component evidence
 

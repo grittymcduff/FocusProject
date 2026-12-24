@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.2 retains distinct scanner module and status labels in the local checkpoint and interpreted scan reports. Next audit synthetic data isolation and status-aware triage. Keep original exports for subcodes, freeze frames and unsupported layouts.
+
 ## Dealership and home use • December 24
 
 V19.1 adds configuration checks to Garage scan interpretation and linked research. Unsupported bank, cylinder, turbo and transmission combinations stay in the original input and report. A warning describes a model limitation, never proof a scanner is wrong. Coolant signal faults now have independent guidance.
