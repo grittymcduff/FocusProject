@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V20.1 • Assembled chassis review
+
+Connected suspension mounts, seats and wheel carriers in the transverse models. Updated the Escape height envelope and separated the front cooling layers on the road RS and turbo Escapes. Positions remain schematic.
+
 ## V20.0 • Dealership Pilot Edition
 
 Open Pilot to manage multi-make intake, work orders, inspections, scanner checks and outcomes. Personal records stay in this browser.

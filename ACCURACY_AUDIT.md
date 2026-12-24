@@ -1,5 +1,11 @@
 # Vehicle accuracy audit
 
+## V20.1 • Installed chassis
+
+The road RS rendered protruding damper rods and floating link ends in the assembled pose. The transverse workshop models now share wheel-relative carriers, cradles, spring seats, upper mounts and brackets. Road rear spring and shock envelopes are shown separately. These meshes illustrate connections only. Do not infer actual spring type, mounting geometry, fasteners, clearances, jack points or component compatibility. The front cooling layers on the RS and turbo Escapes are illustrative. Fin details do not establish capacity or routing.
+
+The [2021 Escape brochure p. 14](https://www.auto-brochures.com/makes/Ford/Escape/Ford_US%20Escape_2021.pdf#page=14) gives 66.1 in height and 106.7 in wheelbase for base FWD. Scale from tire contact to the highest roof detail. Apply the base envelope as an estimate to the other Escape variants. Only relative height is constrained. Independent tests displace a spring and piston rod to check that the audit catches lost contact. These checks do not validate real-world vehicle geometry.
+
 ## V20 • Two engine bay checks
 
 Reviewed the callouts and orientation of [Ford Focus RS E213537](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?variantid=4492&languageCode=en&countryCode=USA&moidRef=G539651&Uid=G1793390&ProcUid=G1793393&userMarket=usa&div=f&vFilteringEnabled=False&buildtype=web) and [2021 Escape 2.0L EcoBoost p. 336, manual mirror](https://www.carmanualsonline.info/ford-escape-2021-owners-manual/34#338). No drawings redistributed. From the front, left to right, the modeled service points through the fuse box should follow A H B C D E F on the RS and A B C D E F G on the Escape. For both, the brake reservoir, battery, fuse box and filter appear in that order from rear to front. The assembled models passed these relative ordering checks. Tests deliberately displace the battery to check detection.

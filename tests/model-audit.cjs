@@ -25,6 +25,14 @@ for(const id of Object.keys(VEHICLES)){
   assert(bad.some(c=>c.name.startsWith('Coolant cap centers')));
   cap.p[2]=z;
  }
+ if(!fordLayout()){
+  for(const [part,prefix] of [['Rear right coil spring','Suspension · all spring'],['Front left damper rod','Suspension · dampers']]){
+   const piece=parts.find(p=>p.name===part),y=piece.p[1];
+   piece.p[1]+=1;
+   assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith(prefix)),id+' missed '+part);
+   piece.p[1]=y;
+  }
+ }
  const radiator=parts.find(p=>p.name==='Radiator core');
  radiator.p[2]*=-1;
  assert(modelAudit().checks.some(c=>!c.ok&&c.name.startsWith('Radiator on')),id+' missed reversed cooling');

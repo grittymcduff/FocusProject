@@ -8,14 +8,14 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.set_default_timeout(25000)
  p.goto(os.getenv('EXPLORER_URL','http://localhost:8533/')+'?vehicle=rx')
- for key,count in [('rx',26),('rs',24)]:
+ for key,count in [('rx',28),('rs',26)]:
   p.wait_for_function('id=>variant===id',arg=key)
   if key=='rx':
    p.click('[data-group=cool]')
    if p.evaluate('cut'):p.click('#cut')
   p.wait_for_function("scope==='cool' && !raf")
   assert p.evaluate('parts.filter(visible).length')==count
-  assert p.evaluate("parts.filter(visible).filter(p=>p.name.startsWith('Long coolant pipe')).length")==count-24
+  assert p.evaluate("parts.filter(visible).filter(p=>p.name.startsWith('Long coolant pipe')).length")==count-26
   assert p.is_visible('#layoutNotice')
   positions="parts.filter(visible).map(p=>pos(p))"
   before=p.evaluate(positions)
