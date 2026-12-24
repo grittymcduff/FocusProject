@@ -1,5 +1,7 @@
 # Workshop development
 
+V19.20 keeps module context within XML branches and distinguishes fault status from module status. Next review reports with multiple codes sharing a record and ambiguous status labels.
+
 V19.19 checks wrapped XML identity and source labels and adds report format help. Next review module and status inheritance in nested fault records without guessing across sibling modules.
 
 V19.18 adds XML profile and garage safeguards plus CSV and XML VIN conflict checks and masked confirmation. Next check nested scanner metadata and document supported report formats. No stored VIN or automatic VIN match.

@@ -1,4 +1,8 @@
-# Multi-Vehicle Mechanical Explorer v19.19
+# Multi-Vehicle Mechanical Explorer v19.20
+
+## V19.20 • Module context
+
+XML faults can inherit a name from the nearest Module, ECU, System or ControlModule container. Explicit fault module labels take precedence. Unnamed or ambiguous containers reset inherited names. A generic container status does not establish a fault status. Review unknown labels against the original scanner report.
 
 ## V19.19 • Scanner metadata
 

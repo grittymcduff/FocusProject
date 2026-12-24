@@ -42,6 +42,19 @@ with sync_playwright() as w:
  p.fill('#scanCodes','P0302')
  p.click('#scanExplain')
  assert 'excluded from ranked checks' not in p.inner_text('#scanResult')
+ upload('modules.xml','''<report>
+  <ECU name="PCM" status="Active"><Faults><Fault code="P0301"><Status value="History"/></Fault></Faults></ECU>
+  <Module status="Inactive"><Name>TCM</Name><DTC status="Pending">P0700</DTC><DTC>P0701</DTC>
+   <ECU><Fault code="P0702"/></ECU><Fault module="ABS" code="C0001"/></Module>
+  <Module name="BCM" dtcStatus="History"><DTC>B0001</DTC></Module><Fault code="P0303"/></report>''')
+ p.wait_for_function("document.getElementById('scanCodes').value.includes('P0303')")
+ labels=p.inner_text('#scannerLabels')
+ for row in ['P0301 · Module PCM · Status History','P0700 · Module TCM · Status Pending',
+             'P0701 · Module TCM · Status unknown','P0702 · Module unknown · Status unknown',
+             'C0001 · Module ABS','B0001 · Module BCM · Status History','P0303 · Module unknown']:
+  assert row in labels,labels
+ p.click('#scanExplain')
+ assert 'excluded from ranked checks' in p.inner_text('#scanResult')
  upload('scan.xml','<report><fault code="P0087" module="PCM" status="Stored"/><DTC>P0087</DTC></report>')
  result.get_by_text('Synthetic job',exact=False).wait_for()
  assert '$320.00' in result.inner_text()

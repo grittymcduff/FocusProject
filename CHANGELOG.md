@@ -2,6 +2,10 @@
 
 Major releases and enhancements, newest first. Older releases are grouped by milestone.
 
+## V19.20 • Module-aware XML fault review
+
+Faults can inherit the nearest named module. Status stays with the fault record, so module health labels cannot mark a fault inactive.
+
 ## V19.19 • Nested scanner labels
 
 XML imports check wrapped vehicle and simulation labels before replacing codes. Open Report format help in My Garage to review supported fields.
