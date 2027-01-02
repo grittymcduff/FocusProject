@@ -371,7 +371,7 @@ The comparison uses the existing stationary screening windows and at least three
 
 ### Data and privacy
 
-Optional **Decode VIN** sends the entered VIN to [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/) only on request. The decoder does not store the VIN. Verify the returned description, particularly trim, before adding a car. Manual creation works offline. Journal entries, saved reports, service history and cases are browser-local. Clearing site data removes them. Export important records separately. Journal JSON is a readable archive. There is no cloud sync or automatic restore. The hosted copy sends one anonymous visit count to GoatCounter when it opens, with no cookies and no vehicle data. Existing catalog case and service keys are unchanged. Open the shared catalog workspace to return to those records.
+Optional **Decode VIN** sends the entered VIN to [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/) only on request. The decoder does not store the VIN. Verify the returned description, particularly trim, before adding a car. Manual creation works offline. Journal entries, saved reports, service history and cases are browser-local. Clearing site data removes them. Export important records separately. Journal JSON is a readable archive. There is no cloud sync or automatic restore. The hosted explorer counts an open and the first model interaction through GoatCounter, with no cookies, VIN, vehicle or diagnostic data. Use Usage and privacy below the sources to opt out. Existing catalog case and service keys are unchanged. Open the shared catalog workspace to return to those records.
 
 ### V9 checks
 

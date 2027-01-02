@@ -1,4 +1,178 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-Vehicle Mechanical Explorer &amp; Diagnostic Workbench</title><script>try{if(location.hostname==='grittymcduff.github.io'&&!navigator.webdriver&&localStorage.getItem('skipgc')!=='t'){var gcPing=new Image();gcPing.referrerPolicy='no-referrer';gcPing.src='https://grittymcduff.goatcounter.com/count?p=%2FFocusProject&t=Mechanical%20Explorer&rnd='+Math.random().toString(36).slice(2,7)}}catch(e){}</script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi-Vehicle Mechanical Explorer &amp; Diagnostic Workbench</title><script data-pla-app="focusproject">
+/* PixelLab Arcade analytics v1.0.0 | classic script, local or inline.
+ * Include only on individual production entry pages. No action on import
+ * without an explicit data-pla-app. See README.md for the event contract.
+ */
+;(() => {
+  'use strict';
+  try {
+    const script = document.currentScript;
+    const app = script?.getAttribute('data-pla-app');
+    const arcade = 'https://pixellabarcade.com';
+    const endpoint = 'https://grittymcduff.goatcounter.com/count';
+
+    // Full list of supported apps. Never infer an app from user-controlled data.
+    // The two future profiles require a separate release flag on the script.
+    const profiles = new Map([
+      ['rainfall', {
+        origin: arcade, path: '/games/rainfall', title: 'Rainfall',
+        entries: ['', '/', '/index.html', '/Rainfall-Resonance.html']
+      }],
+      ['crownwatch', {
+        origin: arcade, path: '/games/crownwatch', title: 'Crownwatch',
+        entries: ['', '/', '/index.html', '/home-fires.html', '/long-watch.html']
+      }],
+      ['brainworks', {
+        origin: arcade, path: '/brainworks', title: 'BrainWorks',
+        entries: ['', '/', '/index.html']
+      }],
+      ['focusproject', {
+        origin: 'https://grittymcduff.github.io', path: '/FocusProject',
+        title: 'Mechanical Explorer', entries: ['', '/', '/index.html']
+      }],
+      ['yara', {
+        future: true, origin: 'https://yara.pixellabarcade.com', base: '',
+        path: '/games/yara', title: 'Yara', entries: ['/', '/index.html']
+      }],
+      ['tidewatch', {
+        future: true, origin: 'https://tidewatch.pixellabarcade.com', base: '',
+        path: '/games/tidewatch', title: 'Tidewatch', entries: ['/', '/index.html']
+      }]
+    ]);
+    const profile = profiles.get(app);
+    if (!profile || (profile.future && script.getAttribute('data-pla-release') !== 'public')) return;
+
+    function onEntry() {
+      return window.top === window && location.origin === profile.origin &&
+        profile.entries.some(suffix => location.pathname === (profile.base ?? profile.path) + suffix);
+    }
+
+    // Evaluate the boundary before touching storage or installing anything.
+    const installed = Symbol.for('pixellabarcade.analytics.installed');
+    if (!onEntry() || document[installed] || 'PixelLabAnalytics' in window) return;
+
+    // Treat test indicators as vetoes. No query string can enable reporting.
+    const testKeys = new Set([
+      'test', 'testing', 'e2e', 'playtest', 'autoplaytest', 'qa', 'ci', 'automated',
+      'automation', 'playwright', 'webdriver', 'bench', 'benchmark', 'debug',
+      'smoke', 'perf', 'manual', 'noanalytics', 'notrack', 'skipgc', 'toggle-goatcounter'
+    ]);
+    function excludedUrl() {
+      for (const raw of [location.search.slice(1), location.hash.slice(1)]) {
+        if (!raw) continue;
+        const decoded = decodeURIComponent(raw).toLowerCase();
+        if (decoded.includes('footbridge')) return true;
+        for (const field of decoded.split(/[?&#;/]/)) {
+          const [name, value] = field.split('=');
+          if (testKeys.has(name) ||
+              (['mode', 'run'].includes(name) && testKeys.has(value)) ||
+              (['analytics', 'tracking'].includes(name) && ['off','false','0'].includes(value))) return true;
+        }
+      }
+      return false;
+    }
+
+    let stopped = false;
+    let visited = false;
+    let engaged = false;
+    function permitted() {
+      if (stopped) return false;
+      try {
+        const nav = window.navigator;
+        if (onEntry() && !window.__PLA_PLAYTEST__ && !nav.webdriver &&
+            !window.Cypress && !window.__playwright__binding__ && !window.__pwInitScripts &&
+            !/bot\b|crawler|spider|headless|phantomjs|playwright|puppeteer|selenium|lighthouse|prerender|pagespeed|webpagetest|facebookexternalhit/i.test(nav.userAgent) &&
+            !nav.globalPrivacyControl &&
+            ![nav.doNotTrack, window.doNotTrack, nav.msDoNotTrack].some(
+              v => /^(1|yes|true)$/i.test(String(v))) &&
+            nav.onLine !== false && !excludedUrl() && typeof window.fetch === 'function' &&
+            window.localStorage.getItem('skipgc') !== 't') return true;
+      } catch { /* A blocked storage read or browser API must fail closed. */ }
+      stopped = true;
+      return false;
+    }
+
+    if (!permitted()) return;
+    Object.defineProperty(document, installed, {value: true});
+
+    function send(isEvent) {
+      // Only constants enter this request. No title, referrer, search, fragment,
+      // screen metrics, event details, identifiers or game state from the page.
+      const fields = new URLSearchParams();
+      fields.set('p', isEvent ? app + '-engaged' : profile.path);
+      fields.set('t', profile.title);
+      if (isEvent) fields.set('e', '1');
+      try {
+        const pending = window.fetch(endpoint + '?' + fields, {
+          method: 'GET', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+          cache: 'no-store', redirect: 'follow'
+        });
+        pending.catch(() => { stopped = true; });
+        return true; // Attempted only. A no-cors response is opaque.
+      } catch {
+        stopped = true;
+        return false;
+      }
+    }
+
+    function visible() {
+      return !document.prerendering && document.visibilityState === 'visible';
+    }
+    function visit() {
+      if (visited || stopped || !permitted() || !visible()) return;
+      visited = true;
+      send(false);
+    }
+    function engage(event) {
+      try {
+        if (engaged || stopped || !visited || !visible() ||
+            !(event instanceof Event) || event.isTrusted !== true || !event.eventPhase ||
+            !['click', 'keydown', 'pointerdown', 'pointerup', 'touchend'].includes(event.type) ||
+            event.repeat || (event.type.startsWith('pointer') && event.isPrimary === false) || event.button > 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || !permitted()) return false;
+        engaged = true;
+        return send(true);
+      } catch { return false; }
+    }
+
+    Object.defineProperty(window, 'PixelLabAnalytics', {
+      value: Object.freeze({engage, stop() { stopped = true; }})
+    });
+    if (!visible()) {
+      document.addEventListener('visibilitychange', visit);
+      document.addEventListener('prerenderingchange', visit);
+    }
+    // Recheck eligibility at send time even if another tab or this page opts out.
+    window.addEventListener('storage', event => {
+      if (event.key === 'skipgc' && event.newValue === 't') stopped = true;
+    });
+    window.addEventListener('hashchange', () => { if (!stopped && !engaged) permitted(); });
+    visit();
+  } catch { /* Analytics must never prevent the application from starting. */ }
+})();
+
+;(() => {
+ if (!window.customElements || customElements.get('pla-counting')) return;
+ customElements.define('pla-counting',class extends HTMLElement {
+  connectedCallback(){
+   if(this.shadowRoot)return;
+   const root=this.attachShadow({mode:'open'});
+   root.innerHTML='<style>:host{display:block;margin:12px 0;font:normal 14px/1.45 system-ui;text-align:left;color:inherit;letter-spacing:normal;text-transform:none}summary,label{cursor:pointer}label{display:flex;align-items:center;gap:8px;padding:8px 0}input{width:18px;height:18px;flex:none}p{margin:8px 0}</style><details><summary>Usage and privacy</summary><p>On the public site, GoatCounter can count one open and one first use per page load. It receives the app name and standard browser and network information, without cookies, personal entries or action details.</p><label><input type="checkbox">Exclude this browser from counts on this site</label><span role="status"></span></details>';
+   const box=root.querySelector('input'),status=root.querySelector('span');
+   function unavailable(){window.PixelLabAnalytics?.stop();box.checked=true;box.disabled=true;status.textContent='Counting stopped. This browser could not save the preference.'}
+   function sync(){try{box.checked=localStorage.getItem('skipgc')==='t'}catch{unavailable()}}
+   sync();root.querySelector('details').addEventListener('toggle',sync);
+   box.onchange=()=>{
+    window.PixelLabAnalytics?.stop();
+    try{
+     if(box.checked)localStorage.setItem('skipgc','t');else localStorage.removeItem('skipgc');
+     status.textContent=box.checked?'Future counts are off.':'Preference cleared for the next load.';
+    }catch{unavailable()}
+   }
+  }
+ });
+})();
+</script><style>
 *{box-sizing:border-box}body{margin:0;background:#10161d;color:#e7edf4;font:14px system-ui,Segoe UI,sans-serif}header{height:auto;min-height:69px;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid #303d4b;gap:15px}h1{font-size:21px;margin:0;letter-spacing:.02em}small,.muted{color:#a1afbf}button,select,input{font:inherit;color:#e7edf4;background:#202b37;border:1px solid #3b4b5d;border-radius:6px;padding:8px}button{cursor:pointer}button:hover,button.active{background:#21465c;border-color:#67c8f5}button:disabled{opacity:.45;cursor:default}main{display:grid;grid-template-columns:265px minmax(300px,1fr) 270px;height:calc(100vh - 69px);min-height:580px}aside{background:#151e28;overflow:auto;padding:14px;border-right:1px solid #303d4b}aside:last-child{border-left:1px solid #303d4b;border-right:0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.13em;color:#9fb2c6;margin:14px 0 9px}h3{margin:8px 0;font-size:20px}p{line-height:1.5}#view{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#263749,#10171f 75%);display:flex;flex-direction:column}#tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px;z-index:1;background:#151f2be0}#tools button{padding:6px 9px}#stage{position:relative;flex:1;min-height:220px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#overlay{position:absolute;left:13px;top:12px;pointer-events:none;color:#aabdd0;font-size:12px;line-height:1.6}#legend{position:absolute;bottom:10px;left:12px;pointer-events:none;color:#aabdd0;font-size:11px;background:#111923bb;padding:7px;border-radius:4px}#explode{padding:12px 15px;background:#17222e;border-top:1px solid #354356;display:flex;align-items:center;gap:12px}input[type=range]{flex:1;accent-color:#55c5f5;padding:0;min-width:50px}#search{width:100%}.group{display:flex;width:100%;text-align:left;justify-content:space-between;margin:4px 0;padding:8px}.item{display:flex;align-items:center;gap:6px;padding:5px 3px;border-radius:4px;cursor:pointer;font-size:12px}.item:hover,.item.sel{background:#25465a}.item input{accent-color:#64c9f2;margin:0}.swatch{width:9px;height:9px;border-radius:2px;flex:none}.partname{flex:1}.pill{display:inline-block;border:1px solid #506477;color:#b5c8d8;border-radius:20px;padding:4px 8px;font-size:11px}#partinfo{font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.facts{font-size:12px;line-height:1.65;background:#1c2936;padding:10px;border-radius:5px}a{color:#8ed4fc}#sources{font-size:12px;line-height:1.5}#count{font-size:12px;color:#9db1c4}.warn{color:#f0c58a;font-size:12px;line-height:1.5}.topright{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#crumb{color:#65c8f8;font-size:12px;margin:4px 0}@media(max-width:900px){main{grid-template-columns:200px 1fr;grid-template-rows: minmax(430px,68vh) auto;height:auto}aside:last-child{grid-column:1/-1;border-top:1px solid #303d4b}header{flex-wrap:wrap}}@media(max-width:560px){main{display:flex;flex-direction:column}#view{height:65vh;order:-1}aside{max-height:360px}header{padding:10px}#tools{gap:4px}#tools button{font-size:11px}h1{font-size:17px}}
 
 /* V7.4 mobile layout: one document scroll, stable model region, explicit touch mode. */
@@ -310,7 +484,7 @@ body:has(>#garage.garagePage[open])>:is(main,#wb,#v3,#issueLibrary,#liveOBD,#ser
 #stage>#partLocator #wireMap{flex:1;min-height:0}
 #stage .wireViews{max-width:365px}
 @media(max-height:600px){#locatorDock{position:static}}
-</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v20.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div></aside></main><script>
+</style></head><body><header><div><h1>VEHICLE <span style="color:#6dcef6">/</span> MECHANICAL EXPLORER</h1><small id="activeVehicle">v20.2 • mechanical &amp; diagnostic workshop</small></div><div class="topright"><select id="variant" aria-label="Vehicle, engine and drivetrain"><option value="rs">RS • 2.3L road</option><option value="rx">RS RX • 2.0L race</option></select><button id="reset">Reset all</button></div></header><main data-mobile-tab="model"><nav id="mobileNav" aria-label="Model sections"><button type="button" data-mobile-tab="model" aria-pressed="true">Model</button><button type="button" data-mobile-tab="parts" aria-pressed="false">Parts</button><button type="button" data-mobile-tab="details" aria-pressed="false">Details</button><button type="button" data-mobile-tab="controls" aria-pressed="false">Controls</button></nav><aside><h2>Assembly navigator</h2><input id="search" placeholder="Find piston, pin, bearing…"><div id="groups"></div><h2>Components <span id="count"></span></h2><div id="parts"></div></aside><section id="view"><div id="tools"><button data-view="iso" class="active">3/4 view</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="side">Side</button><button data-view="top">Top</button><button id="shell">Body: off</button><button id="cut">Cutaway: on</button><button id="labels">Labels: on</button><button id="undo">Undo hide</button><button id="all">Show all</button><button id="zin">+</button><button id="zout">−</button></div><div id="touchBar"><button id="touchMode" type="button" aria-pressed="false">Enable orbit</button><span id="touchHint">Swipe to scroll · tap to select</span></div><div id="stage" data-touch="scroll"><canvas id="c" aria-label="Rotatable mechanical model"></canvas><div id="overlay"></div><div id="legend">Drag = orbit · Shift-drag = pan · Scroll = zoom · Click = select</div></div><div id="explode"><b>Explode</b><input id="slider" type="range" min="0" max="100" value="0"><span id="pct">0%</span><button id="step">Peel next</button></div></section><aside><div id="crumb">ENGINE / OVERVIEW</div><span class="pill">Illustrative geometry</span><div id="partinfo"></div><div class="actions"><button id="hide">Hide selected</button><button id="isolate">Isolate</button><button id="drill">Open assembly</button><button id="restore">Exit isolate</button></div><h2>Vehicle configuration</h2><div id="facts" class="facts"></div><h2>Reference & limitations</h2><p class="warn">Independent, noncommercial fan/hobby project; not affiliated with or endorsed by Ford. Not OEM CAD or a service procedure. Geometry, mounting positions, fastener counts and internal race-engine details are illustrative; do not use for torque, clearances, part ordering or repair sequence.</p><div id="sources"></div><pla-counting></pla-counting></aside></main><script>
 'use strict';
 const $=id=>document.getElementById(id), C=$('c'),ctx=C.getContext('2d');
 const palette={steel:'#a3b5c5',alum:'#bac9d3',dark:'#46596b',black:'#28333e',gold:'#c7a46a',copper:'#b67f55',blue:'#4f9ac0',red:'#bc685a',green:'#67a88e',rubber:'#343e46',body:'#4384aa',glass:'#526f87'};
@@ -3192,7 +3366,7 @@ function installLocator(){
  box.querySelectorAll('.wireViews button').forEach((btn,i)=>btn.onclick=()=>{
   [angle,tilt]=[[-.97,.34],[-Math.PI/2,0],[Math.PI,Math.PI/2],[Math.PI,0]][i];redraw();
  });
- canvas.onpointerdown=e=>{if(e.isPrimary){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)}};
+ canvas.onpointerdown=e=>{if(e.isPrimary){drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);window.PixelLabAnalytics?.engage(e);}};
  canvas.onpointermove=e=>{
   if(!drag||!e.isPrimary)return;
   angle+=(e.clientX-drag[0])*.012;tilt=Math.min(Math.PI/2,Math.max(-Math.PI/2,tilt+(e.clientY-drag[1])*.012));
@@ -3366,7 +3540,7 @@ function setScope(s){
  // cutaway state when returning to the component workspace.
  if(s==='vehicle'&&scope!=='vehicle'){technicalCutaway=cut;cut=false}
  if(scope==='vehicle'&&s!=='vehicle'&&technicalCutaway!==undefined){cut=technicalCutaway;technicalCutaway=undefined}
- if(gfx.motion&&!['engine','bottom','top','timing'].includes(s)){gfx.motion=false;refreshGfx()}presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=()=>{let list=parts.filter(visible);if(!list.length)return;let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[2.36,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=0;$('slider').value=0;yaw=2.36;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll)C.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
+ if(gfx.motion&&!['engine','bottom','top','timing'].includes(s)){gfx.motion=false;refreshGfx()}presentation.mode='technical';scope=s;selected=null;isolated=null;zoom=1;pan=[0,0];$('search').value='';ui()}for(let [k,n] of Object.entries(groups)){let b=document.createElement('button');b.className='group';b.dataset.group=k;b.textContent=n;b.onclick=()=>setScope(k);$('groups').append(b)}function hide(){if(selected===null)return;hidden.add(selected);history.push(selected);ui()}$('hide').onclick=hide;$('undo').onclick=()=>{if(history.length)hidden.delete(history.pop());ui()};$('all').onclick=()=>{hidden.clear();history=[];isolated=null;ui()};$('isolate').onclick=()=>{if(selected!==null){isolated=new Set([selected]);hidden.delete(selected);ui()}};$('restore').onclick=()=>{isolated=null;ui()};$('drill').onclick=()=>{if(selected!==null){let id=selected;setScope(parts[id].g);select(id)}};$('shell').onclick=()=>{body=!body;ui()};$('cut').onclick=()=>{cut=!cut;ui()};$('labels').onclick=()=>{labels=!labels;ui()};$('slider').oninput=e=>{explode=+e.target.value/100;$('pct').textContent=e.target.value+'%';render()};$('search').oninput=ui;$('step').onclick=e=>{let list=parts.filter(visible);if(!list.length)return;window.PixelLabAnalytics?.engage(e);let layer=Math.min(...list.map(p=>p.layer));for(let p of list.filter(p=>p.layer===layer)){hidden.add(p.id);history.push(p.id)}ui()};$('zin').onclick=()=>{zoom=Math.min(5,zoom*1.2);render()};$('zout').onclick=()=>{zoom=Math.max(.35,zoom/1.2);render()};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{let s=b.dataset.view;[yaw,pitch]=({iso:[2.36,.4],front:[Math.PI,0],rear:[0,0],side:[Math.PI/2,0],top:[0,Math.PI/2]})[s];document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));pan=[0,0];render()});function reset(){clearDiagnosticFocus();Object.assign(presentation,{mode:'technical',hood:false,hatch:false,left:false,right:false,rearLeft:false,rearRight:false,paint:null});if(typeof gfx!=='undefined'){gfx.motion=false;gfx.pose=false;gfx.angle=0;gfx.flow='off';gfx.ghost=false;gfx.last=0;if($('gfxMotion')){refreshGfx();$('gfxAngle').value=0;$('gfxAngleV').textContent='0°'}}hidden.clear();history=[];isolated=null;selected=null;body=false;cut=true;labels=true;explode=0;$('slider').value=0;yaw=2.36;pitch=.4;zoom=1;pan=[0,0];document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view==='iso'));ui()}$('reset').onclick=reset;$('variant').onchange=e=>{variant=e.target.value;build();buildEngineDetail();buildPresentation();reset()};let drag=null;const mobileQuery=matchMedia('(max-width:900px), (pointer:coarse) and (max-width:1100px)');function touchOrbitEnabled(){return $('stage').dataset.touch==='orbit'}C.onpointerdown=e=>{if(e.isPrimary===false||drag)return;let scroll=e.pointerType==='touch'&&!touchOrbitEnabled();if(!scroll){C.setPointerCapture(e.pointerId);window.PixelLabAnalytics?.engage(e);}drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,scroll,pan:e.shiftKey||e.button===1}};C.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.scroll)return;if(drag.pan){pan[0]+=dx;pan[1]+=dy}else{yaw+=dx*.009;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.009))}render()};function contains(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}C.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.m<5){let r=C.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(gfxActive()){try{let id=gpu.pick(x,y);if(id!==null)select(id)}catch(err){console.warn("GPU selection failed; using Canvas",err);gfx.renderer="canvas";$("gfxRenderer").value="canvas";refreshGfx();render()}}else for(let i=hits.length-1;i>=0;i--)if(!hits[i].ghost&&contains(hits[i].v,x,y)){select(hits[i].p);break}}drag=null};C.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};C.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};C.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});new ResizeObserver(render).observe($('stage'));
 
 
 const ISSUE_LIBRARY=Object.freeze({
